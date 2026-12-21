@@ -1,8 +1,8 @@
 /* Bloom English service worker: keeps the site usable offline.
    Online, pages and files always come fresh from the network (so updates show at once);
    offline, the last saved copy is used. AI feedback (/api/) always needs the network. */
-const VERSION='bloom-v1';
-const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/arcade.js','/exam-cae.js','/exam-ielts.js','/exam-manifest.js','/exam-place.js','/exam-vocab.js','/exam-vstep.js','/exams.js','/games2.js','/grammar.js','/practice.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/readings.js','/vocab.js','/web-features.js','/writing-drills.js'];
+const VERSION='bloom-v2';
+const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/arcade.js','/exam-cae.js','/exam-ielts.js','/exam-manifest.js','/exam-place.js','/exam-vocab.js','/exam-vstep.js','/exams.js','/games2.js','/grammar.js','/practice.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/readings.js','/vocab.js','/web-features.js','/writing-drills.js','/c1-read.js','/c1-listen.js','/level-test.js','/c1-plus.js'];
 const TESTS=[];
 for(const ex of ['ielts','vstep','cae'])for(let i=2;i<=24;i++)TESTS.push('/tests/'+ex+'-'+String(i).padStart(2,'0')+'.js');
 

@@ -31,6 +31,7 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - `index.html` – trang chính / main page
 - `vocab.js`, `grammar.js`, `readings*.js`, `practice.js`, `games2.js`, `arcade.js`, `writing-drills.js` – nội dung và bài tập / content and exercises
 - `exams.js`, `exam-*.js`, `tests/` – đề luyện thi / practice tests
+- `c1-read.js`, `c1-listen.js`, `level-test.js`, `c1-plus.js` – mục Lên C1: bài đọc và nghe dài, bài kiểm tra tháng / C1 track: long reading and listening, monthly test
 - `web-features.js` – micro, chấm AI và cài app khi chạy trên web / mic, AI feedback and install on the web
 - `api/grade.js` – hàm Vercel chấm bài bằng AI / Vercel function for AI feedback
 - `sw.js`, `manifest.webmanifest`, `icons/` – app cài được và dùng offline / installable offline app

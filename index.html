@@ -63,7 +63,7 @@ nav a.on{background:var(--rose);color:#fff}
 <header><div class="wrap bar">
 <a class="logo" href="#home">Bloom <b>English</b></a>
 <nav id="nav">
-<a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#games" data-en="Games">Trò chơi</a>
+<a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#c1" data-en="C1 track">Lên C1</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#games" data-en="Games">Trò chơi</a>
 </nav>
 <span class="xp" id="xpPill">0 XP</span>
 <button class="install" id="installBtn" hidden>Cài app</button>
@@ -211,6 +211,7 @@ nav a.on{background:var(--rose);color:#fff}
 <section class="view wrap" id="v-listen">
 <h2 data-en="Listening · Podcast Café">Nghe · Podcast Café</h2>
 <p class="muted" data-en="Press play, answer the questions, and only then read the transcript. You can change the speed.">Bấm nghe, trả lời câu hỏi, rồi mới xem lời thoại. Có thể chỉnh tốc độ đọc.</p>
+<p><a href="#c1" data-jump="c1listen" data-en="New: 10 long C1 listenings (4–5 minutes) with gist, detail, inference and attitude questions →">Mới: 10 bài nghe C1 dài (4–5 phút) với câu hỏi ý chính, chi tiết, suy luận và thái độ →</a></p>
 <div class="grid2">
 <div class="card">
 <div class="tabs" id="lCats"></div>
@@ -305,6 +306,7 @@ nav a.on{background:var(--rose);color:#fff}
 <section class="view wrap" id="v-read">
 <h2 data-en="Reading · Book Club">Đọc · Book Club</h2>
 <p class="muted" data-en="Hover over (or tap) any word to see its Vietnamese meaning. Tap underlined words to save them to your word book. Then answer the True / False / Not Given questions.">Rê chuột (hoặc chạm) vào bất kỳ từ nào để xem nghĩa tiếng Việt. Chạm vào từ gạch chân để lưu vào sổ từ. Sau đó làm câu hỏi True / False / Not Given.</p>
+<p><a href="#c1" data-jump="c1read" data-en="New: 10 long C1 texts with gist, detail, inference and attitude questions →">Mới: 10 bài đọc C1 dài với câu hỏi ý chính, chi tiết, suy luận và thái độ người viết →</a></p>
 <div class="card" id="rLib" style="margin:6px 0 22px">
 <div class="row" style="justify-content:space-between"><h3 style="margin:0" data-en="Reading library">Thư viện bài đọc</h3><span class="badge" id="rLibStat"></span></div>
 <p class="muted" style="margin-top:6px" data-en="130 texts across 10 topics, from B2 to C1, each with a Vietnamese translation and True / False / Not Given questions (six for the 30 longer C1 texts). Choose one to read it below.">130 bài đọc thuộc 10 chủ đề, từ B2 đến C1, bài nào cũng có bản dịch tiếng Việt và câu hỏi True / False / Not Given (30 bài C1 dài có 6 câu). Chọn một bài để đọc ở phần bên dưới.</p>
@@ -501,6 +503,29 @@ nav a.on{background:var(--rose);color:#fff}
 .tbar{height:8px;background:var(--rose2);border-radius:9px;overflow:hidden;margin:10px 0}.tbar i{display:block;height:100%;background:var(--lav2)}
 @media(max-width:520px){.mem{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
+<style>
+#c1Root .c1k{display:inline-block;font-size:13px;font-weight:800;border-radius:999px;padding:1px 9px;margin-right:4px;vertical-align:2px;background:var(--lav);color:var(--ink)}
+#c1Root .c1k-gist{background:var(--rose2)}#c1Root .c1k-inference{background:color-mix(in srgb,var(--lav2) 35%,var(--card))}#c1Root .c1k-tone{background:color-mix(in srgb,var(--ok) 22%,var(--card))}
+#c1Root .c1ex{margin:8px 0 0;font-size:16px}
+#c1Root .opts button.picked{border-color:var(--rose);background:var(--rose2)}
+#c1Root mark.kv{background:none;color:inherit;border-bottom:2px solid var(--rose);cursor:help;padding:0}
+#c1Root .c1art p{margin:0 0 14px}#c1Root .c1who{color:var(--rose)}
+#c1Root .c1play{background:var(--lav);border-radius:18px;padding:14px;margin:4px 0 14px}
+#c1Gloss{min-height:1.4em;margin:0 0 8px}
+.c1dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--bad);vertical-align:2px}
+#c1Root .c1steps{display:flex;flex-wrap:wrap;gap:6px}#c1Root .c1steps span{font-size:14px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--bg);border:2px solid var(--line)}
+#c1Root .c1steps .cur{border-color:var(--rose);background:var(--rose2)}#c1Root .c1steps .ok{border-color:var(--ok)}
+#c1Root .c1hist{display:grid;gap:14px;margin-top:8px}#c1Root .c1hrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
+#c1Root .c1bars{display:grid;gap:4px}#c1Root .c1bars>div{display:grid;grid-template-columns:6em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px}#c1Root .c1bars .meter{height:8px}
+#c1Root .c1bars.big>div{grid-template-columns:6.5em minmax(0,1fr) 7em;font-size:16px}#c1Root .c1bars.big .meter{height:12px}
+.plan a.c1due{border-color:var(--rose)}
+@media(max-width:620px){#c1Root .c1hrow{grid-template-columns:1fr}}
+</style>
+<section class="view wrap" id="v-c1">
+<h2 data-en="C1 track · Long lessons and monthly test">Lên C1 · Bài dài và kiểm tra tháng</h2>
+<p class="muted" data-en="Long C1 reading and listening with exam-style questions, and a short monthly test that shows how close each skill is to C1.">Bài đọc và bài nghe C1 dài với câu hỏi kiểu đề thi, cùng một bài kiểm tra ngắn mỗi tháng cho thấy từng kỹ năng đã gần C1 đến đâu.</p>
+<div id="c1Root"></div>
+</section>
 <section class="view wrap" id="v-exam">
 <h2 data-en="Exam prep · IELTS, VSTEP, C1 Advanced">Luyện thi · IELTS, VSTEP, C1 Advanced</h2>
 <p class="muted" data-en="Practise in the real exam formats: long C1 reading and listening tasks with varied question types, Use of English, model answers and marking criteria for Writing and Speaking, a placement test and timed mock tests.">Luyện đúng định dạng đề thật: bài đọc và bài nghe dài mức C1 với nhiều dạng câu hỏi, Use of English, bài mẫu và tiêu chí chấm cho Viết và Nói, bài kiểm tra trình độ đầu vào và đề thi thử có bấm giờ.</p>
@@ -732,23 +757,26 @@ function renderGarden(){
   $('#lvlBar').style.width=(inLvl/lvlXp*100)+'%';
   $('#lvlNext').textContent=L('Còn '+(lvlXp-inLvl)+' XP để lên vườn cấp '+(lvl+1),(lvlXp-inLvl)+' XP to garden level '+(lvl+1));
 }
-const PLAN=[['vocab','Từ vựng','Vocabulary','10 từ mới + ôn tập','10 new words + review'],['listen','Nghe','Listening','Podcast Café và chính tả','Podcast Café and dictation'],['speak','Nói','Speaking','Đề nói 2 phút, shadowing','2-minute talks, shadowing'],['read','Đọc','Reading','Bài đọc C1, ghép đoạn','C1 text, paragraph puzzle'],['write','Viết','Writing','Nhật ký viết, nâng cấp từ','Writing journal, word upgrade'],['grammar','Ngữ pháp','Grammar','Bài học và bài tập ngữ pháp','Grammar lessons and exercises']];
+const PLAN=[['vocab','Từ vựng','Vocabulary','10 từ mới và bài tập','10 new words and exercises'],['listen','Nghe','Listening','Podcast Café và chính tả','Podcast Café and dictation'],['speak','Nói','Speaking','Đề nói 2 phút, shadowing','2-minute talks, shadowing'],['read','Đọc','Reading','Bài đọc C1, ghép đoạn','C1 text, paragraph puzzle'],['write','Viết','Writing','Nhật ký viết, nâng cấp từ','Writing journal, word upgrade'],['grammar','Ngữ pháp','Grammar','Bài học và bài tập ngữ pháp','Grammar lessons and exercises']];
 function renderHome(){
   renderGarden();
   const d=S.days[today()]||{};
-  $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('');
+  const due=srsDue().length,rvOk=!due&&S.rvDay===today();
+  $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
+    +`<a href="#vocab" data-jump="rvCard" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
+    +(window.C1_PLAN?window.C1_PLAN():'');
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
   $('#wordbook').innerHTML=book.length?book.map(w=>`<span class="badge" title="${esc(L(w.m,w.e||w.m))}">${esc(w.w)}</span>`).join(''):`<span class="muted">${L('Chưa có từ nào.','No words yet.')}</span>`;
-  const due=srsDue().length;if(due){const a=$('#plan a[href="#vocab"] .muted');if(a)a.textContent=L(due+' từ cần ôn hôm nay',due+' words to review today')}
   $('#xpPill').textContent=S.xp+' XP · '+L('chuỗi '+S.streak+' ngày',S.streak+'-day streak');
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','exam','games'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games'];
 let VIEW='home';
 function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-jump]');if(!a)return;const id=a.dataset.jump,go=()=>{if(window.C1_JUMP&&window.C1_JUMP(id))return;const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};setTimeout(go,location.hash===a.getAttribute('href')?0:60)});
 
 /* ---------- Speech helpers ---------- */
 let tts=null,dict=null,ai=null;
@@ -899,23 +927,51 @@ $('#vPrev').addEventListener('click',()=>vGo(vPos-1));
 $('#vNext').addEventListener('click',()=>vGo(vPos+1));
 $('#vSay').addEventListener('click',()=>{const v=VOC[S.vset.ids[vPos]];speak([{t:v.w,v:'airy'},{t:v.ex,v:'airy'}],.95)});
 $('#vList').addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(b)vGo(+b.dataset.k)});
-const INT=[0,1,2,4,7,15,30];
+/* ---------- Spaced review (SM-2 style) ---------- */
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
-function vLearn(i){if(S.learned.includes(i))return false;S.learned.push(i);if(!S.srs[i])S.srs[i]={box:1,due:addDays(1)};save();return true}
-const srsDue=()=>S.learned.filter(i=>S.srs[i]&&S.srs[i].due<=today());
+const RV_NEW=(due,iv)=>({ef:2.5,n:0,iv:iv||0,due:due||today(),lap:0});
+function srsFix(c){if(!c||typeof c!=='object')return RV_NEW();if(c.ef===undefined){const INT=[0,1,2,4,7,15,30],b=Math.max(1,Math.min(6,c.box||1));c.ef=2.5;c.n=b-1;c.iv=INT[b];c.lap=0;delete c.box}if(!c.due)c.due=today();return c}
+const wKey=w=>'w:'+String(w).trim().toLowerCase();
+function srsKeys(){if(!S.srs)S.srs={};const lw=new Set();S.learned.forEach(i=>{if(!VOC[i])return;S.srs[i]=srsFix(S.srs[i]);lw.add(VOC[i].w.toLowerCase())});
+  const ks=S.learned.filter(i=>VOC[i]).map(String);(S.words||[]).forEach(x=>{if(!x||!x.w||lw.has(String(x.w).toLowerCase()))return;const k=wKey(x.w);if(ks.includes(k))return;S.srs[k]=S.srs[k]?srsFix(S.srs[k]):RV_NEW();ks.push(k)});return ks}
+const srsDue=()=>{const t=today();return srsKeys().filter(k=>S.srs[k]&&S.srs[k].due<=t)};
+function rvItem(k){k=String(k);if(k.startsWith('w:')){const w=k.slice(2),x=(S.words||[]).find(y=>y&&y.w&&String(y.w).toLowerCase()===w);if(!x)return null;return {w:x.w,vi:x.m||'',en:x.e&&x.e!==x.m?x.e:'',ex:x.x||'',pic:'📝'}}const v=VOC[+k];return v?{w:v.w,vi:v.vi,en:v.en,ex:v.ex,pic:v.pic,ipa:v.ipa}:null}
+/* grades: 0 forgot, 1 hard, 2 good, 3 easy */
+function srsNext(c,g){let ef=c.ef||2.5,n=c.n||0,iv=c.iv||0;
+  if(g===0)return {ef:Math.max(1.3,ef-.2),n:0,iv:1};
+  if(g===1){ef=Math.max(1.3,ef-.15);iv=n===0?1:n===1?3:Math.max(iv+1,Math.round(iv*1.2))}
+  else if(g===2)iv=n===0?2:n===1?6:Math.max(iv+1,Math.round(iv*ef));
+  else{ef+=.15;iv=n===0?4:n===1?10:Math.max(iv+2,Math.round(iv*ef*1.3))}
+  return {ef:Math.round(ef*100)/100,n:n+1,iv:Math.min(365,iv)}}
+const fmtIv=d=>d<=1?L('1 ngày','1 day'):d<30?L(d+' ngày',d+' days'):d<365?L(Math.round(d/30)+' tháng',Math.round(d/30)+(Math.round(d/30)===1?' month':' months')):L('1 năm','1 year');
+function vLearn(i){if(S.learned.includes(i))return false;S.learned.push(i);if(!S.srs[i]||S.srs[i].ef===undefined)S.srs[i]=RV_NEW(addDays(1),1);save();return true}
+const RVG=[['Quên','Forgot','bad'],['Khó','Hard','soft'],['Được','Good',''],['Dễ','Easy','soft']];
 let rv=null;
-function rvDraw(){const due=srsDue(),box=$('#rvBody');const counts=[1,2,3,4,5,6].map(b=>S.learned.filter(i=>S.srs[i]&&S.srs[i].box===b).length),tot=S.learned.length||1;
-  const bars=`<div class="boxes">${counts.map((c,k)=>`<div><span class="muted">${L('Hộp','Box')} ${k+1}</span><div class="meter"><i style="width:${c/tot*100}%;background:var(--lav2)"></i></div><b>${c}</b></div>`).join('')}</div><p class="muted" style="margin-top:6px">${L('Hộp 1 ôn sau 1 ngày, hộp 2 sau 2 ngày, rồi 4, 7, 15, 30 ngày. Nhớ đúng thì từ lên hộp, quên thì về hộp 1.','Box 1 comes back after 1 day, box 2 after 2, then 4, 7, 15 and 30 days. Remember it and the word moves up; forget it and it goes back to box 1.')}</p>`;
-  if(!rv){box.innerHTML=`<p style="margin:0 0 10px"><b style="font-size:22px">${due.length}</b> ${L('từ đến hạn ôn hôm nay','words due for review today')}</p>${due.length?`<button id="rvGo">${L('Ôn ngay','Review now')}</button>`:`<p class="muted">${S.learned.length?L('Không có từ nào đến hạn. Quay lại vào ngày mai nhé!','Nothing due. Come back tomorrow!'):L('Đánh dấu "Đã thuộc" hoặc làm bài tập để thêm từ vào lịch ôn.','Mark words as learned or do the exercises to add them to your review schedule.')}</p>`}${bars}`;return}
-  if(rv.i>=rv.ids.length){box.innerHTML=`<h3 style="font-size:22px">${L('Xong buổi ôn!','Review done!')}</h3><p>${L('Nhớ','Remembered')}: <b>${rv.ok}</b> · ${L('Quên','Forgot')}: <b>${rv.ids.length-rv.ok}</b></p><button id="rvClose" class="ghost">${L('Đóng','Close')}</button>${bars}`;return}
-  const v=VOC[rv.ids[rv.i]];
-  box.innerHTML=`<span class="badge">${rv.i+1}/${rv.ids.length}</span><div class="row" style="gap:14px;margin:12px 0"><span class="illu sm" aria-hidden="true">${v.pic}</span><b style="font-size:30px;font-family:'Baloo 2',sans-serif">${v.w}</b>${spk(v.w,1)}</div>
-  ${rv.show?`<p style="margin:0"><b>${v.vi}</b> · ${v.en}</p><p class="muted">${v.ex}</p><div class="row"><button id="rvYes">${L('Mình nhớ','I remembered')}</button><button class="ghost" id="rvNo">${L('Mình quên','I forgot')}</button></div>`:`<p class="muted">${L('Tự nhớ lại nghĩa trong đầu, rồi bấm hiện nghĩa.','Recall the meaning in your head, then reveal it.')}</p><button class="soft" id="rvShow">${L('Hiện nghĩa','Show meaning')}</button>`}`}
+function rvStats(){const ks=srsKeys(),t=today(),t1=addDays(1),t7=addDays(7);let learn=0,mid=0,long=0,d1=0,d7=0;
+  ks.forEach(k=>{const c=S.srs[k];if(!c)return;if(c.iv>=21)long++;else if(c.iv>=3)mid++;else learn++;if(c.due>t&&c.due<=t1)d1++;if(c.due>t&&c.due<=t7)d7++});return {n:ks.length,learn,mid,long,d1,d7}}
+function rvDraw(){const due=srsDue(),box=$('#rvBody');if(!box)return;const st=rvStats(),tot=st.n||1;
+  const bars=`<div class="boxes">${[[L('Đang học','Learning'),st.learn,'var(--rose)'],[L('Đang nhớ','Getting there'),st.mid,'var(--lav2)'],[L('Nhớ lâu','Long-term'),st.long,'var(--ok)']].map(([n,c,col])=>`<div><span class="muted">${n}</span><div class="meter"><i style="width:${c/tot*100}%;background:${col}"></i></div><b>${c}</b></div>`).join('')}</div>
+  <p class="muted" style="margin-top:6px">${L('Sắp tới: '+st.d1+' từ ngày mai, '+st.d7+' từ trong 7 ngày. ','Coming up: '+st.d1+' tomorrow, '+st.d7+' in the next 7 days. ')}${L('Mỗi lần ôn, bạn tự chấm Quên, Khó, Được hoặc Dễ. Từ càng dễ thì càng lâu mới quay lại; từ quên sẽ quay lại ngay trong buổi ôn và vào ngày mai.','After each word, rate it Forgot, Hard, Good or Easy. Easy words come back later and later; forgotten words come back in this session and again tomorrow.')}</p>`;
+  if(!rv){const n=Math.min(30,due.length);box.innerHTML=`<p style="margin:0 0 10px"><b style="font-size:22px">${due.length}</b> ${L('từ đến hạn ôn hôm nay','words due for review today')}</p>${due.length?`<button id="rvGo">${due.length>30?L('Ôn '+n+' từ đầu tiên','Review the first '+n):L('Ôn ngay','Review now')}</button>`:`<p class="muted">${st.n?L('Không có từ nào đến hạn. Quay lại vào ngày mai nhé!','Nothing due. Come back tomorrow!'):L('Đánh dấu "Đã thuộc", làm bài tập, hoặc lưu từ trong bài đọc để thêm từ vào lịch ôn.','Mark words as learned, do the exercises or save words from a text to add them to your review schedule.')}</p>`}${bars}`;return}
+  if(rv.i>=rv.ids.length){const left=srsDue().length,r=rv.res;box.innerHTML=`<h3 style="font-size:22px">${L('Xong buổi ôn!','Review done!')}</h3><p>${RVG.map((g,k)=>`${L(g[0],g[1])}: <b>${r[k]}</b>`).join(' · ')}</p><div class="row">${left?`<button id="rvGo">${L('Ôn tiếp '+Math.min(30,left)+' từ','Review '+Math.min(30,left)+' more')}</button>`:''}<button id="rvClose" class="ghost">${L('Đóng','Close')}</button></div>${bars}`;return}
+  const k=rv.ids[rv.i],v=rvItem(k),c=S.srs[k];if(!v||!c){rv.i++;return rvDraw()}
+  const rev=c.n>=3&&c.n%2===1&&v.ex&&new RegExp('\\b'+v.w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'i').test(v.ex);
+  const gap=rev?esc(v.ex).replace(new RegExp('\\b'+esc(v.w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\w*','i'),'_____'):'';
+  const head=`<span class="badge">${rv.i+1}/${rv.ids.length}</span>${rv.again.has(k)?` <span class="badge" style="background:var(--lav)">${L('Ôn lại','Again')}</span>`:''}`;
+  const word=`<div class="row" style="gap:14px;margin:12px 0"><span class="illu sm" aria-hidden="true">${v.pic}</span><b style="font-size:30px;font-family:'Baloo 2',sans-serif">${esc(v.w)}</b>${spk(v.w,1)}${v.ipa?`<span class="muted">${esc(v.ipa)}</span>`:''}</div>`;
+  const front=rev?`<p class="muted" style="margin:12px 0 4px">${L('Từ nào có nghĩa này?','Which word means this?')}</p><p style="margin:0;font-size:20px"><b>${esc(v.vi)}</b></p><p class="muted" style="margin-top:6px">${gap}</p>`:word;
+  const grades=RVG.map((g,gi)=>{const nx=srsNext(c,gi);return `<button data-g="${gi}" class="${g[2]==='bad'?'ghost':g[2]}" style="display:grid;gap:0;line-height:1.15;padding:8px 14px;height:auto"><span>${gi+1}. ${L(g[0],g[1])}</span><small style="font-weight:600;opacity:.8">${gi===0?L('ôn lại ngay','again now'):fmtIv(nx.iv)}</small></button>`}).join('');
+  box.innerHTML=head+front+(rv.show?`${rev?word:''}<p style="margin:0"><b>${esc(v.vi)}</b>${v.en?' · '+esc(v.en):''}</p>${v.ex?`<p class="muted">${esc(v.ex)}</p>`:''}<p class="muted" style="margin:10px 0 6px">${L('Bạn nhớ từ này thế nào?','How well did you remember it?')}</p><div class="row" style="gap:8px">${grades}</div>`:`<p class="muted">${rev?L('Nhớ lại từ tiếng Anh, rồi bấm hiện đáp án.','Recall the English word, then reveal the answer.'):L('Tự nhớ lại nghĩa trong đầu, rồi bấm hiện nghĩa.','Recall the meaning in your head, then reveal it.')}</p><button class="soft" id="rvShow">${L('Hiện đáp án','Show answer')}</button>`)}
+function rvStart(){const due=shuffle(srsDue()).sort((a,b)=>S.srs[a].due<S.srs[b].due?-1:S.srs[a].due>S.srs[b].due?1:0).slice(0,30);rv={ids:shuffle(due),i:0,res:[0,0,0,0],show:false,again:new Set()};rvDraw()}
+function rvGrade(g,t){const k=rv.ids[rv.i],c=S.srs[k];if(!c)return;const nx=srsNext(c,g);c.ef=nx.ef;c.n=nx.n;c.iv=nx.iv;c.due=addDays(nx.iv);c.last=today();if(g===0){c.lap=(c.lap||0)+1;if(!rv.again.has(k)){rv.again.add(k);rv.ids.push(k)}shake(t)}else celebrate(t);
+  rv.res[g]++;S.rvDay=today();save();rv.i++;rv.show=false;
+  if(rv.i>=rv.ids.length){const good=rv.res[1]+rv.res[2]+rv.res[3];if(good)awardOnce('srs',Math.min(30,5+good*2),'vocab');else renderHome()}setTimeout(rvDraw,g?420:250)}
 $('#rvBody').addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.classList.contains('spk'))return;
-  if(t.id==='rvGo'){rv={ids:shuffle(srsDue()),i:0,ok:0,show:false};return rvDraw()}
-  if(t.id==='rvClose'){rv=null;return rvDraw()}
-  if(t.id==='rvShow'){rv.show=true;return rvDraw()}
-  if(t.id==='rvYes'||t.id==='rvNo'){const id=rv.ids[rv.i],c=S.srs[id];if(t.id==='rvYes'){c.box=Math.min(6,c.box+1);rv.ok++;celebrate(t)}else{c.box=1;shake(t)}c.due=addDays(INT[c.box]);save();rv.i++;rv.show=false;if(rv.i>=rv.ids.length&&rv.ok)awardOnce('srs',Math.min(30,5+rv.ok*2),'vocab');setTimeout(rvDraw,t.id==='rvYes'?450:250)}});
+  if(t.id==='rvGo')return rvStart();
+  if(t.id==='rvClose'){rv=null;renderHome();return rvDraw()}
+  if(t.id==='rvShow'){rv.show=true;rvDraw();const b=$('#rvBody button[data-g="2"]');if(b)b.focus({preventScroll:true});return}
+  if(t.dataset.g!==undefined&&rv&&rv.show)rvGrade(+t.dataset.g,t)});
+addEventListener('keydown',e=>{if(VIEW!=='vocab'||!rv||!rv.show||rv.i>=rv.ids.length||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;const n='1234'.indexOf(e.key);if(n<0)return;e.preventDefault();rvGrade(n,$(`#rvBody button[data-g="${n}"]`))});
 $('#vKnow').addEventListener('click',e=>{const i=S.vset.ids[vPos];celebrate(e.currentTarget);vLearn(i);const all=S.vset.ids.every(x=>S.learned.includes(x));if(all){awardOnce('vset'+S.vset.ids.join(','),15,'vocab')&&toast(L('Thuộc hết 10 từ hôm nay!','All 10 words learned today!'))}else renderHome();vGo(vPos+1)});
 $('#vAgain').addEventListener('click',()=>{const i=S.vset.ids[vPos];S.learned=S.learned.filter(x=>x!==i);delete S.srs[i];save();renderHome();vGo(vPos+1)});
 $('#vMore').addEventListener('click',()=>{const ids=vPick(S.vset.ids);if(!ids.length)return;S.vset={date:today(),ids};save();vPos=0;vFlip=false;vQ=null;gQ=null;mx=null;spQ=null;scQ=null;vxDraw();vDraw();toast(L('Đã thêm 10 từ mới','10 new words added'))});
@@ -1123,14 +1179,15 @@ function micLabels(){
 async function toggleDict(target,btn){
   if(!dict)return;
   if(dictTarget){const was=dictTarget;try{await dict.stop()}catch(e){}if(was===target)return}
-  if(dict.setMode)dict.setMode(target==='s'||target==='ex'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
+  if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
   dict.start().catch(e=>{dictTarget=null;if(e&&e.code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}else if(e&&e.code&&e.code!=='no-speech'&&e.code!=='aborted')toast(L('Chưa bật được micro, thử lại nhé','Could not start the mic, please try again'))});
 }
-function onDictState(s){dictOn=s.state==='listening';if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
+function onDictState(s){dictOn=s.state==='listening';if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
 function onDictText(text,final){
   if(dictTarget==='s'){if(final){sBase=(sBase?sBase+' ':'')+text;$('#sTxt').value=sBase}else $('#sTxt').value=(sBase?sBase+' ':'')+text}
   if(dictTarget==='pw'||dictTarget==='ps'){if(final)pHeard+=' '+text;const o=$('#'+dictTarget+'Out');if(o)o.textContent=L('Đang nghe: ','Listening: ')+(pHeard+' '+(final?'':text)).trim()}
   if(dictTarget==='ex'&&window.EXAM_DICT)window.EXAM_DICT(text,final);
+  if(dictTarget==='c1'&&window.C1_DICT)window.C1_DICT(text,final);
   if(dictTarget==='sh'){if(final)shHeard+=' '+text;$('#shOut').textContent=(shHeard+' '+(final?'':text)).trim()}
 }
 $('#sMic').addEventListener('click',e=>toggleDict('s',e.currentTarget));
@@ -1655,7 +1712,7 @@ G.syn=gameBase('syn',{icon:'🍎',desc:['Mỗi cây có 6 quả nhưng chỉ 3 q
     if(t.dataset.fr!==undefined&&!s.done){const k=+t.dataset.fr,f=s.fr[k];if(f.st)return;f.st=f.ok?'got':'worm';if(f.ok)s.got++;else s.worms++;if(s.fr.filter(x=>x.st==='got').length===3)s.done=true;this.draw();const b=this.area().querySelector(`[data-fr="${k}"]`);if(f.ok){celebrate(b);speak([{t:f.w,v:'airy'}],.9)}else shake(b)}},
   end(){const s=this.s;this.finish(endBox(s.worms<=3?L('Vườn cây trĩu quả! 🍎','A bumper harvest! 🍎'):L('Thu hoạch xong rồi!','Harvest done!'),L('Bạn hái được','You picked')+` <b>${s.got}</b> `+L('quả đồng nghĩa và gặp','synonyms and met')+` <b>${s.worms}</b> `+L('chú sâu.','worms.')),Math.max(8,Math.min(25,5+s.got-s.worms)))}});
 
-window.BLOOM={G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,chime,toast,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM,lang:()=>LANG,getS:()=>S,save,award,awardOnce,stopSpeak,getAi:()=>ai,toggleDict,hasDict:()=>!!dict};
+window.BLOOM={renderHome,G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,chime,toast,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM,lang:()=>LANG,getS:()=>S,save,award,awardOnce,stopSpeak,getAi:()=>ai,toggleDict,hasDict:()=>!!dict};
 /* ---------- Reset ---------- */
 let rArm=false;
 const rLabel=()=>{$('#resetAll').textContent=rArm?L('Bấm lần nữa để xoá','Press again to erase'):L('Xoá tiến độ','Erase progress')};
@@ -1671,7 +1728,7 @@ function applyLang(){
   document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.vi});
   document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.viPh===undefined)el.dataset.viPh=el.placeholder;el.placeholder=LANG==='en'?el.dataset.enPh:el.dataset.viPh});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  renderHome();renderTabs();if(window.EXAM_RENDER)window.EXAM_RENDER();dNum();dRender();sPromptDraw();sCheckDraw();sPhase();micLabels();shRender();glossDraw();oDraw();wSelDraw();wStats();uHead();uMsg();mDraw();iStatic();wfInfo();wfMsg();rLabel();vDraw();vxDraw();imDraw();rLibDraw();rMetaDraw();for(const k in G){const g=G[k];if(!g.on)g.intro();else if(g.draw&&k!=='arena')g.draw()}sndLabel();biApply();if(window.GR_RENDER)window.GR_RENDER();
+  renderHome();renderTabs();if(window.EXAM_RENDER)window.EXAM_RENDER();dNum();dRender();sPromptDraw();sCheckDraw();sPhase();micLabels();shRender();glossDraw();oDraw();wSelDraw();wStats();uHead();uMsg();mDraw();iStatic();wfInfo();wfMsg();rLabel();vDraw();vxDraw();imDraw();rLibDraw();rMetaDraw();if(window.C1_RENDER)window.C1_RENDER();for(const k in G){const g=G[k];if(!g.on)g.intro();else if(g.draw&&k!=='arena')g.draw()}sndLabel();biApply();if(window.GR_RENDER)window.GR_RENDER();
 }
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem(LKEY,LANG)}catch(er){}applyLang()});
 
@@ -1707,5 +1764,9 @@ if(window.claude&&claude.use){
 <script src="exam-vocab.js"></script>
 <script src="writing-drills.js"></script>
 <script src="exams.js"></script>
+<script src="c1-read.js"></script>
+<script src="c1-listen.js"></script>
+<script src="level-test.js"></script>
+<script src="c1-plus.js"></script>
 </body>
 </html>
