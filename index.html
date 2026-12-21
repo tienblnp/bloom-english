@@ -122,6 +122,12 @@ nav a.on{background:var(--rose);color:#fff}
 <div class="row" id="wordbook" style="gap:8px"></div>
 </div>
 </div>
+<div class="card" id="bkCard" style="margin-top:22px">
+<h3 data-en="Back up your progress">Sao lưu tiến độ</h3>
+<p class="muted" data-en="Your XP, review schedule, saved words, test results and settings live only in this browser. Export them to a file now and then, and import the file to restore them on a new phone or after clearing the browser.">XP, lịch ôn từ, sổ từ, điểm kiểm tra và cài đặt chỉ lưu trong trình duyệt này. Thỉnh thoảng hãy xuất ra file để giữ lại, rồi nhập file đó để khôi phục trên điện thoại mới hoặc sau khi xoá dữ liệu trình duyệt.</p>
+<div class="row"><button id="bkExport" data-en="Export progress">Xuất tiến độ</button><button class="ghost" id="bkImport" data-en="Import progress">Nhập tiến độ</button><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
+<p class="muted" id="bkInfo" style="margin:8px 0 0"></p>
+</div>
 </section>
 
 <!-- VOCAB -->
@@ -1718,6 +1724,33 @@ let rArm=false;
 const rLabel=()=>{$('#resetAll').textContent=rArm?L('Bấm lần nữa để xoá','Press again to erase'):L('Xoá tiến độ','Erase progress')};
 $('#resetAll').addEventListener('click',()=>{if(!rArm){rArm=true;rLabel();setTimeout(()=>{rArm=false;rLabel()},3000);return}S=fresh();vEnsure();save();renderHome();glossDraw();vPos=0;vQ=gQ=mx=spQ=scQ=null;vDraw();vxDraw();rArm=false;rLabel();toast(L('Đã xoá tiến độ','Progress erased'))});
 
+/* ---------- Back up and restore progress ---------- */
+const BK_SKIP=k=>k==='bloom-sync-meta'||k.startsWith('bloom-sync');
+function bkKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('bloom')&&!BK_SKIP(k))out.push(k)}}catch(e){}return out.sort()}
+function bkInfo(){const el=$('#bkInfo');if(!el)return;let last='';try{last=localStorage.getItem('bloom-last-export')||''}catch(e){}el.textContent=last?L('Lần xuất gần nhất: '+last.split('-').reverse().join('/'),'Last export: '+last.split('-').reverse().join('/')):L('Bạn chưa xuất tiến độ lần nào.','You have not exported your progress yet.')}
+function bkExport(){save();const data={};bkKeys().forEach(k=>{if(k!=='bloom-last-export')data[k]=localStorage.getItem(k)});
+  const file={app:'bloom-english',kind:'progress',v:1,exported:new Date().toISOString(),summary:{xp:S.xp,streak:S.streak,learned:S.learned.length,words:(S.words||[]).length,tests:Object.keys(S.lvl||{}).length},data};
+  const name='bloom-english-tien-do-'+today()+'.json',blob=new Blob([JSON.stringify(file)],{type:'application/json'});
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000)}catch(e){return toast(L('Chưa xuất được file trên trình duyệt này','Could not export a file in this browser'))}
+  try{localStorage.setItem('bloom-last-export',today())}catch(e){}bkInfo();toast(L('Đã xuất '+name,'Exported '+name))}
+function bkCheck(j){if(!j||typeof j!=='object'||j.app!=='bloom-english'||!j.data||typeof j.data!=='object')return false;const main=j.data['bloom-b2c1-v1'];if(typeof main!=='string')return false;try{const m=JSON.parse(main);if(!m||typeof m!=='object'||typeof m.xp!=='number')return false}catch(e){return false}
+  return Object.entries(j.data).every(([k,v])=>typeof k==='string'&&k.startsWith('bloom')&&!BK_SKIP(k)&&typeof v==='string'&&v.length<5e6)}
+function bkImport(file){if(!file)return;if(file.size>8e6)return toast(L('File quá lớn, không phải file tiến độ của Bloom English','File too large; not a Bloom English progress file'));
+  const r=new FileReader();r.onerror=()=>toast(L('Không đọc được file','Could not read the file'));
+  r.onload=()=>{let j=null;try{j=JSON.parse(r.result)}catch(e){}if(!bkCheck(j))return toast(L('File này không phải file tiến độ của Bloom English. Tiến độ hiện tại vẫn giữ nguyên.','This is not a Bloom English progress file. Your current progress is unchanged.'));
+    const sm=j.summary||{},when=String(j.exported||'').slice(0,10).split('-').reverse().join('/');
+    const msg=L('Thay toàn bộ tiến độ trên máy này bằng tiến độ trong file'+(when?' (xuất ngày '+when+')':'')+'?\n\nTrong file: '+(sm.xp??'?')+' XP, '+(sm.learned??'?')+' từ đã thuộc, '+(sm.tests??0)+' bài kiểm tra tháng.\nHiện tại: '+S.xp+' XP, '+S.learned.length+' từ đã thuộc.\n\nTiến độ hiện tại sẽ bị thay thế.','Replace all progress on this device with the progress in the file'+(when?' (exported '+when+')':'')+'?\n\nIn the file: '+(sm.xp??'?')+' XP, '+(sm.learned??'?')+' learned words, '+(sm.tests??0)+' monthly tests.\nNow: '+S.xp+' XP, '+S.learned.length+' learned words.\n\nYour current progress will be replaced.');
+    if(!confirm(msg))return;
+    const backup={};bkKeys().forEach(k=>backup[k]=localStorage.getItem(k));
+    try{bkKeys().forEach(k=>{if(k!=='bloom-last-export')localStorage.removeItem(k)});Object.entries(j.data).forEach(([k,v])=>localStorage.setItem(k,v))}
+    catch(e){try{bkKeys().forEach(k=>localStorage.removeItem(k));Object.entries(backup).forEach(([k,v])=>localStorage.setItem(k,v))}catch(e2){}return toast(L('Không nhập được (bộ nhớ trình duyệt đầy?). Tiến độ cũ vẫn giữ nguyên.','Import failed (browser storage full?). Your old progress is unchanged.'))}
+    try{sessionStorage.setItem('bloom-imported','1')}catch(e){}location.reload()};
+  r.readAsText(file)}
+$('#bkExport').addEventListener('click',bkExport);
+$('#bkImport').addEventListener('click',()=>{const f=$('#bkFile');f.value='';f.click()});
+$('#bkFile').addEventListener('change',e=>bkImport(e.target.files&&e.target.files[0]));
+try{if(sessionStorage.getItem('bloom-imported')){sessionStorage.removeItem('bloom-imported');setTimeout(()=>toast(L('Đã khôi phục tiến độ từ file','Progress restored from the file')),400)}}catch(e){}
+
 /* ---------- Language & bilingual ---------- */
 const sndLabel=()=>{$('#sndBtn').textContent=L('Âm thanh: ','Sound: ')+(SND?L('bật','on'):L('tắt','off'))};
 $('#sndBtn').addEventListener('click',()=>{SND=!SND;try{localStorage.setItem('bloom-snd',SND?'1':'0')}catch(e){}sndLabel();if(SND)chime()});
@@ -1728,7 +1761,7 @@ function applyLang(){
   document.querySelectorAll('[data-en]').forEach(el=>{if(el.dataset.vi===undefined)el.dataset.vi=el.innerHTML;el.innerHTML=LANG==='en'?el.dataset.en:el.dataset.vi});
   document.querySelectorAll('[data-en-ph]').forEach(el=>{if(el.dataset.viPh===undefined)el.dataset.viPh=el.placeholder;el.placeholder=LANG==='en'?el.dataset.enPh:el.dataset.viPh});
   document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
-  renderHome();renderTabs();if(window.EXAM_RENDER)window.EXAM_RENDER();dNum();dRender();sPromptDraw();sCheckDraw();sPhase();micLabels();shRender();glossDraw();oDraw();wSelDraw();wStats();uHead();uMsg();mDraw();iStatic();wfInfo();wfMsg();rLabel();vDraw();vxDraw();imDraw();rLibDraw();rMetaDraw();if(window.C1_RENDER)window.C1_RENDER();for(const k in G){const g=G[k];if(!g.on)g.intro();else if(g.draw&&k!=='arena')g.draw()}sndLabel();biApply();if(window.GR_RENDER)window.GR_RENDER();
+  renderHome();renderTabs();if(window.EXAM_RENDER)window.EXAM_RENDER();dNum();dRender();sPromptDraw();sCheckDraw();sPhase();micLabels();shRender();glossDraw();oDraw();wSelDraw();wStats();uHead();uMsg();mDraw();iStatic();wfInfo();wfMsg();rLabel();vDraw();vxDraw();imDraw();rLibDraw();rMetaDraw();if(window.C1_RENDER)window.C1_RENDER();for(const k in G){const g=G[k];if(!g.on)g.intro();else if(g.draw&&k!=='arena')g.draw()}sndLabel();biApply();bkInfo();if(window.GR_RENDER)window.GR_RENDER();
 }
 document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.lang===LANG)return;LANG=b.dataset.lang;try{localStorage.setItem(LKEY,LANG)}catch(er){}applyLang()});
 
