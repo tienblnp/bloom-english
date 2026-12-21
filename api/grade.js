@@ -1,10 +1,8 @@
 // Bloom English: AI feedback for Writing and Speaking.
-// Runs as a Vercel function. The Claude API key is read from the
+// Runs as a Vercel function (Node.js runtime). The Claude API key is read from the
 // ANTHROPIC_API_KEY environment variable set in the Vercel project settings.
 // It is never sent to the browser.
 import Anthropic from "@anthropic-ai/sdk";
-
-export const config = { runtime: "edge" };
 
 const MODEL = "claude-opus-5-5";
 const MAX_PROMPT_CHARS = 12000;
@@ -31,7 +29,7 @@ const json = (status, body) =>
     headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
   });
 
-export default async function handler(req) {
+async function handler(req) {
   const configured = !!(process.env.ANTHROPIC_API_KEY || "").trim();
 
   if (req.method === "GET") return json(200, { configured });
@@ -97,3 +95,6 @@ export default async function handler(req) {
     headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
   });
 }
+
+export const GET = handler;
+export const POST = handler;
