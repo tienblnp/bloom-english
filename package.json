@@ -1,0 +1,8 @@
+{
+  "name": "bloom-english",
+  "private": true,
+  "description": "Bloom English: static site plus one Vercel function (api/grade.js) for AI feedback.",
+  "dependencies": {
+    "@anthropic-ai/sdk": "1.23.0"
+  }
+}

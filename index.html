@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bloom English B2 lên C1</title>
+<link rel="manifest" href="/manifest.webmanifest">
+<meta name="theme-color" content="#d93a66">
+<link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bloom English">
 <meta name="claude:search" content="Trang web học tiếng Anh từ trình độ B2 lên C1 với đủ bốn kỹ năng nghe, nói, đọc, viết và mục học 10 từ vựng mỗi ngày bằng thẻ lật song ngữ Anh Việt có hình minh họa, bài tập trắc nghiệm, điền từ, nối nghĩa, nghe và viết chính tả, xếp chữ cái, ôn tập ngắt quãng theo hộp Leitner, bài hiểu hàm ý, và phần luyện phát âm đọc từ và câu rồi chấm độ chính xác. Trả lời đúng có hiệu ứng cánh hoa và tiếng chuông. Mọi câu hỏi đều có bản dịch tiếng Việt bật tắt được, giao diện chuyển giữa tiếng Việt và tiếng Anh. Có chép chính tả, luyện nói có hẹn giờ, thư viện 130 bài đọc song ngữ theo 10 chủ đề có chú giải và rê chuột xem nghĩa từng từ, chấm bài viết, tab Luyện thi IELTS, VSTEP và Cambridge C1 Advanced với bài kiểm tra trình độ đầu vào, bài đọc và nghe dài nhiều dạng câu hỏi, Use of English, bài mẫu C1 kèm tiêu chí chấm, AI chấm bài viết và nói theo tiêu chí kỳ thi, đề thi thử có bấm giờ, cùng ba mươi chín trò chơi: trò arcade hành động như bắn thiên thạch chữ, ong bay qua cổng, ninja chém chữ và đánh boss nhiều ải, cùng bóng bay ngữ pháp, đấu trường trả lời nhanh, đoán idiom, có combo, cánh hoa, huy hiệu, thử thách mỗi ngày và ấp trứng thú cưng. Tông hồng phấn và tím oải hương với khu vườn hoa lớn dần theo điểm kinh nghiệm, giống một ứng dụng học ngôn ngữ kiểu gamified.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
@@ -47,6 +54,7 @@ nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
 nav a{flex:none;text-decoration:none;color:var(--ink);font-weight:700;padding:8px 14px;border-radius:999px;font-size:17px}
 nav a.on{background:var(--rose);color:#fff}
 .xp{flex:none;font-weight:700;font-size:15px;background:var(--lav);padding:6px 12px;border-radius:999px;white-space:nowrap}
+.install{flex:none;min-height:38px;padding:0 14px;font-size:15px;border-radius:999px}
 .lang{flex:none;display:flex;background:var(--lav);border-radius:999px;padding:3px}
 .lang button{min-height:38px;padding:0 12px;font-size:15px;background:transparent;color:var(--ink)}
 .lang button[aria-pressed=true]{background:var(--rose);color:#fff}
@@ -58,6 +66,7 @@ nav a.on{background:var(--rose);color:#fff}
 <a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#games" data-en="Games">Trò chơi</a>
 </nav>
 <span class="xp" id="xpPill">0 XP</span>
+<button class="install" id="installBtn" hidden>Cài app</button>
 <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" aria-pressed="true">VI</button><button data-lang="en" aria-pressed="false">EN</button></div>
 </div></header>
 
@@ -654,6 +663,7 @@ footer{background:var(--rose);color:#fff;padding:36px 0}
 <script src="readings-c1-b.js"></script>
 <script src="readings-c1-c.js"></script>
 <script src="practice.js"></script>
+<script src="web-features.js"></script>
 
 <script>
 {
@@ -755,7 +765,7 @@ function lcsMark(ref,got){
   for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)T[i][j]=a[i]===b[j]?T[i+1][j+1]+1:Math.max(T[i+1][j],T[i][j+1]);
   const hit=Array(m).fill(false);let i=0,j=0;while(i<m&&j<n){if(a[i]===b[j]){hit[i]=true;i++;j++}else if(T[i+1][j]>=T[i][j+1])i++;else j++}
   const words=ref.split(/\s+/);
-  return{score:m?Math.round(T[0][0]/m*100):0,html:words.map((w,k)=>`<span class="${hit[k]?'y':'n'}">${esc(w)}</span>`).join(' ')};
+  return{score:m?Math.round(T[0][0]/m*100):0,html:words.map((w,k)=>`<span class="${hit[k]?'y':'n'}">${esc(w)}</span>`).join(' '),missed:words.filter((w,k)=>!hit[k]).map(w=>w.replace(/^[^\p{L}\p{N}']+|[^\p{L}\p{N}']+$/gu,'')).filter(Boolean)};
 }
 
 /* ---------- VOCAB ---------- */
@@ -862,14 +872,14 @@ function pTip(k,sc){if(k==='pw'&&sc>=85&&sc<100)return L('Rất gần! Máy nghe
   if(sc>=70)return k==='pw'?L('Khá tốt. Nghe lại mẫu, chú ý âm tiết có trọng âm (dấu ˈ trong phiên âm) và âm cuối.','Good. Listen again and focus on the stressed syllable (ˈ) and the final sounds.'):L('Khá tốt. Các từ gạch chân đỏ là từ máy chưa nghe ra, hãy luyện riêng các từ đó.','Good. Underlined red words were not recognised; practise those on their own.');
   return k==='pw'?L('Chưa rõ lắm. Bấm loa nghe mẫu, rồi đọc chậm, rõ từng âm tiết và thử lại.','Not clear yet. Play the model, then say it slowly, syllable by syllable.'):L('Chưa rõ lắm. Nghe mẫu từng cụm, đọc chậm hơn và nối âm nhẹ nhàng rồi thử lại.','Not clear yet. Listen in chunks, slow down and link the words smoothly.')}
 function pOut(k){const r=pRes[k];if(!r)return '';const col=r.score>=85?'var(--ok)':r.score>=70?'var(--lav2)':'var(--bad)';
-  return `<div class="pscore"><div class="meter"><i style="width:${r.score}%;background:${col}"></i></div><b id="${k}Score">${r.score}%</b></div><p class="muted" style="margin:6px 0 4px">${L('Máy nghe được','What it heard')}: “${esc(r.heard)}”</p>${r.html?`<p class="diff" style="margin:4px 0">${r.html}</p>`:''}<p style="margin:0">${pTip(k,r.score)}</p>`}
+  return `<div class="pscore"><div class="meter"><i style="width:${r.score}%;background:${col}"></i></div><b id="${k}Score">${r.score}%</b></div><p class="muted" style="margin:6px 0 4px">${L('Máy nghe được','What it heard')}: “${esc(r.heard)}”</p>${r.html?`<p class="diff" style="margin:4px 0">${r.html}</p>`:''}${r.missed&&r.missed.length?`<p class="muted" style="margin:4px 0">${L('Từ máy chưa nghe ra','Words it missed')}: <b>${r.missed.map(esc).join(', ')}</b></p>`:''}<p style="margin:0">${pTip(k,r.score)}</p>`}
 function pDraw(){const v=VOC[S.vset.ids[vPos]];if(!v)return;
-  $('#pNote').textContent=dict?L('Bấm nút micro, đọc to, rồi bấm Dừng. Điểm dựa trên việc máy nhận dạng giọng nói nghe ra đúng từ hay không, nên là mức ước lượng chứ không chấm từng âm như giáo viên.','Press the mic, read aloud, then press Stop. The score is based on whether speech recognition understood the right words, so it is an estimate, not a teacher\'s sound-by-sound check.'):L('Tính năng này cần micro: hãy mở trang trong Chrome hoặc ứng dụng Claude. Bạn vẫn có thể bấm loa để nghe mẫu và đọc theo.','This needs a microphone: open the page in Chrome or the Claude app. You can still play the model and read along.');
+  $('#pNote').textContent=dict?L('Bấm nút micro, đọc to, rồi bấm Dừng. Điểm dựa trên việc máy nhận dạng giọng nói nghe ra đúng từ hay không, nên là mức ước lượng chứ không chấm từng âm như giáo viên.','Press the mic, read aloud, then press Stop. The score is based on whether speech recognition understood the right words, so it is an estimate, not a teacher\'s sound-by-sound check.'):L('Tính năng này cần nhận dạng giọng nói: hãy mở trang trong Chrome, Edge hoặc Safari. Bạn vẫn có thể bấm loa để nghe mẫu và đọc theo.','This needs speech recognition: open the page in Chrome, Edge or Safari. You can still play the model and read along.');
   $('#pBody').innerHTML=`<div class="prow"><div class="wrow" style="gap:10px"><b style="font-size:26px;font-family:'Baloo 2',sans-serif">${v.w}</b>${spk(v.w,1)}<span class="muted">${v.ipa}</span></div><button class="mic" id="pwMic" ${dict?'':'hidden'}></button></div><div id="pwOut">${pOut('pw')}</div>
   <div class="prow" style="margin-top:18px;align-items:flex-start"><div class="wrow" style="gap:10px;flex-wrap:nowrap;flex:1"><b style="flex:1">${v.ex}</b>${spk(v.ex,1)}</div><button class="mic" id="psMic" ${dict?'':'hidden'}></button></div><div id="psOut">${pOut('ps')}</div>`;
   micLabels()}
 function scorePron(k){const v=VOC[S.vset.ids[vPos]],h=pHeard.trim();if(!v)return;if(!h){pRes[k]=null;pDraw();return toast(L('Chưa nghe thấy gì, thử lại nhé','Nothing heard, please try again'))}
-  if(k==='pw')pRes.pw={score:scoreWord(v.w,h),heard:h};else{const r=lcsMark(v.ex,h);pRes.ps={score:r.score,heard:h,html:r.html}}
+  if(k==='pw')pRes.pw={score:scoreWord(v.w,h),heard:h};else{const r=lcsMark(v.ex,h);pRes.ps={score:r.score,heard:h,html:r.html,missed:r.missed}}
   pDraw();const sc=pRes[k].score;if(sc>=85)celebrate($('#'+k+'Score'));else if(sc<70)shake($('#'+k+'Score'));
   const key=S.vset.ids[vPos]+k;if(sc>=80&&!pPaid.has(key)){pPaid.add(key);award(3,'vocab')}}
 $('#pBody').addEventListener('click',e=>{const b=e.target.closest('#pwMic,#psMic');if(b)toggleDict(b.id==='pwMic'?'pw':'ps',b)});
@@ -1113,8 +1123,8 @@ function micLabels(){
 async function toggleDict(target,btn){
   if(!dict)return;
   if(dictTarget){const was=dictTarget;try{await dict.stop()}catch(e){}if(was===target)return}
-  dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
-  dict.start().catch(e=>{dictTarget=null;if(e&&e.code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}});
+  if(dict.setMode)dict.setMode(target==='s'||target==='ex'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
+  dict.start().catch(e=>{dictTarget=null;if(e&&e.code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}else if(e&&e.code&&e.code!=='no-speech'&&e.code!=='aborted')toast(L('Chưa bật được micro, thử lại nhé','Could not start the mic, please try again'))});
 }
 function onDictState(s){dictOn=s.state==='listening';if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
 function onDictText(text,final){
@@ -1139,12 +1149,13 @@ Reply in ${vi?'Vietnamese, with English examples':'English'}, plain text, no mar
 4. ${vi?'Ba từ hoặc cụm C1 nên thay vào, dạng "cũ → mới" kèm nghĩa tiếng Việt.':'Three C1 word or phrase upgrades, as "old → new".'}
 5. ${vi?'Một câu viết lại hay nhất của bài ở mức C1, kèm bản dịch.':'One sentence from the text rewritten at C1 level.'}`;
   try{const r=await ai(prompt,{onText:({text})=>{out.textContent=text},modelTier:'default'});out.textContent=r.text}
-  catch(e){out.textContent=e&&e.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.');if(e&&e.code==='not_granted'){$('#sAi').hidden=true;$('#wAi').hidden=true}}
+  catch(e){out.textContent=e&&e.userMsg?e.userMsg:e&&e.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.');if(e&&e.code==='not_granted'){$('#sAi').hidden=true;$('#wAi').hidden=true}}
   btn.disabled=false;
 }
 $('#sAi').addEventListener('click',e=>aiFeedback('spoken answer (transcribed)',SP[sI][0],$('#sTxt').value,$('#sFb'),e.currentTarget));
 let shI=0,shRes=null;
-const shRender=()=>{if(shRes)$('#shOut').innerHTML=`<p><b>${L('Khớp','Match')} ${shRes.score}%</b></p><p>${shRes.html}</p>`};
+const missHTML=r=>r&&r.missed&&r.missed.length?`<p class="muted" style="margin:4px 0">${L('Từ máy chưa nghe ra','Words it missed')}: <b>${r.missed.map(esc).join(', ')}</b></p>`:'';
+const shRender=()=>{if(shRes)$('#shOut').innerHTML=`<p><b>${L('Khớp','Match')} ${shRes.score}%</b></p><p>${shRes.html}</p>${missHTML(shRes)}`};
 const shShow=()=>{$('#shTxt').innerHTML=DIC[shI][0]+tr(DIC[shI][1]);$('#shOut').innerHTML='';shRes=null};
 $('#shPlay').addEventListener('click',()=>speak([{t:DIC[shI][0],v:'airy'}],.95));
 $('#shNext').addEventListener('click',()=>{shI=(shI+1)%DIC.length;shShow()});
@@ -1672,6 +1683,16 @@ if(window.claude&&claude.use){
   claude.use('dictation').then(d=>{if(!d)return;dict=d;$('#sMic').hidden=false;$('#shMic').hidden=false;micLabels();pDraw();
     d.onState(onDictState);d.onPartial(({text})=>onDictText(text,false));d.onFinal(({text})=>onDictText(text,true))}).catch(()=>{});
   claude.use('sample').then(s=>{if(!s)return;ai=s;$('#sAi').hidden=false;$('#wAi').hidden=false}).catch(()=>{});
+}else if(window.BLOOM_WEB&&/^https?:$/.test(location.protocol)){
+  /* Public website: browser speech recognition, AI feedback through /api/grade, installable app. */
+  const W=window.BLOOM_WEB;window.BLOOM_TOAST=toast;
+  const d=W.dictation();
+  if(d){dict=d;$('#sMic').hidden=false;$('#shMic').hidden=false;micLabels();pDraw();
+    d.onState(onDictState);d.onPartial(({text})=>onDictText(text,false));d.onFinal(({text})=>onDictText(text,true));
+    d.onError(({code})=>{if(code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();micLabels();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}else if(code==='network')toast(L('Nhận dạng giọng nói cần có mạng','Speech recognition needs an internet connection'));else if(code==='audio-capture')toast(L('Không tìm thấy micro','No microphone found'))})}
+  ai=W.makeAi(()=>LANG);$('#sAi').hidden=false;$('#wAi').hidden=false;
+  const inst=W.setupInstall(()=>LANG);
+  document.querySelector('.lang').addEventListener('click',()=>setTimeout(()=>{if(inst&&inst.label)inst.label()},0));
 }
 }
 </script>

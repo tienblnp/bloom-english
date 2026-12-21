@@ -1,0 +1,99 @@
+// Bloom English: AI feedback for Writing and Speaking.
+// Runs as a Vercel function. The Claude API key is read from the
+// ANTHROPIC_API_KEY environment variable set in the Vercel project settings.
+// It is never sent to the browser.
+import Anthropic from "@anthropic-ai/sdk";
+
+export const config = { runtime: "edge" };
+
+const MODEL = "claude-opus-5-5";
+const MAX_PROMPT_CHARS = 12000;
+const SYSTEM =
+  "You are the feedback engine of Bloom English, a website where Vietnamese learners practise English from B2 to C1. " +
+  "You only give feedback on English writing and speaking practice: levels, strengths, errors, corrections and better vocabulary. " +
+  "If the request is not about assessing an English learner's text, reply in one short sentence that you can only give feedback on English practice. " +
+  "Write plain text with no markdown symbols.";
+
+// Light, best-effort limit per visitor while an instance stays warm.
+const hits = new Map();
+function tooMany(ip) {
+  const now = Date.now();
+  const list = (hits.get(ip) || []).filter((t) => now - t < 60 * 60 * 1000);
+  list.push(now);
+  hits.set(ip, list);
+  if (hits.size > 5000) hits.clear();
+  return list.filter((t) => now - t < 60 * 1000).length > 6 || list.length > 40;
+}
+
+const json = (status, body) =>
+  new Response(JSON.stringify(body), {
+    status,
+    headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+  });
+
+export default async function handler(req) {
+  const configured = !!(process.env.ANTHROPIC_API_KEY || "").trim();
+
+  if (req.method === "GET") return json(200, { configured });
+  if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
+  if (!configured) return json(503, { error: "not_configured" });
+
+  // Only answer pages served from this same site.
+  const origin = req.headers.get("origin");
+  const host = req.headers.get("host");
+  if (origin && host) {
+    let same = false;
+    try { same = new URL(origin).host === host; } catch (e) { same = false; }
+    if (!same) return json(403, { error: "forbidden" });
+  }
+
+  const ip = (req.headers.get("x-forwarded-for") || "").split(",")[0].trim() || "unknown";
+  if (tooMany(ip)) return json(429, { error: "rate_limited" });
+
+  let prompt = "";
+  try {
+    const body = await req.json();
+    prompt = typeof body.prompt === "string" ? body.prompt : "";
+  } catch (e) {
+    return json(400, { error: "bad_request" });
+  }
+  if (!prompt.trim()) return json(400, { error: "bad_request" });
+  if (prompt.length > MAX_PROMPT_CHARS) return json(413, { error: "too_long" });
+
+  const client = new Anthropic({ maxRetries: 1 });
+  const encoder = new TextEncoder();
+
+  const stream = new ReadableStream({
+    async start(controller) {
+      try {
+        const msgStream = client.beta.messages.stream({
+          model: MODEL,
+          max_tokens: 8000,
+          output_config: { effort: "medium" },
+          betas: ["server-side-fallback-2026-07-01"],
+          fallbacks: "default",
+          system: SYSTEM,
+          messages: [{ role: "user", content: prompt }],
+        });
+        for await (const event of msgStream) {
+          if (event.type === "content_block_delta" && event.delta.type === "text_delta") {
+            controller.enqueue(encoder.encode(event.delta.text));
+          }
+        }
+        const final = await msgStream.finalMessage();
+        if (final.stop_reason === "refusal") {
+          controller.enqueue(encoder.encode("\n[[BLOOM_ERROR:refused]]"));
+        }
+      } catch (err) {
+        const status = err && err.status;
+        const code = status === 429 || status === 529 ? "rate_limited" : status === 401 || status === 403 ? "bad_key" : "failed";
+        controller.enqueue(encoder.encode("\n[[BLOOM_ERROR:" + code + "]]"));
+      }
+      controller.close();
+    },
+  });
+
+  return new Response(stream, {
+    headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" },
+  });
+}

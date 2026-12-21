@@ -1,0 +1,19 @@
+{
+  "name": "Bloom English · B2 lên C1",
+  "short_name": "Bloom English",
+  "description": "Tự học tiếng Anh từ B2 lên C1: từ vựng, nghe, nói, đọc, viết, ngữ pháp và luyện thi.",
+  "lang": "vi",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fff0f3",
+  "theme_color": "#d93a66",
+  "categories": ["education"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

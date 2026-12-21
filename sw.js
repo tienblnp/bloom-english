@@ -1,0 +1,63 @@
+/* Bloom English service worker: keeps the site usable offline.
+   Online, pages and files always come fresh from the network (so updates show at once);
+   offline, the last saved copy is used. AI feedback (/api/) always needs the network. */
+const VERSION='bloom-v1';
+const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/arcade.js','/exam-cae.js','/exam-ielts.js','/exam-manifest.js','/exam-place.js','/exam-vocab.js','/exam-vstep.js','/exams.js','/games2.js','/grammar.js','/practice.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/readings.js','/vocab.js','/web-features.js','/writing-drills.js'];
+const TESTS=[];
+for(const ex of ['ielts','vstep','cae'])for(let i=2;i<=24;i++)TESTS.push('/tests/'+ex+'-'+String(i).padStart(2,'0')+'.js');
+
+self.addEventListener('install',e=>{
+  e.waitUntil((async()=>{
+    const c=await caches.open(VERSION);
+    await c.addAll(CORE.map(u=>new Request(u,{cache:'reload'})));
+    self.skipWaiting();
+  })());
+});
+self.addEventListener('activate',e=>{
+  e.waitUntil((async()=>{
+    for(const k of await caches.keys())if(k!==VERSION&&!k.startsWith('bloom-fonts'))await caches.delete(k);
+    await self.clients.claim();
+    /* Practice tests are saved in the background, so the app is ready at once. */
+    cacheTests();
+  })());
+});
+async function cacheTests(){
+  const c=await caches.open(VERSION);
+  for(const u of TESTS){try{if(await c.match(u))continue;const r=await fetch(u);if(r.ok)await c.put(u,r)}catch(err){}}
+}
+
+const timeout=(ms)=>new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms));
+async function networkFirst(req,key){
+  const c=await caches.open(VERSION);
+  try{
+    const r=await Promise.race([fetch(req),timeout(8000)]);
+    if(r&&r.ok&&r.type==='basic')c.put(key||req,r.clone());
+    return r;
+  }catch(err){
+    const hit=await c.match(key||req,{ignoreSearch:true});
+    if(hit)return hit;
+    if(req.mode==='navigate'){const home=await c.match('/index.html');if(home)return home}
+    throw err;
+  }
+}
+async function fontCache(req){
+  const c=await caches.open('bloom-fonts-v1');
+  const hit=await c.match(req);
+  if(hit)return hit;
+  const r=await fetch(req);
+  if(r&&(r.ok||r.type==='opaque'))c.put(req,r.clone());
+  return r;
+}
+
+self.addEventListener('fetch',e=>{
+  const req=e.request;
+  if(req.method!=='GET')return;
+  const url=new URL(req.url);
+  if(url.origin===location.origin){
+    if(url.pathname.startsWith('/api/'))return;
+    if(req.mode==='navigate'){e.respondWith(networkFirst(req,'/index.html'));return}
+    e.respondWith(networkFirst(req));
+    return;
+  }
+  if(url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com'){e.respondWith(fontCache(req))}
+});

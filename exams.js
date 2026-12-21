@@ -510,7 +510,7 @@ Model answer: "${it.model}"
 Learner's sentence: """${dv.txt.slice(0,800)}"""
 Reply in ${vi?'Vietnamese (keep English examples in English)':'English'}, plain text, no markdown, max 90 words: is it accurate and complete, one grammar or vocabulary fix, and one improved C1 version.`;
   const out=document.getElementById('fb-'+k);if(out){out.hidden=false;out.textContent=L('Đang nhận xét…','Thinking…')}btn.disabled=true;
-  try{const r=await ai(prompt,{onText:({text})=>{const o=document.getElementById('fb-'+k);if(o)o.textContent=text},modelTier:'default'});st.fb[k]=r.text}catch(e){const o=document.getElementById('fb-'+k);if(o)o.textContent=L('Chưa nhận xét được lúc này.','Feedback is not available right now.')}btn.disabled=false}
+  try{const r=await ai(prompt,{onText:({text})=>{const o=document.getElementById('fb-'+k);if(o)o.textContent=text},modelTier:'default'});st.fb[k]=r.text}catch(e){const o=document.getElementById('fb-'+k);if(o)o.textContent=e&&e.userMsg?e.userMsg:L('Chưa nhận xét được lúc này.','Feedback is not available right now.')}btn.disabled=false}
 
 /* ---------- events ---------- */
 root.addEventListener('click',async ev=>{
@@ -610,7 +610,7 @@ Reply in ${vi?'Vietnamese, keeping English examples in English':'English'}, plai
 5. ${vi?'Một việc cụ thể cần làm để tăng điểm ở lần sau.':'One concrete action to score higher next time.'}`;
   const out=document.getElementById('fb-'+k);if(out){out.hidden=false;out.textContent=L('Đang chấm…','Marking…')}btn.disabled=true;
   try{const r=await ai(prompt,{onText:({text})=>{const o=document.getElementById('fb-'+k);if(o)o.textContent=text},modelTier:'default'});st.fb[k]=r.text;const o=document.getElementById('fb-'+k);if(o)o.textContent=r.text}
-  catch(er){const o=document.getElementById('fb-'+k);if(o)o.textContent=er&&er.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.')}
+  catch(er){const o=document.getElementById('fb-'+k);if(o)o.textContent=er&&er.userMsg?er.userMsg:er&&er.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.')}
   btn.disabled=false;
 }
 
