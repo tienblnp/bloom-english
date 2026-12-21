@@ -1,0 +1,217 @@
+/* Bloom English · IELTS Academic · Đề 4 (nội dung soạn mới, mô phỏng định dạng đề) */
+(function(){
+const MC4=['Choose the correct letter, A, B, C or D.','Chọn đáp án đúng A, B, C hoặc D.'];
+const MC3=['Choose the correct letter, A, B or C.','Chọn đáp án đúng A, B hoặc C.'];
+window.EXAM_ADD('ielts',4,{
+reading:[
+{t:'The humble pencil',mins:20,lv:'B2+',labels:false,
+paras:[
+"Few objects are as ordinary, or as overlooked, as the pencil. It is cheap, reliable and requires neither batteries nor an internet connection. Yet its history involves geology, chemistry, war and a good deal of ingenuity.",
+"The story begins in the sixteenth century, when a large deposit of unusually pure graphite was discovered in the north of England. Local shepherds reportedly used it to mark their sheep. At the time, nobody understood what the substance was; because it left a grey mark like lead, it was called 'black lead', and the name has survived, even though pencils have never contained any lead at all.",
+"Pure graphite is soft and brittle, so early users wrapped sticks of it in string or sheepskin. Later, craftsmen began inserting graphite into hollowed-out wooden sticks, creating something recognisably like a modern pencil. The English deposit was so valuable that it was guarded, and for a time the export of graphite was restricted.",
+"The next breakthrough came from France. In the 1790s, cut off from English supplies by war, a French officer and inventor developed a method of mixing powdered graphite with clay and baking it in a kiln. This not only made it possible to use lower-quality graphite, but also allowed manufacturers to control hardness: more clay produced a harder, lighter line, while more graphite made it softer and darker. The grading system still printed on pencils today derives from this discovery.",
+"Further refinements followed. The familiar hexagonal shape became popular partly because, unlike a round pencil, it does not roll off a desk, and partly because it is efficient to manufacture. In the nineteenth century, an American inventor patented a design that attached a rubber eraser to the end of a pencil, although the idea was not universally welcomed; some teachers argued that it encouraged carelessness.",
+"Today, billions of pencils are produced every year. Artists value them for their subtlety, engineers for their precision, and astronauts and divers for their ability to write in conditions where pens fail. Perhaps the pencil's greatest strength is its forgiving nature: unlike ink, its marks can be erased, which makes it the natural tool for drafts, sketches and first attempts."],
+groups:[
+{type:'tfng',ins:['Do the following statements agree with the information in the passage? Write TRUE, FALSE or NOT GIVEN.','Các câu sau có khớp với thông tin trong bài không? Chọn TRUE, FALSE hoặc NOT GIVEN.'],items:[
+ {q:'The graphite found in England in the sixteenth century was of very high purity.',a:'T',ex:'"a large deposit of unusually pure graphite".'},
+ {q:'Early pencils contained small amounts of lead.',a:'F',ex:'"pencils have never contained any lead at all".'},
+ {q:'Shepherds were the first people to sell graphite abroad.',a:'NG',ex:'Bài chỉ nói người chăn cừu dùng để đánh dấu cừu.'},
+ {q:'At one time, the export of English graphite was limited.',a:'T',ex:'"the export of graphite was restricted".'},
+ {q:'The French method could only be used with high-quality graphite.',a:'F',ex:'"made it possible to use lower-quality graphite".'},
+ {q:'Hexagonal pencils are cheaper to buy than round ones.',a:'NG',ex:'Bài nói hình lục giác hiệu quả khi sản xuất, không nói giá bán rẻ hơn.'},
+ {q:'Some teachers opposed pencils with erasers attached.',a:'T',ex:'"some teachers argued that it encouraged carelessness".'}]},
+{type:'gap',ins:['Complete the sentences. Use NO MORE THAN TWO WORDS from the passage for each answer.','Hoàn thành câu. Dùng KHÔNG QUÁ HAI TỪ lấy từ bài đọc.'],items:[
+ {q:'Because it left a grey mark, graphite was originally known as ___.',a:['black lead'],ex:'"it was called \'black lead\'".'},
+ {q:'Early users wrapped graphite in string or ___.',a:['sheepskin'],ex:'"wrapped sticks of it in string or sheepskin".'},
+ {q:'The French method involved mixing graphite with ___ and baking it.',a:['clay'],ex:'"mixing powdered graphite with clay".'},
+ {q:'Adding more clay produced a ___ line.',a:['harder','harder, lighter','lighter'],ex:'"more clay produced a harder, lighter line".'},
+ {q:'Hexagonal pencils do not ___ a desk.',a:['roll off'],ex:'"it does not roll off a desk".'},
+ {q:'Unlike ink, pencil marks can be ___.',a:['erased'],ex:'"its marks can be erased".'}]}]},
+{t:'Silent tongues',mins:20,lv:'C1',labels:true,
+paras:[
+"Of the roughly seven thousand languages spoken in the world today, a large proportion are used by only a few thousand people, and many by far fewer. Linguists estimate that a significant share of these could cease to be spoken within this century. Unlike the extinction of a plant or animal species, the disappearance of a language rarely attracts headlines, yet each loss removes a unique way of describing and understanding the world.",
+"Languages seldom die suddenly. More often, the process unfolds over several generations. Parents who speak a minority language may decide that their children's prospects depend on mastering the dominant national or international language, and so they use it at home. The children grow up understanding their grandparents' language but rarely speaking it, and their own children may not understand it at all. By the time anyone notices, the remaining fluent speakers are elderly.",
+"Why does this matter? Beyond the obvious cultural loss, linguists point out that languages encode knowledge that may not exist anywhere else. Indigenous languages often contain detailed vocabulary for local plants, animals and weather patterns, built up over centuries of observation. When the language goes, this knowledge can disappear with it, even if some of it has been recorded in other languages, because translation tends to strip away nuance.",
+"Efforts to revive endangered languages have had mixed results. The most successful cases usually combine several elements: schools that teach in the language rather than merely about it, media such as radio stations and online content, and, crucially, a sense among young people that the language is relevant to modern life rather than a relic of the past. Some communities have run 'language nests', in which young children spend their days with fluent elderly speakers.",
+"Technology offers both threats and opportunities. Global media and the internet have accelerated the spread of a few dominant languages. At the same time, inexpensive recording equipment, online dictionaries and social media allow small communities to document their languages and connect speakers who may live far apart. Some apps now offer courses in languages with only a few hundred speakers.",
+"Nevertheless, linguists caution against unrealistic expectations. Documentation can preserve a language for future study, but a language survives only if it is used in daily life. Ultimately, the decision rests with the speakers themselves, and outsiders, however well-meaning, cannot make that choice for them."],
+groups:[
+{type:'match',ins:['Choose the correct heading for each paragraph from the list (i–viii).','Chọn tiêu đề đúng cho mỗi đoạn trong danh sách (i–viii).'],
+ opts:[['i','A gradual process across generations'],['ii','Why dictionaries are unreliable'],['iii','A loss that goes largely unnoticed'],['iv','Ingredients of successful revival'],['v','The limits of outside help'],['vi','Knowledge that cannot easily be translated'],['vii','The most widely spoken languages'],['viii','A double-edged influence']],
+ items:[
+  {q:'Paragraph A',a:'iii',ex:'"rarely attracts headlines": ít ai để ý.'},
+  {q:'Paragraph B',a:'i',ex:'"the process unfolds over several generations".'},
+  {q:'Paragraph C',a:'vi',ex:'Kiến thức bản địa mất đi; "translation tends to strip away nuance".'},
+  {q:'Paragraph D',a:'iv',ex:'Các yếu tố của những lần phục hồi thành công.'},
+  {q:'Paragraph E',a:'viii',ex:'Công nghệ vừa là mối đe dọa vừa là cơ hội.'},
+  {q:'Paragraph F',a:'v',ex:'"outsiders… cannot make that choice for them".'}]},
+{type:'mc',ins:MC4,items:[
+ {q:'Why do some parents stop speaking a minority language to their children?',o:['They have forgotten it.','They believe the dominant language offers better prospects.','Schools forbid it.','Grandparents refuse to teach it.'],a:1,ex:'"their children\'s prospects depend on mastering the dominant… language".'},
+ {q:'What do successful revival efforts have in common?',o:['Large government grants','Teaching in the language and making it feel relevant to young people','Banning dominant languages','Recording elderly speakers only'],a:1,ex:'"schools that teach in the language… a sense among young people that the language is relevant".'},
+ {q:'What is the writer\'s view of documentation?',o:['It is enough to save a language.','It is useful but cannot keep a language alive by itself.','It is a waste of resources.','It should replace teaching.'],a:1,ex:'"Documentation can preserve a language… but a language survives only if it is used in daily life".'}]},
+{type:'gap',ins:['Complete the summary. Use ONE WORD ONLY from the passage for each answer.','Hoàn thành tóm tắt. Chỉ dùng MỘT TỪ lấy từ bài đọc.'],items:[
+ {q:'By the time language loss is noticed, the remaining fluent speakers are often ___.',a:['elderly'],ex:'"the remaining fluent speakers are elderly".'},
+ {q:'Indigenous languages often contain detailed vocabulary built up over centuries of ___.',a:['observation'],ex:'"centuries of observation".'},
+ {q:'In "language ___", young children spend their days with fluent older speakers.',a:['nests'],ex:'"\'language nests\'".'},
+ {q:'Social media can connect speakers who live far ___.',a:['apart'],ex:'"speakers who may live far apart".'}]}]},
+{t:'Talent or practice?',mins:20,lv:'C1',labels:false,
+paras:[
+"Few debates in psychology have generated as much public interest as the question of what makes an expert. Is outstanding performance in music, sport or chess the product of innate talent, or can almost anyone achieve it with enough of the right kind of practice? For a time, the latter view became extremely popular, largely thanks to a widely quoted figure: ten thousand hours.",
+"The figure originated in research on violinists at a music academy, which found that the most accomplished students had, on average, accumulated far more hours of solitary, focused practice than their less successful peers. Popular writers seized on the number and presented it as a kind of magic threshold. In my view, this was a serious distortion. The researchers themselves emphasised that the type of practice mattered as much as the quantity, and that ten thousand was an average, not a rule.",
+"The researchers coined the term 'deliberate practice' to describe the kind of training they had in mind. Unlike simply playing a piece or a game repeatedly, deliberate practice involves working on specific weaknesses, usually with expert feedback, and pushing slightly beyond one's current abilities. It is, by design, effortful and often unenjoyable, which may explain why relatively few people sustain it for years.",
+"Later research has complicated the picture considerably. Large reviews combining many studies found that deliberate practice explains a substantial part of the differences between performers, but far from all of it, and the proportion varies greatly between fields. In some areas, such as certain sports, factors like body size and the age at which training began appear to play a significant role. Genetic differences in working memory and other abilities may also influence how quickly people improve.",
+"None of this means that practice is unimportant. It remains the single factor over which individuals have the most control, and nobody reaches the highest levels without enormous amounts of it. What the evidence does suggest is that the most extreme claims on both sides are mistaken. Talent without practice rarely produces excellence, but practice cannot guarantee it either.",
+"Personally, I find the more modest conclusion more encouraging than the myth. If ten thousand hours were a guarantee, failure would always be a sign of insufficient effort. Recognising that people differ allows us to set realistic goals and to value improvement for its own sake, whatever level we eventually reach."],
+groups:[
+{type:'yn',ins:['Do the following statements agree with the views of the writer? Write YES, NO or NOT GIVEN.','Các câu sau có khớp với quan điểm của tác giả không? Chọn YES, NO hoặc NOT GIVEN.'],items:[
+ {q:'Popular writers misrepresented the original research on violinists.',a:'Y',ex:'"In my view, this was a serious distortion".'},
+ {q:'Practice alone can guarantee excellence.',a:'N',ex:'"practice cannot guarantee it either".'},
+ {q:'Practice is the factor that individuals can control most.',a:'Y',ex:'"the single factor over which individuals have the most control".'},
+ {q:'Children should begin intensive training as early as possible.',a:'NG',ex:'Bài nhắc tuổi bắt đầu là một yếu tố, nhưng tác giả không khuyên bắt đầu sớm.'},
+ {q:'The modest conclusion is less encouraging than the ten-thousand-hour idea.',a:'N',ex:'"I find the more modest conclusion more encouraging than the myth".'}]},
+{type:'mc',ins:MC4,items:[
+ {q:'Where did the ten-thousand-hour figure come from?',o:['A study of chess players','Research on violinists at a music academy','A survey of professional athletes','A book by a popular writer'],a:1,ex:'"research on violinists at a music academy".'},
+ {q:'What distinguishes deliberate practice from ordinary practice?',o:['It is always done in groups.','It focuses on specific weaknesses and goes beyond current ability.','It involves repeating familiar pieces.','It requires less time.'],a:1,ex:'"working on specific weaknesses… pushing slightly beyond one\'s current abilities".'},
+ {q:'What did large reviews of research find?',o:['Practice explains all differences between performers.','Practice explains a large part, but not all, of the differences.','Practice has no effect in sport.','Genetics explains everything.'],a:1,ex:'"a substantial part… but far from all of it".'},
+ {q:'Why does the writer find the modest conclusion encouraging?',o:['It means anyone can become an expert.','It allows realistic goals and values improvement for its own sake.','It proves talent is unimportant.','It shows that effort is pointless.'],a:1,ex:'"allows us to set realistic goals and to value improvement for its own sake".'}]},
+{type:'match',ins:['Complete each sentence with the correct ending, A–H.','Hoàn thành mỗi câu với phần kết đúng, A–H.'],
+ opts:[['A','was an average rather than a fixed rule.'],['B','may explain why few people keep it up for years.'],['C','varies considerably from one field to another.'],['D','appear to matter in some sports.'],['E','rarely leads to excellence on its own.'],['F','is unnecessary for experts.'],['G','was first measured in chess.'],['H','guarantees success for anyone.']],
+ items:[
+  {q:'According to the researchers, the figure of ten thousand hours…',a:'A',ex:'"ten thousand was an average, not a rule".'},
+  {q:'The effortful nature of deliberate practice…',a:'B',ex:'"which may explain why relatively few people sustain it for years".'},
+  {q:'The proportion of differences explained by practice…',a:'C',ex:'"the proportion varies greatly between fields".'},
+  {q:'Factors such as body size…',a:'D',ex:'"In some areas, such as certain sports, factors like body size… play a significant role".'},
+  {q:'Talent without practice…',a:'E',ex:'"Talent without practice rarely produces excellence".'}]}]}
+],
+listening:[
+{t:'Part 1 · Viewing a flat',part:['Phần 1 · Hội thoại đời sống','Part 1 · Everyday conversation'],mins:7,
+lines:[
+{s:'Agent',v:'rounded',t:"Good morning, Parkside Lettings, James speaking."},
+{s:'Thu',v:'airy',t:"Hi, I'm calling about the one-bedroom flat on Elm Street that's advertised on your website."},
+{s:'Agent',v:'rounded',t:"Ah yes, number forty-two. It's still available. It's on the third floor, and there's a lift."},
+{s:'Thu',v:'airy',t:"Good. The advert says the rent is eight hundred a month. Does that include bills?"},
+{s:'Agent',v:'rounded',t:"It includes water, but you'd pay electricity and internet separately. The rent is actually seven hundred and fifty now; the landlord reduced it last week."},
+{s:'Thu',v:'airy',t:"Oh, great. Is it furnished?"},
+{s:'Agent',v:'rounded',t:"Partly. There's a bed, a sofa and a wardrobe, but no desk, I'm afraid."},
+{s:'Thu',v:'airy',t:"That's fine. How long is the contract?"},
+{s:'Agent',v:'rounded',t:"The minimum is twelve months, and there's a deposit equal to six weeks' rent."},
+{s:'Thu',v:'airy',t:"Could I come and see it?"},
+{s:'Agent',v:'rounded',t:"Of course. Would Thursday at five thirty suit you?"},
+{s:'Thu',v:'airy',t:"I finish work at six on Thursdays. Could we make it Friday instead?"},
+{s:'Agent',v:'rounded',t:"Friday at five thirty is fine. Can I take your name?"},
+{s:'Thu',v:'airy',t:"Thu Nguyen. That's T, H, U."},
+{s:'Agent',v:'rounded',t:"And a contact number?"},
+{s:'Thu',v:'airy',t:"zero seven nine eight two, four four six, one three five."},
+{s:'Agent',v:'rounded',t:"Great. When you arrive, ring the bell marked 'Office' and I'll come down. And bring some photo ID, as the landlord asks us to check it at viewings."}],
+groups:[{type:'gap',ins:['Complete the notes. Write ONE WORD AND/OR A NUMBER for each answer.','Hoàn thành ghi chú. Viết MỘT TỪ VÀ/HOẶC MỘT SỐ.'],items:[
+ {q:'Address: ___ Elm Street',a:['42','forty-two','forty two'],ex:'"number forty-two".'},
+ {q:'Floor: ___',a:['3','third','3rd'],ex:'"on the third floor".'},
+ {q:'Monthly rent: £___',a:['750','seven hundred and fifty'],ex:'Quảng cáo ghi 800 nhưng đã giảm còn 750.'},
+ {q:'Rent includes ___',a:['water'],ex:'"It includes water".'},
+ {q:'Furniture: bed, sofa and ___ (no desk)',a:['wardrobe'],ex:'"a bed, a sofa and a wardrobe".'},
+ {q:'Minimum contract: ___ months',a:['12','twelve'],ex:'"The minimum is twelve months".'},
+ {q:'Deposit: ___ weeks\' rent',a:['6','six'],ex:'"six weeks\' rent".'},
+ {q:'Viewing day: ___',a:['friday'],ex:'Thứ Năm không được; đổi sang thứ Sáu.'},
+ {q:'Ring the bell marked "___"',a:['office'],ex:'"ring the bell marked \'Office\'".'},
+ {q:'Bring photo ___',a:['id','identification'],ex:'"bring some photo ID".'}]}]},
+{t:'Part 2 · Welcome to the summer school',part:['Phần 2 · Độc thoại đời sống','Part 2 · Everyday monologue'],mins:7,
+lines:[
+{s:'Director',v:'buttery',t:"Good morning, and welcome to the Westbridge Summer School. I'm Helen, the director, and I'd like to run through a few things before your first lessons."},
+{s:'Director',v:'buttery',t:"Classes take place every weekday morning from nine until half past twelve, with a twenty-minute break at half past ten. You've all been placed in classes based on the test you did online, but if you feel your class is too easy or too difficult, please speak to your teacher by Wednesday. After that, we won't be able to move you."},
+{s:'Director',v:'buttery',t:"Lunch is served in the dining hall from twelve thirty. Please wear your name badge at all times; it also gets you a discount in the campus café."},
+{s:'Director',v:'buttery',t:"Now, the afternoon activities. On Mondays, we have a guided walk around the old town. Tuesday afternoons are for sport, usually football or volleyball, depending on the weather. On Wednesdays, there's a film in English, followed by a discussion. Thursday is our cooking workshop, where you'll make a traditional local dish; there's a small charge of five pounds for ingredients. And on Fridays, we finish the week with a quiz in the student lounge."},
+{s:'Director',v:'buttery',t:"At weekends, there are optional excursions. This Saturday we're going to the coast, and the coach leaves at eight sharp. Please sign up at reception by Thursday lunchtime, as places are limited to forty."},
+{s:'Director',v:'buttery',t:"Finally, if you have any problems at all, whether with accommodation, health or anything else, the welfare officer, Mark, is available in room twelve every afternoon."}],
+groups:[
+{type:'mc',ins:MC3,items:[
+ {q:'What time is the morning break?',o:['9.00','10.30','12.30'],a:1,ex:'"a twenty-minute break at half past ten".'},
+ {q:'By when must students ask to change class?',o:['Monday','Wednesday','Friday'],a:1,ex:'"please speak to your teacher by Wednesday".'},
+ {q:'What else does the name badge give students?',o:['Free lunch','A café discount','Entry to excursions'],a:1,ex:'"it also gets you a discount in the campus café".'},
+ {q:'How many places are there on the Saturday excursion?',o:['8','12','40'],a:2,ex:'"places are limited to forty".'},
+ {q:'Where can students find the welfare officer?',o:['At reception','In the student lounge','In room twelve'],a:2,ex:'"available in room twelve every afternoon".'}]},
+{type:'match',ins:['On which day does each activity take place? Choose A–E.','Mỗi hoạt động diễn ra vào ngày nào? Chọn A–E.'],
+ opts:[['A','Monday'],['B','Tuesday'],['C','Wednesday'],['D','Thursday'],['E','Friday']],
+ items:[
+  {q:'an activity that costs extra',a:'D',ex:'Lớp nấu ăn thứ Năm, phụ phí £5.'},
+  {q:'an activity that depends on the weather',a:'B',ex:'Thể thao thứ Ba, "depending on the weather".'},
+  {q:'a quiz',a:'E',ex:'"on Fridays… a quiz".'},
+  {q:'a walk with a guide',a:'A',ex:'"On Mondays, we have a guided walk".'},
+  {q:'a film followed by a discussion',a:'C',ex:'"On Wednesdays, there\'s a film… followed by a discussion".'}]}]},
+{t:'Part 3 · A river field trip',part:['Phần 3 · Thảo luận học thuật','Part 3 · Academic discussion'],mins:8,
+lines:[
+{s:'Dr Grant',v:'glassy',t:"So, Linh and Oscar, let's talk about your field trip report on the River Ash. How did the data collection go?"},
+{s:'Oscar',v:'rounded',t:"Mostly well. We measured water quality at five points along the river, from the source down to the town. The main problem was the weather. Heavy rain the night before made the river much higher than normal, so our flow measurements at the lower sites probably aren't typical."},
+{s:'Dr Grant',v:'glassy',t:"That's worth discussing in your limitations section. What did you find most interesting?"},
+{s:'Linh',v:'airy',t:"The difference in insect life. Near the source, we found lots of mayfly larvae, which only survive in clean water. Just below the farm, there were almost none."},
+{s:'Oscar',v:'rounded',t:"We think fertiliser run-off from the fields is the most likely explanation, but we can't prove it from one visit."},
+{s:'Dr Grant',v:'glassy',t:"Exactly. You need to be careful not to overstate your conclusions. Did you compare your results with any previous data?"},
+{s:'Linh',v:'airy',t:"We found a survey by the local council from ten years ago. Their results near the town were actually worse than ours, which suggests water quality there has improved."},
+{s:'Dr Grant',v:'glassy',t:"Good. How are you dividing the writing?"},
+{s:'Oscar',v:'rounded',t:"I'll do the methods and the maps, since I took most of the measurements. Linh's writing the discussion."},
+{s:'Linh',v:'airy',t:"And we'll both check the references at the end. Is there a word limit?"},
+{s:'Dr Grant',v:'glassy',t:"Three thousand words, not including the appendix. And please put the raw data tables in the appendix, not in the main text."}],
+groups:[
+{type:'mc',ins:MC3,items:[
+ {q:'What problem affected the students\' data collection?',o:['Equipment failure','Unusually high water after rain','Lack of access to the river'],a:1,ex:'"Heavy rain… made the river much higher than normal".'},
+ {q:'What did the students find just below the farm?',o:['More insects than at the source','Almost no mayfly larvae','Unusually clear water'],a:1,ex:'"Just below the farm, there were almost none".'},
+ {q:'What does Dr Grant warn them about?',o:['Overstating their conclusions','Using too many sources','Writing too little'],a:0,ex:'"careful not to overstate your conclusions".'},
+ {q:'What does the comparison with the council survey suggest?',o:['Water quality near the town has improved.','The council\'s methods were wrong.','The river has become more polluted.'],a:0,ex:'"suggests water quality there has improved".'},
+ {q:'Where should the raw data tables go?',o:['In the main text','In the appendix','In the discussion'],a:1,ex:'"put the raw data tables in the appendix".'}]},
+{type:'match',ins:['Who will be responsible for each part of the report? Choose A, B or C.','Ai phụ trách mỗi phần của báo cáo? Chọn A, B hoặc C.'],
+ opts:[['A','Linh'],['B','Oscar'],['C','both students']],
+ items:[
+  {q:'methods',a:'B',ex:'"I\'ll do the methods and the maps" (Oscar).'},
+  {q:'maps',a:'B',ex:'Oscar làm bản đồ.'},
+  {q:'discussion',a:'A',ex:'"Linh\'s writing the discussion".'},
+  {q:'most of the field measurements',a:'B',ex:'"since I took most of the measurements" (Oscar).'},
+  {q:'references',a:'C',ex:'"we\'ll both check the references".'}]}]},
+{t:'Part 4 · Noise and wildlife',part:['Phần 4 · Bài giảng học thuật','Part 4 · Academic lecture'],mins:8,
+lines:[
+{s:'Lecturer',v:'glassy',t:"Today I want to look at a form of pollution that has received far less attention than air or water pollution: noise, and specifically its effects on wildlife."},
+{s:'Lecturer',v:'glassy',t:"Many animals depend on sound to find mates, locate food and avoid predators. In cities, birds face a constant background of traffic noise, which tends to be low in pitch. Studies have found that some urban birds now sing at a higher pitch than their rural relatives, apparently so that their songs can be heard above the traffic. Others sing earlier in the morning, before rush hour begins."},
+{s:'Lecturer',v:'glassy',t:"These adjustments have costs, however. Higher-pitched songs may not carry as far, and some research suggests females of certain species prefer lower songs, so urban males may be at a disadvantage when attracting a mate."},
+{s:'Lecturer',v:'glassy',t:"The problem isn't limited to land. Underwater, sound travels much further than in air, and the oceans have become significantly noisier because of shipping. Whales use sound to communicate over long distances, and there's evidence that some species call more loudly or less often when ships are nearby, rather like people raising their voices in a crowded restaurant."},
+{s:'Lecturer',v:'glassy',t:"So what can be done? Some solutions are surprisingly simple. Ships can reduce their noise considerably by travelling more slowly, which also saves fuel. On land, quieter road surfaces and barriers of trees and earth can reduce traffic noise in sensitive areas."},
+{s:'Lecturer',v:'glassy',t:"An interesting natural experiment occurred during periods when human activity fell sharply. Researchers recorded birds singing more softly, because they no longer needed to compete with traffic. It showed how quickly wildlife can respond when noise is reduced."}],
+groups:[{type:'gap',ins:['Complete the notes. Write ONE WORD ONLY for each answer.','Hoàn thành ghi chú. Chỉ viết MỘT TỪ cho mỗi chỗ trống.'],items:[
+ {q:'Animals use sound to find mates, locate food and avoid ___.',a:['predators'],ex:'"avoid predators".'},
+ {q:'Traffic noise tends to be low in ___.',a:['pitch'],ex:'"low in pitch".'},
+ {q:'Some urban birds sing earlier, before ___ hour.',a:['rush'],ex:'"before rush hour begins".'},
+ {q:'Higher songs may not ___ as far.',a:['carry'],ex:'"may not carry as far".'},
+ {q:'Females of some species may prefer ___ songs.',a:['lower'],ex:'"prefer lower songs".'},
+ {q:'Ocean noise has increased mainly because of ___.',a:['shipping'],ex:'"because of shipping".'},
+ {q:'Whales may call more ___ when ships are near.',a:['loudly'],ex:'"call more loudly".'},
+ {q:'Ships can reduce noise by travelling more ___.',a:['slowly'],ex:'"by travelling more slowly".'},
+ {q:'Slower ships also save ___.',a:['fuel'],ex:'"which also saves fuel".'},
+ {q:'When traffic fell, birds sang more ___.',a:['softly','quietly'],ex:'"singing more softly".'}]}]}
+],
+writing:[
+{t:['Task 1 · Biểu đồ cột','Task 1 · Bar chart'],words:150,mins:20,
+task:'The chart below shows the percentage of households with home internet access in four regions of a country in 2015 and 2025. Summarise the information by selecting and reporting the main features, and make comparisons where relevant.',
+task_vi:'Biểu đồ cho thấy tỉ lệ hộ gia đình có internet tại nhà ở bốn vùng của một quốc gia năm 2015 và 2025. Hãy tóm tắt các đặc điểm chính và so sánh khi cần.',
+chart:{title:'Households with home internet access (%, illustrative data)',unit:'%',cats:['North','South','Central','Highlands'],series:[{n:'2015',v:[62,70,48,21]},{n:'2025',v:[88,93,81,64]}]},
+model:"The bar chart compares the proportion of households with internet access at home in four regions of a country in 2015 and 2025.\n\nOverall, internet access increased significantly in every region over the decade, and the gap between the best- and worst-connected regions narrowed considerably. The South had the highest level of access in both years, while the Highlands had the lowest.\n\nIn 2015, 70% of households in the South and 62% in the North were connected, compared with fewer than half in the Central region (48%) and only around one in five in the Highlands (21%).\n\nBy 2025, access had risen to 93% in the South and 88% in the North, meaning that almost all households in these regions were online. The most dramatic growth, however, occurred in the less connected regions. The figure for the Central region climbed by 33 percentage points to 81%, and the Highlands saw the largest rise of all, roughly tripling to 64%. Despite this progress, the Highlands still lagged well behind the other three regions.",
+notes:['Overview nêu cả xu hướng chung (đều tăng) lẫn so sánh (khoảng cách thu hẹp; vùng cao nhất, thấp nhất).','Dùng "percentage points" khi nói về chênh lệch phần trăm. Đây là chi tiết chính xác được đánh giá cao.','Diễn đạt đa dạng: one in five, roughly tripling, lagged well behind.','Chia đoạn theo năm giúp so sánh rõ.']},
+{t:['Task 2 · Bài luận nêu quan điểm','Task 2 · Opinion essay'],words:250,mins:40,
+task:'Some people think that governments should spend more money on public transport than on building new roads. To what extent do you agree or disagree?',
+task_vi:'Một số người cho rằng chính phủ nên chi nhiều tiền cho giao thông công cộng hơn là xây đường mới. Bạn đồng ý đến mức nào?',
+model:"As cities grow and traffic worsens, governments face difficult choices about how to invest in transport. I strongly agree that, in most urban areas, public transport deserves a larger share of funding than new road construction, although roads still have an important role elsewhere.\n\nThe main argument for prioritising public transport is efficiency. A single metro line can carry tens of thousands of passengers an hour, far more than a multi-lane road, while occupying much less space. Building new roads, by contrast, often fails to reduce congestion in the long term, because improved roads encourage more people to drive, a phenomenon transport planners call induced demand. Within a few years, the new road is often as congested as the old one.\n\nPublic transport also brings wider benefits. Fewer cars mean lower emissions and cleaner air, which directly affects public health. It also provides mobility for those who cannot drive, such as young people, older residents and those who cannot afford a car, making cities fairer as well as more efficient.\n\nThat said, roads cannot be ignored entirely. In rural areas, where populations are spread out, buses and trains are often impractical, and good roads are essential for access to markets, schools and hospitals. Moreover, buses themselves need well-maintained roads, and freight transport still depends heavily on them.\n\nIn conclusion, while road investment remains necessary in rural regions and for maintenance, cities would benefit far more from expanding and improving public transport. Governments that continue to prioritise new urban roads risk spending large sums on a problem that more roads alone cannot solve.",
+notes:['Quan điểm rõ ("strongly agree") kèm giới hạn (khu vực nông thôn): Task Response band 7+.','Dùng khái niệm chuyên ngành "induced demand" và giải thích ngắn gọn.','Đoạn nhượng bộ "That said…" cho thấy lập luận cân bằng mà không đổi quan điểm.','Kết bài khẳng định lại quan điểm và nêu hệ quả.']}
+],
+speaking:[
+{part:['Phần 1 · Phỏng vấn','Part 1 · Interview'],prep:0,talk:60,ins:['Trả lời mỗi câu 2–3 câu.','Answer each question in 2–3 sentences.'],
+ qs:['Do you enjoy giving gifts to other people?','What was the last gift you received?','Are you a morning person?','Which app on your phone do you use most?'],
+ model:"Q: Are you a morning person?\nA: I wasn't until recently. I used to stay up late and drag myself out of bed at the last minute. But since I started cycling to work, I've had to get up earlier, and I've actually come to enjoy the quiet before everyone else is awake.",
+ tips:['So sánh trước và nay ("used to… but since…") là cách mở rộng tự nhiên.']},
+{part:['Phần 2 · Thẻ đề','Part 2 · Cue card'],prep:60,talk:120,ins:['Chuẩn bị 1 phút, nói 1–2 phút.','Prepare for 1 minute, then speak for 1–2 minutes.'],
+ qs:['Describe a building that you find interesting.','You should say: where it is · what it looks like · what it is used for · and explain why you find it interesting.'],
+ model:"The building I'd like to describe is the old post office in the centre of Ho Chi Minh City, right next to the cathedral.\n\nIt was built in the late nineteenth century, and from the outside it's quite elegant, with a pale yellow front, tall arched windows and a large clock above the entrance. But it's the inside that really impresses people. There's a huge hall with a curved ceiling supported by green-painted iron frames, which makes it feel light and airy, almost like a railway station. On the walls, there are old painted maps of the region.\n\nAmazingly, it's still a working post office, so you see locals sending parcels right next to tourists taking photos, and there are a few stalls selling postcards and souvenirs.\n\nWhat I find most interesting is the way it connects past and present. Most buildings from that period have either been demolished or turned into museums, but this one is still doing the job it was designed for more than a century ago. Whenever I go in, I try to imagine the people who stood in the same hall sending letters long before phones existed, and it makes the history feel very real.",
+ tips:['Mô tả bằng tính từ cụ thể (arched, curved, airy) thay vì "beautiful" chung chung.','Phần "why interesting": nêu một ý sâu (kết nối quá khứ và hiện tại).']},
+{part:['Phần 3 · Thảo luận','Part 3 · Discussion'],prep:0,talk:90,ins:['Câu hỏi trừu tượng; nêu quan điểm, giải thích, so sánh.','Give opinions, explain and compare.'],
+ qs:['Should old buildings always be protected, even if they are expensive to maintain?','How has architecture in your country changed in recent decades?','Do you think modern buildings are as beautiful as older ones?','What makes a city pleasant to live in?'],
+ model:"Q: Should old buildings always be protected?\nA: Not always, I'd say. Buildings with real historical or architectural value should definitely be preserved, because once they're gone, they're gone for ever. But protecting every old building regardless of its condition or significance could prevent cities from meeting genuine needs, like housing. I think the best approach is careful selection, and wherever possible, giving old buildings new uses so that they remain part of daily life.",
+ tips:['Tránh trả lời tuyệt đối; "Not always" rồi phân tích tiêu chí.']}
+]
+});
+})();
