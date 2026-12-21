@@ -105,19 +105,68 @@ function makeAi(getLang){
 
 /* ---------- Installable app ---------- */
 let deferred=null;
+const UA=navigator.userAgent;
+const inApp=/Zalo|FBAN|FBAV|FB_IAB|Messenger|Instagram|Line\/|musical_ly|BytedanceWebview|TikTok|; wv\)/i.test(UA);
+const iosSafari=isIOS&&/Safari/i.test(UA)&&!/CriOS|FxiOS|EdgiOS|OPiOS|GSA\//i.test(UA)&&!inApp;
+const samsung=/SamsungBrowser/i.test(UA);
+const mobile=isIOS||isAndroid;
+const T={
+  vi:{btn:'Cài app',title:'Đưa Bloom English lên màn hình chính',close:'Đã hiểu',
+    iosSafari:['Bấm nút Chia sẻ (ô vuông có mũi tên đi lên) ở thanh dưới hoặc trên của Safari.','Kéo xuống và chọn "Thêm vào MH chính".','Bấm "Thêm". Biểu tượng bông hoa Bloom English sẽ hiện trên màn hình chính.'],
+    iosOther:['Bấm nút Chia sẻ của trình duyệt (ô vuông có mũi tên đi lên, hoặc trong menu ⋯).','Chọn "Thêm vào MH chính", rồi bấm "Thêm".','Nếu không thấy mục này, hãy mở trang bằng Safari và làm lại.'],
+    iosInApp:['Bạn đang mở trang trong một ứng dụng khác (ví dụ Zalo hay Facebook), nơi này không cài được app.','Bấm ⋯ hoặc biểu tượng la bàn rồi chọn "Mở bằng Safari" (hoặc sao chép đường link và dán vào Safari).','Trong Safari: bấm nút Chia sẻ, chọn "Thêm vào MH chính", rồi bấm "Thêm".'],
+    androidInApp:['Bạn đang mở trang trong một ứng dụng khác (ví dụ Zalo hay Facebook), nơi này không cài được app.','Bấm ⋮ ở góc trên rồi chọn "Mở bằng trình duyệt" hoặc "Mở trong Chrome".','Trong Chrome, bấm lại nút "Cài app" trên trang.'],
+    samsung:['Bấm nút menu ≡ ở thanh dưới của Samsung Internet.','Chọn "Thêm trang vào", rồi chọn "Màn hình chính".','Bấm "Thêm".'],
+    android:['Bấm nút ⋮ ở góc trên bên phải của Chrome.','Chọn "Cài đặt ứng dụng" hoặc "Thêm vào Màn hình chính".','Bấm "Cài đặt". Nếu không thấy biểu tượng trên màn hình chính, hãy tìm "Bloom English" trong danh sách ứng dụng rồi giữ và kéo ra.'],
+    installing:'Điện thoại đang cài Bloom English. Biểu tượng sẽ hiện trên màn hình chính sau vài giây. Nếu không thấy, hãy tìm "Bloom English" trong danh sách ứng dụng rồi giữ và kéo ra màn hình chính.',
+    installed:'Đã cài xong Bloom English.'},
+  en:{btn:'Install app',title:'Add Bloom English to your home screen',close:'Got it',
+    iosSafari:['Tap the Share button (the square with an arrow pointing up) in Safari.','Scroll down and choose "Add to Home Screen".','Tap "Add". The Bloom English flower icon appears on your home screen.'],
+    iosOther:['Tap the browser\'s Share button (the square with an up arrow, or in the ⋯ menu).','Choose "Add to Home Screen", then tap "Add".','If you can\'t see it, open the page in Safari and try again.'],
+    iosInApp:['This page is open inside another app (such as Zalo or Facebook), which can\'t install apps.','Tap ⋯ or the compass icon and choose "Open in Safari" (or copy the link into Safari).','In Safari, tap Share, choose "Add to Home Screen", then tap "Add".'],
+    androidInApp:['This page is open inside another app (such as Zalo or Facebook), which can\'t install apps.','Tap ⋮ at the top and choose "Open in browser" or "Open in Chrome".','In Chrome, tap the "Install app" button on the page again.'],
+    samsung:['Tap the ≡ menu at the bottom of Samsung Internet.','Choose "Add page to", then "Home screen".','Tap "Add".'],
+    android:['Tap the ⋮ button at the top right of Chrome.','Choose "Install app" or "Add to Home screen".','Tap "Install". If the icon isn\'t on your home screen, find "Bloom English" in your app list, then press and drag it out.'],
+    installing:'Your phone is installing Bloom English. The icon appears on the home screen in a few seconds. If you can\'t see it, find "Bloom English" in your app list and drag it to the home screen.',
+    installed:'Bloom English is installed.'}
+};
+function showGuide(t,steps,note){
+  let box=document.getElementById('installGuide');if(box)box.remove();
+  box=document.createElement('div');box.id='installGuide';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
+  box.style.cssText='position:fixed;inset:0;z-index:100;background:rgba(30,10,30,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px';
+  const card=document.createElement('div');
+  card.style.cssText='background:var(--card,#fff);color:var(--ink,#3a1430);border-radius:22px;max-width:460px;width:100%;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:16px;line-height:1.5';
+  const h=document.createElement('h3');h.textContent=t.title;h.style.cssText='margin:0 0 10px;font-size:20px';card.appendChild(h);
+  if(note){const p=document.createElement('p');p.textContent=note;p.style.margin='0 0 10px';card.appendChild(p)}
+  if(steps&&steps.length){const ol=document.createElement('ol');ol.style.cssText='margin:0 0 14px;padding-left:22px';for(const st of steps){const li=document.createElement('li');li.textContent=st;li.style.marginBottom='6px';ol.appendChild(li)}card.appendChild(ol)}
+  const b=document.createElement('button');b.textContent=t.close;b.style.cssText='width:100%';b.addEventListener('click',()=>box.remove());card.appendChild(b);
+  box.addEventListener('click',e=>{if(e.target===box)box.remove()});
+  box.appendChild(card);document.body.appendChild(box);
+}
 function setupInstall(getLang){
   const btn=document.getElementById('installBtn');
-  const label=()=>{if(btn)btn.textContent=getLang()==='en'?'Install app':'Cài app'};
+  const tx=()=>T[getLang()==='en'?'en':'vi'];
+  const label=()=>{if(btn)btn.textContent=tx().btn};
   if('serviceWorker' in navigator&&window.isSecureContext){
     window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>{})});
   }
   if(!btn||standalone())return{label};
-  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;label();btn.hidden=false});
-  window.addEventListener('appinstalled',()=>{deferred=null;btn.hidden=true});
-  if(isIOS){label();btn.hidden=false}
+  const show=()=>{label();btn.hidden=false};
+  window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;show()});
+  window.addEventListener('appinstalled',()=>{deferred=null;btn.hidden=true;if(window.BLOOM_TOAST)window.BLOOM_TOAST(tx().installed)});
+  /* On phones the button always shows, so every browser gets a way in. */
+  if(mobile)show();
   btn.addEventListener('click',async()=>{
-    if(deferred){deferred.prompt();try{await deferred.userChoice}catch(e){}deferred=null;btn.hidden=true;return}
-    if(isIOS&&window.BLOOM_TOAST)window.BLOOM_TOAST(getLang()==='en'?'In Safari, tap Share, then "Add to Home Screen".':'Trong Safari, bấm nút Chia sẻ rồi chọn "Thêm vào MH chính".');
+    const t=tx();
+    if(deferred){
+      const d=deferred;deferred=null;
+      try{d.prompt();const c=await d.userChoice;if(c&&c.outcome==='accepted'){if(isAndroid)showGuide(t,null,t.installing);return}}catch(e){}
+      if(!mobile)btn.hidden=true;
+      return;
+    }
+    if(isIOS)return showGuide(t,inApp?t.iosInApp:iosSafari?t.iosSafari:t.iosOther);
+    if(isAndroid)return showGuide(t,inApp?t.androidInApp:samsung?t.samsung:t.android);
+    showGuide(t,null,getLang()==='en'?'Open the browser menu and choose "Install Bloom English".':'Mở menu của trình duyệt và chọn "Cài đặt Bloom English".');
   });
   return{label};
 }
