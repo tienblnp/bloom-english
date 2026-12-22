@@ -42,7 +42,12 @@
   const AUD={keys:null,el:null,pre:null,fin:null,bad:0};
   function keys(){if(AUD.keys)return AUD.keys;const k=window.BLOOM_AUDIO_KEYS;if(typeof k==='string'&&k){AUD.keys=new Set(k.split(' '))}return AUD.keys}
   function fileFor(key){return '/audio/'+key.slice(0,2)+'/'+key+'.mp3'}
-  function audioPlan(text,slot){const ks=keys();if(!ks||AUD.bad>=3)return null;const ss=sentences(text);if(!ss.length)return null;const out=ss.map(x=>audioKey(slot,x));return out.every(k=>ks.has(k))?out:null}
+  function audioPlan(text,slot){const ks=keys();if(!ks||AUD.bad>=3)return null;const ss=sentences(text);if(!ss.length)return null;
+    /* the speaker's own voice first; otherwise any recorded voice (single words and reading texts are recorded in voice 0) */
+    const tryS=sl=>{const out=ss.map(x=>audioKey(sl,x));return out.every(k=>ks.has(k))?out:null};
+    let p=tryS(slot);for(let sl=0;!p&&sl<SLOTS;sl++)if(sl!==slot%SLOTS)p=tryS(sl);
+    if(!p&&ss.length===1&&/^[\p{L}'’ -]+$/u.test(ss[0])&&ss[0]!==ss[0].toLowerCase()){const k=audioKey(0,ss[0].toLowerCase());if(ks.has(k))p=[k]}
+    return p}
   function prefetch(key){if(!key)return;try{const a=new Audio();a.preload='auto';a.src=fileFor(key);AUD.pre=a}catch(e){}}
   function playFile(key,rate,tok,next){return new Promise(res=>{
     let a=AUD.el;if(!a){try{a=AUD.el=new Audio()}catch(e){return res('err')}}

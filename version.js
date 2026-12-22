@@ -1,6 +1,6 @@
 /* Bloom English version. Change BLOOM_VERSION on every push, so the footer shows which version a phone runs
    and offers a reload when the site has a newer one. */
-window.BLOOM_VERSION={v:'2026-12-22 15:07',note:'Đề luyện thi có file âm thanh: 72 phần'};
+window.BLOOM_VERSION={v:'2026-12-22 16:00',note:'Chạm từ để lưu, thi thử như thi thật, biểu đồ tiến bộ, giọng đọc từng từ'};
 (function(){
   function draw(newer){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
     const en=window.BLOOM&&BLOOM.lang&&BLOOM.lang()==='en';

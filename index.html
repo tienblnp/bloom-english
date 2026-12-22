@@ -41,6 +41,18 @@ body.nobi .tr{display:none}
 .cheer{position:fixed;pointer-events:none;z-index:61;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:22px;color:var(--rose);animation:cheer 1s ease-out forwards}
 @keyframes cheer{from{transform:translate(-50%,0)}to{transform:translate(-50%,-50px);opacity:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.tapPop{position:fixed;z-index:80;width:min(320px,calc(100vw - 16px));background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:12px 14px;box-shadow:0 12px 32px rgba(0,0,0,.22);font-size:16px}
+.tapPop[hidden]{display:none}.tapHead{display:flex;align-items:baseline;gap:6px}.tapHead b{font-size:22px}.tapX{margin-left:auto;background:none;color:var(--soft);border:0;font-size:24px;padding:0 4px;min-height:0;box-shadow:none}
+.tapVi{margin:6px 0 0;font-weight:600}.tapEn{margin:2px 0 0;font-size:15px}.tapIn{width:100%;margin-top:8px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;box-sizing:border-box}
+.tapBtns{margin-top:10px;gap:8px;flex-wrap:wrap}.tapFoot{margin-top:8px;font-size:13px;color:var(--soft)}.tapFoot a{color:var(--soft)}
+.tapHint{font-size:14px;margin:0 0 8px}.tapHint a{color:inherit;font-weight:700}.tapOn{outline:2px solid var(--rose);border-radius:4px}
+.mkPapers{display:grid;gap:6px;margin:10px 0}.mkSteps{margin:8px 0 0}.mkSteps button{min-width:44px}.exClock.warn{color:var(--lav2)}
+.mkOverall{font-size:22px;margin:6px 0 12px}.mkW{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}.mkW h4{margin:0 0 6px}.mkW .bad{color:var(--bad);font-weight:600}
+.mkWtxt{background:var(--bg);border-radius:12px;padding:8px 14px;max-height:260px;overflow:auto}.mkMeter{display:inline-block;width:70px;height:8px;vertical-align:middle;margin-right:6px}.mkMeter i{background:var(--rose)}
+.pgGrid{align-items:start}.pgCard h3{margin-top:0}.pgCard h4{margin:14px 0 4px}.pgSvg{width:100%;height:auto;display:block;margin-top:6px}
+.pgLeg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:6px}.pgLeg i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:6px;vertical-align:-1px}
+.pgBig{margin:4px 0 8px}.pgBig b{font-family:"Baloo 2",sans-serif;font-size:32px}.pgUp{color:var(--ok);font-weight:700}.pgDown{color:var(--bad);font-weight:700}.pgChips button{font-size:14px;padding:4px 10px;min-height:32px}
+.pgNums{display:flex;gap:24px;margin:4px 0 8px}.pgNums b{display:block;font-family:"Baloo 2",sans-serif;font-size:32px;line-height:1.1}.pgNums span{color:var(--soft);font-size:14px}.pgNote{font-size:14px;margin:8px 0 0}
 </style>
 </head>
 <body>
@@ -585,6 +597,11 @@ header.hid{transform:translateY(-100%)}
 <p class="muted" data-en="Every question you answer wrong in lessons, the monthly test and practice tests is saved here. Get it right and it comes back after 1, 3, 7, 14 and 30 days; five in a row and it counts as mastered.">Mọi câu bạn làm sai trong bài học, bài kiểm tra tháng và đề luyện thi đều được lưu ở đây. Làm đúng thì câu sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày; đúng 5 lần liên tiếp là coi như đã nắm vững.</p>
 <div id="mistRoot"></div>
 </section>
+<section class="view wrap" id="v-prog">
+<h2 data-en="Progress charts">Biểu đồ tiến bộ</h2>
+<p class="muted" data-en="Your monthly test scores, words learned and mock exams over time.">Điểm kiểm tra tháng, số từ đã thuộc và điểm thi thử theo thời gian.</p>
+<div id="progRoot"></div>
+</section>
 <section class="view wrap" id="v-exam">
 <h2 data-en="Exam prep · IELTS, VSTEP, C1 Advanced">Luyện thi · IELTS, VSTEP, C1 Advanced</h2>
 <p class="muted" data-en="Practise in the real exam formats: long C1 reading and listening tasks with varied question types, Use of English, model answers and marking criteria for Writing and Speaking, a placement test and timed mock tests.">Luyện đúng định dạng đề thật: bài đọc và bài nghe dài mức C1 với nhiều dạng câu hỏi, Use of English, bài mẫu và tiêu chí chấm cho Viết và Nói, bài kiểm tra trình độ đầu vào và đề thi thử có bấm giờ.</p>
@@ -831,7 +848,7 @@ function renderHome(){
   const due=srsDue().length,rvOk=!due&&S.rvDay===today();
   $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
     +`<a href="#vocab" data-jump="rvCard" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
-    +(window.C1_PLAN?window.C1_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'');
+    +(window.C1_PLAN?window.C1_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
   if(window.DAY_PLAN)window.DAY_PLAN();
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
@@ -840,7 +857,7 @@ function renderHome(){
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog'];
 let VIEW='home';
 function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
@@ -1328,6 +1345,7 @@ const RQ=[["The brain is largely inactive when we are not focusing on a task.","
 const RCAT={work:['Công việc','Work','💼'],health:['Sức khỏe','Health','🌿'],tech:['Công nghệ','Technology','📱'],env:['Môi trường','Environment','🌍'],edu:['Giáo dục','Education','🎓'],mind:['Tâm lý','Psychology','🧠'],culture:['Văn hóa & xã hội','Culture & society','🎭'],sci:['Khoa học','Science','🔬'],travel:['Du lịch & Việt Nam','Travel & Vietnam','🧳'],money:['Tiền bạc & kinh doanh','Money & business','💰']};
 const RLIB=[{t:'The quiet power of doing nothing',tv:'Sức mạnh thầm lặng của việc không làm gì',c:'mind',l:'C1',en:ART.split('\n').map(p=>p.replace(/<g m="([^"|]+)\|([^"]+)">([^<]+)<\/g>/g,'[$3|$1|$2]')),vi:ART_VI,q:RQ}].concat(Array.isArray(window.READINGS)?window.READINGS:[]);
 const RDICT=Object.assign({},window.READ_DICT||{},ARTV);
+window.BLOOM_DATA=Object.assign(window.BLOOM_DATA||{},{RLIB});
 const RD=()=>S.rdone||(S.rdone={});
 let rCur=Math.min(RLIB.length-1,Math.max(0,+(S.rcur||0)||0)),rCat='all',rLvl='all',rSearch='',rShow=12,rDone=0,rOk=0,rOrder=[];
 const rWord=w=>{const v=RDICT[w.toLowerCase().replace(/’/g,"'")];return v?`<span class="w" data-vi="${esc(v)}">${w}</span>`:w};
@@ -1888,5 +1906,7 @@ if(window.claude&&claude.use){
 <script src="c1-plus.js"></script>
 <script src="daily-plan.js"></script>
 <script src="cloud.js"></script>
+<script src="wordtap.js"></script>
+<script src="progress.js"></script>
 </body>
 </html>

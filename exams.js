@@ -8,7 +8,7 @@ const EXS=['ielts','vstep','cae'].filter(k=>D[k]);
 const KEY='bloom-exam';
 let P={ex:'ielts',tab:'ov',best:{},place:null,t:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)P=Object.assign(P,s)}catch(e){}
-const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify({ex:P.ex,tab:P.tab,best:P.best,place:P.place,t:P.t,hist:P.hist,qt:P.qt,plan:P.plan}))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify({ex:P.ex,tab:P.tab,best:P.best,place:P.place,t:P.t,hist:P.hist,qt:P.qt,plan:P.plan,mocks:P.mocks}))}catch(e){}};
 const st={idx:{read:0,listen:0,write:0,speak:0,uoe:0},ans:{},graded:{},text:{},plays:{},real:false,showPlace:false,placeAns:{},placeDone:false,mock:null,fb:{},dict:{},dictR:{},flag:{},hl:{},cbt:false,rate:1,ldict:false};
 if(!D[P.ex])P.ex=EXS[0];
 if(!P.t||typeof P.t!=='object')P.t={};
@@ -165,22 +165,112 @@ function placeHTML(){
   h+=`<div class="row exAct">${done?`<button class="ghost" data-act="placeRedo">${L('Làm lại','Retake')}</button>`:`<button data-act="placeGrade">${L('Nộp bài','Submit')} (${Object.keys(st.placeAns).length}/30)</button>`}</div></div>`;return h}
 
 /* ---------- mock test ---------- */
-function mockSteps(){const e=ex(),s=[];if(e.uoe)e.uoe.forEach((u,i)=>{if(!u.extra)s.push({kind:'uoe',i})});e.reading.forEach((r,i)=>s.push({kind:'read',i}));e.listening.forEach((r,i)=>s.push({kind:'listen',i}));return s}
-function mockMins(){const e=ex();return mockSteps().reduce((t,s)=>t+(s.kind==='uoe'?(e.uoe[s.i].type==='kwt'?10:9):s.kind==='read'?e.reading[s.i].mins:e.listening[s.i].mins),0)}
-function mockHTML(){const e=ex(),steps=mockSteps(),m=st.mock;
-  if(!m)return `<div class="card"><h3>${L('Thi thử có bấm giờ','Timed mock test')} · ${esc(e.short)}</h3><p>${L('Làm liên tục toàn bộ phần','Work through every')} ${e.uoe?'Use of English, ':''}${L('Đọc và Nghe của bộ đề, có đồng hồ đếm ngược, nghe giới hạn lượt và ẩn lời thoại như thi thật. Cuối bài có bảng điểm và quy đổi ước lượng.','Reading and Listening section under a countdown, with limited plays and hidden scripts. You get a score report at the end.')}</p>
-   <p><span class="badge">${steps.length} ${L('phần','sections')}</span> <span class="badge">≈ ${mockMins()} ${L('phút','min')}</span></p><p class="muted">${L('Viết và Nói hãy luyện riêng ở các mục Viết và Nói (có AI chấm và bài mẫu).','Practise Writing and Speaking in their own tabs (AI marking and model answers).')}</p><button data-act="mockStart">${L('Bắt đầu thi thử','Start mock test')}</button></div>`;
-  if(m.done){const rows={};steps.forEach((s,j)=>{const pre='mock:'+PX()+':'+j;const sc=s.kind==='uoe'?gradeUoe(e.uoe[s.i],pre):gradeGroups((s.kind==='read'?e.reading:e.listening)[s.i].groups,pre);const k=s.kind==='uoe'?'Use of English':s.kind==='read'?L('Đọc','Reading'):L('Nghe','Listening');rows[k]=rows[k]||{r:0,t:0};rows[k].r+=sc.r;rows[k].t+=sc.t});
-    const all=Object.values(rows).reduce((a,b)=>({r:a.r+b.r,t:a.t+b.t}),{r:0,t:0});
-    return `<div class="card"><h3>${L('Kết quả thi thử','Mock test results')} · ${esc(e.short)}</h3><table class="exTable"><tr><th>${L('Phần','Section')}</th><th>${L('Đúng','Correct')}</th><th>%</th><th>${L('Quy đổi ước lượng','Estimate')}</th></tr>${Object.entries(rows).map(([k,v])=>`<tr><td>${esc(k)}</td><td>${v.r}/${v.t}</td><td>${pct(v.r,v.t)}%</td><td>${esc(estimate(v.r/v.t))}</td></tr>`).join('')}<tr><td><b>${L('Tổng','Total')}</b></td><td><b>${all.r}/${all.t}</b></td><td><b>${pct(all.r,all.t)}%</b></td><td><b>${esc(estimate(all.r/all.t))}</b></td></tr></table><p class="muted">${estNote()}</p>
-    <div class="row"><button data-act="mockReview">${L('Xem lại đáp án','Review answers')}</button><button class="ghost" data-act="mockQuit">${L('Thi lại từ đầu','Start again')}</button></div>${m.review?steps.map((s,j)=>stepHTML(s,j,true)).join(''):''}</div>`}
-  const s=steps[m.step];
-  return `<div class="card exMockBar"><div class="row" style="justify-content:space-between"><span class="badge">${L('Phần','Section')} ${m.step+1}/${steps.length}</span><span class="exClock" id="exClock">${tmFmt(tmLeft)}</span><span><button class="soft" id="exTmBtn" data-act="tm"></button> <button class="ghost" data-act="mockQuit">${L('Thoát','Quit')}</button></span></div></div>
-   ${stepHTML(s,m.step,false)}
-   <div class="row exAct">${m.step>0?`<button class="ghost" data-act="mockPrev">← ${L('Phần trước','Previous')}</button>`:''}${m.step<steps.length-1?`<button data-act="mockNext">${L('Phần tiếp','Next section')} →</button>`:`<button data-act="mockFinish">${L('Nộp toàn bộ bài','Submit all')}</button>`}</div>`}
-function stepHTML(s,j,review){const e=ex(),pre='mock:'+PX()+':'+j;if(review)st.graded[pre]=true;
-  if(s.kind==='uoe')return uoeHTML(e.uoe[s.i],pre,true);
-  return setHTML(s.kind,(s.kind==='read'?e.reading:e.listening)[s.i],pre,true)}
+/* ---------- timed mock test, run like the real exam ----------
+   Papers in the real order with the official time for each; a paper is submitted when its time runs out
+   (unless switched off), and there is no going back to a submitted paper. Answers and the clock are saved,
+   so a reload or a locked phone does not lose the attempt. Results: score per part, per paper and overall. */
+const PAPERS={ielts:[['listen',30],['read',60],['write',60]],vstep:[['listen',40],['read',60],['write',60]],cae:[['ru',90],['write',90],['listen',40]]};
+const PNAME={listen:['Nghe','Listening'],read:['Đọc','Reading'],ru:['Đọc & Use of English','Reading & Use of English'],write:['Viết','Writing']};
+const pName=k=>L(...PNAME[k]);
+const pMins=k=>(PAPERS[P.ex].find(p=>p[0]===k)||[0,0])[1];
+const MKEY='bloom-mock';
+function pSteps(pk){const e=ex(),s=[];
+  if(pk==='ru'){(e.uoe||[]).forEach((u,i)=>{if(!u.extra)s.push({kind:'uoe',i})});e.reading.forEach((r,i)=>s.push({kind:'read',i}))}
+  else if(pk==='read')e.reading.forEach((r,i)=>s.push({kind:'read',i}));
+  else if(pk==='listen')e.listening.forEach((r,i)=>s.push({kind:'listen',i}));
+  else if(pk==='write'){s.push({kind:'write',i:0});if(P.ex==='cae'){if(wOpts().length)s.push({kind:'write',i:-1})}else{const t2=e.writing.findIndex((w,i)=>i>0&&/^Task 2/i.test(w.t[1]));if(t2>0)s.push({kind:'write',i:t2})}}
+  return s}
+const mpre=(pk,j)=>'mock:'+PX()+':'+pk+':'+j;
+function wOpts(){return ex().writing.map((w,i)=>i).filter(i=>i>0&&/^Part 2/i.test(ex().writing[i].t[1]))}
+function wIdx(s){if(s.i>=0)return s.i;const o=wOpts(),m=st.mock;return o.includes(m&&m.wsel)?m.wsel:o[0]}
+function stepTitle(s){const e=ex();if(s.kind==='uoe')return e.uoe[s.i].t;if(s.kind==='write'){const w=e.writing[wIdx(s)];return L(w.t[0],w.t[1])}return (s.kind==='read'?e.reading:e.listening)[s.i].t}
+function mockSteps(){return st.mock&&!st.mock.done?pSteps(st.mock.papers[st.mock.pi]):[]}
+function mockCurItem(){const s=mockSteps()[st.mock.step];return s&&s.kind==='listen'?ex().listening[s.i]:null}
+function mockMins(papers){return (papers||PAPERS[P.ex].map(p=>p[0])).reduce((t,k)=>t+pMins(k),0)}
+window.EXAM_MOCK_ON=()=>!!(st.mock&&!st.mock.done&&P.tab==='mock');
+/* saving and restoring an attempt */
+function saveM(){try{if(!st.mock){localStorage.removeItem(MKEY);return}const pfx='mock:'+st.mock.px+':',pick=o=>{const r={};Object.keys(o).forEach(k=>{if(k.startsWith(pfx))r[k]=o[k]});return r};
+  localStorage.setItem(MKEY,JSON.stringify({m:st.mock,ans:pick(st.ans),text:pick(st.text),plays:pick(st.plays),fb:pick(st.fb)}))}catch(e){}}
+function loadM(){if(st.mock)return;try{const s=JSON.parse(localStorage.getItem(MKEY)||'null');if(!s||!s.m||s.m.px!==PX())return;st.mock=s.m;Object.assign(st.ans,s.ans||{});Object.assign(st.text,s.text||{});Object.assign(st.plays,s.plays||{});Object.assign(st.fb,s.fb||{});if(st.mock.done)st.mock.papers.forEach(k=>pSteps(k).forEach((x,j)=>{if(x.kind!=='write')st.graded[mpre(k,j)]=true}))}catch(e){}}
+function mLeft(){const m=st.mock;if(!m||m.done)return 0;return m.paused!=null?m.paused:(m.end-Date.now())/1000}
+let mkI=null,mSv=0,mInRender=false;
+function mSaveSoon(){clearTimeout(mSv);mSv=setTimeout(saveM,400)}
+function mkTick(){const m=st.mock;if(!m||m.done){clearInterval(mkI);mkI=null;return}const left=mLeft(),el=document.getElementById('mkClock');
+  if(el){el.textContent=(left<0?'-':'')+tmFmt(Math.abs(left));el.classList.toggle('late',left<=0);el.classList.toggle('warn',left>0&&left<=300)}
+  if(m.paused==null&&left<=0&&!m.over){m.over=true;saveM();if(m.auto){toast(L('Hết giờ phần ','Time is up for ')+pName(m.papers[m.pi])+L('. Bài đã được nộp.','. The paper has been submitted.'));mSubmitPaper(true)}else toast(L('Hết giờ. Bạn có thể làm tiếp, thời gian quá giờ được ghi lại.','Time is up. You may continue; the extra time is recorded.'))}}
+function mkStart(){if(!mkI)mkI=setInterval(mkTick,500);mkTick()}
+function mStartPaper(){const m=st.mock,k=m.papers[m.pi];m.step=0;m.over=false;m.paused=null;m.end=Date.now()+pMins(k)*60000;saveM()}
+function mSubmitPaper(auto){const m=st.mock;B.stopSpeak&&B.stopSpeak();const k=m.papers[m.pi];m.used=m.used||{};m.used[k]=Math.round(pMins(k)*60-mLeft());
+  m.pi++;if(m.pi>=m.papers.length){mFinish();return}mStartPaper();if(P.tab==='mock'&&!mInRender){render();window.scrollTo({top:root.offsetTop-80,behavior:'smooth'})}}
+function paperScore(k,res){/* numeric score on the exam's own scale */const p=res.t?res.r/res.t:0;return P.ex==='ielts'?ieltsBand(p):P.ex==='vstep'?vstepScore(p):caeScale(p)}
+function wScoreOpts(){return P.ex==='ielts'?[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9]:P.ex==='vstep'?[3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10]:[6,8,10,12,14,15,16,17,18,19,20]}
+function writeScore(m,steps){/* paper score from the marks given per task */const sc=steps.map((s,j)=>(m.wsc||{})[j]);if(sc.some(x=>x==null))return null;
+  if(P.ex==='cae')return caeScale((sc[0]+(sc[1]||sc[0]))/40);return sc.length>1?(sc[0]+2*sc[1])/3:sc[0]}
+const fmtSc=v=>P.ex==='cae'?String(Math.round(v)):(Math.round(v*2)/2).toFixed(1);
+const scLabel=v=>P.ex==='ielts'?'IELTS '+fmtSc(v):P.ex==='vstep'?'VSTEP '+fmtSc(v)+'/10':'Cambridge Scale '+fmtSc(v);
+function overall(list){if(!list.length)return null;const a=list.reduce((x,y)=>x+y,0)/list.length;if(P.ex==='ielts'){const f=a-Math.floor(a);return Math.floor(a)+(f>=.75?1:f>=.25?.5:0)}return P.ex==='vstep'?Math.round(a*2)/2:Math.round(a)}
+function overallLabel(v){return P.ex==='ielts'?`IELTS ${fmtSc(v)} · ${v>=7?'C1':v>=5.5?'B2':'B1'}`:P.ex==='vstep'?`VSTEP ${fmtSc(v)}/10 · ${vstepLevel(v)}`:`Cambridge Scale ${fmtSc(v)} · ${caeGrade(v)}`}
+function mResults(){const m=st.mock,e=ex(),out=[];
+  m.papers.forEach(k=>{const steps=pSteps(k);
+    if(k==='write'){out.push({k,write:true,rows:steps.map((s,j)=>{const w=e.writing[wIdx(s)];return {t:stepTitle(s),words:wc(st.text[mpre(k,j)]||''),need:w.words,key:mpre(k,j),wi:wIdx(s),j}}),score:writeScore(m,steps),used:(m.used||{})[k]});return}
+    const rows=steps.map((s,j)=>{const pre=mpre(k,j),sc=s.kind==='uoe'?gradeUoe(e.uoe[s.i],pre):gradeGroups((s.kind==='read'?e.reading:e.listening)[s.i].groups,pre);return {t:stepTitle(s),r:sc.r,n:sc.t}});
+    const tot=rows.reduce((a,b)=>({r:a.r+b.r,t:a.t+b.n}),{r:0,t:0});out.push({k,rows,r:tot.r,n:tot.t,score:paperScore(k,tot),used:(m.used||{})[k]})});
+  const all=out.map(p=>p.score).filter(x=>x!=null);return {papers:out,overall:overall(all),complete:all.length===out.length}}
+function mFinish(){const m=st.mock,e=ex();clearInterval(mkI);mkI=null;let R=0,N=0;
+  m.papers.forEach(k=>pSteps(k).forEach((s,j)=>{if(s.kind==='write')return;const pre=mpre(k,j);st.graded[pre]=true;const it=s.kind==='uoe'?e.uoe[s.i]:(s.kind==='read'?e.reading:e.listening)[s.i];
+    const o=s.kind==='uoe'?logAttempt('uoe',it,pre,true,true,it.t):logAttempt(s.kind,it.groups,pre,false,true,it.t);R+=o.r;N+=o.t}));
+  if(N)P.hist.push({d:Date.now(),ex:P.ex,t:TI(),k:'mock',r:R,n:N});
+  m.done=true;m.fin=Date.now();m.review=false;mRecord();saveP();saveM();B.awardOnce('mock-'+PX(),40,'read');
+  if(P.tab==='mock'&&!mInRender){render();celebrate(root.querySelector('.exTable'))}}
+function mRecord(){/* keep a short summary of every finished mock for the progress chart */const m=st.mock,res=mResults();P.mocks=(P.mocks||[]).filter(x=>x.id!==m.id);
+  P.mocks.push({id:m.id,d:m.fin||Date.now(),ex:P.ex,t:TI(),p:res.papers.map(p=>({k:p.k,r:p.r,n:p.n,s:p.score==null?null:Math.round(p.score*10)/10,u:p.used})),o:res.overall,c:res.complete});
+  if(P.mocks.length>60)P.mocks=P.mocks.slice(-60);saveP()}
+function mockHTML(){loadM();const e=ex(),m=st.mock,papers=PAPERS[P.ex];
+  if(!m){const sel=st.mockSel||(st.mockSel=papers.map(p=>p[0]));
+    return `<div class="card"><h3>${L('Thi thử như thi thật','Full mock exam')} · ${esc(e.short)} · ${L('Đề','Test')} ${TI()+1}</h3>
+    <p>${L('Làm lần lượt từng phần thi theo đúng thứ tự và thời gian của kỳ thi thật. Mỗi phần có đồng hồ riêng; hết giờ là bài tự nộp và chuyển sang phần sau, không quay lại được. Phần Nghe chỉ được nghe','Each paper in the real order and time, with its own clock. When time runs out the paper is submitted and you move on; there is no going back. Listening plays')} ${P.ex==='cae'?L('2 lần','twice'):L('1 lần','once')}${L(', lời thoại ẩn đến cuối.',', with the transcript hidden until the end.')}</p>
+    <div class="mkPapers">${papers.map(([k,mins])=>`<label class="exChk"><input type="checkbox" data-act="mkSel" value="${k}" ${sel.includes(k)?'checked':''}> <b>${pName(k)}</b> · ${mins} ${L('phút','min')} · ${pSteps(k).length} ${L('phần','parts')}</label>`).join('')}</div>
+    <label class="exChk"><input type="checkbox" data-act="mkAuto" ${st.mockAuto===false?'':'checked'}> ${L('Hết giờ thì tự nộp bài (như thi thật)','Submit automatically when time runs out (like the real exam)')}</label>
+    <p><span class="badge">≈ ${mockMins(sel)} ${L('phút','min')}</span> <span class="muted">${L('Bài làm và đồng hồ được lưu lại, nên bạn có thể khóa máy hoặc tải lại trang. Đồng hồ vẫn chạy khi bạn rời đi, trừ khi bấm Tạm dừng.','Your answers and clock are saved, so you can lock the phone or reload. The clock keeps running while you are away unless you press Pause.')}</span></p>
+    <p class="muted">${L('Phần Nói không có trong bài thi thử; luyện ở mục Nói.','Speaking is not part of the mock; practise it in the Speaking tab.')}</p>
+    <button data-act="mockStart" ${sel.length?'':'disabled'}>${L('Bắt đầu thi thử','Start the mock exam')}</button></div>`+mockHistHTML()}
+  if(m.done)return mockResultHTML();
+  mInRender=true;try{mkTick()}finally{mInRender=false}if(m.done)return mockResultHTML();setTimeout(mkStart,0);
+  const k=m.papers[m.pi],steps=pSteps(k),s=steps[m.step],j=m.step,pre=mpre(k,j);
+  let body;
+  if(s.kind==='write'){const w=e.writing[wIdx(s)],txt=st.text[pre]||'',n=wc(txt);
+    const pick=s.i<0?`<div class="tabs exPick">${wOpts().map(ii=>`<button data-act="mkWsel" data-i="${ii}" aria-pressed="${wIdx(s)===ii}">${esc(L(e.writing[ii].t[0],e.writing[ii].t[1]))}</button>`).join('')}</div><p class="muted">${L('Chọn một đề trong phần này.','Choose one task in this part.')}</p>`:'';
+    body=`<div class="grid2 exSet"><div class="card">${pick}<h3 class="exT">${esc(L(w.t[0],w.t[1]))}</h3>${para(w.task)}${tr(esc(w.task_vi))}${w.chart?chartAny(w.chart):''}</div>
+    <div class="card"><textarea class="exTa" data-t="${pre}" data-wc="${pre}" data-need="${w.words}" rows="16" placeholder="${L('Viết bài của bạn ở đây…','Write your answer here…')}">${esc(txt)}</textarea><p class="exWc ${n>=w.words?'ok':''}" id="wc-${pre}">${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${w.words}${P.ex==='cae'?'–260':'+'}</p></div></div>`}
+  else body=stepHTML(s,pre);
+  const tabs=steps.map((x,i)=>`<button data-act="mkGo" data-i="${i}" aria-pressed="${i===j}">${i+1}</button>`).join('');
+  return `<div class="card exMockBar"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><span><span class="badge">${pName(k)} · ${m.pi+1}/${m.papers.length}</span> <span class="muted">${L('phần','part')} ${j+1}/${steps.length}</span></span><span class="exClock" id="mkClock">${tmFmt(Math.abs(mLeft()))}</span><span><button class="soft" data-act="mkPause">${m.paused!=null?L('Làm tiếp','Resume'):L('Tạm dừng','Pause')}</button> <button class="ghost" data-act="mockQuit">${L('Bỏ bài thi','Abandon')}</button></span></div>
+   ${steps.length>1?`<div class="tabs mkSteps">${tabs}</div>`:''}</div>
+   ${m.paused!=null?`<div class="card"><p>${L('Đang tạm dừng. Bấm Làm tiếp để xem đề và chạy lại đồng hồ.','Paused. Press Resume to see the paper and restart the clock.')}</p></div>`:body}
+   <div class="row exAct">${j>0?`<button class="ghost" data-act="mkGo" data-i="${j-1}">← ${L('Phần trước','Previous part')}</button>`:''}${j<steps.length-1?`<button class="ghost" data-act="mkGo" data-i="${j+1}">${L('Phần tiếp','Next part')} →</button>`:''}<button data-act="mkSubmit">${m.pi<m.papers.length-1?L('Nộp phần ','Submit ')+pName(k)+L(' và sang phần sau',' and go on'):L('Nộp bài và xem điểm','Submit and see results')}</button></div>`}
+function stepHTML(s,pre){const e=ex();if(s.kind==='uoe')return uoeHTML(e.uoe[s.i],pre,true);return setHTML(s.kind,(s.kind==='read'?e.reading:e.listening)[s.i],pre,true)}
+const mmss=s=>s==null?'–':Math.floor(Math.abs(s)/60)+L(' phút',' min');
+function mockResultHTML(){const m=st.mock,e=ex(),res=mResults(),ai=B.getAi&&B.getAi();
+  let h=`<div class="card"><h3>${L('Kết quả thi thử','Mock exam results')} · ${esc(e.short)} · ${L('Đề','Test')} ${TI()+1}</h3>
+  ${res.overall!=null?`<p class="mkOverall"><b>${esc(overallLabel(res.overall))}</b>${res.complete?'':` <span class="muted">(${L('chưa tính phần Viết, hãy chấm điểm bên dưới','Writing not marked yet, mark it below')})</span>`}</p>`:''}
+  <div class="exTableW"><table class="exTable"><tr><th>${L('Phần thi','Paper')}</th><th>${L('Đúng','Correct')}</th><th>${L('Điểm ước lượng','Estimated score')}</th><th>${L('Thời gian','Time used')}</th></tr>
+  ${res.papers.map(p=>`<tr><td><b>${pName(p.k)}</b></td><td>${p.write?p.rows.map(r=>r.words+' '+L('từ','words')).join(' · '):p.r+'/'+p.n+' ('+pct(p.r,p.n)+'%)'}</td><td>${p.score==null?`<span class="muted">${L('chưa chấm','not marked')}</span>`:esc(scLabel(p.score))}</td><td>${mmss(p.used)}${p.used>pMins(p.k)*60?' ⚠':''}</td></tr>`).join('')}</table></div>
+  <p class="muted">${estNote()}${P.ex==='ielts'?' '+L('Điểm tổng IELTS là trung bình các phần đã có, làm tròn như thi thật.','The IELTS overall is the average of the papers taken, rounded the official way.'):''}</p>
+  <div class="row"><button data-act="mockReview">${m.review?L('Ẩn đáp án','Hide answers'):L('Xem lại đáp án','Review answers')}</button><button class="ghost" data-act="mockQuit">${L('Thi lại từ đầu','Start a new mock')}</button></div></div>`;
+  res.papers.forEach(p=>{h+=`<div class="card"><h3 style="font-size:21px">${pName(p.k)}</h3>`;
+    if(!p.write){h+=`<div class="exTableW"><table class="exTable"><tr><th>${L('Phần','Part')}</th><th>${L('Đúng','Correct')}</th><th>%</th></tr>${p.rows.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.r}/${r.n}</td><td><div class="meter mkMeter"><i style="width:${pct(r.r,r.n)}%"></i></div>${pct(r.r,r.n)}%</td></tr>`).join('')}</table></div>`}
+    else{const opts=wScoreOpts();h+=p.rows.map(r=>{const w=e.writing[r.wi],v=(m.wsc||{})[r.j];return `<div class="mkW"><h4>${esc(r.t)} · ${r.words} ${L('từ','words')}${r.words<r.need?` <span class="bad">(${L('thiếu so với yêu cầu','under the word count')} ${r.need})</span>`:''}</h4>
+      <div class="mkWtxt">${para(st.text[r.key]||L('(Bỏ trống)','(Blank)'))}</div>
+      <div class="row" style="gap:8px;margin-top:8px"><label>${L('Điểm cho bài này','Mark for this task')} <select data-act="mkWsc" data-j="${r.j}"><option value="">—</option>${opts.map(o=>`<option value="${o}" ${v===o?'selected':''}>${P.ex==='cae'?o+'/20':o}</option>`).join('')}</select></label>${ai?`<button class="soft" data-act="ai" data-kind="write" data-k="${r.key}" data-wi="${r.wi}">${L('Chấm bằng AI','AI marking')}</button>`:''}</div>
+      <p class="muted" style="font-size:14px;margin:4px 0 0">${ai?L('Bấm Chấm bằng AI rồi chọn điểm AI đưa ra.','Press AI marking, then pick the score it gives.'):L('Chưa bật AI chấm bài. Hãy so với bài mẫu và tiêu chí để tự cho điểm.','AI marking is not switched on. Compare with the model answer and criteria to give yourself a mark.')}</p>
+      <div class="exFb" id="fb-${r.key}" ${st.fb[r.key]?'':'hidden'}>${esc(st.fb[r.key]||'')}</div>
+      ${w.model?`<details class="exModel"><summary>${L('Xem bài mẫu','See the model answer')}</summary>${para(w.model)}</details>`:''}${rubricHTML(e.rubric)}</div>`}).join('')}
+    if(m.review&&!p.write)h+=pSteps(p.k).map((s,j)=>stepHTML(s,mpre(p.k,j))).join('');
+    h+='</div>'});
+  return h+mockHistHTML()}
+function mockHistHTML(){const l=(P.mocks||[]).filter(x=>x.ex===P.ex).slice(-8).reverse();if(!l.length)return '';
+  return `<div class="card"><h3 style="font-size:21px">${L('Các lần thi thử','Past mock exams')}</h3><div class="exTableW"><table class="exTable"><tr><th>${L('Ngày','Date')}</th><th>${L('Đề','Test')}</th>${PAPERS[P.ex].map(p=>`<th>${pName(p[0])}</th>`).join('')}<th>${L('Tổng','Overall')}</th></tr>
+  ${l.map(x=>`<tr><td>${new Date(x.d).toLocaleDateString(B.lang()==='en'?'en-GB':'vi-VN')}</td><td>${x.t+1}</td>${PAPERS[P.ex].map(p=>{const q=x.p.find(y=>y.k===p[0]);return `<td>${q?(q.s==null?'–':fmtSc(q.s)):''}</td>`}).join('')}<td><b>${x.o==null?'–':fmtSc(x.o)}</b></td></tr>`).join('')}</table></div></div>`}
 
 /* ---------- charts: line, pie, table, process, map ---------- */
 const PAL=['#d93a66','#7a5bd0','#2f9e8f','#d9902b','#4a86c8','#8a8a8a'];
@@ -276,7 +366,7 @@ function planHTML(){const pl=(P.plan||{})[P.ex]||{},today=new Date();today.setHo
 /* ---------- progress ---------- */
 function progHTML(){const hs=(P.hist||[]).filter(x=>x.ex===P.ex),K={read:L('Đọc','Reading'),listen:L('Nghe','Listening'),uoe:'Use of English',mock:L('Thi thử','Mock')};
   let h=planHTML();
-  h+=`<div class="card" style="margin-top:18px"><h3>${L('Điểm qua các lần làm','Scores over time')} · ${esc(D[P.ex].short)}</h3>`;
+  h+=`<div class="card" style="margin-top:18px"><h3>${L('Điểm qua các lần làm','Scores over time')} · ${esc(D[P.ex].short)}</h3><p><a href="#prog">${L('Xem biểu đồ tiến bộ của mọi phần →','See all progress charts →')}</a></p>`;
   if(!hs.length)h+=`<p class="muted">${L('Chưa có lần làm nào. Hãy làm một phần Đọc, Nghe hoặc thi thử để bắt đầu theo dõi.','No attempts yet. Do a Reading, Listening or mock section to start tracking.')}</p>`;
   else{const kinds=Object.keys(K).filter(k=>hs.some(x=>x.k===k)),len=Math.max(...kinds.map(k=>hs.filter(x=>x.k===k).length));
     const cats=Array.from({length:Math.min(len,20)},(_,i)=>String(i+1));h+=lineSVG({title:L('Tỉ lệ đúng (%) theo lần làm','Percentage correct by attempt'),unit:'%',max:100,step:20,cats,series:kinds.map(k=>{const a=hs.filter(x=>x.k===k).slice(-20).map(x=>Math.round(x.r/x.n*100));return {n:K[k],v:cats.map((_,i)=>a[i]!=null?a[i]:null)}})});
@@ -498,7 +588,7 @@ Reply in ${vi?'Vietnamese (keep English examples in English)':'English'}, plain 
 root.addEventListener('click',async ev=>{
   const pk=ev.target.closest('[data-pk]');if(pk&&!st.placeDone){st.placeAns[+pk.dataset.pk]=+pk.dataset.v;render();return}
   const ch=ev.target.closest('button[data-k][data-v]');
-  if(ch&&!ch.disabled){const k=ch.dataset.k,v=ch.dataset.v;st.ans[k]=/^\d+$/.test(v)?+v:v;ch.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===ch));return}
+  if(ch&&!ch.disabled){const k=ch.dataset.k,v=ch.dataset.v;st.ans[k]=/^\d+$/.test(v)?+v:v;if(st.mock&&k.startsWith('mock:'))mSaveSoon();ch.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('sel',b===ch));return}
   const b=ev.target.closest('[data-act]');if(!b||b.tagName==='INPUT')return;const a=b.dataset.act,e=ex();
   if(a==='exam'){P.ex=b.dataset.ex;st.idx={read:0,listen:0,write:0,speak:0,uoe:0};st.mock=null;saveP();resetItem(0);render();if(P.tab==='read'||P.tab==='write')tmSet(curMins());return}
   if(a==='test'){P.t[P.ex]=+b.dataset.i;st.idx={read:0,listen:0,write:0,speak:0,uoe:0};st.mock=null;saveP();resetItem(0);render();if((P.tab==='read'||P.tab==='write')&&cur())tmSet(curMins());return}
@@ -513,7 +603,7 @@ root.addEventListener('click',async ev=>{
     render();const r=root.querySelector('.exRes');if(r){r.scrollIntoView({behavior:'smooth',block:'center'});p>=60?celebrate(r):shake(r)}
     if(p>=50)B.awardOnce('exam-'+bk,10+Math.round(p/10),kind==='listen'?'listen':'read');return}
   if(a==='redo'){const pre=b.dataset.pre;delete st.graded[pre];Object.keys(st.ans).forEach(k=>{if(k.startsWith(pre+':'))delete st.ans[k]});st.plays[pre]=0;render();return}
-  if(a==='play'){const pre=b.dataset.pre;const it=(st.mock?e.listening[mockSteps()[st.mock.step].i]:e.listening[st.idx.listen]);st.plays[pre]=(st.plays[pre]||0)+1;
+  if(a==='play'){const pre=b.dataset.pre;const it=(st.mock&&!st.mock.done&&P.tab==='mock'&&mockCurItem())||e.listening[st.idx.listen];st.plays[pre]=(st.plays[pre]||0)+1;if(st.mock)saveM();
     const lbl=root.querySelector('[data-act="play"]');if(lbl)lbl.disabled=true;try{await speak(it.lines.map(l=>({t:l.t,v:l.v})),st.rate||1)}catch(er){}render();return}
   if(a==='stop'){B.stopSpeak&&B.stopSpeak();return}
   if(a==='dcat'){dv={c:b.dataset.c,i:0,txt:'',done:false};render();return}
@@ -533,7 +623,7 @@ root.addEventListener('click',async ev=>{
   if(a==='say'){speak([{t:b.dataset.say,v:'glassy'}],1);return}
   if(a==='saymodel'){const s=e.speaking[st.idx.speak];speak(s.model.replace(/^Q:.*$/m,'').replace(/^A:\s*/m,'').split('\n').filter(x=>x.trim()&&x.trim()!=='…').map(t=>({t:t.replace(/^[AB]:\s*/,''),v:/^B:/.test(t)?'rounded':'airy'})),1);return}
   if(a==='cd'){let s=+b.dataset.s;const el=document.getElementById('exCd');clearInterval(window.__exCd);const end=Date.now()+s*1000;const tick=()=>{const left=(end-Date.now())/1000;if(el)el.textContent=tmFmt(left);if(left<=0){clearInterval(window.__exCd);B.chime&&B.chime();toast(L('Hết giờ','Time'))}};tick();window.__exCd=setInterval(tick,250);return}
-  if(a==='ai'){await aiFeedback(b.dataset.kind,b.dataset.k,b);return}
+  if(a==='ai'){if(b.dataset.wi!=null)st.idx.write=+b.dataset.wi;await aiFeedback(b.dataset.kind,b.dataset.k,b);if(st.mock)saveM();return}
   if(a==='wdone'){const t=st.text[b.dataset.k]||'';if(wc(t)<40)return toast(L('Hãy viết ít nhất 40 từ trước khi nộp','Write at least 40 words first'));B.awardOnce('exw-'+b.dataset.k,20,'write');celebrate(b);return}
   if(a==='sdone'){B.awardOnce('exs-'+b.dataset.k,15,'speak');celebrate(b);return}
   if(a==='plan'){const d=document.getElementById('plDate').value;if(!d)return toast(L('Hãy chọn ngày thi','Choose your exam date'));P.plan=P.plan||{};P.plan[P.ex]={date:d,tgt:document.getElementById('plTgt').value,hrs:+document.getElementById('plHrs').value,made:Date.now()};saveP();render();celebrate(root.querySelector('.exCount'));return}
@@ -547,23 +637,33 @@ root.addEventListener('click',async ev=>{
   if(a==='placeClose'){st.showPlace=false;render();return}
   if(a==='placeRedo'){st.placeDone=false;st.placeAns={};render();return}
   if(a==='placeGrade'){if(Object.keys(st.placeAns).length<PL.length&&!confirmLike())return;st.placeDone=true;PL.forEach((q,i)=>{if(st.placeAns[i]!==q.a)mAdd({ex:P.ex,src:L('Kiểm tra trình độ','Placement test'),exn:'Placement',e:q.ex||'',t:'mc',q:q.q,o:q.o,a:q.a})});const r=placeLevel();P.place={lv:r.lv,total:r.total,at:Date.now()};saveP();render();const el=root.querySelector('.exPlace .exRes');if(el){el.scrollIntoView({behavior:'smooth',block:'center'});celebrate(el)}B.awardOnce('placement',15,'read');return}
-  if(a==='mockStart'){st.mock={step:0,done:false};mockSteps().forEach((s,j)=>{const pre='mock:'+PX()+':'+j;delete st.graded[pre];st.plays[pre]=0;Object.keys(st.ans).forEach(k=>{if(k.startsWith(pre+':'))delete st.ans[k]})});tmSet(mockMins());render();tmToggle();window.scrollTo({top:root.offsetTop-80,behavior:'smooth'});return}
-  if(a==='mockNext'||a==='mockPrev'){B.stopSpeak&&B.stopSpeak();st.mock.step+=a==='mockNext'?1:-1;render();window.scrollTo({top:root.offsetTop-80,behavior:'smooth'});return}
-  if(a==='mockFinish'){B.stopSpeak&&B.stopSpeak();if(tmRun)tmToggle();{let R=0,N=0;mockSteps().forEach((s2,j)=>{const pre='mock:'+PX()+':'+j;const o=s2.kind==='uoe'?logAttempt('uoe',e.uoe[s2.i],pre,true,true,e.uoe[s2.i].t):logAttempt(s2.kind,(s2.kind==='read'?e.reading:e.listening)[s2.i].groups,pre,false,true,(s2.kind==='read'?e.reading:e.listening)[s2.i].t);R+=o.r;N+=o.t});P.hist.push({d:Date.now(),ex:P.ex,t:TI(),k:'mock',r:R,n:N});saveP()}st.mock.done=true;st.mock.review=false;render();B.awardOnce('mock-'+PX(),40,'read');celebrate(root.querySelector('.exTable'));return}
+  if(a==='mockStart'){const sel=PAPERS[P.ex].map(p=>p[0]).filter(k=>(st.mockSel||PAPERS[P.ex].map(p=>p[0])).includes(k));if(!sel.length)return;const px=PX();
+    Object.keys(st.ans).forEach(k=>{if(k.startsWith('mock:'+px+':'))delete st.ans[k]});Object.keys(st.text).forEach(k=>{if(k.startsWith('mock:'+px+':'))delete st.text[k]});Object.keys(st.plays).forEach(k=>{if(k.startsWith('mock:'+px+':'))delete st.plays[k]});Object.keys(st.graded).forEach(k=>{if(k.startsWith('mock:'+px+':'))delete st.graded[k]});Object.keys(st.fb).forEach(k=>{if(k.startsWith('mock:'+px+':'))delete st.fb[k]});
+    st.mock={id:String(Date.now()),px,papers:sel,pi:0,step:0,auto:st.mockAuto!==false,used:{},wsel:1,wsc:{},done:false};mStartPaper();render();mkStart();window.scrollTo({top:root.offsetTop-80,behavior:'smooth'});return}
+  if(a==='mkGo'){if(!st.mock||st.mock.done)return;B.stopSpeak&&B.stopSpeak();st.mock.step=+b.dataset.i;saveM();render();window.scrollTo({top:root.offsetTop-80,behavior:'smooth'});return}
+  if(a==='mkWsel'){st.mock.wsel=+b.dataset.i;saveM();render();return}
+  if(a==='mkPause'){const m=st.mock;if(!m||m.done)return;if(m.paused!=null){m.end=Date.now()+m.paused*1000;m.paused=null}else{B.stopSpeak&&B.stopSpeak();m.paused=Math.max(0,(m.end-Date.now())/1000)}saveM();render();return}
+  if(a==='mkSubmit'){const m=st.mock;if(!m||m.done)return;const k=m.papers[m.pi],steps=pSteps(k);let blank=0;steps.forEach((s2,j)=>{const pre=mpre(k,j);if(s2.kind==='write'){if(wc(st.text[pre]||'')<10)blank++;return}const it=s2.kind==='uoe'?{groups:[{items:e.uoe[s2.i].items}]}:(s2.kind==='read'?e.reading:e.listening)[s2.i];it.groups.forEach((g,gi)=>g.items.forEach((x,i)=>{const v=st.ans[pre+':'+gi+':'+i];if(v===undefined||v==='')blank++}))});
+    if(blank&&m.confirm!==m.pi){m.confirm=m.pi;toast((k==='write'?L('Còn bài viết chưa làm. ','A task is still empty. '):L('Còn '+blank+' câu chưa trả lời. ',blank+' questions are unanswered. '))+L('Bấm Nộp lần nữa để nộp luôn.','Press Submit again to submit anyway.'));return}
+    mSubmitPaper(false);return}
   if(a==='mockReview'){st.mock.review=!st.mock.review;render();return}
-  if(a==='mockQuit'){B.stopSpeak&&B.stopSpeak();st.mock=null;tmSet(0);render();return}
+  if(a==='mockQuit'){const m=st.mock;if(m&&!m.done&&m.quit!==1){m.quit=1;toast(L('Bấm Bỏ bài thi lần nữa để bỏ, bài làm sẽ không được lưu.','Press Abandon again to drop this attempt; it will not be saved.'));return}B.stopSpeak&&B.stopSpeak();st.mock=null;clearInterval(mkI);mkI=null;try{localStorage.removeItem(MKEY)}catch(er){}render();return}
 });
 let warned=false;function confirmLike(){if(warned)return true;warned=true;toast(L('Bạn chưa làm hết 30 câu. Bấm Nộp bài lần nữa để nộp luôn.','Not all 30 answered. Tap Submit again to finish anyway.'));return false}
 root.addEventListener('change',ev=>{const t=ev.target;
-  if(t.matches('select[data-k]')){const v=t.value;st.ans[t.dataset.k]=v===''?undefined:(/^\d+$/.test(v)&&t.closest('.exCloze')?+v:v);return}
+  if(t.matches('select[data-k]')){const v=t.value;st.ans[t.dataset.k]=v===''?undefined:(/^\d+$/.test(v)&&t.closest('.exCloze')?+v:v);if(st.mock&&t.dataset.k.startsWith('mock:'))mSaveSoon();return}
   if(t.matches('input[data-act="real"]')){st.real=t.checked;render()}
   if(t.matches('input[data-act="cbt"]')){st.cbt=t.checked;render()}
-  if(t.matches('select[data-act="rate"]')){st.rate=+t.value}});
+  if(t.matches('select[data-act="rate"]')){st.rate=+t.value}
+  if(t.matches('input[data-act="mkSel"]')){const all=PAPERS[P.ex].map(p=>p[0]);let sel=st.mockSel||all.slice();sel=t.checked?all.filter(k=>sel.includes(k)||k===t.value):sel.filter(k=>k!==t.value);st.mockSel=sel;render();return}
+  if(t.matches('input[data-act="mkAuto"]')){st.mockAuto=t.checked;return}
+  if(t.matches('select[data-act="mkWsc"]')&&st.mock){st.mock.wsc=st.mock.wsc||{};const v=t.value;if(v==='')delete st.mock.wsc[t.dataset.j];else st.mock.wsc[t.dataset.j]=+v;mRecord();saveM();render();return}});
 root.addEventListener('toggle',ev=>{if(ev.target.matches&&ev.target.matches('details[data-act="ldict"]'))st.ldict=ev.target.open},true);
 root.addEventListener('mouseup',()=>{const box=root.querySelector('.exCbtL');if(!box)return;const sel=window.getSelection();if(!sel||sel.isCollapsed||!sel.rangeCount)return;const r=sel.getRangeAt(0);if(!box.contains(r.commonAncestorContainer)||String(sel).trim().length<2)return;
   try{const m=document.createElement('mark');m.className='exHl';r.surroundContents(m)}catch(er){try{const m=document.createElement('mark');m.className='exHl';m.appendChild(r.extractContents());r.insertNode(m)}catch(e2){return}}sel.removeAllRanges();const t=box.querySelector('.exT');st.hl[box.dataset.hlpre]=box.innerHTML.replace(t?t.outerHTML:'','')});
 root.addEventListener('input',ev=>{const t=ev.target;
-  if(t.matches('input.ginp[data-k]')){st.ans[t.dataset.k]=t.value;return}
+  if(t.matches('input.ginp[data-k]')){st.ans[t.dataset.k]=t.value;if(st.mock&&t.dataset.k.startsWith('mock:'))mSaveSoon();return}
+  if(t.matches('textarea[data-wc]')){st.text[t.dataset.t]=t.value;const n=wc(t.value),need=+t.dataset.need,w=document.getElementById('wc-'+t.dataset.wc);if(w){w.textContent=`${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${need}${P.ex==='cae'?'–260':'+'}`;w.classList.toggle('ok',n>=need)}mSaveSoon();return}
   if(t.matches('textarea[data-t]')){st.text[t.dataset.t]=t.value;const w=document.getElementById('exWc');if(w&&P.tab==='write'){const it=ex().writing[st.idx.write],n=wc(t.value);w.textContent=`${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${it.words}${P.ex==='cae'?'–260':'+'}`;w.classList.toggle('ok',n>=it.words)}}});
 
 let exDictK=null,exBase='';
