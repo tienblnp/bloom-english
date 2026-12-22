@@ -533,6 +533,7 @@ header.hid{transform:translateY(-100%)}
 #c1Root .c1steps .cur{border-color:var(--rose);background:var(--rose2)}#c1Root .c1steps .ok{border-color:var(--ok)}
 #c1Root .c1hist{display:grid;gap:14px;margin-top:8px}#c1Root .c1hrow{display:grid;grid-template-columns:8.5em minmax(0,1fr) auto;gap:12px;align-items:center;padding-bottom:12px;border-bottom:1px solid var(--line)}
 #c1Root .c1bars{display:grid;gap:4px}#c1Root .c1bars>div{display:grid;grid-template-columns:6em minmax(0,1fr) 2.2em;gap:8px;align-items:center;font-size:14px}#c1Root .c1bars .meter{height:8px}
+#c1Root .c1shBox{background:var(--bg);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:19px;line-height:1.5}#c1Root .c1shBox .y{color:var(--ok)}#c1Root .c1shBox .n{color:var(--bad);text-decoration:underline dotted}#c1Root .c1shOut{margin-top:10px;min-height:1.5em}
 #c1Root .c1bars.big>div{grid-template-columns:6.5em minmax(0,1fr) 7em;font-size:16px}#c1Root .c1bars.big .meter{height:12px}
 .plan a.c1due{border-color:var(--rose)}
 @media(max-width:620px){#c1Root .c1hrow{grid-template-columns:1fr}}
@@ -1221,6 +1222,7 @@ function onDictText(text,final){
   if(dictTarget==='pw'||dictTarget==='ps'){if(final)pHeard+=' '+text;const o=$('#'+dictTarget+'Out');if(o)o.textContent=L('Đang nghe: ','Listening: ')+(pHeard+' '+(final?'':text)).trim()}
   if(dictTarget==='ex'&&window.EXAM_DICT)window.EXAM_DICT(text,final);
   if(dictTarget==='c1'&&window.C1_DICT)window.C1_DICT(text,final);
+  if(dictTarget==='c1sh'&&window.C1_SH_TEXT)window.C1_SH_TEXT(text,final);
   if(dictTarget==='sh'){if(final)shHeard+=' '+text;$('#shOut').textContent=(shHeard+' '+(final?'':text)).trim()}
 }
 $('#sMic').addEventListener('click',e=>toggleDict('s',e.currentTarget));
