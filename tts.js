@@ -46,8 +46,8 @@
     u.onerror=e=>fin('err:'+(e&&e.error||'unknown'));
     try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}
     try{speechSynthesis.speak(u)}catch(e){return fin('err:speak')}
-    /* No start event after 5 s: if the engine says it is speaking, trust it; otherwise nothing is playing. */
-    t1=setTimeout(()=>{if(done||started)return;if(busy()){started=true;begin()}else{try{speechSynthesis.cancel()}catch(e){}fin('nostart')}},5000);
+    /* No start event after 5 s: nothing is playing (or the engine is stuck saying it speaks), so cancel and retry. */
+    t1=setTimeout(()=>{if(done||started)return;const stuck=busy();try{speechSynthesis.cancel()}catch(e){}fin(stuck?'stuck':'nostart')},5000);
     u._keep=u;S.cur=u;})}
 
   /* items: [{t:text, who:speaker number or name}]; opt: {rate, onItem(i), lang}. Resolves 'end', 'stopped' or 'fail'. */
@@ -70,9 +70,9 @@
           if(r==='err:interrupted'||r==='err:canceled'){await sleep(300);continue}
           if(r==='err:not-allowed'){toastMsg(L('Trình duyệt chặn tiếng. Bấm nút nghe một lần nữa nhé.','The browser blocked the sound. Tap the play button once more.'));return 'fail'}
           if(/voice-unavailable|language-unavailable|synthesis/.test(r)&&useVoice){useVoice=null;lang='en-US';continue}
-          if(r==='nostart'||r==='err:audio-busy'){try{speechSynthesis.cancel()}catch(e){}S.cancelAt=Date.now();await sleep(400);continue}
+          if(r==='nostart'||r==='stuck'||r==='err:audio-busy'){try{speechSynthesis.cancel()}catch(e){}S.cancelAt=Date.now();await sleep(400);continue}
           break}
-        if(r!=='end'){if(!S.okOnce||r==='nostart'||/unavailable|synthesis/.test(r)){help(r==='nostart'?'silent':'error',true);return 'fail'}}
+        if(r!=='end'){if(!S.okOnce||r==='nostart'||r==='stuck'||/unavailable|synthesis/.test(r)){help(r==='nostart'||r==='stuck'?'silent':'error',true);return 'fail'}}
       }
     }
     return tok===S.tok?'end':'stopped'}
@@ -143,7 +143,7 @@
     const was=S.okOnce;S.okOnce=false;S.shown={};
     play([{t:'Hello! If you can hear this, listening in Bloom English works.',who:0}],{rate:1}).then(r=>{
       const s=document.getElementById('ttsStat');if(!s)return;
-      s.innerHTML=r==='end'&&S.okOnce?L('<b>Máy đã đọc xong câu thử.</b> Nếu vẫn không nghe thấy gì, hãy tăng âm lượng phương tiện (bước 1).','<b>The test sentence finished.</b> If you heard nothing, turn up the media volume (step 1).')+'<br>'+status():status();
+      s.innerHTML=r==='fail'?L('<b>Máy chưa phát được câu thử.</b> Hãy làm bước 2 đến 4 rồi thử lại.','<b>The test did not play.</b> Do steps 2 to 4, then try again.')+'<br>'+status():r==='end'&&S.okOnce?L('<b>Máy đã đọc xong câu thử.</b> Nếu vẫn không nghe thấy gì, hãy tăng âm lượng phương tiện (bước 1).','<b>The test sentence finished.</b> If you heard nothing, turn up the media volume (step 1).')+'<br>'+status():status();
       if(!S.okOnce)S.okOnce=was})});
 
   window.BLOOM_TTS={ok:has,play,stop,help:()=>help('manual'),voices:enVoices,pieces,os:OS,state:S};
