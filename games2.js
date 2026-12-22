@@ -1,7 +1,7 @@
 /* Bloom English: 20 extra game types. Uses window.BLOOM exposed by index.html. */
 (function(){
 const B=window.BLOOM;if(!B||!B.G)return;
-const {G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM}=B;
+const {G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM,colQ}=B;
 const $=s=>document.querySelector(s);
 const lc=s=>String(s).toLowerCase();
 const alpha=w=>/^[a-z]+$/i.test(w);
@@ -20,8 +20,7 @@ function vocabQ(i){const v=VOC[i],d=sample(ALL,3,[i]);
 function phraseQ(){const r=Math.random();
   if(r<.34){const k=rnd(0,IDI.length-1),i=IDI[k],o=IDI[(k+rnd(1,IDI.length-1))%IDI.length];return pack(`What does “${i[0]}” mean?`,`“${i[0]}” nghĩa là gì?`,[i[3][0][0],i[3][1][0],i[3][2][0],o[3][0][0]])}
   if(r<.67){const q=pick(PV);return pack(esc(q[0]).replace('___','<b>_____</b>'),q[5],[q[1],...q[2]])}
-  const c=pick(COL),others=shuffle(COL.filter(x=>x!==c&&!(c[1]==='a conclusion'&&x[0]==='reach'))).slice(0,3).map(x=>x[0]);
-  return pack(`Which verb completes “___ ${c[1]}”?`,`Động từ nào đi với “${c[1]}” (${c[2]})?`,[c[0],...others])}
+  return colQ(pick(COL))}
 function gramQ(){const q=pick(GRAM);return pack(esc(q[0]).replace('___','<b>_____</b>'),q[4],q[1])}
 const wordCard=v=>`<span class="wrow" style="gap:10px"><span class="illu sm" aria-hidden="true">${v.pic}</span><span><b style="font-size:22px">${esc(v.w)}</b> ${spk(v.w,1)} <span class="muted">${esc(v.ipa)} · ${posL(v)}</span><span style="display:block">${esc(mean(v))}</span></span></span>`;
 const badge=(a,b)=>`<span class="badge">${a} ${b}</span>`;
@@ -400,7 +399,7 @@ reg('brd','mix','🎯',['Bảng điểm bí ẩn','Mystery board'],['Chọn ô 1
   qFor(c,r){if(c===0){const L3=[v=>v.w.length<=6,v=>v.w.length>=7&&v.w.length<=9,v=>v.w.length>=10][r];return vocabQ(pick(pool('bl'+r,v=>alpha(v.w)&&L3(v))))}
     if(c===1){const k=rnd(0,IDI.length-1),i=IDI[k],o=IDI[(k+rnd(1,IDI.length-1))%IDI.length];return pack(`What does “${i[0]}” mean?`,`“${i[0]}” nghĩa là gì?`,[i[3][0][0],i[3][1][0],i[3][2][0],o[3][0][0]])}
     if(c===2){const q=pick(PV);return pack(esc(q[0]).replace('___','<b>_____</b>'),q[5],[q[1],...q[2]])}
-    if(c===3){const x=pick(COL),others=shuffle(COL.filter(y=>y!==x&&!(x[1]==='a conclusion'&&y[0]==='reach'))).slice(0,3).map(y=>y[0]);return pack(`Which verb completes “___ ${x[1]}”?`,`Động từ nào đi với “${x[1]}” (${x[2]})?`,[x[0],...others])}
+    if(c===3)return colQ(pick(COL));
     return gramQ()},
   draw(){const s=this.s;this.hud(badge('⭐',fmt(s.pts))+badge(L('Còn','Left'),15-s.used.size));
     if(s.phase==='board'){this.area().innerHTML=`<div class="stage brd g2"><div class="g2-board">${BCATS.map(c=>`<b>${L(...c)}</b>`).join('')}${[0,1,2].map(r=>BCATS.map((_,c)=>`<button data-cell="${c},${r}" ${s.used.has(c+','+r)?'disabled':''}>${(r+1)*100}</button>`).join('')).join('')}</div>
