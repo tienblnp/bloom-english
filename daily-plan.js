@@ -115,16 +115,20 @@ function weekHTML(){const all=dpAll(),d=new Date();const days=[];for(let i=6;i>=
   const n=days.filter(k=>all[k]&&all[k].ok).length;
   return `<div class="dpWeek" aria-label="${L('7 ngày qua','Last 7 days')}">${days.map(k=>{const ok=all[k]&&all[k].ok,isT=k===today();return `<span class="${ok?'ok':''}${isT?' t':''}" title="${k}">${ok?'✓':new Date(k+'T12:00:00').getDate()}</span>`}).join('')}<span class="muted">${n}/7 ${L('ngày đủ 30 phút','full days')}</span></div>`}
 
-function render(){const r=rec(),p=plan();const items=p.items;let doneMin=0;
+function render(){const r=rec(),p=plan();const items=p.items;let doneMin=0;let ex=null;try{ex=window.EXAM_TODAY_PARTS?window.EXAM_TODAY_PARTS():null}catch(e){}
   const rows=items.map(b=>{const i=info(b),dn=isDone(b,r),auto=autoDone(b);if(dn)doneMin+=b.m;
     return `<li class="${dn?'done':''}"><label class="dpTick" title="${L('Đánh dấu xong','Mark as done')}"><input type="checkbox" data-dpk="${esc(keyOf(b))}" ${dn?'checked':''} ${auto?'disabled':''} aria-label="${L('Xong','Done')}: ${esc(i.t)}"></label><div class="dpTxt"><span class="dpMin">${b.m} ${L('phút','min')}</span><b>${esc(i.t)}</b><span class="muted">${esc(i.d)}</span></div><a class="dpGo" href="${i.href}"${i.jump?` data-jump="${esc(i.jump)}"`:''}>${dn?L('Mở lại','Open'):L('Bắt đầu','Start')}</a></li>`}).join('');
   const total=items.reduce((a,b)=>a+b.m,0),all=doneMin>=total;
   if(all&&!r.ok){r.ok=1;B.save();if(B.awardOnce('dp30',15,p.rk[0]||'read'))setTimeout(()=>celebrate(box.querySelector('.dpHead')),50)}
   box.innerHTML=`<div class="card dpCard"><div class="row dpHead" style="justify-content:space-between;gap:8px"><h3 style="margin:0">${L('Lộ trình 30 phút hôm nay','Today\'s 30-minute plan')}</h3><span class="badge">${doneMin}/${total} ${L('phút','min')}</span></div>
   <p class="muted" style="margin:6px 0 0">${why(p)}</p><div class="prog" style="margin:10px 0 4px"><i style="width:${Math.round(doneMin/total*100)}%"></i></div>
+  ${ex&&ex.head?`<p style="margin:8px 0 0">🎯 ${ex.head}</p>`:''}
   <ol class="dpList">${rows}</ol>
+  ${ex&&ex.extra&&ex.extra.length?`<p class="dpExtra"><span class="muted">${L('Còn thời gian thì làm thêm:','Extra if you have time:')}</span> ${ex.extra.join(' · ')}</p>`:''}
   <div class="row" style="justify-content:space-between;gap:8px;margin-top:6px">${weekHTML()}<button class="ghost" id="dpNew" style="min-height:36px">${L('Lập lại lộ trình','Rebuild the plan')}</button></div>
-  ${all?`<p style="margin:10px 0 0"><b style="color:var(--ok)">${L('Xong 30 phút hôm nay. Ngày mai lộ trình mới sẽ tự cập nhật theo tiến độ của bạn.','30 minutes done today. Tomorrow\'s plan will update from your progress.')}</b></p>`:''}</div>`}
+  ${ex&&ex.tip?`<p class="muted" style="margin:8px 0 0;font-size:14.5px">${ex.tip}</p>`:''}<p class="muted exSync" id="exSyncLine" style="margin:6px 0 0;font-size:14.5px"></p>
+  ${all?`<p style="margin:10px 0 0"><b style="color:var(--ok)">${L('Xong 30 phút hôm nay. Ngày mai lộ trình mới sẽ tự cập nhật theo tiến độ của bạn.','30 minutes done today. Tomorrow\'s plan will update from your progress.')}</b></p>`:''}</div>`;
+  try{window.EXAM_SYNCLINE&&window.EXAM_SYNCLINE()}catch(e){}}
 
 box.addEventListener('change',e=>{const t=e.target;if(!t.dataset||t.dataset.dpk===undefined)return;const r=rec();if(t.checked)r.tick[t.dataset.dpk]=1;else delete r.tick[t.dataset.dpk];B.save();render()});
 box.addEventListener('click',e=>{const t=e.target.closest('#dpNew');if(!t)return;const r=rec();r.p=JSON.stringify(build());r.tick={};B.save();render();toast(L('Đã lập lại lộ trình theo dữ liệu mới nhất','Plan rebuilt from your latest results'))});

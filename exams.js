@@ -372,19 +372,18 @@ function planWeek(exk){const pl=(P.plan||{})[exk];if(!pl||!pl.date)return null;c
   const weeks=Math.max(1,Math.ceil(days/7)),start=new Date(pl.made||Date.now());start.setHours(0,0,0,0);const w=Math.min(weeks,Math.max(1,Math.floor((t0-start)/864e5/7)+1));
   const fEnd=weeks>=6?Math.max(1,Math.round(weeks*.25)):0,mStart=weeks-Math.max(1,Math.round(weeks*.2))+1,ph=w<=fEnd?0:w>=mStart?2:1;return {days,w,weeks,ph}}
 function nextTest(exk){const l=AV(exk);for(const num of l){const i=num-1;if(P.best[exk+':'+i+':read:0']===undefined)return {num,part:'read'};if(P.best[exk+':'+i+':listen:0']===undefined)return {num,part:'listen'}}return {num:l[l.length-1],part:'mock'}}
-function todayHTML(){const vd=vocabDue(),md=mDueN(),exk=P.ex,pw=planWeek(exk),nt=nextTest(exk),PH=[L('Nền tảng','Foundation'),L('Luyện kỹ năng theo đề','Skills by test'),L('Thi thử & sửa lỗi','Mocks & review')];
-  const mins=Math.round(vd*0.4+md*1+25);
-  const items=[];
-  items.push(`<li><a href="#vocab"><b>${vd?vd+' '+L('từ cần ôn','words to review'):L('Học 10 từ mới','Learn 10 new words')}</b></a> <span class="muted">· ${L('Từ vựng','Vocabulary')}</span></li>`);
-  if(md)items.push(`<li><a href="#mist"><b>${md} ${L('câu sai đến hạn ôn','mistakes due')}</b></a> <span class="muted">· ${L('Sổ lỗi sai','Mistake notebook')}</span></li>`);
-  items.push(`<li><a href="#exam" data-goto="${nt.part}" data-test="${nt.num-1}" data-exam="${exk}"><b>${esc(D[exk].short)} ${L('Đề','Test')} ${nt.num} · ${nt.part==='read'?L('phần Đọc','Reading'):nt.part==='listen'?L('phần Nghe','Listening'):L('thi thử','mock test')}</b></a> <span class="muted">· ${L('Luyện đề','Practice test')}</span></li>`);
-  items.push(`<li><a href="#exam" data-goto="drill"><b>${L('1 bài luyện viết nhanh (5 phút)','One quick writing drill (5 min)')}</b></a> <span class="muted">· ${L('Viết','Writing')}</span></li>`);
-  return `<div class="card exToday"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">${L('Hôm nay học gì','Today\'s study list')}</h2><span class="badge">≈ ${mins} ${L('phút','min')}</span></div>
-  ${pw?`<p style="margin:8px 0 0"><b>${pw.days}</b> ${L('ngày đến kỳ thi','days to your exam')} ${esc(D[exk].short)} · ${L('Tuần','Week')} ${pw.w}/${pw.weeks}: ${PH[pw.ph]}</p>`:`<p class="muted" style="margin:8px 0 0">${L('Đặt ngày thi trong tab Luyện thi → Tiến độ & lộ trình để có lịch học theo tuần.','Set your exam date in Exam prep → Progress & plan for a weekly schedule.')}</p>`}
-  <ol class="exTodayL">${items.join('')}</ol><p class="muted exSync" id="exSyncLine"></p></div>`}
-function renderToday(){const box=document.getElementById('todayBox');if(box)box.innerHTML=todayHTML();syncLine()}
+/* The home page has one study card, the 30-minute plan (daily-plan.js). Review and mistakes are already blocks there;
+   this adds the exam countdown and two optional extras (next practice test, quick writing drill). */
+function todayParts(){const exk=P.ex,pw=planWeek(exk),nt=nextTest(exk),PH=[L('Nền tảng','Foundation'),L('Luyện kỹ năng theo đề','Skills by test'),L('Thi thử & sửa lỗi','Mocks & review')];
+  const head=pw?`<b>${pw.days}</b> ${L('ngày đến kỳ thi','days to your exam')} ${esc(D[exk].short)} · ${L('Tuần','Week')} ${pw.w}/${pw.weeks}: ${PH[pw.ph]}`:'';
+  const tip=pw?'':L('Đặt ngày thi trong tab Luyện thi → Tiến độ & lộ trình để có lịch học theo tuần.','Set your exam date in Exam prep → Progress & plan for a weekly schedule.');
+  const extra=[`<a href="#exam" data-goto="${nt.part}" data-test="${nt.num-1}" data-exam="${exk}">${esc(D[exk].short)} ${L('Đề','Test')} ${nt.num} · ${nt.part==='read'?L('phần Đọc','Reading'):nt.part==='listen'?L('phần Nghe','Listening'):L('thi thử','mock test')}</a>`,
+    `<a href="#exam" data-goto="drill">${L('1 bài luyện viết nhanh (5 phút)','One quick writing drill (5 min)')}</a>`];
+  return {head,tip,extra}}
+window.EXAM_TODAY_PARTS=todayParts;
+function renderToday(){const box=document.getElementById('todayBox');if(box&&box.innerHTML)box.innerHTML='';if(window.DAY_PLAN)window.DAY_PLAN();syncLine()}
 window.EXAM_TODAY=renderToday;
-document.addEventListener('click',ev=>{const a=ev.target.closest('#todayBox a[data-goto]');if(!a)return;if(a.dataset.exam)P.ex=a.dataset.exam;if(a.dataset.test!==undefined)P.t[P.ex]=+a.dataset.test;P.tab=a.dataset.goto;if(P.tab==='read'||P.tab==='listen')st.idx[P.tab]=0;saveP();setTimeout(()=>{render();if(P.tab==='read')tmSet(curMins())},0)});
+document.addEventListener('click',ev=>{const a=ev.target.closest('#todayBox a[data-goto], #dayPlan a[data-goto]');if(!a)return;if(a.dataset.exam)P.ex=a.dataset.exam;if(a.dataset.test!==undefined)P.t[P.ex]=+a.dataset.test;P.tab=a.dataset.goto;if(P.tab==='read'||P.tab==='listen')st.idx[P.tab]=0;saveP();setTimeout(()=>{render();if(P.tab==='read')tmSet(curMins())},0)});
 
 /* ---------- sync across devices (db, private per user) ---------- */
 const SYNC_KEYS=[['main','bloom-b2c1-v1'],['exam','bloom-exam']];
