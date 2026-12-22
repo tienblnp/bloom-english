@@ -391,7 +391,8 @@ const SYNC_KEYS=[['main','bloom-b2c1-v1'],['exam','bloom-exam']];
 let syncState={on:false,at:0,msg:''};
 function progScore(v){try{const o=JSON.parse(v||'null')||{};return (o.xp||0)+(o.count||0)+((o.hist||[]).length*10)+Object.keys(o.best||{}).length*5+((o.learned||[]).length)}catch(e){return 0}}
 function hashS(s){let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)+':'+s.length}
-function syncLine(){const el=document.getElementById('exSyncLine');if(!el)return;el.textContent=syncState.on?(L('☁ Tiến độ được lưu theo tài khoản, dùng được trên mọi thiết bị','☁ Progress is saved to your account and works on every device')+(syncState.at?' · '+L('đồng bộ lúc ','synced at ')+new Date(syncState.at).toLocaleTimeString(B.lang()==='en'?'en-GB':'vi-VN',{hour:'2-digit',minute:'2-digit'}):'')):(syncState.msg||L('Tiến độ đang lưu trong trình duyệt này.','Progress is stored in this browser.'))}
+function syncLine(){const el=document.getElementById('exSyncLine');if(!el)return;el.textContent=syncState.on?(L('☁ Tiến độ được lưu theo tài khoản, dùng được trên mọi thiết bị','☁ Progress is saved to your account and works on every device')+(syncState.at?' · '+L('đồng bộ lúc ','synced at ')+new Date(syncState.at).toLocaleTimeString(B.lang()==='en'?'en-GB':'vi-VN',{hour:'2-digit',minute:'2-digit'}):'')):(!window.claude&&window.BLOOM_CLOUD_LINE?window.BLOOM_CLOUD_LINE():syncState.msg||L('Tiến độ đang lưu trong trình duyệt này.','Progress is stored in this browser.'))}
+window.EXAM_SYNCLINE=syncLine;
 (async function initSync(){try{
   if(!window.claude||!window.claude.use)return;
   const [db,user]=await Promise.all([window.claude.use('db'),window.claude.use('user')]);

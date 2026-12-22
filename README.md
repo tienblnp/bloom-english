@@ -15,6 +15,11 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - Cài như app: trên điện thoại bấm "Cài app" (Android) hoặc Chia sẻ → Thêm vào MH chính (iPhone). Sau lần mở đầu, trang dùng được cả khi mất mạng; riêng chấm bằng AI cần mạng.
 - Chấm bài Viết và Nói bằng AI: hàm `api/grade.js` chạy trên Vercel và gọi Claude API. Thêm biến môi trường `ANTHROPIC_API_KEY` trong Vercel (Settings → Environment Variables), rồi Redeploy. Mỗi lần chấm có tính phí theo lượt dùng API.
 
+- Sổ lỗi sai (`mistakes.js`, trang `#mist`): câu sai ở Lên C1, Nghe, Đọc, Ngữ pháp, Luyện thi và Kiểm tra tháng tự vào sổ, ôn lại sau 1, 3, 7, 14, 30 ngày.
+- Luyện nói theo bài nghe: trong mỗi bài nghe dài C1, sau khi trả lời hết câu hỏi, nghe từng câu rồi nói lại; micro chấm mức khớp từng từ.
+- Đồng bộ tiến độ (`cloud.js`, `api/sync.js`): tạo mã đồng bộ trên một máy, nhập mã đó trên máy khác. Cần thêm **Upstash for Redis** vào dự án Vercel (Storage → Upstash → Redis, gói Free), rồi Redeploy. Biến `KV_REST_API_URL`, `KV_REST_API_TOKEN` được Vercel tự thêm.
+- Nhắc học mỗi ngày (`api/remind.js`, `sw.js`): thông báo trên điện thoại vào giờ đã chọn. Cần Redis ở trên và thêm **Upstash QStash** (biến `QSTASH_TOKEN`), rồi Redeploy. Khóa VAPID tự tạo và lưu trong Redis. Không cần máy chủ thì vẫn dùng được nút "Thêm vào lịch".
+
 ## English
 
 - Static site (HTML + JavaScript): no install, no build step.
@@ -26,12 +31,19 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - Installable app with offline use (manifest + service worker `sw.js`). AI feedback needs a connection.
 - AI feedback for Writing and Speaking: `api/grade.js` is a Vercel function that calls the Claude API. Set `ANTHROPIC_API_KEY` in the Vercel project (Settings → Environment Variables) and redeploy. Each request is billed by the API.
 
+- Mistake notebook (`mistakes.js`, page `#mist`): wrong answers from the C1 track, Listening, Reading, Grammar, Exam prep and the monthly test, reviewed after 1, 3, 7, 14 and 30 days.
+- Shadowing in the long C1 listenings: after the questions, play each sentence and say it back; the mic scores the match word by word.
+- Progress sync (`cloud.js`, `api/sync.js`): create a sync code on one device and enter it on another. Needs **Upstash for Redis** added to the Vercel project (Storage → Upstash → Redis, Free plan), then a redeploy. Vercel sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+- Daily reminder (`api/remind.js`, `sw.js`): a phone notification at the chosen time. Needs the Redis store above plus **Upstash QStash** (`QSTASH_TOKEN`), then a redeploy. The VAPID key pair is created and kept in Redis. Without the server, the "Add to calendar" buttons still work.
+
 ## Cấu trúc / Layout
 
 - `index.html` – trang chính / main page
 - `vocab.js`, `grammar.js`, `readings*.js`, `practice.js`, `games2.js`, `arcade.js`, `writing-drills.js` – nội dung và bài tập / content and exercises
 - `exams.js`, `exam-*.js`, `tests/` – đề luyện thi / practice tests
 - `c1-read.js`, `c1-listen.js`, `level-test.js`, `c1-plus.js` – mục Lên C1: bài đọc và nghe dài, bài kiểm tra tháng / C1 track: long reading and listening, monthly test
+- `mistakes.js` – sổ lỗi sai chung / site-wide mistake notebook
+- `cloud.js`, `api/sync.js`, `api/remind.js`, `api/_store.js` – đồng bộ tiến độ và nhắc học / progress sync and daily reminder
 - `web-features.js` – micro, chấm AI và cài app khi chạy trên web / mic, AI feedback and install on the web
 - `api/grade.js` – hàm Vercel chấm bài bằng AI / Vercel function for AI feedback
 - `sw.js`, `manifest.webmanifest`, `icons/` – app cài được và dùng offline / installable offline app

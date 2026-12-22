@@ -1,8 +1,8 @@
 /* Bloom English service worker: keeps the site usable offline.
    Online, pages and files always come fresh from the network (so updates show at once);
    offline, the last saved copy is used. AI feedback (/api/) always needs the network. */
-const VERSION='bloom-v7';
-const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/arcade.js','/exam-cae.js','/exam-ielts.js','/exam-manifest.js','/exam-place.js','/exam-vocab.js','/exam-vstep.js','/exams.js','/games2.js','/grammar.js','/practice.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/readings.js','/vocab.js','/web-features.js','/writing-drills.js','/c1-read.js','/c1-listen.js','/level-test.js','/c1-plus.js','/mistakes.js'];
+const VERSION='bloom-v8';
+const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/arcade.js','/exam-cae.js','/exam-ielts.js','/exam-manifest.js','/exam-place.js','/exam-vocab.js','/exam-vstep.js','/exams.js','/games2.js','/grammar.js','/practice.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/readings.js','/vocab.js','/web-features.js','/writing-drills.js','/c1-read.js','/c1-listen.js','/level-test.js','/c1-plus.js','/mistakes.js','/cloud.js'];
 const TESTS=[];
 for(const ex of ['ielts','vstep','cae'])for(let i=2;i<=24;i++)TESTS.push('/tests/'+ex+'-'+String(i).padStart(2,'0')+'.js');
 
@@ -60,4 +60,25 @@ self.addEventListener('fetch',e=>{
     return;
   }
   if(url.hostname==='fonts.googleapis.com'||url.hostname==='fonts.gstatic.com'){e.respondWith(fontCache(req))}
+});
+
+/* Daily study reminder (sent by /api/remind with no payload). */
+const NOTE=[
+  ['Đến giờ học tiếng Anh rồi 🌸','Mở Bloom English học vài phút để giữ chuỗi ngày học nhé.'],
+  ['Khu vườn đang chờ bạn 🌷','Ôn vài từ hoặc làm một bài nghe ngắn hôm nay nhé.'],
+  ['Mười phút cho tiếng Anh?','Một bài ngắn hôm nay giúp bạn tiến gần C1 hơn.']
+];
+self.addEventListener('push',e=>{
+  let t=NOTE[new Date().getDate()%NOTE.length];
+  try{const d=e.data&&e.data.json();if(d&&d.title)t=[d.title,d.body||'']}catch(err){}
+  e.waitUntil(self.registration.showNotification(t[0],{body:t[1],icon:'/icons/icon-192.png',badge:'/icons/icon-192.png',tag:'bloom-daily',renotify:true,data:{url:'/#home'}}));
+});
+self.addEventListener('notificationclick',e=>{
+  e.notification.close();
+  const url=(e.notification.data&&e.notification.data.url)||'/';
+  e.waitUntil((async()=>{
+    const all=await clients.matchAll({type:'window',includeUncontrolled:true});
+    for(const c of all){if(new URL(c.url).origin===location.origin){await c.focus();try{await c.navigate(url)}catch(err){}return}}
+    await clients.openWindow(url);
+  })());
 });
