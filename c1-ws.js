@@ -122,5 +122,6 @@ function dictState(on,target){const b=q('#wsMic');if(on&&target==='c1'){const t=
 addEventListener('hashchange',()=>{if(location.hash!=='#c1')leave()});
 
 window.C1_EXT=window.C1_EXT||{};
-window.C1_EXT.ws={render,dict,dictState,leave};
+function pick(kind,id){if(kind!=='write'&&kind!=='speak')return;W.kind=kind;if(task(id)&&task(id).kind===kind)W.id[kind]=id;saveW()}
+window.C1_EXT.ws={render,dict,dictState,leave,pick};
 })();
