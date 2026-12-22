@@ -28,8 +28,36 @@
       if((buf+s).length>180&&buf.trim()){out.push(buf.trim());buf=''}buf+=s});
     if(buf.trim())out.push(buf.trim());return out}
 
+  /* ---------- Recorded audio (files made ahead of time, the same on every browser) ----------
+     Each sentence of each speaker slot has its own MP3 under /audio/, named by a hash of slot and text.
+     audio/index.js lists the files (window.BLOOM_AUDIO_KEYS). When every sentence of a line has a file,
+     the line plays from the files; otherwise the browser voice reads it. */
+  const SLOTS=4;
+  function sentences(t){t=String(t||'').replace(/\s+/g,' ').trim();if(!t)return [];const out=[];
+    (t.match(/[^.!?]+[.!?]+["'”’)]*\s*|[^.!?]+$/g)||[t]).forEach(x=>{x=x.trim();if(!x)return;
+      while(x.length>220){let k=x.lastIndexOf(',',200);if(k<60)k=x.lastIndexOf(' ',200);if(k<20)k=200;out.push(x.slice(0,k+1).trim());x=x.slice(k+1).trim()}
+      if(x)out.push(x)});return out}
+  function hashKey(s){let h1=0x811c9dc5,h2=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,16777619)>>>0;h2=(Math.imul(h2,33)+c)>>>0}return ('000000'+h1.toString(36)).slice(-7)+('000000'+h2.toString(36)).slice(-7)}
+  const audioKey=(slot,sent)=>hashKey((slot%SLOTS)+'|'+sent);
+  const AUD={keys:null,el:null,pre:null,fin:null,bad:0};
+  function keys(){if(AUD.keys)return AUD.keys;const k=window.BLOOM_AUDIO_KEYS;if(typeof k==='string'&&k){AUD.keys=new Set(k.split(' '))}return AUD.keys}
+  function fileFor(key){return '/audio/'+key.slice(0,2)+'/'+key+'.mp3'}
+  function audioPlan(text,slot){const ks=keys();if(!ks||AUD.bad>=3)return null;const ss=sentences(text);if(!ss.length)return null;const out=ss.map(x=>audioKey(slot,x));return out.every(k=>ks.has(k))?out:null}
+  function prefetch(key){if(!key)return;try{const a=new Audio();a.preload='auto';a.src=fileFor(key);AUD.pre=a}catch(e){}}
+  function playFile(key,rate,tok,next){return new Promise(res=>{
+    let a=AUD.el;if(!a){try{a=AUD.el=new Audio()}catch(e){return res('err')}}
+    let done=false,t=0;const fin=r=>{if(done)return;done=true;clearTimeout(t);a.onended=a.onerror=a.onplaying=null;AUD.fin=null;res(r)};AUD.fin=fin;
+    a.onended=()=>fin('end');a.onerror=()=>fin('err');a.onplaying=()=>{S.okOnce=true;prefetch(next)};
+    try{a.defaultPlaybackRate=rate||1}catch(e){}a.src=fileFor(key);try{a.playbackRate=rate||1}catch(e){}
+    let p;try{p=a.play()}catch(e){return fin('err')}
+    if(p&&p.catch)p.catch(e=>fin(e&&e.name==='NotAllowedError'?'notallowed':e&&e.name==='AbortError'?'stopped':'err'));
+    /* Not started after 12 s (slow or no network): give up on files and let the browser voice read. */
+    t=setTimeout(()=>{if(!done&&a.paused&&!(a.currentTime>0))fin('err')},12000);
+    if(tok!==S.tok)fin('stopped')})}
+  function stopAudio(){try{if(AUD.el){AUD.el.pause()}}catch(e){}if(AUD.fin)AUD.fin('stopped')}
+
   function busy(){try{return speechSynthesis.speaking||speechSynthesis.pending}catch(e){return false}}
-  function stop(){S.tok++;if(!has())return;try{if(busy()||speechSynthesis.paused)speechSynthesis.cancel()}catch(e){}}
+  function stop(){S.tok++;stopAudio();if(!has())return;try{if(busy()||speechSynthesis.paused)speechSynthesis.cancel()}catch(e){}}
 
   /* One utterance. Resolves 'end', 'nostart', or 'err:<code>'. */
   function speakOne(text,voice,lang,rate,pitch,tok){return new Promise(res=>{
@@ -52,16 +80,25 @@
 
   /* items: [{t:text, who:speaker number or name}]; opt: {rate, onItem(i), lang}. Resolves 'end', 'stopped' or 'fail'. */
   async function play(items,opt){opt=opt||{};stop();const tok=++S.tok;
-    if(!has()){S.lastErr='nosupport';help('nosupport',true);return 'fail'}
-    await waitVoices(OS==='desktop'?800:2000);if(tok!==S.tok)return 'stopped';
+    const slotOf=[],names0=[];items.forEach(it=>{let w=(it||{}).who;if(typeof w!=='number'){if(!names0.includes(w))names0.push(w);w=names0.indexOf(w)}slotOf.push(Math.max(0,w))});
+    const plans=items.map((it,i)=>audioPlan((it||{}).t,slotOf[i]));
+    if(!has()&&!plans.every(Boolean)){S.lastErr='nosupport';help('nosupport',true);return 'fail'}
+    if(has()&&!plans.every(Boolean))await waitVoices(OS==='desktop'?800:2000);if(tok!==S.tok)return 'stopped';
     const gap=Date.now()-S.cancelAt;if(gap<350)await sleep(350-gap);if(tok!==S.tok)return 'stopped';
-    const vs=enVoices(),names=[];
-    if(S.loaded&&!vs.length){S.lastErr='novoice';help('novoice',true)}
+    const vs=has()?enVoices():[],names=[];
+    if(has()&&S.loaded&&!vs.length&&!plans.every(Boolean)){S.lastErr='novoice';help('novoice',true)}
     for(let i=0;i<items.length;i++){
       const it=items[i]||{};let w=it.who;if(typeof w!=='number'){if(!names.includes(w))names.push(w);w=names.indexOf(w)}
       const voice=vs.length?vs[Math.max(0,w)%vs.length]:null,pitch=vs.length<2&&w%2===1?.85:0;
       let lang=voice?langOf(voice):(opt.lang||'en-US'),useVoice=voice;
       if(opt.onItem)try{opt.onItem(i)}catch(e){}
+      const plan=plans[i];
+      if(plan){let r='end';
+        for(let j=0;j<plan.length;j++){r=await playFile(plan[j],opt.rate,tok,plan[j+1]||(plans[i+1]||[])[0]);if(tok!==S.tok)return 'stopped';
+          if(r==='notallowed'){toastMsg(L('Trình duyệt chặn tiếng. Bấm nút nghe một lần nữa nhé.','The browser blocked the sound. Tap the play button once more.'));return 'fail'}
+          if(r!=='end')break;if(j<plan.length-1)await sleep(90)}
+        if(r==='end'){AUD.bad=0;if(i<items.length-1)await sleep(220);continue}
+        AUD.bad++;S.lastErr='audio-file';if(!has())return 'fail'}
       for(const p of pieces(it.t)){
         let r='',tries=0;
         while(tries<3){tries++;if(tok!==S.tok)return 'stopped';r=await speakOne(p,useVoice,lang,opt.rate,pitch,tok);if(tok!==S.tok)return 'stopped';
@@ -81,19 +118,21 @@
 
   /* ---------- Help panel ---------- */
   function steps(){
-    if(OS==='android')return vi()?[
+    const sb=/SamsungBrowser/i.test(UA);
+    if(OS==='android'){const tip=sb?(vi()?['Bạn đang dùng <b>Samsung Internet</b>. Trình duyệt này hay không đọc được giọng trên máy không phải Samsung. Cách chắc nhất: mở trang bằng <b>Chrome</b> rồi cài lại app từ Chrome (menu ⋮ › Thêm vào màn hình chính).']:['You are using <b>Samsung Internet</b>, which often cannot speak on non-Samsung phones. The surest fix: open the page in <b>Chrome</b> and install the app again from Chrome (⋮ menu › Add to Home screen).']):[];return tip.concat(androidSteps())}
+    function androidSteps(){return vi()?[
       'Tăng <b>âm lượng phương tiện</b>: bấm nút tăng âm lượng, kéo thanh có hình nốt nhạc lên (âm lượng chuông không ảnh hưởng). Tháo tai nghe Bluetooth nếu đang nối với máy khác.',
-      'Mở <b>Cài đặt</b> của điện thoại, gõ tìm <b>“Chuyển văn bản thành giọng nói”</b> (hoặc “Text-to-speech”). Trên Samsung: Cài đặt › Quản lý chung › Ngôn ngữ › Chuyển văn bản thành giọng nói.',
+      'Mở <b>Cài đặt</b> của điện thoại, gõ tìm <b>“Chuyển văn bản thành giọng nói”</b> (hoặc “Text-to-speech”). Trên Xiaomi/Redmi: Cài đặt › Cài đặt bổ sung › Ngôn ngữ và nhập liệu › Đầu ra chuyển văn bản thành giọng nói. Trên Samsung: Cài đặt › Quản lý chung › Ngôn ngữ › Chuyển văn bản thành giọng nói.',
       'Ở <b>Công cụ ưu tiên</b>, chọn <b>Dịch vụ lời nói của Google</b> (Speech Services by Google). Nếu không có, tìm đúng tên này trên <b>CH Play</b> để cài hoặc cập nhật.',
       'Bấm <b>bánh răng</b> cạnh công cụ đó › <b>Cài đặt dữ liệu giọng nói</b> › <b>Tiếng Anh (Vương quốc Anh)</b> hoặc <b>Tiếng Anh (Hoa Kỳ)</b> › tải về (nên bật Wi-Fi). Bấm “Nghe thử” trong Cài đặt để chắc máy đọc được.',
       'Vuốt tắt hẳn Bloom English khỏi danh sách ứng dụng gần đây, mở lại rồi bấm <b>Thử giọng đọc</b> bên dưới.'
     ]:[
       'Turn up the <b>media volume</b> (the slider with a music note; ring volume does not matter). Disconnect Bluetooth headphones paired elsewhere.',
-      'Open the phone’s <b>Settings</b> and search for <b>“Text-to-speech”</b>. On Samsung: Settings › General management › Language › Text-to-speech.',
+      'Open the phone’s <b>Settings</b> and search for <b>“Text-to-speech”</b>. On Xiaomi/Redmi: Settings › Additional settings › Languages & input › Text-to-speech output. On Samsung: Settings › General management › Language › Text-to-speech.',
       'Under <b>Preferred engine</b>, pick <b>Speech Services by Google</b>. If it is missing, install or update it from the <b>Play Store</b>.',
       'Tap the <b>gear</b> next to it › <b>Install voice data</b> › <b>English (United Kingdom)</b> or <b>English (United States)</b> › download (Wi-Fi helps). Use “Play” in Settings to check it speaks.',
       'Close Bloom English fully (swipe it away from recent apps), open it again and tap <b>Test the voice</b> below.'
-    ];
+    ]}
     if(OS==='ios')return vi()?[
       'Tăng âm lượng và gạt <b>nút im lặng</b> bên hông máy sang chế độ có tiếng.',
       'Vào <b>Cài đặt › Trợ năng › Nội dung được đọc › Giọng nói › Tiếng Anh</b>, tải một giọng (ví dụ Daniel hoặc Samantha).',
@@ -146,5 +185,5 @@
       s.innerHTML=r==='fail'?L('<b>Máy chưa phát được câu thử.</b> Hãy làm bước 2 đến 4 rồi thử lại.','<b>The test did not play.</b> Do steps 2 to 4, then try again.')+'<br>'+status():r==='end'&&S.okOnce?L('<b>Máy đã đọc xong câu thử.</b> Nếu vẫn không nghe thấy gì, hãy tăng âm lượng phương tiện (bước 1).','<b>The test sentence finished.</b> If you heard nothing, turn up the media volume (step 1).')+'<br>'+status():status();
       if(!S.okOnce)S.okOnce=was})});
 
-  window.BLOOM_TTS={ok:has,play,stop,help:()=>help('manual'),voices:enVoices,pieces,os:OS,state:S};
+  window.BLOOM_TTS={ok:()=>has()||!!keys(),play,stop,help:()=>help('manual'),voices:enVoices,pieces,sentences,audioKey,hasAudio:(t,slot)=>!!audioPlan(t,slot||0),os:OS,state:S};
 })();

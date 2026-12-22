@@ -748,6 +748,7 @@ footer{background:var(--rose);color:#fff;padding:36px 0}
 <script src="readings-c1-c.js"></script>
 <script src="practice.js"></script>
 <script src="web-features.js"></script>
+<script src="audio/index.js"></script>
 <script src="tts.js"></script>
 <script src="version.js"></script>
 <script src="bank-gram.js"></script>
@@ -1171,6 +1172,7 @@ const LIS=[
 ];
 LIS[0].c='work';LIS[1].c='mind';LIS[2].c='culture';LIS.forEach(x=>{x.l=x.l||'B2+'});
 if(Array.isArray(window.LISTENINGS))LIS.push(...window.LISTENINGS);
+window.BLOOM_DATA=Object.assign(window.BLOOM_DATA||{},{LIS});
 let lIdx=Math.min(LIS.length-1,+(S.lcur||0)||0),lAns={},lCat='all';
 const lIds=()=>LIS.map((_,i)=>i).filter(i=>lCat==='all'||LIS[i].c===lCat);
 function lMetaDraw(){const x=LIS[lIdx],c=RCAT[x.c]||['','','🎧'],d=(S.ldone||{})[lIdx];$('#lMeta').textContent=`${c[2]} ${L(c[0],c[1])} · ${x.l} · ${L('Bài','Track')} ${lIdx+1}/${LIS.length} · ${x.lines.length>1?L('Hội thoại','Dialogue'):L('Độc thoại','Monologue')}`+(d!==undefined?` · ✓ ${d}/${x.qs.length}`:'')}
@@ -1202,6 +1204,7 @@ $('#lQs').addEventListener('click',e=>{
   if(LIS[lIdx].qs.every((_,i)=>(lIdx+'-'+i) in lAns)){const c=LIS[lIdx].qs.filter((_,i)=>lAns[lIdx+'-'+i]).length;LIS[lIdx].qs.forEach((_,i)=>delete lAns[lIdx+'-'+i]);S.ldone=S.ldone||{};S.ldone[lIdx]=Math.max(S.ldone[lIdx]||0,c);save();awardOnce('lis'+lIdx,5+c*3,'listen');renderTabs()}
 });
 const DIC=[["Not only did the campaign raise awareness, but it also changed public behaviour.","Chiến dịch không chỉ nâng cao nhận thức mà còn thay đổi hành vi của công chúng."],["Had I known about the delay, I would have taken an earlier train.","Nếu biết trước chuyến tàu bị trễ, tôi đã đi chuyến sớm hơn."],["What struck me most was how resilient the community remained.","Điều khiến tôi ấn tượng nhất là cộng đồng vẫn kiên cường đến nhường nào."],["She is widely regarded as one of the most influential designers of her generation.","Cô ấy được xem là một trong những nhà thiết kế có ảnh hưởng nhất thế hệ mình."],["Rarely do we stop to consider the environmental cost of fast fashion.","Hiếm khi chúng ta dừng lại để nghĩ về cái giá môi trường của thời trang nhanh."],["The proposal, while ambitious, fails to address the underlying problem.","Đề xuất này, dù đầy tham vọng, lại không giải quyết được vấn đề gốc rễ."],["It is high time we reconsidered the way we measure success.","Đã đến lúc chúng ta xem lại cách đo lường thành công."],["No sooner had the meeting started than the fire alarm went off.","Cuộc họp vừa bắt đầu thì chuông báo cháy reo."]];
+window.BLOOM_DATA=Object.assign(window.BLOOM_DATA||{},{DIC});
 let dI=0,dRes=null;
 const dNum=()=>{$('#dNum').textContent=L('Câu ','Sentence ')+(dI+1)+'/'+DIC.length};
 const dRender=()=>{$('#dOut').innerHTML=dRes?`<p><b>${dRes.score}% ${L('chính xác','accurate')}</b> · ${L('từ gạch chân là chỗ bạn bỏ sót hoặc viết sai.','underlined words are ones you missed or got wrong.')}</p><p>${dRes.html}${tr(DIC[dI][1])}</p>`:''};
