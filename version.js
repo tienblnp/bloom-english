@@ -1,6 +1,6 @@
 /* Bloom English version. Change BLOOM_VERSION on every push, so the footer shows which version a phone runs
    and offers a reload when the site has a newer one. */
-window.BLOOM_VERSION={v:'2026-12-22 16:20',note:'Lộ trình 48 tuần lên C1 (tab Lên C1)'};
+window.BLOOM_VERSION={v:'2026-12-22 16:35',note:'Lộ trình 48 tuần lên C1 (tab Lên C1)'};
 (function(){
   function draw(newer){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
     const en=window.BLOOM&&BLOOM.lang&&BLOOM.lang()==='en';
