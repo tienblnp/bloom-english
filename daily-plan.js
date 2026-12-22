@@ -36,9 +36,10 @@ function ranking(){const lt=lastTest();
   return {order:arr.map(a=>a[0]),src:'count'}}
 
 const doneL=id=>{const d=c1().done;return !!(d&&d[id])};
-function nextLesson(kind){const list=LS.filter(x=>x.kind===kind);if(!list.length)return null;const fresh=list.find(x=>!doneL(x.id));if(fresh)return fresh;
+/* The 48-week path (c1-path.js) comes first once started: its current week's next unfinished part. */
+function nextLesson(kind){const pn=window.C1_PATH_NEXT&&window.C1_PATH_NEXT(kind);if(pn)return pn;const list=LS.filter(x=>x.kind===kind&&!x.wk);if(!list.length)return null;const fresh=list.find(x=>!doneL(x.id));if(fresh)return fresh;
   return list.slice().sort((a,b)=>(c1().done[a.id].sc/c1().done[a.id].tot)-(c1().done[b.id].sc/c1().done[b.id].tot)||(c1().done[a.id].d||'').localeCompare(c1().done[b.id].d||''))[0]}
-function nextTask(kind){const ws=c1().ws||{};const list=TS.filter(x=>x.kind===kind);if(!list.length)return null;
+function nextTask(kind){const pn=window.C1_PATH_NEXT&&window.C1_PATH_NEXT(kind);if(pn)return pn;const ws=c1().ws||{};const list=TS.filter(x=>x.kind===kind&&!x.wk);if(!list.length)return null;
   const draft=list.find(x=>ws[x.id]&&ws[x.id].text&&typeof ws[x.id].sc!=='number');if(draft)return draft;return list.find(x=>!ws[x.id]||typeof ws[x.id].sc!=='number')||list.slice().sort((a,b)=>(ws[a.id].sc||0)-(ws[b.id].sc||0))[0]}
 function lastListened(){const d=c1().done||{};return LS.filter(x=>x.kind==='listen'&&d[x.id]).sort((a,b)=>(d[b.id].d||'').localeCompare(d[a.id].d||''))[0]||null}
 const dayNum=()=>Math.floor(new Date(today()+'T12:00:00').getTime()/864e5);
@@ -57,8 +58,10 @@ const usedKey=b=>b.k==='voice'?'voice':b.k==='formal'?'formal':b.k==='col'?'col'
 
 function build(){const rk=ranking(),used=new Set(),items=[];
   const srs=B.srsDueN?B.srsDueN():0,mist=window.BLOOM_MIST?window.BLOOM_MIST.due():0;
-  const main=block(rk.order[0],true,used);used.add(usedKey(main));
-  const side=block(rk.order[1]||rk.order[0],false,used);used.add(usedKey(side));
+  /* Once the 48-week path has started, its next part is the main block and the weakest skill is the second. */
+  const pt=window.C1_PATH_TODAY&&window.C1_PATH_TODAY();
+  const main=pt?{s:pt.kind,m:12,k:pt.kind==='read'?'c1read':pt.kind==='listen'?'c1listen':'ws',id:pt.id}:block(rk.order[0],true,used);used.add(usedKey(main));
+  const side=block(pt?(rk.order[0]===pt.kind?rk.order[1]||rk.order[0]:rk.order[0]):rk.order[1]||rk.order[0],false,used);used.add(usedKey(side));
   const filler=()=>{for(const k of ['col','kwt','formal'])if(EXT().col&&!used.has(k)){used.add(k);return {k,s:k==='col'?'vocab':k==='kwt'?'grammar':'write',m:5,n:1}}return {k:'game',s:'vocab',m:5}};
   items.push(srs?{k:'rev',s:'vocab',m:5,n:srs}:filler());
   items.push(mist?{k:'mist',s:'mix',m:5,n:mist}:filler());
@@ -89,11 +92,11 @@ function info(b){const l=b.id?LS.find(x=>x.id===b.id):null,tk=b.id?TS.find(x=>x.
   switch(b.k){
     case 'rev':return {t:L('Ôn '+b.n+' từ đến hạn','Review '+b.n+' due words'),d:L('Ôn ngắt quãng giúp từ đã học không bị quên.','Spaced review keeps learned words from fading.'),href:'#vocab',jump:'rvCard'};
     case 'mist':return {t:L('Làm lại '+b.n+' câu trong Sổ lỗi sai','Redo '+b.n+' questions from your Mistakes'),d:L('Sửa đúng lỗi cũ là cách lên điểm nhanh nhất.','Fixing old mistakes is the quickest way to gain points.'),href:'#mist'};
-    case 'c1read':return {t:L('Bài đọc dài C1: ','Long C1 reading: ')+(l?l.t:''),d:L('Đọc kỹ và trả lời 7 câu hỏi ý chính, suy luận, thái độ.','Read closely and answer 7 gist, inference and attitude questions.'),href:'#c1',jump:'c1read:'+b.id};
-    case 'c1listen':return {t:L('Bài nghe dài C1: ','Long C1 listening: ')+(l?l.t:''),d:L('Đọc câu hỏi trước, nghe một lần, trả lời rồi mới mở lời thoại.','Read the questions, listen once, answer, then open the transcript.'),href:'#c1',jump:'c1listen:'+b.id};
+    case 'c1read':return {t:(/^w\d\d/.test(b.id||'')?L('Lộ trình tuần '+(+b.id.slice(1,3))+', bài đọc: ','Path week '+(+b.id.slice(1,3))+', reading: '):L('Bài đọc dài C1: ','Long C1 reading: '))+(l?l.t:''),d:L('Đọc kỹ và trả lời các câu hỏi ý chính, suy luận, thái độ.','Read closely and answer the gist, inference and attitude questions.'),href:'#c1',jump:'c1read:'+b.id};
+    case 'c1listen':return {t:(/^w\d\d/.test(b.id||'')?L('Lộ trình tuần '+(+b.id.slice(1,3))+', bài nghe: ','Path week '+(+b.id.slice(1,3))+', listening: '):L('Bài nghe dài C1: ','Long C1 listening: '))+(l?l.t:''),d:L('Đọc câu hỏi trước, nghe một lần, trả lời rồi mới mở lời thoại.','Read the questions, listen once, answer, then open the transcript.'),href:'#c1',jump:'c1listen:'+b.id};
     case 'shadow':return {t:L('Shadowing 10 câu: ','Shadow 10 sentences: ')+(l?l.t:''),d:L('Nghe từng câu rồi nói lại theo, micro chấm độ khớp.','Listen to each sentence and repeat it; the mic scores the match.'),href:'#c1',jump:'c1listen:'+b.id};
-    case 'ws':return tk&&tk.kind==='speak'?{t:L('Đề nói C1: ','C1 speaking task: ')+L(...tk.t),d:L('Chuẩn bị 1 phút, nói 2 đến 3 phút, rồi chấm hoặc tự đánh giá.','Prepare for a minute, speak for 2 to 3, then mark it or check yourself.'),href:'#c1',jump:'c1ws:speak:'+b.id}
-      :{t:L('Đề viết C1: ','C1 writing task: ')+(tk?L(...tk.t):''),d:L('Viết dàn ý và ít nhất một nửa bài hôm nay; bài viết được lưu để làm tiếp.','Plan it and write at least half today; your draft is saved for next time.'),href:'#c1',jump:'c1ws:write:'+b.id};
+    case 'ws':return tk&&tk.kind==='speak'?{t:(/^w\d\d/.test(b.id||'')?L('Lộ trình tuần '+(+b.id.slice(1,3))+', đề nói: ','Path week '+(+b.id.slice(1,3))+', speaking: '):L('Đề nói C1: ','C1 speaking task: '))+L(...tk.t),d:L('Chuẩn bị 1 phút, nói 2 đến 3 phút, rồi chấm hoặc tự đánh giá.','Prepare for a minute, speak for 2 to 3, then mark it or check yourself.'),href:'#c1',jump:'c1ws:speak:'+b.id}
+      :{t:(/^w\d\d/.test(b.id||'')?L('Lộ trình tuần '+(+b.id.slice(1,3))+', đề viết: ','Path week '+(+b.id.slice(1,3))+', writing: '):L('Đề viết C1: ','C1 writing task: '))+(tk?L(...tk.t):''),d:L('Viết dàn ý và ít nhất một nửa bài hôm nay; bài viết được lưu để làm tiếp.','Plan it and write at least half today; your draft is saved for next time.'),href:'#c1',jump:'c1ws:write:'+b.id};
     case 'voice':return {t:L('Nghe giọng thật '+b.m+' phút','Real voices, '+b.m+' minutes'),d:L('Chọn một podcast hoặc bản tin, trả lời câu hỏi và ghi vào nhật ký nghe.','Pick a podcast or news report, answer the questions and log it.'),href:'#c1',jump:'c1voice'};
     case 'col':return {t:L('Cụm từ C1: một vòng 10 câu','C1 collocations: one round of 10'),d:L('Cụm từ đi kèm tự nhiên là điểm giám khảo C1 chấm nhiều.','Natural collocations carry a lot of weight with C1 examiners.'),href:'#c1',jump:'c1col:col'};
     case 'kwt':return {t:L('Biến đổi câu: '+(b.n||1)+' vòng 6 câu','Key word transformation: '+(b.n||1)+' round'+((b.n||1)>1?'s':'')+' of 6'),d:L('Luyện ngữ pháp C1 qua dạng bài viết lại câu với từ khóa.','Practise C1 grammar by rewriting sentences with a key word.'),href:'#c1',jump:'c1col:kwt'};

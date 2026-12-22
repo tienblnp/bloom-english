@@ -766,6 +766,7 @@ footer{background:var(--rose);color:#fff;padding:36px 0}
 <script src="practice.js"></script>
 <script src="web-features.js"></script>
 <script src="audio/index.js"></script>
+<script src="audio/index-path.js"></script>
 <script src="tts.js"></script>
 <script src="version.js"></script>
 <script src="bank-gram.js"></script>
@@ -848,7 +849,7 @@ function renderHome(){
   const due=srsDue().length,rvOk=!due&&S.rvDay===today();
   $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
     +`<a href="#vocab" data-jump="rvCard" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
-    +(window.C1_PLAN?window.C1_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
+    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
   if(window.DAY_PLAN)window.DAY_PLAN();
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
@@ -1903,6 +1904,7 @@ if(window.claude&&claude.use){
 <script src="c1-game.js"></script>
 <script src="c1-colloc.js"></script>
 <script src="c1-voices.js"></script>
+<script src="c1-path.js"></script>
 <script src="c1-plus.js"></script>
 <script src="daily-plan.js"></script>
 <script src="cloud.js"></script>

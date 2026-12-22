@@ -16,7 +16,9 @@ const rx=w=>new RegExp('(^|[^A-Za-z])('+kw(w).split(' ').map(t=>stem(t).replace(
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 let POOL=null;
 function pool(){if(POOL)return POOL;const out=[],seen=new Set();
-  LS.forEach(l=>{const plain=l.p.replace(/^[A-Z][A-Za-z .']{0,20}:\s+/gm,'').replace(/\([^)]*\)\s*/g,'');const sents=plain.match(/[^.!?]+[.!?]+["'”’)]*/g)||[];
+  const dn=(B.getS().c1||{}).done||{};
+  /* Lessons of the 48-week path join the games once they are done. */
+  LS.filter(l=>!l.wk||dn[l.id]).forEach(l=>{const plain=l.p.replace(/^[A-Z][A-Za-z .']{0,20}:\s+/gm,'').replace(/\([^)]*\)\s*/g,'');const sents=plain.match(/[^.!?]+[.!?]+["'”’)]*/g)||[];
     l.v.forEach(([w,vi,en])=>{const k=kw(w);if(!k||seen.has(k.toLowerCase()))return;seen.add(k.toLowerCase());const re=rx(w);let sent='',form='';
       for(const s of sents){const m=s.match(re);if(m){sent=s.trim();form=m[2];break}}
       out.push({w,k,vi,en,lid:l.id,lt:l.t,kind:l.kind,sent,form,n:k.split(' ').length})})});
