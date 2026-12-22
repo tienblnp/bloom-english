@@ -238,6 +238,7 @@ header.hid{transform:translateY(-100%)}
 <p class="muted" id="lMeta" style="margin:0 0 12px"></p>
 <div class="row"><button id="lPlay" data-en="Play">Nghe bài</button><button class="ghost" id="lStop" data-en="Stop">Dừng</button>
 <label class="muted row" style="gap:6px"><span data-en="Speed">Tốc độ</span> <select id="lRate" style="width:auto"><option value=".85">0.85×</option><option value="1" selected>1×</option><option value="1.15">1.15×</option></select></label></div>
+<p style="margin:4px 0 0;font-size:14px"><a href="#" data-ttshelp data-en="Can’t hear anything?">Không nghe thấy tiếng?</a></p>
 <div id="lQs"></div>
 <details><summary class="muted" style="cursor:pointer" data-en="Show transcript">Xem lời thoại</summary><div class="script" id="lScript"></div></details>
 </div>
@@ -747,6 +748,7 @@ footer{background:var(--rose);color:#fff;padding:36px 0}
 <script src="readings-c1-c.js"></script>
 <script src="practice.js"></script>
 <script src="web-features.js"></script>
+<script src="tts.js"></script>
 
 <script>
 {
@@ -841,13 +843,14 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[data-jump]');i
 
 /* ---------- Speech helpers ---------- */
 let tts=null,dict=null,ai=null;
-function webSpeak(text,rate){return new Promise(res=>{try{const u=new SpeechSynthesisUtterance(text);u.lang='en-GB';u.rate=rate||1;u.onend=res;u.onerror=res;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){res()}})}
+/* Browser voices go through tts.js (BLOOM_TTS): short pieces, a voice per speaker, Android fixes, help when silent. */
+function webSpeak(lines,rate){if(window.BLOOM_TTS)return BLOOM_TTS.play(lines.map(l=>({t:l.t,who:l.v||0})),{rate:rate||1});return Promise.resolve()}
 function speak(lines,rate){
   rate=rate||1;
-  if(tts){return tts.speak(lines.map(l=>({text:l.t,voice:l.v,language:'en',rate}))).catch(e=>{if(e&&e.code==='not_granted'){tts=null;return webSpeak(lines.map(l=>l.t).join(' '),rate)}})}
-  return webSpeak(lines.map(l=>l.t).join(' '),rate);
+  if(tts){return tts.speak(lines.map(l=>({text:l.t,voice:l.v,language:'en',rate}))).catch(e=>{if(e&&e.code==='not_granted'){tts=null;return webSpeak(lines,rate)}})}
+  return webSpeak(lines,rate);
 }
-function stopSpeak(){try{tts&&tts.stop()}catch(e){}try{speechSynthesis.cancel()}catch(e){}}
+function stopSpeak(){try{tts&&tts.stop()}catch(e){}try{window.BLOOM_TTS?BLOOM_TTS.stop():speechSynthesis.cancel()}catch(e){}}
 const norm=s=>s.toLowerCase().replace(/[’']/g,"'").replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).filter(Boolean);
 function lcsMark(ref,got){
   const a=norm(ref),b=norm(got),m=a.length,n=b.length,T=Array.from({length:m+1},()=>Array(n+1).fill(0));
