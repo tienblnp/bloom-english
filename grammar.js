@@ -2784,7 +2784,11 @@ function drawEx(){const box=exBox();if(!box||!ex)return;
   box.innerHTML=`<div class="row" style="justify-content:space-between;margin-top:12px"><span class="badge">${L('Câu','Question')} ${ex.i+1}/${ex.items.length}</span><span class="badge">⭐ ${ex.score}</span></div><div class="gr-dots" style="margin-top:8px">${dots}</div>${body}`;
   const inp=$('#grIn');if(inp){inp.value=st?st.val:(ex.val||(it.type==='tr'?it.start+' ':''));inp.oninput=()=>{ex.val=inp.value};inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();st?next():check()}};if(!st)inp.focus()}}
 function grade(ok,val){const it=ex.items[ex.i],s=S(),key=it.t.id+':'+it.k;ex.state={ok,val,pick:val};ex.res.push(ok);
-  if(ok){ex.score++;s.grWrong=s.grWrong.filter(x=>x!==key);const r=rec(it.t.id);if(!r.ok.includes(it.k))r.ok.push(it.k)}else if(!s.grWrong.includes(key))s.grWrong.push(key);B.save();drawEx();
+  if(ok){ex.score++;s.grWrong=s.grWrong.filter(x=>x!==key);const r=rec(it.t.id);if(!r.ok.includes(it.k))r.ok.push(it.k)}else if(!s.grWrong.includes(key))s.grWrong.push(key);
+  if(!ok&&window.BLOOM_MIST){const src=[it.t.t[0],it.t.t[1]||it.t.t[0]];
+    if(it.type==='mc')window.BLOOM_MIST.add({cat:'grammar',src,t:'mc',q:it.vi?[it.prompt+'\n('+it.vi+')',it.prompt]:it.prompt,o:it.opts,a:it.opts.findIndex(o=>it.ans.includes(o)),e:it.ex,y:val});
+    else window.BLOOM_MIST.add({cat:'grammar',src,t:'gap',q:it.type==='tr'?[L('Viết lại câu','Rewrite')+': '+it.prompt+'\n→ '+it.start+' …',it.prompt+'\n→ '+it.start+' …']:it.prompt,a:it.ans,e:it.ex,y:val})}
+  B.save();drawEx();
   const fb=exBox()&&exBox().querySelector('.gr-fb');ok?celebrate(fb):shake(fb)}
 function check(){const it=ex.items[ex.i],inp=$('#grIn');if(!inp||ex.state)return;const v=inp.value.trim();if(!v||(it.type==='tr'&&nrm(v)===nrm(it.start)))return shake(inp);grade(isRight(v,it.ans),v)}
 function next(){ex.i++;ex.state=null;ex.val='';if(ex.i>=ex.items.length)finish();drawEx()}

@@ -8,7 +8,7 @@ const EXS=['ielts','vstep','cae'].filter(k=>D[k]);
 const KEY='bloom-exam';
 let P={ex:'ielts',tab:'ov',best:{},place:null,t:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)P=Object.assign(P,s)}catch(e){}
-const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify({ex:P.ex,tab:P.tab,best:P.best,place:P.place,t:P.t,hist:P.hist,qt:P.qt,plan:P.plan,mist:P.mist,mistDone:P.mistDone}))}catch(e){}};
+const saveP=()=>{try{localStorage.setItem(KEY,JSON.stringify({ex:P.ex,tab:P.tab,best:P.best,place:P.place,t:P.t,hist:P.hist,qt:P.qt,plan:P.plan}))}catch(e){}};
 const st={idx:{read:0,listen:0,write:0,speak:0,uoe:0},ans:{},graded:{},text:{},plays:{},real:false,showPlace:false,placeAns:{},placeDone:false,mock:null,fb:{},dict:{},dictR:{},flag:{},hl:{},cbt:false,rate:1,ldict:false};
 if(!D[P.ex])P.ex=EXS[0];
 if(!P.t||typeof P.t!=='object')P.t={};
@@ -300,7 +300,7 @@ function evStart(){const g=EV[evG],n=g.items.length,idx=[...Array(n).keys()].sor
   evQ={g:evG,i:0,ok:0,sel:null,items:idx.map(k=>{const o=new Set([k]);while(o.size<Math.min(4,n))o.add(Math.floor(Math.random()*n));return {k,o:[...o].sort(()=>Math.random()-.5)}})}}
 
 /* ---------- main render ---------- */
-const TABS=()=>[['ov',L('Tổng quan & mẹo','Overview & tips')],['read',L('Đọc','Reading')],['listen',L('Nghe','Listening')],['write',L('Viết','Writing')],['speak',L('Nói','Speaking')]].concat(ex().uoe?[['uoe','Use of English']]:[]).concat([['drill',L('Luyện viết nhanh','Writing drills')],['mock',L('Thi thử','Mock test')],['mist',L('Sổ lỗi sai','Mistakes')+(mDue().length?' ('+mDue().length+')':'')],['vocab',L('Từ vựng thi','Exam vocabulary')],['prog',L('Tiến độ & lộ trình','Progress & plan')]]);
+const TABS=()=>[['ov',L('Tổng quan & mẹo','Overview & tips')],['read',L('Đọc','Reading')],['listen',L('Nghe','Listening')],['write',L('Viết','Writing')],['speak',L('Nói','Speaking')]].concat(ex().uoe?[['uoe','Use of English']]:[]).concat([['drill',L('Luyện viết nhanh','Writing drills')],['mock',L('Thi thử','Mock test')],['mist',L('Sổ lỗi sai','Mistakes')+(mDueN()?' ('+mDueN()+')':'')],['vocab',L('Từ vựng thi','Exam vocabulary')],['prog',L('Tiến độ & lộ trình','Progress & plan')]]);
 function pickerHTML(list,kind){return `<div class="tabs exPick">${list.map((x,i)=>{const b=P.best[PX()+':'+kind+':'+i];return `<button data-act="pick" data-kind="${kind}" data-i="${i}" aria-pressed="${st.idx[kind]===i}">${esc(x)}${b!==undefined?` · ${b}%`:''}</button>`}).join('')}</div>`}
 function testsHTML(){const n=CNT(P.ex),ti=TI();let b='';for(const num of AV(P.ex)){const i=num-1;const done=Object.keys(P.best).some(k=>k.startsWith(P.ex+':'+i+':'));b+=`<button data-act="test" data-i="${i}" aria-pressed="${i===ti}" class="${done?'done':''}">${i+1}${done?' ✓':''}</button>`}
   return `<div class="card exTests"><div class="row" style="justify-content:space-between"><b>${L('Chọn đề','Choose a test')} · ${esc(D[P.ex].short)}</b><span class="badge">${n}/${TARGET} ${L('đề đầy đủ','full tests')}</span></div><div class="exTestBtns">${b}</div><p class="muted" style="margin:6px 0 0;font-size:15px">${L('Mỗi đề có đủ các phần như đề thật. Đề mới được bổ sung dần theo từng đợt.','Each test has every part of the real exam. New tests are added in batches.')}</p></div>`}
@@ -353,36 +353,18 @@ function mSnap(g,it,i,isU){const base={ex:P.ex,src:curTitle,exn:D[P.ex].short,e:
   if(g.type==='tfng'||g.type==='yn')return Object.assign(base,{t:g.type,q:it.q,a:it.a});
   if(g.type==='match')return Object.assign(base,{t:'match',q:it.q,opts:g.opts,a:it.a,ins:g.ins[0]});
   return Object.assign(base,{t:'gap',q:it.q,a:it.a})}
-function mAdd(sn){P.mist=P.mist||{};const id=(sn.ex+'|'+sn.src+'|'+sn.q).slice(0,300);const m=P.mist[id];
-  if(m){m.box=1;m.due=addDL(1);m.n=(m.n||1)+1}else P.mist[id]=Object.assign(sn,{box:1,due:addDL(1),n:1,at:Date.now()})}
-const mList=()=>Object.entries(P.mist||{});
-const mDue=()=>mList().filter(([k,m])=>m.due<=todayL());
-window.EXAM_MIST_DUE=()=>mDue().length;
-let mv=null;
+/* Wrong answers now go to the site-wide notebook (mistakes.js, page #mist). */
+function mAdd(sn){if(window.BLOOM_MIST)window.BLOOM_MIST.add(Object.assign(sn,{cat:'exam',src:(sn.exn?sn.exn+' · ':'')+(sn.src||'')}))}
+const MS=()=>window.BLOOM_MIST?window.BLOOM_MIST.stats():{n:0,done:0,due:0};
+const mDueN=()=>window.BLOOM_MIST?window.BLOOM_MIST.due():0;
+window.EXAM_MIST_DUE=mDueN;
+
 function mOk(m,v){if(m.t==='gap')return okGap(v||'',m.a);return v===m.a}
 function mAnsText(m){if(m.t==='mc')return m.o[m.a];if(m.t==='gap')return m.a[0];if(m.t==='tfng')return {T:'TRUE',F:'FALSE',NG:'NOT GIVEN'}[m.a];if(m.t==='yn')return {Y:'YES',N:'NO',NG:'NOT GIVEN'}[m.a];return m.a}
-function mistHTML(){const all=mList(),due=mDue(),done=P.mistDone||0;
-  let h=`<div class="card"><h3>${L('Sổ lỗi sai','Mistake notebook')}</h3><p class="muted">${L('Mỗi câu bạn làm sai trong đề luyện và bài kiểm tra trình độ được lưu ở đây. Câu làm đúng sẽ được hẹn ôn lại sau 1, 3, 7, 14 rồi 30 ngày; đúng liên tiếp 5 lần thì coi như đã nắm vững.','Every question you get wrong in practice tests and the placement test is saved here. Correct answers come back after 1, 3, 7, 14 and 30 days; five in a row and it is mastered.')}</p>
-  <div class="exMStats"><div><b>${due.length}</b><span>${L('đến hạn hôm nay','due today')}</span></div><div><b>${all.length}</b><span>${L('đang theo dõi','in notebook')}</span></div><div><b>${done}</b><span>${L('đã nắm vững','mastered')}</span></div></div>`;
-  if(mv&&mv.ids.length){const id=mv.ids[mv.i];const m=(P.mist||{})[id];
-    if(!m||mv.i>=mv.ids.length){mv=null}else{
-    const v=mv.v,answered=mv.done;
-    h+=`<div class="exMQ"><p class="muted">${mv.i+1}/${mv.ids.length} · ${esc(m.exn)} · ${esc(m.src)} · ${L('hộp','box')} ${m.box}/5</p>`;
-    if(m.ins)h+=`<p class="exIns"><b>${esc(m.ins)}</b></p>`;
-    h+=`<p class="exQ" style="white-space:pre-line">${esc(m.q)}</p>`;
-    if(m.t==='mc')h+=`<div class="opts">${m.o.map((o,j)=>`<button data-act="mans" data-v="${j}" class="${answered?(j===m.a?'right':(v===j?'wrong':'')):''}" ${answered?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
-    else if(m.t==='tfng'||m.t==='yn'){const ch=m.t==='yn'?[['Y','YES'],['N','NO'],['NG','NOT GIVEN']]:[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']];h+=`<div class="exTri">${ch.map(c=>`<button data-act="mans" data-v="${c[0]}" class="${answered?(c[0]===m.a?'right':(v===c[0]?'wrong':'')):''}" ${answered?'disabled':''}>${c[1]}</button>`).join('')}</div>`}
-    else if(m.t==='match')h+=`<div class="exOpts">${m.opts.map(o=>`<div><b>${esc(o[0])}</b> ${esc(o[1])}</div>`).join('')}</div><div class="exTri">${m.opts.map(o=>`<button data-act="mans" data-v="${esc(o[0])}" class="${answered?(o[0]===m.a?'right':(v===o[0]?'wrong':'')):''}" ${answered?'disabled':''}>${esc(o[0])}</button>`).join('')}</div>`;
-    else h+=`<div class="row"><input class="ginp wide" id="mGap" value="${esc(v||'')}" ${answered?'disabled':''} autocomplete="off" spellcheck="false"><button data-act="mcheck" ${answered?'disabled':''}>${L('Kiểm tra','Check')}</button></div>`;
-    if(answered)h+=`<p class="exEx">${mv.ok?'✓':'✗'} ${L('Đáp án','Answer')}: <b>${esc(mAnsText(m))}</b>. ${esc(m.e)}</p><button data-act="mnext">${mv.i<mv.ids.length-1?L('Câu tiếp','Next'):L('Xong','Finish')}</button>`;
-    h+=`</div>`;return h+'</div>'}}
-  if(mv&&mv.fin)h+=`<div class="exRes"><b>${mv.fin.ok}/${mv.fin.n}</b> ${L('câu đúng trong lượt ôn này','correct this round')}</div>`;
-  h+=`<div class="row" style="margin-top:12px">${due.length?`<button data-act="mstart">${L('Ôn câu đến hạn','Review due questions')} (${due.length})</button>`:`<span class="badge">${L('Không có câu nào đến hạn hôm nay','Nothing due today')}</span>`}${all.length?`<button class="ghost" data-act="mstartall">${L('Ôn tất cả','Review all')} (${all.length})</button>`:''}</div>`;
-  if(all.length){h+=`<details class="exRub" style="margin-top:16px"><summary>${L('Xem danh sách câu sai','See all saved questions')}</summary><div class="exTableW"><table class="exTable"><tr><th>${L('Nguồn','Source')}</th><th>${L('Câu hỏi','Question')}</th><th>${L('Hộp','Box')}</th><th>${L('Ôn lại','Due')}</th><th></th></tr>${all.sort((a,b)=>a[1].due<b[1].due?-1:1).slice(0,200).map(([k,m])=>`<tr><td>${esc(m.exn)}<br><small class="muted">${esc(m.src)}</small></td><td>${esc(String(m.q).slice(0,120))}</td><td>${m.box}</td><td>${esc(m.due)}</td><td><button class="ghost exAdd" data-act="mdel" data-id="${esc(k)}">✕</button></td></tr>`).join('')}</table></div></details>`}
-  else h+=`<p class="muted" style="margin-top:12px">${L('Chưa có câu sai nào. Hãy làm một phần Đọc, Nghe hoặc Use of English rồi nộp bài.','No mistakes saved yet. Do a Reading, Listening or Use of English section and submit.')}</p>`;
-  return h+'</div>'}
-function mAnswer(v){const id=mv.ids[mv.i],m=P.mist[id];mv.v=v;mv.done=true;mv.ok=mOk(m,v);mv.cnt=(mv.cnt||0)+(mv.ok?1:0);
-  if(mv.ok){if(m.box>=5){delete P.mist[id];P.mistDone=(P.mistDone||0)+1}else{m.box++;m.due=addDL(MINT[m.box])}}else{m.box=1;m.due=addDL(1)}saveP()}
+function mistHTML(){const m=MS();
+  return `<div class="card"><h3>${L('Sổ lỗi sai','Mistake notebook')}</h3><p class="muted">${L('Câu sai trong đề luyện, bài kiểm tra trình độ và mọi bài học khác giờ được gom vào một sổ chung.','Mistakes from practice tests, the placement test and every other lesson now live in one notebook.')}</p>
+  <div class="exMStats"><div><b>${m.due}</b><span>${L('đến hạn hôm nay','due today')}</span></div><div><b>${m.n}</b><span>${L('đang theo dõi','in notebook')}</span></div><div><b>${m.done}</b><span>${L('đã nắm vững','mastered')}</span></div></div>
+  <div class="row" style="margin-top:12px"><a href="#mist"><button>${L('Mở sổ lỗi sai','Open the notebook')} →</button></a></div></div>`}
 
 /* ---------- today dashboard (home) ---------- */
 function vocabDue(){try{const S=B.getS(),t=todayL();return (S.learned||[]).filter(i=>S.srs&&S.srs[i]&&S.srs[i].due<=t).length}catch(e){return 0}}
@@ -390,11 +372,11 @@ function planWeek(exk){const pl=(P.plan||{})[exk];if(!pl||!pl.date)return null;c
   const weeks=Math.max(1,Math.ceil(days/7)),start=new Date(pl.made||Date.now());start.setHours(0,0,0,0);const w=Math.min(weeks,Math.max(1,Math.floor((t0-start)/864e5/7)+1));
   const fEnd=weeks>=6?Math.max(1,Math.round(weeks*.25)):0,mStart=weeks-Math.max(1,Math.round(weeks*.2))+1,ph=w<=fEnd?0:w>=mStart?2:1;return {days,w,weeks,ph}}
 function nextTest(exk){const l=AV(exk);for(const num of l){const i=num-1;if(P.best[exk+':'+i+':read:0']===undefined)return {num,part:'read'};if(P.best[exk+':'+i+':listen:0']===undefined)return {num,part:'listen'}}return {num:l[l.length-1],part:'mock'}}
-function todayHTML(){const vd=vocabDue(),md=mDue().length,exk=P.ex,pw=planWeek(exk),nt=nextTest(exk),PH=[L('Nền tảng','Foundation'),L('Luyện kỹ năng theo đề','Skills by test'),L('Thi thử & sửa lỗi','Mocks & review')];
+function todayHTML(){const vd=vocabDue(),md=mDueN(),exk=P.ex,pw=planWeek(exk),nt=nextTest(exk),PH=[L('Nền tảng','Foundation'),L('Luyện kỹ năng theo đề','Skills by test'),L('Thi thử & sửa lỗi','Mocks & review')];
   const mins=Math.round(vd*0.4+md*1+25);
   const items=[];
   items.push(`<li><a href="#vocab"><b>${vd?vd+' '+L('từ cần ôn','words to review'):L('Học 10 từ mới','Learn 10 new words')}</b></a> <span class="muted">· ${L('Từ vựng','Vocabulary')}</span></li>`);
-  if(md)items.push(`<li><a href="#exam" data-goto="mist"><b>${md} ${L('câu sai đến hạn ôn','mistakes due')}</b></a> <span class="muted">· ${L('Sổ lỗi sai','Mistake notebook')}</span></li>`);
+  if(md)items.push(`<li><a href="#mist"><b>${md} ${L('câu sai đến hạn ôn','mistakes due')}</b></a> <span class="muted">· ${L('Sổ lỗi sai','Mistake notebook')}</span></li>`);
   items.push(`<li><a href="#exam" data-goto="${nt.part}" data-test="${nt.num-1}" data-exam="${exk}"><b>${esc(D[exk].short)} ${L('Đề','Test')} ${nt.num} · ${nt.part==='read'?L('phần Đọc','Reading'):nt.part==='listen'?L('phần Nghe','Listening'):L('thi thử','mock test')}</b></a> <span class="muted">· ${L('Luyện đề','Practice test')}</span></li>`);
   items.push(`<li><a href="#exam" data-goto="drill"><b>${L('1 bài luyện viết nhanh (5 phút)','One quick writing drill (5 min)')}</b></a> <span class="muted">· ${L('Viết','Writing')}</span></li>`);
   return `<div class="card exToday"><div class="row" style="justify-content:space-between;align-items:baseline"><h2 style="margin:0">${L('Hôm nay học gì','Today\'s study list')}</h2><span class="badge">≈ ${mins} ${L('phút','min')}</span></div>
@@ -443,7 +425,7 @@ function progressReport(){const K={read:'Đọc / Reading',listen:'Nghe / Listen
   EXS.forEach(k=>{const hs=(P.hist||[]).filter(x=>x.ex===k);if(!hs.length)return;b+=`<h2>${esc(D[k].name[0])}</h2><table><tr><th>Ngày</th><th>Đề</th><th>Phần</th><th>Kết quả</th><th>Ước lượng</th></tr>${hs.slice(-40).reverse().map(x=>{const pe=P.ex;P.ex=k;const es=estimate(x.r/x.n);P.ex=pe;return `<tr><td>${new Date(x.d).toLocaleDateString('vi-VN')}</td><td>${x.t+1}</td><td>${esc(K[x.k]||x.k)}</td><td>${x.r}/${x.n} (${Math.round(x.r/x.n*100)}%)</td><td>${esc(es)}</td></tr>`}).join('')}</table>`});
   const q=Object.entries(P.qt||{}).filter(([k,v])=>v.t);if(q.length)b+=`<h2>Độ chính xác theo dạng câu hỏi</h2><table><tr><th>Dạng câu</th><th>Đúng</th><th>%</th></tr>${q.map(([k,v])=>`<tr><td>${esc(QT[k]?QT[k][0]:k)}</td><td>${v.r}/${v.t}</td><td>${Math.round(v.r/v.t*100)}%</td></tr>`).join('')}</table>`;
   if(P.place)b+=`<h2>Kiểm tra trình độ</h2><p>${esc(P.place.lv)} · ${P.place.total}/30</p>`;
-  b+=`<h2>Sổ lỗi sai</h2><p>${mList().length} câu đang theo dõi · ${P.mistDone||0} câu đã nắm vững</p>`;
+  {const m=MS();b+=`<h2>Sổ lỗi sai</h2><p>${m.n} câu đang theo dõi · ${m.done} câu đã nắm vững</p>`}
   return reportDoc('Báo cáo tiến độ luyện thi',b||'<p>Chưa có dữ liệu.</p>')}
 function writingReport(k){const w=ex().writing[st.idx.write];return reportDoc((L('Bài viết','Writing')+' · '+D[P.ex].short+' · '+L(w.t[0],w.t[1])),`<h2>Đề bài</h2><pre>${esc(w.task)}</pre><h2>Bài làm (${wc(st.text[k]||'')} từ)</h2><pre>${esc(st.text[k]||'')}</pre>${st.fb[k]?`<h2>Nhận xét của AI</h2><pre>${esc(st.fb[k])}</pre>`:''}`)}
 function browserSave(name,html){try{const u=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('Đã lưu tệp','File saved'))}catch(e){toast(L('Chưa lưu được tệp','Could not save the file'))}}
@@ -534,11 +516,6 @@ root.addEventListener('click',async ev=>{
   if(a==='play'){const pre=b.dataset.pre;const it=(st.mock?e.listening[mockSteps()[st.mock.step].i]:e.listening[st.idx.listen]);st.plays[pre]=(st.plays[pre]||0)+1;
     const lbl=root.querySelector('[data-act="play"]');if(lbl)lbl.disabled=true;try{await speak(it.lines.map(l=>({t:l.t,v:l.v})),st.rate||1)}catch(er){}render();return}
   if(a==='stop'){B.stopSpeak&&B.stopSpeak();return}
-  if(a==='mstart'||a==='mstartall'){const ids=(a==='mstart'?mDue():mList()).map(x=>x[0]);mv={ids:shuffleA(ids).slice(0,20),i:0,done:false,cnt:0};render();return}
-  if(a==='mans'){if(mv.done)return;const m=P.mist[mv.ids[mv.i]];const v=b.dataset.v;mAnswer(m.t==='mc'?+v:v);render();const el=root.querySelector('.exMQ .exEx');mv.ok?celebrate(el):shake(el);return}
-  if(a==='mcheck'){if(mv.done)return;const inp=document.getElementById('mGap');mAnswer(inp?inp.value:'');render();const el=root.querySelector('.exMQ .exEx');mv.ok?celebrate(el):shake(el);return}
-  if(a==='mnext'){if(mv.i<mv.ids.length-1){mv.i++;mv.done=false;mv.v=undefined;while(mv.i<mv.ids.length&&!P.mist[mv.ids[mv.i]])mv.i++;if(mv.i>=mv.ids.length)mv={ids:[],fin:{ok:mv.cnt,n:mv.ids.length}}}else{const f={ok:mv.cnt,n:mv.ids.length};mv={ids:[],fin:f};if(f.ok>=Math.ceil(f.n*.7))B.award&&B.award(Math.min(20,f.ok*2),'read')}render();return}
-  if(a==='mdel'){delete P.mist[b.dataset.id];saveP();render();return}
   if(a==='dcat'){dv={c:b.dataset.c,i:0,txt:'',done:false};render();return}
   if(a==='dcheckw'){const ta=document.getElementById('dTa');dv.txt=ta?ta.value:'';if(wc(dv.txt)<3)return toast(L('Hãy viết câu của bạn trước','Write your sentence first'));dv.done=true;render();B.awardOnce('drill-'+dv.c+'-'+dv.i,5,'write');return}
   if(a==='dnext'){dv={c:dv.c,i:(dv.i+1)%((WD[dv.c]||[1]).length),txt:'',done:false};render();return}

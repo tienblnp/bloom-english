@@ -542,6 +542,20 @@ header.hid{transform:translateY(-100%)}
 <p class="muted" data-en="Long C1 reading and listening with exam-style questions, and a short monthly test that shows how close each skill is to C1.">Bài đọc và bài nghe C1 dài với câu hỏi kiểu đề thi, cùng một bài kiểm tra ngắn mỗi tháng cho thấy từng kỹ năng đã gần C1 đến đâu.</p>
 <div id="c1Root"></div>
 </section>
+<style>
+.mStats{margin-bottom:16px}
+#mistRoot .mQ{margin-bottom:18px}#mistRoot .mQt{font-size:19px;font-weight:600;white-space:pre-line}
+#mistRoot .mTri{display:flex;flex-wrap:wrap;gap:8px}#mistRoot .mTri button{flex:1 1 8em;text-align:center}
+#mistRoot .mFb{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--bg)}#mistRoot .mFb.ok b:first-child{color:var(--ok)}#mistRoot .mFb.no b:first-child{color:var(--bad)}
+#mistRoot .mFin{margin-bottom:14px;font-size:18px}#mistRoot .mFin b{font-family:"Baloo 2",sans-serif;font-size:28px}
+.mList{display:grid;gap:4px}.mRow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+.mRow>div{min-width:0}.mRow .mSrc,.mRow .mMeta{display:block;font-size:14px}.mRow button{flex:none;min-height:36px;width:36px;padding:0}
+</style>
+<section class="view wrap" id="v-mist">
+<h2 data-en="Mistake notebook">Sổ lỗi sai</h2>
+<p class="muted" data-en="Every question you answer wrong in lessons, the monthly test and practice tests is saved here. Get it right and it comes back after 1, 3, 7, 14 and 30 days; five in a row and it counts as mastered.">Mọi câu bạn làm sai trong bài học, bài kiểm tra tháng và đề luyện thi đều được lưu ở đây. Làm đúng thì câu sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày; đúng 5 lần liên tiếp là coi như đã nắm vững.</p>
+<div id="mistRoot"></div>
+</section>
 <section class="view wrap" id="v-exam">
 <h2 data-en="Exam prep · IELTS, VSTEP, C1 Advanced">Luyện thi · IELTS, VSTEP, C1 Advanced</h2>
 <p class="muted" data-en="Practise in the real exam formats: long C1 reading and listening tasks with varied question types, Use of English, model answers and marking criteria for Writing and Speaking, a placement test and timed mock tests.">Luyện đúng định dạng đề thật: bài đọc và bài nghe dài mức C1 với nhiều dạng câu hỏi, Use of English, bài mẫu và tiêu chí chấm cho Viết và Nói, bài kiểm tra trình độ đầu vào và đề thi thử có bấm giờ.</p>
@@ -780,7 +794,7 @@ function renderHome(){
   const due=srsDue().length,rvOk=!due&&S.rvDay===today();
   $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
     +`<a href="#vocab" data-jump="rvCard" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
-    +(window.C1_PLAN?window.C1_PLAN():'');
+    +(window.C1_PLAN?window.C1_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'');
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
   $('#wordbook').innerHTML=book.length?book.map(w=>`<span class="badge" title="${esc(L(w.m,w.e||w.m))}">${esc(w.w)}</span>`).join(''):`<span class="muted">${L('Chưa có từ nào.','No words yet.')}</span>`;
@@ -788,7 +802,7 @@ function renderHome(){
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist'];
 let VIEW='home';
 function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
@@ -1145,6 +1159,7 @@ $('#lQs').addEventListener('click',e=>{
   const b=e.target.closest('button[data-o]');if(!b)return;const box=b.parentElement;if(box.dataset.done)return;
   const qi=+box.dataset.q,ans=LIS[lIdx].qs[qi][3],ok=+b.dataset.o===ans;box.dataset.done=1;
   b.classList.add(ok?'right':'wrong');if(!ok){box.children[ans].classList.add('right');shake(b)}else celebrate(b);
+  if(!ok){const q=LIS[lIdx].qs[qi];MIST({cat:'listen',src:LIS[lIdx].title,t:'mc',q:[q[0]+' ('+q[1]+')',q[0]],o:q[2].map(o=>o[0]),a:q[3],y:q[2][+b.dataset.o][0]})}
   lAns[lIdx+'-'+qi]=ok;
   if(LIS[lIdx].qs.every((_,i)=>(lIdx+'-'+i) in lAns)){const c=LIS[lIdx].qs.filter((_,i)=>lAns[lIdx+'-'+i]).length;LIS[lIdx].qs.forEach((_,i)=>delete lAns[lIdx+'-'+i]);S.ldone=S.ldone||{};S.ldone[lIdx]=Math.max(S.ldone[lIdx]||0,c);save();awardOnce('lis'+lIdx,5+c*3,'listen');renderTabs()}
 });
@@ -1311,10 +1326,10 @@ function rQ2Draw(){const box=$('#rQ2');if(!box)return;if(!RGPOOL){RGPOOL=[];RLIB
       qs.push({k:'v',q:[`In the text, "${g[0]}" is closest in meaning to:`,`Trong bài, "${g[0]}" có nghĩa gần nhất với:`],o:shuffle([g[1],...ds]),a:g[1]})});
     rQ2S={r:rCur,qs,ans:{},ok:0}}
   const S2=rQ2S;box.innerHTML=S2.qs.map((q,n)=>`<div class="q"><p>${n+1}. ${esc(q.q[0])}${tr(esc(q.q[1]))}</p><div class="opts">${q.o.map(o=>`<button data-q2="${n}" data-v="${esc(o)}" class="${S2.ans[n]===undefined?'':o===q.a?'right':o===S2.ans[n]?'wrong':''}" ${S2.ans[n]===undefined?'':'disabled'}>${esc(o)}</button>`).join('')}</div></div>`).join('')}
-$('#rQ2').addEventListener('click',e=>{const b=e.target.closest('button[data-q2]');if(!b||!rQ2S)return;const n=+b.dataset.q2;if(rQ2S.ans[n]!==undefined)return;const q=rQ2S.qs[n];rQ2S.ans[n]=b.dataset.v;const ok=b.dataset.v===q.a;if(ok)rQ2S.ok++;rQ2Draw();const el=$('#rQ2').querySelectorAll('.q')[n];ok?celebrate(el.querySelector('.right')):shake(el.querySelector('.wrong'));
+$('#rQ2').addEventListener('click',e=>{const b=e.target.closest('button[data-q2]');if(!b||!rQ2S)return;const n=+b.dataset.q2;if(rQ2S.ans[n]!==undefined)return;const q=rQ2S.qs[n];rQ2S.ans[n]=b.dataset.v;const ok=b.dataset.v===q.a;if(ok)rQ2S.ok++;else MIST({cat:'read',src:RLIB[rCur].t,t:'mc',q:q.q[0],o:q.o,a:q.o.indexOf(q.a),y:b.dataset.v});rQ2Draw();const el=$('#rQ2').querySelectorAll('.q')[n];ok?celebrate(el.querySelector('.right')):shake(el.querySelector('.wrong'));
   if(Object.keys(rQ2S.ans).length===rQ2S.qs.length)awardOnce('rq2'+rCur,2+rQ2S.ok*2,'read')});
 $('#rQs').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;const box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;const r=RLIB[rCur],ans=r.q[+box.dataset.i][2],ok=b.dataset.o===ans;
-  [...box.children].forEach(x=>{if(x.dataset.o===ans){x.style.background='var(--ok)';x.style.color='#fff'}else if(x===b){x.style.background='var(--bad)';x.style.color='#fff'}});if(ok)celebrate(b);else shake(b);
+  [...box.children].forEach(x=>{if(x.dataset.o===ans){x.style.background='var(--ok)';x.style.color='#fff'}else if(x===b){x.style.background='var(--bad)';x.style.color='#fff'}});if(ok)celebrate(b);else{shake(b);const q=r.q[+box.dataset.i];MIST({cat:'read',src:r.t,t:'tfng',q:[q[0]+' ('+q[1]+')',q[0]],a:ans,y:b.dataset.o})}
   rDone++;if(ok)rOk++;if(rDone===r.q.length){RD()[rCur]=Math.max(RD()[rCur]||0,rOk);save();awardOnce('rd'+rCur,4+rOk*3,'read');rMetaDraw();rLibDraw()}});
 rRender();
 const ORD=[
@@ -1730,7 +1745,8 @@ G.syn=gameBase('syn',{icon:'🍎',desc:['Mỗi cây có 6 quả nhưng chỉ 3 q
     if(t.dataset.fr!==undefined&&!s.done){const k=+t.dataset.fr,f=s.fr[k];if(f.st)return;f.st=f.ok?'got':'worm';if(f.ok)s.got++;else s.worms++;if(s.fr.filter(x=>x.st==='got').length===3)s.done=true;this.draw();const b=this.area().querySelector(`[data-fr="${k}"]`);if(f.ok){celebrate(b);speak([{t:f.w,v:'airy'}],.9)}else shake(b)}},
   end(){const s=this.s;this.finish(endBox(s.worms<=3?L('Vườn cây trĩu quả! 🍎','A bumper harvest! 🍎'):L('Thu hoạch xong rồi!','Harvest done!'),L('Bạn hái được','You picked')+` <b>${s.got}</b> `+L('quả đồng nghĩa và gặp','synonyms and met')+` <b>${s.worms}</b> `+L('chú sâu.','worms.')),Math.max(8,Math.min(25,5+s.got-s.worms)))}});
 
-window.BLOOM={renderHome,G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,chime,toast,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM,lang:()=>LANG,getS:()=>S,save,award,awardOnce,stopSpeak,getAi:()=>ai,toggleDict,hasDict:()=>!!dict};
+window.BLOOM={renderHome,G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,chime,toast,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM,lang:()=>LANG,getS:()=>S,save,award,awardOnce,stopSpeak,getAi:()=>ai,toggleDict,hasDict:()=>!!dict,lcsMark,dictTarget:()=>dictTarget};
+const MIST=sn=>{try{window.BLOOM_MIST&&window.BLOOM_MIST.add(sn)}catch(e){}};
 /* ---------- Reset ---------- */
 let rArm=false;
 const rLabel=()=>{$('#resetAll').textContent=rArm?L('Bấm lần nữa để xoá','Press again to erase'):L('Xoá tiến độ','Erase progress')};
@@ -1808,6 +1824,7 @@ if(window.claude&&claude.use){
 <script src="exam-cae.js"></script>
 <script src="exam-vocab.js"></script>
 <script src="writing-drills.js"></script>
+<script src="mistakes.js"></script>
 <script src="exams.js"></script>
 <script src="c1-read.js"></script>
 <script src="c1-listen.js"></script>
