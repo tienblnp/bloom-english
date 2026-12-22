@@ -66,7 +66,7 @@ function draw(){if(!cur)return;const c=cur,sv=savedAs(c.base);
   <div class="row tapBtns"><button class="soft" data-t="say">🔊 ${L('Nghe','Listen')}</button>${sv?`<button disabled>✓ ${L('Đã có trong Ôn tập','Already in Review')}</button>`:`<button data-t="save">＋ ${L('Lưu vào Ôn tập','Save to Review')}</button>`}</div>
   <div class="tapFoot"><a href="https://translate.google.com/?sl=en&tl=vi&op=translate&text=${encodeURIComponent(c.base)}" target="_blank" rel="noopener">${L('Tra Google Dịch','Google Translate')}</a> · <a href="#" data-t="off">${L('Tắt chạm từ','Turn off word tap')}</a></div>`}
 function place(r){box.hidden=false;const w=box.offsetWidth,h=box.offsetHeight;let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(innerWidth-w-8,x));let y=r.bottom+10;if(y+h>innerHeight-8)y=Math.max(70,r.top-h-10);box.style.left=x+'px';box.style.top=y+'px'}
-function open(hit){const info=lookup(hit.text,hit.el);cur=Object.assign(info,{ctx:sentenceOf(hit.el,hit.text)});
+function open(hit){y0=scrollY;document.querySelectorAll('.wtip.on').forEach(t=>t.classList.remove('on'));const info=lookup(hit.text,hit.el);cur=Object.assign(info,{ctx:sentenceOf(hit.el,hit.text)});
   /* a name in the middle of a sentence keeps its capital letter */
   if(!info.src&&/^\p{Lu}\p{Ll}/u.test(hit.text)&&cur.ctx&&!cur.ctx.replace(/^[^\p{L}]*(\p{L}+:\s*)?/u,'').startsWith(hit.text))cur.base=hit.text;draw();
   let r;if(hit.node.nodeType===3){const rg=document.createRange(),t=hit.node.textContent,i=t.indexOf(hit.text);try{rg.setStart(hit.node,Math.max(0,i));rg.setEnd(hit.node,Math.max(0,i)+hit.text.length);r=rg.getBoundingClientRect()}catch(e){}}
@@ -88,7 +88,7 @@ document.addEventListener('click',e=>{
   const sel=window.getSelection&&getSelection();if(sel&&!sel.isCollapsed&&String(sel).trim())return;
   const hit=wordAt(e);if(!hit){if(!box.hidden)close();return}
   e.stopPropagation();open(hit)},true);
-addEventListener('scroll',()=>{if(!box.hidden&&cur)close()},{passive:true});
+let y0=0;addEventListener('scroll',()=>{if(!box.hidden&&cur&&Math.abs(scrollY-y0)>80)close()},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
 
 /* ---------- a hint line above the texts, with the on/off switch ---------- */
