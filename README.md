@@ -42,6 +42,9 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - `vocab.js`, `grammar.js`, `readings*.js`, `practice.js`, `games2.js`, `arcade.js`, `writing-drills.js` – nội dung và bài tập / content and exercises
 - `exams.js`, `exam-*.js`, `tests/` – đề luyện thi / practice tests
 - `c1-read.js`, `c1-listen.js`, `level-test.js`, `c1-plus.js` – mục Lên C1: bài đọc và nghe dài, bài kiểm tra tháng / C1 track: long reading and listening, monthly test
+- `c1-read2.js`, `c1-listen2.js` – thêm 10 bài đọc và 10 bài nghe C1 / 10 more long readings and listenings
+- `c1-tasks.js`, `c1-ws.js` – đề viết và nói C1, chấm bằng AI hoặc tự chấm / C1 writing and speaking tasks with AI or self-check marking
+- `c1-game.js` – trò chơi từ C1 dùng từ khóa của các bài dài / word games built from the C1 lesson vocabulary
 - `mistakes.js` – sổ lỗi sai chung / site-wide mistake notebook
 - `cloud.js`, `api/sync.js`, `api/remind.js`, `api/_store.js` – đồng bộ tiến độ và nhắc học / progress sync and daily reminder
 - `web-features.js` – micro, chấm AI và cài app khi chạy trên web / mic, AI feedback and install on the web

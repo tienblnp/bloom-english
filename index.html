@@ -538,10 +538,12 @@ header.hid{transform:translateY(-100%)}
 #c1Root .c1shBox{background:var(--bg);border-radius:16px;padding:14px 16px;margin:12px 0;font-size:19px;line-height:1.5}#c1Root .c1shBox .y{color:var(--ok)}#c1Root .c1shBox .n{color:var(--bad);text-decoration:underline dotted}#c1Root .c1shOut{margin-top:10px;min-height:1.5em}
 #c1Root .c1bars.big>div{grid-template-columns:6.5em minmax(0,1fr) 7em;font-size:16px}#c1Root .c1bars.big .meter{height:12px}
 .plan a.c1due{border-color:var(--rose)}
+#c1Root .gmSent{font-size:20px;line-height:1.55;margin:0 0 6px}#c1Root .gmBlank{display:inline-block;min-width:5em;border-bottom:3px solid var(--rose);color:var(--rose);font-weight:800;text-align:center}
+#c1Root .gmMatch{gap:12px}#c1Root .gmMatch .opts{display:grid;gap:8px}#c1Root .gmMatch .opts button{min-height:52px}
 @media(max-width:620px){#c1Root .c1hrow{grid-template-columns:1fr}}
 </style>
 <section class="view wrap" id="v-c1">
-<h2 data-en="C1 track · Long lessons and monthly test">Lên C1 · Bài dài và kiểm tra tháng</h2>
+<h2 data-en="C1 track · Long lessons, writing, speaking, games and monthly test">Lên C1 · Bài dài, viết, nói, trò chơi và kiểm tra tháng</h2>
 <p class="muted" data-en="Long C1 reading and listening with exam-style questions, and a short monthly test that shows how close each skill is to C1.">Bài đọc và bài nghe C1 dài với câu hỏi kiểu đề thi, cùng một bài kiểm tra ngắn mỗi tháng cho thấy từng kỹ năng đã gần C1 đến đâu.</p>
 <div id="c1Root"></div>
 </section>
@@ -1832,7 +1834,12 @@ if(window.claude&&claude.use){
 <script src="exams.js"></script>
 <script src="c1-read.js"></script>
 <script src="c1-listen.js"></script>
+<script src="c1-read2.js"></script>
+<script src="c1-listen2.js"></script>
+<script src="c1-tasks.js"></script>
 <script src="level-test.js"></script>
+<script src="c1-ws.js"></script>
+<script src="c1-game.js"></script>
 <script src="c1-plus.js"></script>
 <script src="cloud.js"></script>
 </body>
