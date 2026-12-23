@@ -238,6 +238,7 @@ header.hid{transform:translateY(-100%)}
 .opts button{background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:16px;text-align:left;padding:10px 16px;font-weight:600;height:auto}
 .opts button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
 .opts button.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opts button.wrong:disabled{opacity:1;color:var(--bad);text-decoration:line-through;cursor:not-allowed}
 .diff span{padding:1px 4px;border-radius:6px;margin:1px;display:inline-block}
 .diff .y{background:color-mix(in srgb,var(--ok) 20%,transparent)}.diff .n{background:color-mix(in srgb,var(--bad) 20%,transparent);text-decoration:underline}
 .badge{display:inline-block;background:var(--rose2);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:800}
