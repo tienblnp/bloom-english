@@ -15,7 +15,7 @@ const U={tab:'pairs',id:null,quiz:null};
 /* ---------- sound ---------- */
 function play(text,rate){const tt=window.BLOOM_TTS;if(!tt)return;stopRec();stopOwn();tt.play([{t:text,who:S().acc}],{rate:rate||1})}
 const stressText=(g,w)=>g.words.filter(x=>x[0]===w[0]).length>1?(/động từ|verb/.test(w[3])?'to '+w[0]:'the '+w[0]):w[0];
-const sayBtn=(t,lab,cls)=>`<button class="pr-say ${cls||''}" data-psay="${esc(t)}" aria-label="${L('Nghe','Listen')}: ${esc(t)}">🔊${lab?' '+lab:''}</button>`;
+const sayBtn=(t,lab,cls,hide)=>`<button class="pr-say ${cls||''}" data-psay="${esc(t)}" aria-label="${hide?L('Nghe lại','Play again'):L('Nghe','Listen')+': '+esc(t)}">🔊${lab?' '+lab:''}</button>`;
 
 /* ---------- recording your own voice ---------- */
 const REC={on:null,mr:null,stream:null,chunks:[],urls:{},t:0,own:null};
@@ -43,6 +43,7 @@ const css=document.createElement('style');css.textContent=`
 #pronRoot{margin:6px 0 30px}
 .pr-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
 .pr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+@media(max-width:640px){.pr-grid{grid-template-columns:1fr 1fr;gap:8px}.pr-grid>button{padding:10px}.pr-grid>button b{font-size:17px}.pr-grid>button small{font-size:13px}}
 .pr-grid>button{height:auto;text-align:left;display:grid;gap:4px;background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:12px 14px;font-weight:600}
 .pr-grid>button b{font-family:"Baloo 2",sans-serif;font-size:20px;line-height:1.2}.pr-grid>button small{color:var(--soft);font-size:14px}
 .pr-grid>button .pr-ok{color:var(--ok);font-weight:800;font-size:13.5px}
@@ -114,7 +115,7 @@ function quizBox(q,intro){if(!q)return `<div class="card" style="background:var(
   else if(q.kind==='end')body=`<div class="pr-big">${an?esc(it.word):'?'}</div><div class="pr-ch">${it.opts.map((o,k)=>`<button data-pans="${k}" class="${an?(k===it.a?'right':q.pick===k?'wrong':''):''}" ${an?'disabled':''}>${esc(o)}</button>`).join('')}</div>`;
   else body=`<p class="muted">${esc(it.w[3])}</p><div class="pr-syl">${syls(it.w).map((s,k)=>`<button data-pans="${k}" class="${an?(k===it.a?'right':q.pick===k?'wrong':''):''}" ${an?'disabled':''}>${esc(s)}</button>`).join('')}</div>`;
   const fb=an?`<div class="pr-fb ${q.pick===it.a?'ok':'no'}"><b>${q.pick===it.a?L('Đúng rồi!','Correct!'):L('Chưa đúng.','Not quite.')}</b> ${q.kind==='pair'?L('Từ vừa đọc','The word was')+': <b>'+esc(it.say)+'</b>':q.kind==='end'?esc(it.word)+' → <b>'+esc(it.opts[it.a])+'</b>':'<span class="pr-st">'+sylHTML(it.w)+'</span>'}</div><div class="row" style="justify-content:center;margin-top:10px">${q.kind==='stress'?sayBtn(it.say,L('Nghe','Listen')):''}<button data-pnext>${q.i+1>=q.items.length?L('Xem kết quả','Results'):L('Câu tiếp','Next')} →</button></div>`:'';
-  return `<div class="card pr-q" style="background:var(--bg);box-shadow:none">${dots}<p style="margin:8px 0 0"><span class="badge">${q.i+1}/${q.items.length}</span></p>${q.kind!=='stress'?`<div class="row" style="justify-content:center;margin-top:10px">${sayBtn(it.say,L('Nghe lại','Play again'))}${sayBtn(it.say,'🐢','slow')}</div>`:''}${body}${fb}</div>`}
+  return `<div class="card pr-q" style="background:var(--bg);box-shadow:none">${dots}<p style="margin:8px 0 0"><span class="badge">${q.i+1}/${q.items.length}</span></p>${q.kind!=='stress'?`<div class="row" style="justify-content:center;margin-top:10px">${sayBtn(it.say,L('Nghe lại','Play again'),'',!an)}${sayBtn(it.say,'🐢','slow',!an)}</div>`:''}${body}${fb}</div>`}
 function answer(k){const q=U.quiz;if(!q||q.pick!=null)return;const it=q.items[q.i];q.pick=k;const ok=k===it.a;q.res.push(ok);if(ok)q.ok++;
   if(q.kind==='stress'||!ok)play(it.say);draw();const fb=root.querySelector('.pr-fb');ok?celebrate(fb):shake(fb)}
 function next(){const q=U.quiz;q.i++;q.pick=null;if(q.i>=q.items.length){const p=S(),pc=Math.round(q.ok/q.items.length*100);
@@ -135,7 +136,7 @@ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
   if(d.pacc!=null){S().acc=+d.pacc;B.save();return draw()}
   if(d.pid){U.id=d.pid;U.quiz=null;draw();return root.scrollIntoView({block:'start'})}
   if(d.pback!==undefined){U.id=null;U.quiz=null;return draw()}
-  if(d.pquiz){newQuiz(d.pquiz,setOf());return draw()}
+  if(d.pquiz){newQuiz(d.pquiz,setOf());draw();const qb=root.querySelector('.pr-q');if(qb)qb.scrollIntoView({block:'center'});return}
   if(d.pqx!==undefined){U.quiz=null;return draw()}
   if(d.pans!=null)return answer(+d.pans);
   if(d.pnext!==undefined)return next();
