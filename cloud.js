@@ -9,7 +9,7 @@ const B=window.BLOOM;if(!B||!/^https?:$/.test(location.protocol)||window.claude)
 const {L,esc,toast}=B;
 const $=s=>document.querySelector(s);
 const META='bloom-cloud-meta',BASE='bloom-cloud-base',REM='bloom-remind',MAIN='bloom-b2c1-v1';
-const SKIP=k=>k.startsWith('bloom-sync')||k.startsWith('bloom-cloud')||k===REM||k==='bloom-last-export';
+const SKIP=k=>k.startsWith('bloom-sync')||k.startsWith('bloom-cloud')||k===REM||k==='bloom-last-export'||k==='bloom-saved-at'||k.includes('-broken-');
 const ls={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v);return true}catch(e){return false}},del:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const jget=(k,d)=>{try{return JSON.parse(ls.get(k)||'null')||d}catch(e){return d}};
 const hashS=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)>>>0;return h.toString(36)+':'+s.length};
@@ -139,8 +139,9 @@ function gcalUrl(){const [H,M]=R.time.split(':'),d=new Date(),ds=d.getFullYear()
 
 /* ---------- UI ---------- */
 function syncHTML(){
-  let h=`<h3>${L('Đồng bộ tiến độ','Sync your progress')}</h3>`;
-  if(SV===false)return h+`<p class="muted">${L('Máy chủ chưa bật phần đồng bộ (cần thêm kho dữ liệu Upstash Redis trong Vercel). Trong lúc chờ, bạn vẫn dùng được Xuất/Nhập tiến độ bên dưới.','Sync is not switched on on the server yet (it needs Upstash Redis in Vercel). Meanwhile you can use Export/Import below.')}</p>${meta.code?`<p class="muted" style="margin:0">${L('Mã của máy này','This device\'s code')}: <b>${esc(meta.code)}</b></p>`:''}`;
+  const sa=+(ls.get('bloom-saved-at')||0);
+  let h=`<h3>${L('Đồng bộ tiến độ','Sync your progress')}</h3>`+(sa?`<p class="muted" style="margin:0 0 8px">✓ ${L('Tiến độ đã lưu trên máy này lúc ','Progress saved on this device at ')}${when(sa)}</p>`:'');
+  if(SV===false)return h+`<p class="muted">${L('Máy chủ chưa bật phần đồng bộ (cần tạo kho Blob riêng tư trong mục Storage của Vercel). Tiến độ vẫn lưu trên máy này; muốn chuyển sang máy khác thì dùng Xuất/Nhập tiến độ bên dưới.','Sync is not switched on on the server yet (it needs a private Blob store in Vercel Storage). Progress is still saved on this device; use Export/Import below to move it.')}</p>${meta.code?`<p class="muted" style="margin:0">${L('Mã của máy này','This device\'s code')}: <b>${esc(meta.code)}</b></p>`:''}`;
   if(!meta.code){
     return h+`<p class="muted">${L('Mã đồng bộ dùng như một tài khoản: không cần email hay mật khẩu. Tạo mã trên máy đang có tiến độ, rồi nhập đúng mã đó trên điện thoại hoặc máy khác. Từ đó các máy dùng chung XP, lịch ôn, sổ lỗi và điểm kiểm tra.','A sync code works like an account, with no email or password. Create one on the device that has your progress, then enter the same code on your other phone or computer. From then on they share XP, review schedule, mistakes and test results.')}</p>
     <div class="row"><button id="cdNew">${L('Tạo mã đồng bộ','Create a sync code')}</button><button class="ghost" id="cdJoinShow">${L('Nhập mã từ máy khác','Enter a code from another device')}</button></div>
@@ -156,7 +157,7 @@ function remHTML(){
   <label class="row muted" style="gap:6px"><input type="checkbox" id="rmSkip" ${R.skip?'checked':''} style="width:auto"> ${L('Bỏ qua nếu hôm nay đã học','Skip if I already studied today')}</label></div>`;
   const srv=RS&&RS.configured;
   h+=`<p style="margin:14px 0 6px"><b>${L('Cách 1: Thông báo của app','Option 1: App notification')}</b></p>`;
-  if(!srv)h+=`<p class="muted" style="margin:0">${L('Chưa dùng được: máy chủ cần thêm Upstash Redis và Upstash QStash trong Vercel. Trong lúc chờ, hãy dùng cách 2.','Not available yet: the server needs Upstash Redis and Upstash QStash in Vercel. Use option 2 for now.')}</p>`;
+  if(!srv)h+=`<p class="muted" style="margin:0">${L('Chưa dùng được: máy chủ cần thêm Upstash Redis và Upstash QStash trong Vercel. Hãy dùng cách 2, chạy được ngay.','Not available yet: the server needs Upstash Redis and Upstash QStash in Vercel. Use option 2 for now.')}</p>`;
   else if(!pushOk())h+=`<p class="muted" style="margin:0">${isIOS&&!standalone()?L('Trên iPhone (iOS 16.4 trở lên), hãy cài app ra màn hình chính bằng nút "Cài app", mở app từ biểu tượng đó rồi bật ở đây.','On iPhone (iOS 16.4 or later), add the app to your Home Screen with "Install app", open it from that icon, then turn this on.'):L('Trình duyệt này chưa hỗ trợ thông báo. Hãy dùng Chrome trên Android hoặc cách 2.','This browser cannot show notifications. Use Chrome on Android, or option 2.')}</p>`;
   else if(R.on)h+=`<p class="muted" style="margin:0 0 8px">${L('Đang bật trên máy này, nhắc lúc ','On for this device, every day at ')}<b>${esc(R.time)}</b>.</p><div class="row"><button class="ghost" id="rmTest">${L('Gửi thử một thông báo','Send a test notification')}</button><button class="ghost" id="rmOff">${L('Tắt thông báo','Turn off')}</button></div>`;
   else h+=`<div class="row"><button id="rmOn">${L('Bật thông báo trên máy này','Turn on notifications here')}</button></div>`;

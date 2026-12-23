@@ -2,8 +2,9 @@
   "name": "bloom-english",
   "private": true,
   "type": "module",
-  "description": "Bloom English: static site plus one Vercel function (api/grade.js) for AI feedback.",
+  "description": "Bloom English: static site plus Vercel functions for AI feedback (api/grade.js), progress sync (api/sync.js) and reminders (api/remind.js).",
   "dependencies": {
-    "@anthropic-ai/sdk": "1.23.0"
+    "@anthropic-ai/sdk": "1.23.0",
+    "@vercel/blob": "2.9.0"
   }
 }

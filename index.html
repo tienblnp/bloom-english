@@ -789,9 +789,21 @@ try{if(localStorage.getItem(LKEY)==='en')LANG='en';if(localStorage.getItem(BKEY)
 const L=(vi,en)=>LANG==='en'?en:vi;
 const fresh=()=>({xp:0,streak:0,last:'',days:{},count:{vocab:0,listen:0,speak:0,read:0,write:0,games:0},words:[],learned:[],vset:{date:'',ids:[]},paid:{},srs:{}});
 let S=fresh();
-try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(S,JSON.parse(raw))}catch(e){}
+/* lastRaw = what this window last read or wrote, so it never saves over newer progress from another window. */
+let lastRaw=null;
+try{lastRaw=localStorage.getItem(KEY)}catch(e){}
+if(lastRaw){try{S=Object.assign(S,JSON.parse(lastRaw))}catch(e){try{localStorage.setItem(KEY+'-broken-'+Date.now(),lastRaw)}catch(e2){}}}
 if(!Array.isArray(S.learned))S.learned=[];if(!S.paid)S.paid={};if(!S.srs)S.srs={};S.learned.forEach(i=>{if(!S.srs[i])S.srs[i]={box:1,due:ymd(new Date())}});{const t=ymd(new Date());for(const k in S.paid)if(!k.startsWith(t))delete S.paid[k]}if(!S.vset)S.vset={date:'',ids:[]};
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+let saveWarned=false,staleGo=false;
+function staleReload(){if(staleGo)return;staleGo=true;try{sessionStorage.setItem('bloom-stale-reload','1')}catch(e){}location.reload()}
+const save=()=>{if(staleGo)return;try{const cur=localStorage.getItem(KEY);if(cur!==lastRaw&&cur!==null){staleReload();return}
+  const v=JSON.stringify(S);localStorage.setItem(KEY,v);lastRaw=v;try{localStorage.setItem('bloom-saved-at',String(Date.now()))}catch(e){}}
+  catch(e){if(!saveWarned){saveWarned=true;setTimeout(()=>toast(L('Không lưu được tiến độ: bộ nhớ trình duyệt đầy hoặc bị chặn. Hãy xuất tiến độ ra file ở trang chủ.','Progress could not be saved: browser storage is full or blocked. Export your progress from the home page.')),50)}}};
+/* Another window or the installed app changed progress: reload so this window shows it and does not overwrite it. */
+addEventListener('storage',e=>{if(!e.key||!e.key.startsWith('bloom')||/^bloom-(cloud|sync|saved-at|last-export|c1ui|c1ws-ui|c1voice|c1gm|c1sh-hide|lang|bi|snd)/.test(e.key))return;if(document.visibilityState==='visible')staleReload();else staleGo=true});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;let cur=null;try{cur=localStorage.getItem(KEY)}catch(e){}if(staleGo||(cur!==null&&cur!==lastRaw)){staleGo=false;staleReload()}});
+/* Ask the browser to keep this site's data even when the phone is short of space. */
+try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let SND=true;try{if(localStorage.getItem('bloom-snd')==='0')SND=false}catch(e){}
 let actx=null;
@@ -964,8 +976,15 @@ const spk=(t,sm)=>`<button class="spk${sm?' sm':''}" data-say="${esc(t)}" aria-l
 document.addEventListener('click',e=>{const b=e.target.closest('.spk');if(!b)return;e.stopPropagation();e.preventDefault();speak([{t:b.dataset.say,v:'airy'}],.9)},true);
 const POS={adj:['tính từ','adjective'],verb:['động từ','verb'],noun:['danh từ','noun'],adv:['trạng từ','adverb']};
 let vPos=0,vFlip=false,vQ=null;
-function vEnsure(){const d=today();if(S.vset.date===d&&S.vset.ids.length)return;S.vset={date:d,ids:vPick([])};save()}
-function vPick(exclude){const learned=new Set(S.learned),ex=new Set(exclude);let ids=VOC.map((_,i)=>i).filter(i=>!learned.has(i)&&!ex.has(i)).slice(0,10);if(ids.length<10)ids=ids.concat(shuffle(S.learned.filter(i=>!ex.has(i))).slice(0,10-ids.length));return ids}
+/* Each day's 10 new words continue from a cursor (S.vNext) through the word list, so a set never comes back
+   as "new"; learned words return in Ôn tập instead. Older saves get a cursor right after their current set. */
+function vEnsure(){const d=today();
+  if(typeof S.vNext!=='number'){S.vNext=S.vset&&S.vset.ids&&S.vset.ids.length?(Math.max(...S.vset.ids)+1)%VOC.length:0;save()}
+  if(S.vset.date===d&&S.vset.ids.length)return;S.vset={date:d,ids:vPick([])};save()}
+function vPick(exclude){const learned=new Set(S.learned),ex=new Set(exclude),n=VOC.length;let start=typeof S.vNext==='number'?S.vNext%n:0,ids=[],last=-1;
+  for(let k=0;k<n&&ids.length<10;k++){const i=(start+k)%n;if(!learned.has(i)&&!ex.has(i)){ids.push(i);last=i}}
+  if(last>=0)S.vNext=(last+1)%n;
+  if(ids.length<10)ids=ids.concat(shuffle(S.learned.filter(i=>!ex.has(i)&&!ids.includes(i))).slice(0,10-ids.length));return ids}
 function vCard(){
   const ids=S.vset.ids,v=VOC[ids[vPos]],c=$('#fcard');if(!v)return;
   const num=`<span class="badge num">${L('Thẻ','Card')} ${vPos+1}/${ids.length}</span>`;
@@ -1821,7 +1840,7 @@ const rLabel=()=>{$('#resetAll').textContent=rArm?L('Bấm lần nữa để xo�
 $('#resetAll').addEventListener('click',()=>{if(!rArm){rArm=true;rLabel();setTimeout(()=>{rArm=false;rLabel()},3000);return}S=fresh();vEnsure();save();renderHome();glossDraw();vPos=0;vQ=gQ=mx=spQ=scQ=null;vDraw();vxDraw();rArm=false;rLabel();toast(L('Đã xoá tiến độ','Progress erased'))});
 
 /* ---------- Back up and restore progress ---------- */
-const BK_SKIP=k=>k==='bloom-sync-meta'||k.startsWith('bloom-sync');
+const BK_SKIP=k=>k==='bloom-sync-meta'||k.startsWith('bloom-sync')||k==='bloom-saved-at'||k.includes('-broken-');
 function bkKeys(){const out=[];try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith('bloom')&&!BK_SKIP(k))out.push(k)}}catch(e){}return out.sort()}
 function bkInfo(){const el=$('#bkInfo');if(!el)return;let last='';try{last=localStorage.getItem('bloom-last-export')||''}catch(e){}el.textContent=last?L('Lần xuất gần nhất: '+last.split('-').reverse().join('/'),'Last export: '+last.split('-').reverse().join('/')):L('Bạn chưa xuất tiến độ lần nào.','You have not exported your progress yet.')}
 function bkExport(){save();const data={};bkKeys().forEach(k=>{if(k!=='bloom-last-export')data[k]=localStorage.getItem(k)});
@@ -1845,6 +1864,7 @@ function bkImport(file){if(!file)return;if(file.size>8e6)return toast(L('File qu
 $('#bkExport').addEventListener('click',bkExport);
 $('#bkImport').addEventListener('click',()=>{const f=$('#bkFile');f.value='';f.click()});
 $('#bkFile').addEventListener('change',e=>bkImport(e.target.files&&e.target.files[0]));
+try{if(sessionStorage.getItem('bloom-stale-reload')){sessionStorage.removeItem('bloom-stale-reload');setTimeout(()=>toast(L('Đã tải tiến độ mới nhất từ cửa sổ khác','Loaded the latest progress from your other window')),400)}}catch(e){}
 try{if(sessionStorage.getItem('bloom-imported')){sessionStorage.removeItem('bloom-imported');setTimeout(()=>toast(L('Đã khôi phục tiến độ từ file','Progress restored from the file')),400)}}catch(e){}
 
 /* ---------- Language & bilingual ---------- */

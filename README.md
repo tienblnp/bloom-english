@@ -17,7 +17,7 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 
 - Sổ lỗi sai (`mistakes.js`, trang `#mist`): câu sai ở Lên C1, Nghe, Đọc, Ngữ pháp, Luyện thi và Kiểm tra tháng tự vào sổ, ôn lại sau 1, 3, 7, 14, 30 ngày.
 - Luyện nói theo bài nghe: trong mỗi bài nghe dài C1, sau khi trả lời hết câu hỏi, nghe từng câu rồi nói lại; micro chấm mức khớp từng từ.
-- Đồng bộ tiến độ (`cloud.js`, `api/sync.js`): tạo mã đồng bộ trên một máy, nhập mã đó trên máy khác. Cần thêm **Upstash for Redis** vào dự án Vercel (Storage → Upstash → Redis, gói Free), rồi Redeploy. Biến `KV_REST_API_URL`, `KV_REST_API_TOKEN` được Vercel tự thêm.
+- Đồng bộ tiến độ (`cloud.js`, `api/sync.js`): tạo mã đồng bộ trên một máy, nhập mã đó trên máy khác. Cần một kho lưu: **Vercel Blob riêng tư** (Storage → Create Storage → Blob → Private, nối với dự án; không cần tài khoản khác) hoặc **Upstash for Redis**, rồi Redeploy. Biến `KV_REST_API_URL`, `KV_REST_API_TOKEN` được Vercel tự thêm.
 - Nhắc học mỗi ngày (`api/remind.js`, `sw.js`): thông báo trên điện thoại vào giờ đã chọn. Cần Redis ở trên và thêm **Upstash QStash** (biến `QSTASH_TOKEN`), rồi Redeploy. Khóa VAPID tự tạo và lưu trong Redis. Không cần máy chủ thì vẫn dùng được nút "Thêm vào lịch".
 
 ## English
@@ -33,7 +33,7 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 
 - Mistake notebook (`mistakes.js`, page `#mist`): wrong answers from the C1 track, Listening, Reading, Grammar, Exam prep and the monthly test, reviewed after 1, 3, 7, 14 and 30 days.
 - Shadowing in the long C1 listenings: after the questions, play each sentence and say it back; the mic scores the match word by word.
-- Progress sync (`cloud.js`, `api/sync.js`): create a sync code on one device and enter it on another. Needs **Upstash for Redis** added to the Vercel project (Storage → Upstash → Redis, Free plan), then a redeploy. Vercel sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
+- Progress sync (`cloud.js`, `api/sync.js`): create a sync code on one device and enter it on another. Needs one store: a **private Vercel Blob** store (Storage → Create Storage → Blob → Private, connected to the project; no other account) or **Upstash for Redis**, then a redeploy. Vercel sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
 - Daily reminder (`api/remind.js`, `sw.js`): a phone notification at the chosen time. Needs the Redis store above plus **Upstash QStash** (`QSTASH_TOKEN`), then a redeploy. The VAPID key pair is created and kept in Redis. Without the server, the "Add to calendar" buttons still work.
 
 ## Cấu trúc / Layout
