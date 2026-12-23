@@ -167,6 +167,7 @@ header.hid{transform:translateY(-100%)}
 .meter{flex:1;height:14px;border-radius:99px;background:var(--rose2);overflow:hidden}.meter i{display:block;height:100%;border-radius:99px;transition:width .6s}
 .orow{display:flex;gap:8px;align-items:center}.orow>button:first-child{flex:1}
 .chipw{display:inline-flex;gap:4px;align-items:center;background:var(--lav);border-radius:20px;padding-right:4px}.chipw>button:first-child{background:transparent}
+.chipw>button.wrong{color:var(--bad);text-decoration:line-through;opacity:.6}
 .wrow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .fcard{cursor:pointer;width:100%;height:auto;min-height:340px;border-radius:30px;padding:28px;text-align:left;display:flex;flex-direction:column;justify-content:center;gap:6px;background:linear-gradient(140deg,var(--rose2),var(--lav));color:var(--ink);font-weight:500;border:0;position:relative}
 .fcard .w{font-family:"Baloo 2",sans-serif;font-size:clamp(40px,6vw,60px);font-weight:800;line-height:1;color:var(--rose)}
@@ -1118,13 +1119,16 @@ function spDraw(){const box=$('#vQuiz');if(spQ.i>=spQ.items.length){if(!spQ.ende
   const v=VOC[spQ.items[spQ.i]],r=spQ.res;
   box.innerHTML=vxHead(spQ)+`<div class="row" style="gap:16px;margin:16px 0"><button class="bigplay" id="spPlay" aria-label="${L('Nghe từ','Play the word')}">${PLAYSVG}</button><button class="soft" id="spSlow">${L('Nghe chậm','Play slowly')}</button><button class="ghost" id="spHint">${L('Gợi ý nghĩa','Meaning hint')}</button></div>
   ${spQ.hint||r?`<div class="row" style="gap:12px;margin-bottom:12px"><span class="illu sm" aria-hidden="true">${v.pic}</span><span><b>${v.vi}</b><span class="muted" style="display:block">${L(...POS[v.pos])} · ${v.en}</span></span></div>`:''}
-  <div class="row"><input id="spIn" style="max-width:340px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Gõ từ bạn nghe được','Type the word you hear')}"><button id="spCheck">${L('Kiểm tra','Check')}</button><button class="ghost" id="spNext">${L('Câu tiếp','Next')}</button></div>
-  <div id="spMsg" style="margin-top:12px">${!r?'':`${r.ok?`<b style="color:var(--ok)">${L('Chính xác!','Correct!')}</b>`:r.close?`<b style="color:var(--lav2)">${L('Gần đúng, sai '+r.d+' chữ cái.','Close, '+r.d+' letter(s) off.')}</b>`:`<b style="color:var(--bad)">${L('Chưa đúng.','Not quite.')}</b>`} <span class="wrow" style="gap:10px;margin-top:6px">${L('Đáp án','Answer')}: <b style="font-size:22px">${v.w}</b>${spk(v.w,1)}<span class="muted">${v.ipa}</span></span>${r.ok?'':`<span class="muted">${L('Bạn gõ','You typed')}: “${esc(r.typed)}”</span>`}`}</div>`;
-  if(r)$('#spIn').value=r.typed}
-function spCheck(){if(spQ.res)return;const v=VOC[spQ.items[spQ.i]],t=$('#spIn').value.trim().toLowerCase();if(!t)return;const d=lev(v.w.toLowerCase(),t);spQ.res={typed:t,ok:d===0,close:d>0&&d<=2,d};if(d===0){spQ.score++;spQ.right.push(spQ.items[spQ.i])}spDraw();if(d===0){celebrate($('#spCheck'));const q=spQ,k=q.i;setTimeout(()=>{if(spQ===q&&q.i===k&&q.res)spNext()},800)}else shake($('#spIn'))}
-function spNext(){if(!spQ.res)return spCheck();spQ.i++;spQ.res=null;spQ.hint=false;spDraw();if(spQ.i<spQ.items.length){spSay(1);const i=$('#spIn');if(i)i.focus()}}
+  <div class="row"><input id="spIn" style="max-width:340px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Gõ từ bạn nghe được','Type the word you hear')}"><button id="spCheck">${L('Kiểm tra','Check')}</button><button class="ghost" id="spNext">${r?L('Câu tiếp','Next'):L('Bỏ qua','Skip')}</button></div>
+  <div id="spMsg" style="margin-top:12px">${!r?(spQ.last?`${spQ.last.close?`<b style="color:var(--lav2)">${L('Gần đúng, sai '+spQ.last.d+' chữ cái.','Close, '+spQ.last.d+' letter(s) off.')}</b>`:`<b style="color:var(--bad)">${L('Chưa đúng.','Not quite.')}</b>`} <span class="muted">${L('Bạn gõ','You typed')}: “${esc(spQ.last.typed)}”. ${L('Nghe lại rồi gõ lại nhé.','Listen again and retype.')}</span>`:''):`${r.ok?`<b style="color:var(--ok)">${L('Chính xác!','Correct!')}</b>`:''} <span class="wrow" style="gap:10px;margin-top:6px">${L('Đáp án','Answer')}: <b style="font-size:22px">${v.w}</b>${spk(v.w,1)}<span class="muted">${v.ipa}</span></span>`}</div>`;
+  if(r&&r.typed)$('#spIn').value=r.typed}
+function spCheck(){if(spQ.res)return;const v=VOC[spQ.items[spQ.i]],t=$('#spIn').value.trim().toLowerCase();if(!t)return;const d=lev(v.w.toLowerCase(),t);
+  /* Wrong spelling: show it is wrong (and how close), keep the answer hidden, clear the box for another try. */
+  if(d!==0){spQ.miss=true;spQ.last={typed:t,close:d<=2,d};spDraw();shake($('#spIn'));$('#spIn').focus();return}
+  spQ.res={typed:t,ok:true,d:0};if(!spQ.miss){spQ.score++;spQ.right.push(spQ.items[spQ.i])}spDraw();if(d===0){celebrate($('#spCheck'));const q=spQ,k=q.i;setTimeout(()=>{if(spQ===q&&q.i===k&&q.res)spNext()},800)}}
+function spNext(){if(!spQ.res){const inp=$('#spIn');if(inp&&inp.value.trim())return spCheck();spQ.res={typed:'',ok:false,skip:true};spDraw();return}spQ.i++;spQ.res=null;spQ.hint=false;spQ.miss=false;spQ.last=null;spDraw();if(spQ.i<spQ.items.length){spSay(1);const i=$('#spIn');if(i)i.focus()}}
 /* Unscramble */
-function scSetup(){const w=VOC[scQ.items[scQ.i]].w.toLowerCase();let L0=w.split('');let sh=shuffle(L0);for(let k=0;k<5&&sh.join('')===w;k++)sh=shuffle(L0);scQ.pool=sh;scQ.built=[];scQ.done=false;scQ.used=false}
+function scSetup(){const w=VOC[scQ.items[scQ.i]].w.toLowerCase();let L0=w.split('');let sh=shuffle(L0);for(let k=0;k<5&&sh.join('')===w;k++)sh=shuffle(L0);scQ.pool=sh;scQ.built=[];scQ.done=false;scQ.used=false;scQ.miss=false;scQ.bad=false}
 function scStart(){scQ={items:shuffle(S.vset.ids),i:0,score:0,right:[]};scSetup();vxDraw()}
 function scDraw(){const box=$('#vQuiz');if(scQ.i>=scQ.items.length){if(!scQ.ended)scQ.ended=vxEnd(scQ,scQ.items.length);box.innerHTML=scQ.ended;return}
   const v=VOC[scQ.items[scQ.i]],n=v.w.length;
@@ -1132,10 +1136,12 @@ function scDraw(){const box=$('#vQuiz');if(scQ.i>=scQ.items.length){if(!scQ.ende
   <div class="slots ${scQ.done?'win':''}" id="scSlots">${scQ.built.map((t,k)=>`<button data-b="${k}" ${scQ.done?'disabled':''}>${scQ.pool[t]}</button>`).join('')}${'<span></span>'.repeat(n-scQ.built.length)}</div>
   <div class="tiles">${scQ.pool.map((c,k)=>`<button data-t="${k}" class="${scQ.built.includes(k)?'used':''}" ${scQ.done?'disabled':''}>${c}</button>`).join('')}</div>
   <div class="row"><button class="soft" id="scHint" ${scQ.done?'disabled':''}>${L('Gợi ý 1 chữ','Hint a letter')}</button><button class="ghost" id="scClear" ${scQ.done?'disabled':''}>${L('Xóa hết','Clear')}</button><button id="scNext">${scQ.done?L('Câu tiếp','Next'):L('Bỏ qua','Skip')}</button></div>
-  <div id="scMsg" style="margin-top:12px">${scQ.done?`<span class="wrow" style="gap:10px"><b style="color:var(--ok)">${scQ.skipped?L('Đáp án','Answer'):L('Chính xác!','Correct!')}</b> <b style="font-size:22px">${v.w}</b>${spk(v.w,1)}<span class="muted">${v.ipa}</span></span>`:''}</div>`}
+  <div id="scMsg" style="margin-top:12px">${scQ.done?`<span class="wrow" style="gap:10px"><b style="color:var(--ok)">${scQ.skipped?L('Đáp án','Answer'):L('Chính xác!','Correct!')}</b> <b style="font-size:22px">${v.w}</b>${spk(v.w,1)}<span class="muted">${v.ipa}</span></span>`:scQ.bad?`<b style="color:var(--bad)">${L('Chưa đúng, xếp lại nhé.','Not quite, try again.')}</b>`:''}</div>`}
 function scTry(){const v=VOC[scQ.items[scQ.i]],w=v.w.toLowerCase(),got=scQ.built.map(t=>scQ.pool[t]).join('');if(got.length<w.length)return scDraw();
-  if(got===w){scQ.done=true;scQ.score++;scQ.right.push(scQ.items[scQ.i]);scDraw();celebrate($('#scSlots'));speak([{t:v.w,v:'airy'}],.9);
-    const q=scQ,k=q.i;setTimeout(()=>{if(scQ===q&&q.i===k&&q.done&&!q.skipped){q.i++;if(q.i<q.items.length)scSetup();scDraw()}},800)}else{scDraw();shake($('#scSlots'))}}
+  if(got===w){scQ.done=true;scQ.bad=false;if(!scQ.miss){scQ.score++;scQ.right.push(scQ.items[scQ.i])}scDraw();celebrate($('#scSlots'));speak([{t:v.w,v:'airy'}],.9);
+    const q=scQ,k=q.i;setTimeout(()=>{if(scQ===q&&q.i===k&&q.done&&!q.skipped){q.i++;if(q.i<q.items.length)scSetup();scDraw()}},800)}
+  /* Wrong word: show it, then clear the slots so the learner can arrange the letters again. */
+  else{scQ.miss=true;scQ.bad=true;scDraw();shake($('#scSlots'));const q=scQ,k=q.i;setTimeout(()=>{if(scQ===q&&q.i===k&&!q.done){q.built=[];scDraw()}},700)}}
 function scHint(){const w=VOC[scQ.items[scQ.i]].w.toLowerCase();let k=0;while(k<scQ.built.length&&scQ.pool[scQ.built[k]]===w[k])k++;scQ.built=scQ.built.slice(0,k);if(k>=w.length)return scTry();const t=scQ.pool.findIndex((c,j)=>c===w[k]&&!scQ.built.includes(j));if(t>=0)scQ.built.push(t);scTry()}
 $('#vxTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vxMode=b.dataset.m;vxDraw()});
 $('#vQuizBtn').addEventListener('click',()=>{$('#vxCard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
@@ -1146,7 +1152,7 @@ function vQDraw(){
   const q=vQ.qs[vQ.i],v=VOC[q.id];
   box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge">${L('Câu','Question')} ${vQ.i+1}/${vQ.qs.length}</span><span class="badge">${vQ.score} ${L('đúng','correct')}</span></div>
   <p class="muted" style="margin:10px 0 0">${q.type?L('Từ tiếng Anh nào có nghĩa này?','Which English word means this?'):L('Từ này nghĩa là gì?','What does this word mean?')}</p>
-  <div class="row" style="gap:14px;margin:6px 0 10px"><span class="illu sm" aria-hidden="true">${v.pic}</span><div class="vq" style="margin:0">${q.type?v.vi:v.w}</div>${q.type?'':spk(v.w)}</div><div class="opts">${q.opts.map(o=>q.type?`<div class="orow"><button data-o="${o}">${VOC[o].w}</button>${spk(VOC[o].w,1)}</div>`:`<button data-o="${o}">${VOC[o].vi}</button>`).join('')}</div>`;
+  <div class="row" style="gap:14px;margin:6px 0 10px"><span class="illu sm" aria-hidden="true">${v.pic}</span><div class="vq" style="margin:0">${q.type?v.vi:v.w}</div>${q.type?'':spk(v.w)}</div><div class="opts">${q.opts.map(o=>q.type?`<div class="orow"><button data-o="${o}">${VOC[o].w}</button>${spk(VOC[o].w,1)}</div>`:`<button data-o="${o}">${VOC[o].vi}</button>`).join('')}</div><p id="vqMsg" style="margin-top:10px;min-height:1.4em"></p>`;
 }
 function gStart(){gQ={items:shuffle(S.vset.ids).map(id=>{const v=VOC[id],stem=v.w.slice(0,Math.max(4,v.w.length-2)),m=v.ex.match(new RegExp('\\b'+stem+'[a-z]*','i')),ans=m?m[0]:v.w;return{id,ans,sent:m?v.ex.replace(ans,'_____'):v.ex}}),i:0,score:0,res:null};vxDraw()}
 function gDraw(){
@@ -1155,15 +1161,18 @@ function gDraw(){
   const it=gQ.items[gQ.i],v=VOC[it.id];
   box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge">${L('Câu','Question')} ${gQ.i+1}/${gQ.items.length}</span><span class="badge">${gQ.score} ${L('đúng','correct')}</span></div>
   <div class="row" style="gap:14px;margin:14px 0 4px;align-items:flex-start"><span class="illu sm" aria-hidden="true">${v.pic}</span><div style="flex:1"><p style="font-size:22px;font-weight:700;margin:0">${esc(it.sent).replace('_____','<b style="color:var(--rose)">_____</b>')}</p>${tr(v.exVi)}</div></div>
-  <div class="chips" style="margin:14px 0">${S.vset.ids.map(i=>`<span class="chipw"><button data-w="${VOC[i].w}">${VOC[i].w}</button>${spk(VOC[i].w,1)}</span>`).join('')}</div>
-  <div class="row"><input id="gIn" style="max-width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Gõ hoặc chạm một từ','Type or tap a word')}"><button id="gCheck">${L('Kiểm tra','Check')}</button><button class="ghost" id="gNext">${L('Câu tiếp','Next')}</button></div><p id="gMsg" style="margin-top:10px"></p>`;
+  <div class="chips" style="margin:14px 0">${S.vset.ids.map(i=>`<span class="chipw"><button data-w="${VOC[i].w}" ${(it.bad||[]).includes(VOC[i].w.toLowerCase())?'class="wrong" disabled':''}>${VOC[i].w}</button>${spk(VOC[i].w,1)}</span>`).join('')}</div>
+  <div class="row"><input id="gIn" style="max-width:320px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Gõ hoặc chạm một từ','Type or tap a word')}"><button id="gCheck">${L('Kiểm tra','Check')}</button><button class="ghost" id="gNext">${gQ.res?L('Câu tiếp','Next'):L('Bỏ qua','Skip')}</button></div><p id="gMsg" style="margin-top:10px"></p>`;
   gMsg();
 }
-function gMsg(){const el=$('#gMsg');if(!el||!gQ||gQ.i>=gQ.items.length)return;const r=gQ.res,it=gQ.items[gQ.i],v=VOC[it.id],after=r?`<span class="wrow" style="gap:10px;margin-top:8px">${spk(it.ans,1)}<b>${esc(it.ans)}</b>${spk(v.ex,1)}<span class="muted">${L('Nghe cả câu','Hear the sentence')}</span></span>`:'';el.innerHTML=(!r?'':r==='ok'?`<b style="color:var(--ok)">${L('Chính xác!','Correct!')}</b>`:r==='form'?`<b style="color:var(--ok)">${L('Đúng từ!','Right word!')}</b> ${L('Dạng đúng trong câu','Correct form here')}: <b>${it.ans}</b>`:`<b style="color:var(--bad)">${L('Chưa đúng.','Not quite.')}</b> ${L('Đáp án','Answer')}: <b>${it.ans}</b>`)+after}
-function gCheck(){if(gQ.res)return;const it=gQ.items[gQ.i],v=$('#gIn').value.trim().toLowerCase();if(!v)return;gQ.res=v===it.ans.toLowerCase()?'ok':v===VOC[it.id].w.toLowerCase()?'form':'no';if(gQ.res!=='no'){gQ.score++;vLearn(it.id);celebrate($('#gCheck'))}else shake($('#gIn'));gMsg();
+function gMsg(){const el=$('#gMsg');if(!el||!gQ||gQ.i>=gQ.items.length)return;const r=gQ.res,it=gQ.items[gQ.i],v=VOC[it.id],after=r?`<span class="wrow" style="gap:10px;margin-top:8px">${spk(it.ans,1)}<b>${esc(it.ans)}</b>${spk(v.ex,1)}<span class="muted">${L('Nghe cả câu','Hear the sentence')}</span></span>`:'';el.innerHTML=(!r?(it.bad&&it.bad.length?`<b style="color:var(--bad)">${L('Chưa đúng','Not quite')}: “${esc(it.bad[it.bad.length-1])}”.</b> ${L('Thử từ khác nhé.','Try another word.')}`:''):r==='ok'?`<b style="color:var(--ok)">${L('Chính xác!','Correct!')}</b>`:r==='form'?`<b style="color:var(--ok)">${L('Đúng từ!','Right word!')}</b> ${L('Dạng đúng trong câu','Correct form here')}: <b>${it.ans}</b>`:`<b style="color:var(--bad)">${L('Chưa đúng.','Not quite.')}</b> ${L('Đáp án','Answer')}: <b>${it.ans}</b>`)+after}
+function gCheck(){if(gQ.res)return;const it=gQ.items[gQ.i],v=$('#gIn').value.trim().toLowerCase();if(!v)return;const r=v===it.ans.toLowerCase()?'ok':v===VOC[it.id].w.toLowerCase()?'form':'no';
+  /* Wrong word: say so without the answer, clear the box and let the learner try again. */
+  if(r==='no'){it.miss=true;(it.bad=it.bad||[]).push(v);gDraw();shake($('#gIn'));$('#gIn').focus();return}
+  gQ.res=r;if(!it.miss){gQ.score++;vLearn(it.id)}celebrate($('#gCheck'));gMsg();
   /* Right answer: go on by itself. Right word in another form: a little longer, so the correct form can be read. */
   if(gQ.res!=='no'){const q=gQ,k=q.i;setTimeout(()=>{if(gQ===q&&q.i===k&&q.res)gNext()},gQ.res==='ok'?800:1800)}}
-function gNext(){if(!gQ.res)return gCheck();gQ.i++;gQ.res=null;if(gQ.i>=gQ.items.length){award(5+gQ.score*2,'vocab');vListDraw();vCard()}gDraw();const inp=$('#gIn');if(inp)inp.focus()}
+function gNext(){if(!gQ.res){const inp=$('#gIn');if(inp&&inp.value.trim())return gCheck();gQ.items[gQ.i].miss=true;gQ.res='no';gDraw();return}gQ.i++;gQ.res=null;if(gQ.i>=gQ.items.length){award(5+gQ.score*2,'vocab');vListDraw();vCard()}gDraw();const inp=$('#gIn');if(inp)inp.focus()}
 function mxShuffle(){const r=mx.rounds[mx.r];mx.L=shuffle(r);mx.R=shuffle(r);mx.done=[];mx.sel=null}
 function mxStart(){const ids=shuffle(S.vset.ids);mx={rounds:[ids.slice(0,5),ids.slice(5,10)].filter(r=>r.length),r:0,miss:0};mxShuffle();vxDraw()}
 function mxDraw(){
@@ -1190,13 +1199,15 @@ $('#vQuiz').addEventListener('click',e=>{
     return}
   if(t.id==='vqNext'){if(vQ&&vQ.wait)vQAdv();return}
   if(t.dataset.o===undefined||!vQ||vQ.lock)return;vQ.lock=true;
-  const q=vQ.qs[vQ.i],ok=+t.dataset.o===q.id;t.classList.add(ok?'right':'wrong');if(!ok){$('#vQuiz').querySelector(`button[data-o="${q.id}"]`).classList.add('right');shake(t)}else celebrate(t);
-  if(ok){vQ.score++;vQ.right.push(q.id);const q0=vQ,k=vQ.i;setTimeout(()=>{if(vQ===q0&&q0.i===k)vQAdv()},800)}
-  /* Wrong answer: keep the right one on screen until the learner presses Câu tiếp. */
-  else{vQ.wait=true;const nb=document.createElement('div');nb.className='row';nb.style.marginTop='12px';nb.innerHTML=`<button id="vqNext">${L('Câu tiếp','Next')}</button>`;$('#vQuiz').appendChild(nb);nb.firstChild.focus({preventScroll:true})}
+  /* Wrong pick: mark it, keep the answer hidden and let the learner pick again. Right pick: go on by itself.
+     Only a right first pick counts towards the score and marks the word as learned. */
+  const q=vQ.qs[vQ.i],ok=+t.dataset.o===q.id;
+  if(!ok){q.miss=true;t.classList.add('wrong');t.disabled=true;shake(t);vQ.lock=false;const m=$('#vqMsg');if(m)m.innerHTML=`<b style="color:var(--bad)">${L('Chưa đúng, chọn lại nhé.','Not quite, pick again.')}</b>`;return}
+  t.classList.add('right');celebrate(t);if(!q.miss){vQ.score++;vQ.right.push(q.id)}
+  const q0=vQ,k=vQ.i;setTimeout(()=>{if(vQ===q0&&q0.i===k)vQAdv()},800);
 });
 function vQAdv(){vQ.lock=false;vQ.wait=false;vQ.i++;if(vQ.i>=vQ.qs.length){vQ.right.forEach(vLearn);award(5+vQ.score*2,'vocab');vListDraw();vCard()}vQDraw()}
-$('#vQuiz').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='gIn')gNext();if(e.target.id==='spIn')spNext()});
+$('#vQuiz').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='gIn'){if(gQ&&!gQ.res)gCheck();else gNext()}if(e.target.id==='spIn'){if(spQ&&!spQ.res)spCheck();else spNext()}});
 
 /* ---------- LISTEN ---------- */
 const LIS=[
