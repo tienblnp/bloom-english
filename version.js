@@ -1,6 +1,6 @@
 /* Bloom English version. Change BLOOM_VERSION on every push, so the footer shows which version a phone runs
    and offers a reload when the site has a newer one. */
-window.BLOOM_VERSION={v:'2026-12-23 09:55',note:'Sửa lỗi mất tiến độ khi mở app và trình duyệt cùng lúc; 10 từ mới mỗi ngày không lặp lại; đồng bộ dùng được với Vercel Blob'};
+window.BLOOM_VERSION={v:'2026-12-23 10:45',note:'Bật đồng bộ tiến độ giữa các máy (kho Vercel Blob)'};
 (function(){
   function draw(newer){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
     const en=window.BLOOM&&BLOOM.lang&&BLOOM.lang()==='en';
