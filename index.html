@@ -573,11 +573,11 @@ header.hid{transform:translateY(-100%)}
 .dpWeek span.ok{background:var(--ok);border-color:var(--ok);color:#fff}.dpWeek span.t{border-color:var(--rose)}
 @media(max-width:560px){.dpList li{flex-wrap:wrap}.dpTxt{flex-basis:calc(100% - 40px)}.dpGo{margin-left:34px}}
 /* Real voices (c1-voices.js) */
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.vcgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
 .vsrc{margin:0;display:flex;flex-direction:column}.vsrc.cur{outline:3px solid var(--rose)}.vsrc .row{margin-top:auto}
 .vsrc .rtop{display:flex;justify-content:space-between;align-items:center;gap:6px}
 .vlink{font-weight:800;color:var(--rose);text-decoration:none;padding:8px 0}.vlink:hover{text-decoration:underline}
-.vlog{display:grid;gap:2px;margin-top:8px}.vrow{padding:8px 0;border-bottom:1px solid var(--line)}.vrow summary{cursor:pointer}
+.vlog{display:grid;gap:2px;margin-top:8px}.vlrow{padding:8px 0;border-bottom:1px solid var(--line)}.vlrow summary{cursor:pointer}
 #vForm label{font-weight:600}#vForm input,#vForm textarea{margin-top:4px}
 </style>
 <section class="view wrap" id="v-c1">
@@ -980,8 +980,16 @@ const POS={adj:['tính từ','adjective'],verb:['động từ','verb'],noun:['da
 let vPos=0,vFlip=false,vQ=null;
 /* Each day's 10 new words continue from a cursor (S.vNext) through the word list, so a set never comes back
    as "new"; learned words return in Ôn tập instead. Older saves get a cursor right after their current set. */
-function vEnsure(){const d=today();
-  if(typeof S.vNext!=='number'){S.vNext=S.vset&&S.vset.ids&&S.vset.ids.length?(Math.max(...S.vset.ids)+1)%VOC.length:0;save()}
+function vEnsure(){const d=today(),n=VOC.length;
+  /* Saves from before 2026-12-23: the old code always showed the first unlearned words (and "10 more" the next ten),
+     so on the first run skip past every word it could have shown, and replace today's set if it is made of them. */
+  if(S.vMig!==2){const had=S.vset&&S.vset.ids&&S.vset.ids.length;
+    if(had){const L2=new Set(S.learned),unl=[];for(let i=0;i<n&&unl.length<20;i++)if(!L2.has(i))unl.push(i);
+      const seen=Math.max(unl.length?unl[unl.length-1]+1:0,Math.max(...S.vset.ids)+1);
+      S.vNext=Math.max(typeof S.vNext==='number'?S.vNext:0,seen)%n;
+      if(S.vset.ids.every(i=>i<seen))S.vset={date:'',ids:[]}}
+    else if(typeof S.vNext!=='number')S.vNext=0;
+    S.vMig=2;save()}
   if(S.vset.date===d&&S.vset.ids.length)return;S.vset={date:d,ids:vPick([])};save()}
 function vPick(exclude){const learned=new Set(S.learned),ex=new Set(exclude),n=VOC.length;let start=typeof S.vNext==='number'?S.vNext%n:0,ids=[],last=-1;
   for(let k=0;k<n&&ids.length<10;k++){const i=(start+k)%n;if(!learned.has(i)&&!ex.has(i)){ids.push(i);last=i}}
