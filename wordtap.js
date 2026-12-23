@@ -18,6 +18,7 @@ function index(){if(IDX)return IDX;IDX=new Map();const put=(w,vi,en,src)=>{const
   Object.values(window.EXAM_VOCAB||{}).forEach(g=>(g.items||[]).forEach(x=>put(x[0],x[2],x[3]&&!/[.!?]$/.test(x[3])?x[3]:'','ev')));
   (window.C1_LESSONS||[]).forEach(l=>(l.v||[]).forEach(v=>{const w=String(v[0]).replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+sth\b|\s+sb\b|\s+something\b|\s+someone\b/g,'').trim();put(w,v[1],v[2],'c1');if(/^\S+$/.test(w)===false){const head=w.split(/\s+/)[0];if(head.length>3)put(head,v[1],v[2],'c1')}}));
   const RD=window.READ_DICT||{};Object.keys(RD).forEach(k=>put(k,RD[k],'','rd'));
+  const D2=window.BLOOM_DICT2||{};Object.keys(D2).forEach(k=>put(k,D2[k],'','d2'));
   return IDX}
 function stems(w){const o=[w],add=x=>{if(x&&x.length>1&&!o.includes(x))o.push(x)};
   if(/ies$/.test(w))add(w.slice(0,-3)+'y');if(/es$/.test(w))add(w.slice(0,-2));if(/s$/.test(w)&&!/ss$/.test(w))add(w.slice(0,-1));
@@ -25,12 +26,18 @@ function stems(w){const o=[w],add=x=>{if(x&&x.length>1&&!o.includes(x))o.push(x)
   if(/ing$/.test(w)){const b=w.slice(0,-3);add(b);add(b+'e');if(/(.)\1$/.test(b))add(b.slice(0,-1))}
   if(/ly$/.test(w)){add(w.slice(0,-2));if(/ily$/.test(w))add(w.slice(0,-3)+'y')}
   if(/ers?$/.test(w))add(w.replace(/ers?$/,''));if(/est$/.test(w))add(w.slice(0,-3));
-  if(/'s$/.test(w))add(w.slice(0,-2));return o}
+  if(/'s$/.test(w))add(w.slice(0,-2));
+  if(/ier$/.test(w))add(w.slice(0,-3)+'y');if(/iest$/.test(w))add(w.slice(0,-4)+'y');
+  if(/er$/.test(w)){add(w.slice(0,-1));const b=w.slice(0,-2);if(/(.)\1$/.test(b))add(b.slice(0,-1))}
+  if(/est$/.test(w)){add(w.slice(0,-2));const b=w.slice(0,-3);if(/(.)\1$/.test(b))add(b.slice(0,-1))}
+  if(/ae$/.test(w))add(w.slice(0,-1));if(/ses$/.test(w))add(w.slice(0,-3)+'sis');
+  return o}
 function lookup(word,el){const ix=index(),k=lc(word);
   let hint=null;const h=el&&el.closest&&el.closest('[data-vi],mark.kv,[data-m]');
-  if(h){if(h.matches('mark.kv'))hint={vi:h.title||'',en:''};else if(h.dataset.m)hint={vi:h.dataset.m,en:h.dataset.e||''};else hint={vi:h.dataset.vi||'',en:''}}
+  if(h){if(h.matches('mark.kv'))hint={vi:h.title||h.dataset.vi||'',en:''};else if(h.dataset.m)hint={vi:h.dataset.m,en:h.dataset.e||''};else hint={vi:h.dataset.vi||'',en:''}}
   if(ix.has(k)){const r=Object.assign({},ix.get(k));if(hint&&!r.vi)r.vi=hint.vi;return {base:r.w,form:word,vi:r.vi||(hint&&hint.vi)||'',en:r.en||(hint&&hint.en)||'',src:r.src}}
   for(const s of stems(k).slice(1))if(ix.has(s)){const r=ix.get(s);return {base:r.w,form:word,vi:hint&&hint.vi||r.vi,en:hint&&hint.en||r.en,src:r.src,stem:true}}
+  if(/^\p{Lu}\p{Ll}+$/u.test(word)&&!ix.has(k))return {base:word,form:word,vi:hint&&hint.vi||'',en:'',src:'',name:true};
   return {base:k,form:word,vi:hint&&hint.vi||'',en:hint&&hint.en||'',src:''}}
 
 /* ---------- word under the finger ---------- */
@@ -45,7 +52,7 @@ function wordAt(e){
   let word=t.slice(a,b).replace(/^['’-]+|['’-]+$/g,'');if(!/\p{L}{2,}/u.test(word))return null;
   /* make sure the finger is really on the word, not beside it */
   try{const rg=document.createRange();rg.setStart(node,a);rg.setEnd(node,b);const bx=rg.getBoundingClientRect();if(bx.width&&(e.clientX<bx.left-6||e.clientX>bx.right+6||e.clientY<bx.top-6||e.clientY>bx.bottom+6))return null}catch(er){}
-  return {text:word,node,el:node.parentElement}}
+  const lead=t.slice(a,b).search(/[^'’-]/);return {text:word,node,el:node.parentElement,a:a+Math.max(0,lead)}}
 function sentenceOf(el,word){const blk=el&&el.closest?el.closest('p,li,div,.script'):null;const txt=String(blk?blk.textContent:'').replace(/\s+/g,' ').trim();if(!txt)return '';
   const re=new RegExp('(^|[^\\p{L}])'+word.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'(?=[^\\p{L}]|$)','iu');
   const ss=txt.match(/[^.!?]+[.!?]+["'”’)]*|[^.!?]+$/g)||[txt];const s=(ss.find(x=>re.test(x))||'').trim();return s.length>260?s.slice(0,257)+'…':s}
@@ -66,7 +73,7 @@ function draw(){if(!cur)return;const c=cur,sv=savedAs(c.base);
   <div class="row tapBtns"><button class="soft" data-t="say">🔊 ${L('Nghe','Listen')}</button>${sv?`<button disabled>✓ ${L('Đã có trong Ôn tập','Already in Review')}</button>`:`<button data-t="save">＋ ${L('Lưu vào Ôn tập','Save to Review')}</button>`}</div>
   <div class="tapFoot"><a href="https://translate.google.com/?sl=en&tl=vi&op=translate&text=${encodeURIComponent(c.base)}" target="_blank" rel="noopener">${L('Tra Google Dịch','Google Translate')}</a> · <a href="#" data-t="off">${L('Tắt chạm từ','Turn off word tap')}</a></div>`}
 function place(r){box.hidden=false;const w=box.offsetWidth,h=box.offsetHeight;let x=r.left+r.width/2-w/2;x=Math.max(8,Math.min(innerWidth-w-8,x));let y=r.bottom+10;if(y+h>innerHeight-8)y=Math.max(70,r.top-h-10);box.style.left=x+'px';box.style.top=y+'px'}
-function open(hit){y0=scrollY;document.querySelectorAll('.wtip.on').forEach(t=>t.classList.remove('on'));const info=lookup(hit.text,hit.el);cur=Object.assign(info,{ctx:sentenceOf(hit.el,hit.text)});
+function open(hit){tipHide();y0=scrollY;document.querySelectorAll('.wtip.on').forEach(t=>t.classList.remove('on'));const info=lookup(hit.text,hit.el);cur=Object.assign(info,{ctx:sentenceOf(hit.el,hit.text)});
   /* a name in the middle of a sentence keeps its capital letter */
   if(!info.src&&/^\p{Lu}\p{Ll}/u.test(hit.text)&&cur.ctx&&!cur.ctx.replace(/^[^\p{L}]*(\p{L}+:\s*)?/u,'').startsWith(hit.text))cur.base=hit.text;draw();
   let r;if(hit.node.nodeType===3){const rg=document.createRange(),t=hit.node.textContent,i=t.indexOf(hit.text);try{rg.setStart(hit.node,Math.max(0,i));rg.setEnd(hit.node,Math.max(0,i)+hit.text.length);r=rg.getBoundingClientRect()}catch(e){}}
@@ -90,6 +97,29 @@ document.addEventListener('click',e=>{
   e.stopPropagation();open(hit)},true);
 let y0=0;addEventListener('scroll',()=>{if(!box.hidden&&cur&&Math.abs(scrollY-y0)>80)close()},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!box.hidden)close()});
+
+/* ---------- pointing at a word on a computer shows its meaning (mouse or trackpad only) ---------- */
+const tip=document.createElement('div');tip.className='tapTip';tip.setAttribute('role','tooltip');tip.hidden=true;document.body.appendChild(tip);
+const canHover=()=>{try{return matchMedia('(hover: hover) and (pointer: fine)').matches}catch(e){return false}};
+const HL=(window.CSS&&CSS.highlights&&window.Highlight)?CSS.highlights:null;
+let hv={key:'',t:0};
+function tipHide(){tip.hidden=true;hv.key='';clearTimeout(hv.t);if(HL)HL.delete('tapHover')}
+function rangeOf(hit){if(hit.node.nodeType!==3)return null;const t=hit.node.textContent;let i=hit.a!=null?hit.a:t.indexOf(hit.text);if(i<0)return null;try{const r=document.createRange();r.setStart(hit.node,i);r.setEnd(hit.node,i+hit.text.length);return r}catch(e){return null}}
+function tipShow(hit){const info=lookup(hit.text,hit.el),r=hit.node.nodeType===3?rangeOf(hit):null;let bx=null;try{bx=(r||hit.node).getBoundingClientRect()}catch(e){}if(!bx||!bx.getBoundingClientRect&&bx.width==null)bx=hit.el.getBoundingClientRect();
+  const ctx=sentenceOf(hit.el,hit.text);let name=info.name;if(name&&ctx&&ctx.replace(/^[^\p{L}]*(\p{L}+:\s*)?/u,'').startsWith(hit.text))name=false;
+  tip.innerHTML=`<b>${esc(name?hit.text:info.base)}</b>${info.vi?' '+esc(info.vi):name?` <i>${L('tên riêng','a name')}</i>`:` <i>${L('chưa có nghĩa, bấm để tra và lưu','no meaning yet, click to look up and save')}</i>`}`;
+  tip.hidden=false;const w=tip.offsetWidth,h=tip.offsetHeight;let x=bx.left+bx.width/2-w/2;x=Math.max(8,Math.min(innerWidth-w-8,x));let y=bx.top-h-8;if(y<64)y=bx.bottom+8;tip.style.left=x+'px';tip.style.top=y+'px';
+  if(HL&&r){try{HL.set('tapHover',new Highlight(r))}catch(e){}}}
+document.addEventListener('mousemove',e=>{
+  if(!canHover()||!on()||!box.hidden&&cur)return;
+  const area=e.target.closest&&e.target.closest(SEL);
+  if(!area||e.target.closest('button,a,input,textarea,select,summary,.g')||(area.matches('#art')&&e.target.closest('.w'))||(area.closest('.exPassage,.exScript')&&window.EXAM_MOCK_ON&&EXAM_MOCK_ON())){if(hv.key)tipHide();return}
+  const m=e.target.closest('mark.kv[title]');if(m){m.dataset.vi=m.title;m.removeAttribute('title')}
+  const hit=wordAt(e);if(!hit){if(hv.key)tipHide();return}
+  const key=hit.text+'|'+(hit.node.nodeType===3?hit.a:'el');if(key===hv.key&&hv.node===hit.node)return;
+  if(!tip.hidden)tip.hidden=true;if(HL)HL.delete('tapHover');hv.key=key;hv.node=hit.node;clearTimeout(hv.t);hv.t=setTimeout(()=>tipShow(hit),280)},{passive:true});
+document.addEventListener('mouseout',e=>{if(!e.relatedTarget||!(e.relatedTarget.closest&&e.relatedTarget.closest(SEL)))tipHide()});
+addEventListener('scroll',()=>{if(hv.key)tipHide()},{passive:true});
 
 /* ---------- a hint line above the texts, with the on/off switch ---------- */
 function hints(){document.querySelectorAll('#art, .c1art').forEach(a=>{let h=a.previousElementSibling;if(!h||!h.classList||!h.classList.contains('tapHint')){h=document.createElement('p');h.className='tapHint muted';a.parentNode.insertBefore(h,a)}
