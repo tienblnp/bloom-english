@@ -182,22 +182,25 @@ function testHTML(){
     <label style="display:block;margin-top:12px">${L('Chủ đề','Topic')}<select id="aiTop"><option value="-1">${L('Ngẫu nhiên','Surprise me')}</option>${TOP.map((t,i)=>`<option value="${i}" ${tp===i?'selected':''}>${esc(L(TVI[i],t[0].toUpperCase()+t.slice(1)))}</option>`).join('')}</select></label>
     <div class="row" style="margin-top:14px"><button id="aiTGo">${L('Soạn đề','Make the exercise')}</button></div><p id="aiErr" class="muted" hidden></p></div>`}
 async function makeTest(btn){const K=KIND.find(k=>k[0]===tk),top=TOP[tp>=0?tp:Math.floor(Math.random()*TOP.length)],ex=`<short explanation in ${lang()}>`;
-  const gaps=tk==='cl'||tk==='oc'||tk==='wf',N=gaps?8:6;
+  const gaps=tk==='cl'||tk==='oc'||tk==='wf';
   const what={tf:`a 330-400 word informative passage in 4 paragraphs at C1 level, and 6 statements to judge TRUE, FALSE or NOT GIVEN (2 of each, in mixed order). FALSE means the passage says the opposite; NOT GIVEN means the passage does not say.`,
     mc:`a 330-400 word passage in 4 paragraphs at C1 level, and 6 multiple-choice questions testing gist, detail, inference, attitude and vocabulary in context.`,
-    cl:`a 180-220 word text at C1 level with 8 numbered gaps written (1)___ to (8)___, testing collocation, phrasal verbs, linkers and precise word choice, with four options for each gap of which only one fits.`,
-    oc:`a 180-220 word text at C1 level with 8 numbered gaps written (1)___ to (8)___, each needing exactly one grammatical word (preposition, auxiliary, relative pronoun, article, linker). List every word that fits.`,
-    wf:`a 180-220 word text at C1 level with 8 numbered gaps written (1)___ to (8)___, each filled by a word formed from a given root (use prefixes, suffixes and negatives).`}[tk];
+    cl:`a complete, natural 180-220 word text at C1 level in which exactly 8 single words (collocations, phrasal verbs, linkers, precise word choice), spread evenly, are replaced by curly brackets holding the correct word first and then three wrong words of the same word class, separated by =, for example: She {took=made=did=gave} part in the race. The wrong words must be clearly impossible in that sentence.`,
+    oc:`a complete, natural 180-220 word text at C1 level in which exactly 8 single grammatical words (prepositions, auxiliaries, relative pronouns, articles, linkers), spread evenly, are put in curly brackets. If another single word would fit equally well, add it after a slash, for example: It depends {on/upon} the weather. With the brackets removed the text must read as perfect English.`,
+    wf:`a complete, natural 180-220 word text at C1 level in which exactly 8 words formed with prefixes or suffixes (include some negatives), spread evenly, are put in curly brackets with their root word in capitals after =, for example: The results were {unreliable=RELY}. With the brackets and roots removed the text must read as perfect English.`}[tk];
   const form={tf:`T|<statement>|<T, F or NG>|<short explanation in ${lang()} quoting the passage>   (6 lines)`,mc:`Q|<question>|<option 1>|<option 2>|<option 3>|<option 4>|<number of the correct option, 1-4>|${ex}   (6 lines)`,
-    cl:`Q|Gap <number>|<option 1>|<option 2>|<option 3>|<option 4>|<number of the correct option, 1-4>|${ex}   (8 lines, in order)`,oc:`G|<gap number>|<answer, or answers separated by />|${ex}   (8 lines, in order)`,wf:`G|<gap number>|<answer>|<ROOT WORD>|${ex}   (8 lines, in order)`}[tk];
+    cl:`E|<gap number>|${ex}   (8 lines, in order)`,oc:`E|<gap number>|${ex}   (8 lines, in order)`,wf:`E|<gap number>|${ex}   (8 lines, in order)`}[tk];
   if(await run(btn,L('Đang soạn, khoảng 30 giây…','Writing, about 30 seconds…'),async()=>{const t=await ask(`Write an original exam-style exercise on the topic "${top}": ${what} Do not copy any published text, and avoid invented statistics or quotes from real people.\nReply only with these lines, fields separated by |:\nTITLE|<title>\nTEXT|<one paragraph>   (one line per paragraph)\n${form}`,'make');
-    const text=lines(t,'TEXT').map(p=>p.join(' ')).filter(Boolean);let items=[];
-    if(tk==='tf')items=lines(t,'T').map(p=>{const a=(p[1]||'').toUpperCase().replace(/[^A-Z]/g,''),k=a==='T'||a==='TRUE'?'T':a==='F'||a==='FALSE'?'F':a==='NG'||a==='NOTGIVEN'?'NG':'';return p[0]&&k?{t:'tf',q:p[0],a:k,e:p.slice(2).join(' | ')}:null});
-    else if(tk==='mc'||tk==='cl')items=lines(t,'Q').map(mcFrom);
-    else items=lines(t,'G').map(p=>{const a=(p[1]||'').split('/').map(x=>x.trim()).filter(Boolean);if(!a.length)return null;return tk==='wf'?{t:'gap',q:(p[2]||'').toUpperCase(),a,e:p.slice(3).join(' | ')}:{t:'gap',q:'',a,e:p.slice(2).join(' | ')}});
-    /* Gap exercises only make sense when every gap and answer is there. */
-    if(gaps){const all=text.join(' ');if(items.length!==N||items.some(x=>!x)||Array.from({length:N},(_,i)=>all.includes('('+(i+1)+')')).includes(false))throw {retry:true,userMsg:L('AI soạn đề chưa đủ câu, bạn bấm lại một lần nữa nhé.','The exercise came back incomplete. Please press the button again.')}}
-    else{items=items.filter(Boolean);if(items.length<4)throw {}}
+    let text=lines(t,'TEXT').map(p=>p.join(' ')).filter(Boolean),items=[];
+    if(gaps){/* The AI writes the whole text with the answers in {…}; the page cuts the gaps, so numbers and answers always match. */
+      const why={};lines(t,'E').forEach(p=>{why[+p[0]]=p.slice(1).join(' | ')});let bad=false;
+      text=text.map(p=>p.replace(/\{([^{}]+)\}/g,(m,x)=>{const n=items.length+1,o=x.split('=').map(y=>y.trim()).filter(Boolean),e=why[n]||'';let it=null;
+        if(tk==='cl')it=mcFrom(['Gap '+n,...o.slice(0,4),'1',e]);
+        else if(tk==='wf')it=o.length===2&&o[0].toLowerCase()!==o[1].toLowerCase()?{t:'gap',q:o[1].toUpperCase(),a:[o[0]],e}:null;
+        else{const a=o.join('/').split('/').map(y=>y.trim()).filter(Boolean);it=a.length&&a.every(y=>!/\s/.test(y))?{t:'gap',q:'',a,e}:null}
+        if(!it){bad=true;return m}items.push(it);return '('+n+')___'}));
+      if(bad||items.length<6)throw {retry:true,userMsg:L('AI soạn đề chưa đủ câu, bạn bấm lại một lần nữa nhé.','The exercise came back incomplete. Please press the button again.')}}
+    else{items=(tk==='tf'?lines(t,'T').map(p=>{const a=(p[1]||'').toUpperCase().replace(/[^A-Z]/g,''),k=a==='T'||a==='TRUE'?'T':a==='F'||a==='FALSE'?'F':a==='NG'||a==='NOTGIVEN'?'NG':'';return p[0]&&k?{t:'tf',q:p[0],a:k,e:p.slice(2).join(' | ')}:null}):lines(t,'Q').map(mcFrom)).filter(Boolean);if(items.length<4)throw {retry:true}}
     if(!text.length)throw {retry:true};
     test={kind:tk,name:L(K[1],K[2]),title:(lines(t,'TITLE')[0]||[top]).join(' '),text,items,ans:{},done:false};ss.set('test',test)}))draw()}
 function checkTest(){keep();const miss=test.items.filter((x,i)=>test.ans[i]===undefined||test.ans[i]==='').length;if(miss&&!test.warn){test.warn=1;return toast(L('Còn '+miss+' câu chưa làm. Bấm Nộp bài lần nữa để nộp luôn.',miss+' not answered yet. Press again to hand it in anyway.'))}
