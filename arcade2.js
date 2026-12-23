@@ -88,7 +88,7 @@ const css=document.createElement('style');css.textContent=`
 .a2-whack{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px;border-radius:22px;background:linear-gradient(#bfeaa0,#86c97c);touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .a2-hole{position:relative;height:clamp(100px,24vw,136px);overflow:hidden;cursor:pointer;border-radius:18px;background:radial-gradient(ellipse 40% 15% at 50% 80%,#3b2414 0 96%,transparent 100%)}
 .a2-hole:after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:20%;border-radius:50% 50% 12px 12px/80% 80% 12px 12px;background:linear-gradient(#a87245,#7d5130);z-index:2;pointer-events:none}
-.a2-mole{position:absolute;left:0;right:0;bottom:12%;display:flex;flex-direction:column;align-items:center;gap:1px;transform:translateY(130%);transition:transform .12s ease-out;z-index:1;pointer-events:none}
+.a2-mole{position:absolute;left:0;right:0;bottom:21%;display:flex;flex-direction:column;align-items:center;gap:1px;transform:translateY(140%);transition:transform .12s ease-out;z-index:1;pointer-events:none}
 .a2-hole.up .a2-mole{transform:translateY(0)}
 .a2-mole .w{background:#fff;color:#3a1430;border-radius:12px;padding:2px 8px;font-weight:800;font-size:clamp(13px,3.5vw,17px);line-height:1.15;max-width:98%;text-align:center;overflow-wrap:anywhere;box-shadow:0 2px 0 #0003}
 .a2-mole .m{font-size:clamp(36px,9vw,48px);line-height:1}
@@ -122,8 +122,8 @@ const css=document.createElement('style');css.textContent=`
 /* climb */
 .a2-climb{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:stretch}
 @media(max-width:560px){.a2-climb{grid-template-columns:64px minmax(0,1fr);gap:10px}}
-.a2-mtn{position:relative;border-radius:18px;overflow:hidden;min-height:330px;background:linear-gradient(to top,#9ed98a 0 18%,#5fae6b 18% 36%,#a99a8b 36% 58%,#e9f2fb 58% 82%,#cfe4ff 82%)}
-.a2-mtn .zl{position:absolute;left:4px;font-size:18px}
+.a2-mtn{position:relative;border-radius:18px;overflow:hidden;min-height:330px;background:linear-gradient(to top,#9ed98a 0 16%,#5fae6b 16% 32%,#a99a8b 32% 52%,#e9f2fb 52% 76%,#cfe4ff 76%)}
+.a2-mtn .zl{position:absolute;left:4px;font-size:16px;transform:translateY(-2px)}
 .a2-mtn .cl{position:absolute;left:50%;transform:translate(-50%,50%);font-size:34px;transition:bottom .35s ease-out;filter:drop-shadow(0 2px 2px #0004)}
 .a2-mtn .fl{position:absolute;left:50%;top:6px;transform:translateX(-50%);font-size:26px}
 .a2-cz{font-weight:800;font-size:16px;color:var(--soft);margin:0 0 6px}
@@ -290,7 +290,7 @@ canvasBase(Object.assign(wordIntro(b=>L('Kỷ lục','Best')+': '+b+' '+L('lần
 })));
 
 /* ================= 4. SURVIVAL CLIMB ================= */
-const ZONES=[[0,'🌿','Chân núi','Foothills'],[8,'🌲','Rừng thông','Pine forest'],[16,'🪨','Vách đá','Rock face'],[26,'🏔️','Tuyết trắng','Snowfield'],[38,'🚩','Đỉnh núi','Summit']];
+const ZONES=[[0,'🌿','Chân núi','Foothills'],[8,'🌲','Rừng thông','Pine forest'],[16,'🪨','Vách đá','Rock face'],[26,'🏔️','Tuyết trắng','Snowfield'],[38,'❄️','Gần đỉnh','Near the summit']];
 const SUMMIT=50;
 const zoneOf=n=>{let z=0;ZONES.forEach((x,i)=>{if(n>=x[0])z=i});return z};
 arcReg('climb','arcade','🧗',['Leo núi sinh tồn','Survival climb'],['Trả lời nhanh để đồng hồ không về 0','Answer fast before the clock hits zero'],
