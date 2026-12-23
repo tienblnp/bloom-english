@@ -322,6 +322,8 @@ Object.assign(wordIntro(b=>L('Kỷ lục','Best')+': '+fmtN(b)+' m'),{
 
 /* keyboard 1-4 in qHTML buttons are handled by the key() above; the "Mới" tags and badges */
 IDS.forEach(newTag);
+/* three more games live in arcade3.js and reuse these helpers */
+if(window.BLOOM_ARCADE_MORE3)try{window.BLOOM_ARCADE_MORE3(A,{IDS,newTag,pool,deck,distract,wordIntro,record,endHtml,missChips,flash,sayW,mean,clean,todayS,dedupe})}catch(e){console.error('arcade3',e)}
 ACH.push(
  ['whack','🔨','Thợ săn chuột chũi','Mole hunter','Đạt 1.500 điểm trong Đập chuột chữ','Score 1,500 in Whack-a-word',()=>(P.best.whack||0)>=1500],
  ['bomb','✂️','Chuyên gia gỡ bom','Bomb expert','Gỡ 15 quả bom trong một ván','Defuse 15 bombs in one game',()=>(P.best.bombN||0)>=15],
