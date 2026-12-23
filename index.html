@@ -779,6 +779,7 @@ footer{background:var(--rose);color:#fff;padding:36px 0}
 <script src="bank-idi.js"></script>
 <script src="bank-col.js"></script>
 <script src="bank-ord.js"></script>
+<script src="bank-imp.js"></script>
 
 <script>
 {
@@ -1471,19 +1472,28 @@ const IM=[
  [["A: Did you enjoy the film?","A: Bạn có thích bộ phim không?"],["B: I didn't fall asleep, if that's what you're asking.","B: Mình không ngủ gật, nếu ý bạn là vậy."],[["The film was rather boring.","Bộ phim khá chán."],["The film was the best B has seen.","Đó là bộ phim hay nhất B từng xem."],["B was too tired to watch it.","B quá mệt nên không xem."]],["Saying the only good thing was staying awake is an ironic way of calling it dull.","Nói điều tốt duy nhất là không ngủ gật là cách mỉa mai rằng phim nhạt."]],
  [["Manager: It might be worth double-checking these figures.","Quản lý: Có lẽ nên kiểm tra lại những số liệu này."],["(said while reading your spreadsheet)","(nói trong lúc xem bảng tính của bạn)"],[["She thinks there may be mistakes and wants you to fix them.","Chị ấy nghĩ có thể có lỗi và muốn bạn sửa."],["She is just making conversation.","Chị ấy chỉ nói chuyện cho vui."],["She is praising your accuracy.","Chị ấy khen bạn làm chính xác."]],["'It might be worth…' softens what is really a request to check for errors.","“Có lẽ nên…” làm mềm đi một yêu cầu thực chất là hãy kiểm tra lỗi."]],
  [["A: Is Lan doing well in her new job?","A: Lan làm công việc mới có tốt không?"],["B: She's always on time.","B: Cô ấy lúc nào cũng đúng giờ."],[["B isn't very impressed with Lan's work.","B không mấy ấn tượng với cách Lan làm việc."],["Lan is the best on the team.","Lan giỏi nhất nhóm."],["Lan often arrives late.","Lan hay đi trễ."]],["Praising only something minor, like punctuality, suggests there is little else to praise.","Chỉ khen một điểm nhỏ như đúng giờ ngầm cho thấy không còn nhiều điều để khen."]]];
-let imI=0,imS=0,imAns=null,imOrder=[];
+[['Khen cho có','Faint praise'],['Từ chối khéo','Polite refusal'],['Từ chối khéo','Polite refusal'],['Mỉa mai','Sarcasm and irony'],['Nhờ vả gián tiếp','Indirect request'],['Khen cho có','Faint praise']].forEach((k,i)=>{if(IM[i])IM[i].k=k});
+(window.BLOOM_BANK&&BLOOM_BANK.imp||[]).forEach(x=>{if(x&&Array.isArray(x.q)&&x.q.length===4)IM.push(Object.assign(x.q.slice(),{k:x.k}))});
+/* Rounds of 10 questions, unsolved ones first. Questions answered right are kept in S.impDone {index:1}; wrong ones go to the mistake notebook. */
+const IMN=10;let imR=[],imI=0,imS=0,imAns=null,imOrder=[];
+const imDone=()=>{if(!S.impDone||typeof S.impDone!=='object')S.impDone={};return S.impDone};
+const imDoneN=()=>Object.keys(imDone()).filter(k=>IM[+k]).length;
+function imRound(){const d=imDone(),open=shuffle(IM.map((_,i)=>i).filter(i=>!d[i])),done=shuffle(IM.map((_,i)=>i).filter(i=>d[i]));imR=open.concat(done).slice(0,Math.min(IMN,IM.length));imI=0;imS=0;imNew()}
 function imNew(){imOrder=shuffle([0,1,2]);imAns=null}
-function imDraw(){const box=$('#imBox');if(imI>=IM.length){box.innerHTML=`<h3 style="font-size:22px">${L('Kết quả','Result')}: ${imS}/${IM.length}</h3><button id="imAgain">${L('Làm lại','Try again')}</button>`;return}
-  const q=IM[imI];
-  box.innerHTML=`<div class="row" style="justify-content:space-between"><span class="badge">${L('Câu','Question')} ${imI+1}/${IM.length}</span><span class="badge">${imS} ${L('đúng','correct')}</span></div>
+function imDraw(){const box=$('#imBox');if(!imR.length)imRound();
+  if(imI>=imR.length){box.innerHTML=`<h3 style="font-size:22px">${L('Kết quả','Result')}: ${imS}/${imR.length}</h3><p class="muted">${L('Đã hiểu đúng','Understood so far')}: ${imDoneN()}/${IM.length} ${L('câu','questions')}</p><button id="imAgain">${L('10 câu tiếp theo','Next 10 questions')}</button>`;return}
+  const q=IM[imR[imI]],k=q.k;
+  box.innerHTML=`<div class="row" style="justify-content:space-between;gap:6px;flex-wrap:wrap"><span class="badge">${L('Câu','Question')} ${imI+1}/${imR.length}</span>${k?`<span class="badge">${L(k[0],k[1])}</span>`:''}<span class="badge">${imS} ${L('đúng','correct')}</span><span class="badge" title="${L('Số câu đã trả lời đúng trong cả kho','Questions answered right in the whole bank')}">✓ ${imDoneN()}/${IM.length}</span></div>
   <div class="script" style="white-space:normal"><p style="margin:0 0 6px"><b>${q[0][0]}</b>${tr(q[0][1])}</p><p style="margin:0"><b>${q[1][0]}</b>${tr(q[1][1])}</p></div>
   <p style="font-weight:700;margin:6px 0">${L('Người nói thực sự muốn nói gì?','What does the speaker really mean?')}</p>
   <div class="opts">${imOrder.map(k=>`<button data-k="${k}" class="${imAns===null?'':k===0?'right':k===imAns?'wrong':''}">${q[2][k][0]}${tr(q[2][k][1])}</button>`).join('')}</div>
-  ${imAns===null?'':`<p style="margin-top:12px">${q[3][0]}${tr(q[3][1])}</p><button id="imNext">${L('Câu tiếp','Next')}</button>`}`}
+  ${imAns===null?'':`<p style="margin-top:12px">${q[3][0]}${tr(q[3][1])}</p><button id="imNext">${imI+1>=imR.length?L('Xem kết quả','See result'):L('Câu tiếp','Next')}</button>`}`}
 $('#imBox').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
-  if(t.id==='imAgain'){imI=0;imS=0;imNew();return imDraw()}
-  if(t.id==='imNext'){imI++;imNew();imDraw();if(imI>=IM.length&&imS)awardOnce('imp',6+imS*2,'read');return}
-  if(t.dataset.k===undefined||imAns!==null)return;imAns=+t.dataset.k;if(imAns===0)imS++;imDraw();const b=$('#imBox').querySelector(`[data-k="${imAns}"]`);imAns===0?celebrate(b):shake(b)});
+  if(t.id==='imAgain'){imRound();return imDraw()}
+  if(t.id==='imNext'){imI++;imNew();imDraw();if(imI>=imR.length&&imS)awardOnce('imp',6+imS*2,'read');return}
+  if(t.dataset.k===undefined||imAns!==null)return;imAns=+t.dataset.k;const qi=imR[imI],q=IM[qi];
+  if(imAns===0){imS++;imDone()[qi]=1;save()}else if(window.BLOOM_MIST)try{BLOOM_MIST.add({cat:'read',src:['Hiểu hàm ý','Reading between the lines'],t:'mc',q:[q[0][0]+' / '+q[1][0],q[0][0]+' / '+q[1][0]],o:q[2].map(x=>[x[0],x[0]]),a:0,e:[q[3][0],q[3][0]],y:q[2][imAns][0]})}catch(er){}
+  imDraw();const b=$('#imBox').querySelector(`[data-k="${imAns}"]`);imAns===0?celebrate(b):shake(b)});
 
 /* ---------- WRITE ---------- */
 const WT=[
