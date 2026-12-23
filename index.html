@@ -1095,7 +1095,7 @@ $('#vAgain').addEventListener('click',()=>{const i=S.vset.ids[vPos];S.learned=S.
 $('#vMore').addEventListener('click',()=>{const ids=vPick(S.vset.ids);if(!ids.length)return;S.vset={date:today(),ids};save();vPos=0;vFlip=false;vQ=null;gQ=null;mx=null;spQ=null;scQ=null;vxDraw();vDraw();toast(L('Đã thêm 10 từ mới','10 new words added'))});
 addEventListener('keydown',e=>{if(VIEW!=='vocab'||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;if(e.key==='ArrowRight')vGo(vPos+1);else if(e.key==='ArrowLeft')vGo(vPos-1);else if(e.key===' '&&document.activeElement.tagName!=='BUTTON'&&document.activeElement.id!=='fcard'){e.preventDefault();vFlip=!vFlip;vCard()}});
 let vxMode='quiz',gQ=null,mx=null;
-const VXT={quiz:['Trắc nghiệm nghĩa','Meaning quiz'],gap:['Điền vào chỗ trống','Fill in the gap'],match:['Nối từ với nghĩa','Match words'],sp:['Nghe và viết','Listen & spell'],scr:['Xếp chữ cái','Unscramble']};
+const VXT={quiz:['Trắc nghiệm nghĩa','Meaning quiz'],match:['Nối từ với nghĩa','Match words'],gap:['Điền vào chỗ trống','Fill in the gap'],scr:['Xếp chữ cái','Unscramble'],sp:['Nghe và viết','Listen & spell']};
 function vxIntro(t){$('#vQuiz').innerHTML=`<p>${t}</p><button id="vxStart">${L('Bắt đầu','Start')}</button>`}
 function vxDraw(){
   $('#vxTabs').innerHTML=Object.keys(VXT).map(k=>`<button data-m="${k}" aria-pressed="${k===vxMode}">${L(...VXT[k])}</button>`).join('');
