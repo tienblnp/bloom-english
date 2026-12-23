@@ -479,10 +479,13 @@ arcReg('boss','arcade','⚔️',['Đánh boss','Boss battle'],['5 ải quái v�
  lose(){const s=this.s;SFX.lose();H.bad();this.finish(`<div class="arc-end"><h3>${L('Thua rồi… nhưng suýt nữa!','Defeated… but so close!')}</h3><p>${L('Bạn dừng ở ải','You fell at stage')} <b>${s.st+1}</b>: ${s.m.e} ${esc(L(...s.m.n))}.</p>${this.summary()}</div>`,clamp(6+s.st*4,6,25))}
 });
 
+/* ================= more review games (arcade2.js) ================= */
+if(window.BLOOM_ARCADE_MORE)try{window.BLOOM_ARCADE_MORE({arcReg,canvasBase,H,P,psave,SFX,WORDS,pill,emoji,FONT,BFONT,clamp,rand,fmtN,hb,RM,confetti,ACH,REG})}catch(e){console.error('arcade2',e)}
+
 /* ================= wire up ================= */
 REG.slice().reverse().forEach(b=>$('#gpick').prepend(b));
 {const tab=document.createElement('button');tab.dataset.c='arcade';tab.setAttribute('aria-pressed','false');tab.dataset.vi='🕹️ Arcade';tab.dataset.en='🕹️ Arcade';tab.textContent='🕹️ Arcade';const all=$('#gcat button[data-c="all"]');all.after(tab)}
-{const p=document.querySelector('#v-games > p.muted');if(p){const vi='Ba mươi chín trò chơi luyện từ vựng, cụm từ và ngữ pháp C1, gồm 4 trò hành động mới: bắn thiên thạch, ong bay qua cổng, ninja chém chữ và đánh boss. Mỗi câu đúng nối combo và cho cánh hoa 🌸 để ấp trứng thú cưng.',en='Thirty-nine games for C1 vocabulary, phrases and grammar, including 4 new action games: word blaster, bee gates, word ninja and boss battle. Every right answer builds your combo and earns petals 🌸 for pet eggs.';p.dataset.vi=vi;p.dataset.en=en;p.innerHTML=B.lang()==='en'?en:vi}}
+{const p=document.querySelector('#v-games > p.muted');if(p){const nG=Object.keys(G).length,vi=nG+' trò chơi luyện từ vựng, cụm từ và ngữ pháp C1. Trong Arcade có 4 trò ôn mới dùng chính từ bạn đang học (từ đến hạn ôn, từ đã lưu, từ tuần này): đập chuột chữ, gỡ bom chính tả, ếch qua sông và leo núi sinh tồn. Mỗi câu đúng nối combo và cho cánh hoa 🌸 để ấp trứng thú cưng.',en=nG+' games for C1 vocabulary, phrases and grammar. The Arcade has 4 new review games that use the words you are learning (words due for review, saved words, this week\'s words): whack-a-word, defuse the bomb, frog crossing and survival climb. Every right answer builds your combo and earns petals 🌸 for pet eggs.';p.dataset.vi=vi;p.dataset.en=en;p.innerHTML=B.lang()==='en'?en:vi}}
 for(const k in G){const g=G[k],f=g.finish;g.finish=function(html,xp){f.call(this,html,xp);finished(k)}}
 {const keys=Object.keys(G);let h=0;for(const ch of today())h=(h*31+ch.charCodeAt(0))>>>0;dailyId=keys[h%keys.length]}
 const first=document.querySelector('#gpick button[data-g="blast"]');if(first)first.click();
