@@ -1161,7 +1161,8 @@ function gDraw(){
 }
 function gMsg(){const el=$('#gMsg');if(!el||!gQ||gQ.i>=gQ.items.length)return;const r=gQ.res,it=gQ.items[gQ.i],v=VOC[it.id],after=r?`<span class="wrow" style="gap:10px;margin-top:8px">${spk(it.ans,1)}<b>${esc(it.ans)}</b>${spk(v.ex,1)}<span class="muted">${L('Nghe cả câu','Hear the sentence')}</span></span>`:'';el.innerHTML=(!r?'':r==='ok'?`<b style="color:var(--ok)">${L('Chính xác!','Correct!')}</b>`:r==='form'?`<b style="color:var(--ok)">${L('Đúng từ!','Right word!')}</b> ${L('Dạng đúng trong câu','Correct form here')}: <b>${it.ans}</b>`:`<b style="color:var(--bad)">${L('Chưa đúng.','Not quite.')}</b> ${L('Đáp án','Answer')}: <b>${it.ans}</b>`)+after}
 function gCheck(){if(gQ.res)return;const it=gQ.items[gQ.i],v=$('#gIn').value.trim().toLowerCase();if(!v)return;gQ.res=v===it.ans.toLowerCase()?'ok':v===VOC[it.id].w.toLowerCase()?'form':'no';if(gQ.res!=='no'){gQ.score++;vLearn(it.id);celebrate($('#gCheck'))}else shake($('#gIn'));gMsg();
-  if(gQ.res==='ok'){const q=gQ,k=q.i;setTimeout(()=>{if(gQ===q&&q.i===k&&q.res)gNext()},800)}}
+  /* Right answer: go on by itself. Right word in another form: a little longer, so the correct form can be read. */
+  if(gQ.res!=='no'){const q=gQ,k=q.i;setTimeout(()=>{if(gQ===q&&q.i===k&&q.res)gNext()},gQ.res==='ok'?800:1800)}}
 function gNext(){if(!gQ.res)return gCheck();gQ.i++;gQ.res=null;if(gQ.i>=gQ.items.length){award(5+gQ.score*2,'vocab');vListDraw();vCard()}gDraw();const inp=$('#gIn');if(inp)inp.focus()}
 function mxShuffle(){const r=mx.rounds[mx.r];mx.L=shuffle(r);mx.R=shuffle(r);mx.done=[];mx.sel=null}
 function mxStart(){const ids=shuffle(S.vset.ids);mx={rounds:[ids.slice(0,5),ids.slice(5,10)].filter(r=>r.length),r:0,miss:0};mxShuffle();vxDraw()}
@@ -1179,7 +1180,7 @@ $('#vQuiz').addEventListener('click',e=>{
   if(vxMode==='sp'){if(t.id==='spPlay')return spSay(1);if(t.id==='spSlow')return spSay(.7);if(t.id==='spHint'){spQ.hint=true;const val=$('#spIn').value;spDraw();$('#spIn').value=val;return}if(t.id==='spCheck')return spCheck();if(t.id==='spNext')return spNext();return}
   if(vxMode==='scr'){if(scQ.done&&t.id!=='scNext')return;if(t.dataset.t!==undefined){scQ.built.push(+t.dataset.t);return scTry()}if(t.dataset.b!==undefined){scQ.built.splice(+t.dataset.b,1);return scDraw()}if(t.id==='scClear'){scQ.built=[];return scDraw()}if(t.id==='scHint')return scHint();
     if(t.id==='scNext'){if(!scQ.done){scQ.done=true;scQ.skipped=true;const w=VOC[scQ.items[scQ.i]].w.toLowerCase();scQ.built=[];const used=new Set();for(const c of w){const j=scQ.pool.findIndex((x,q)=>x===c&&!used.has(q));used.add(j);scQ.built.push(j)}return scDraw()}scQ.i++;scQ.skipped=false;if(scQ.i<scQ.items.length)scSetup();return scDraw()}return}
-  if(vxMode==='gap'){if(t.dataset.w){$('#gIn').value=t.dataset.w;$('#gIn').focus();return}if(t.id==='gCheck')return gCheck();if(t.id==='gNext')return gNext();return}
+  if(vxMode==='gap'){if(t.dataset.w){if(gQ.res)return;$('#gIn').value=t.dataset.w;return gCheck()}if(t.id==='gCheck')return gCheck();if(t.id==='gNext')return gNext();return}
   if(vxMode==='match'){
     if(t.dataset.l!==undefined){mx.sel=+t.dataset.l;return mxDraw()}
     if(t.dataset.r!==undefined){const id=+t.dataset.r;if(mx.sel===null)return shake(t);
