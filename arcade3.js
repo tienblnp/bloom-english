@@ -26,7 +26,7 @@ const css=document.createElement('style');css.textContent=`
 .a3-bins button:first-child{background:#7b5cd6}.a3-bins button:last-child{background:#d93a66}
 .a3-bins button small{display:block;font:600 12.5px "Quicksand",sans-serif;opacity:.85}
 .a3-bins button.flash{filter:brightness(1.25)}
-.a3-round{position:absolute;left:10px;top:8px;z-index:3;font-weight:800;font-size:14px;color:#7a4a68;background:#ffffffcc;border-radius:10px;padding:2px 8px}
+.a3-rl{margin:0 0 8px;font-weight:800;font-size:15.5px;color:var(--soft)}
 /* crossword */
 .a3-xw{display:grid;grid-template-columns:minmax(0,auto) minmax(220px,1fr);gap:16px;align-items:start}
 @media(max-width:700px){.a3-xw{grid-template-columns:1fr}}
@@ -67,14 +67,14 @@ arcReg('belt','arcade','🏭',['Băng chuyền phân loại','Sorting belt'],['�
 ['Thẻ chạy xuống theo băng chuyền. Đẩy mỗi thẻ vào thùng bên trái hoặc bên phải trước khi nó rơi khỏi băng: cụm này đi với "make" hay "do", tiểu từ là "up" hay "out", từ của bạn là danh từ hay tính từ. Chạm thùng, vuốt thẻ sang hai bên, hoặc dùng phím ← →. Phân loại sai hoặc để thẻ rơi là mất một trái tim. Mỗi lượt 8 thẻ, băng chạy nhanh dần.','Cards ride down a conveyor belt. Send each card to the left or right bin before it drops off: does the phrase go with "make" or "do", is the particle "up" or "out", is your word a noun or an adjective? Tap a bin, swipe the card left or right, or use the ← → keys. A wrong bin or a dropped card costs a heart. Each round has 8 cards, and the belt speeds up.'],
 Object.assign(wordIntro(b=>L('Kỷ lục','Best')+': '+fmtN(b)+' '+L('điểm','points')),{
   start(){this.stop();this.on=true;const pl=pool(P.a2src);this.s={lives:3,sc:0,n:0,lvl:1,streak:0,round:0,items:pl.items,miss:[],busy:false,kinds:shuffle(['pos','col','pv'])};
-    this.area().innerHTML=`<div class="a3-belt run" id="beltS"><span class="a3-round" id="beltR"></span><div class="a3-track"></div><div class="a3-card" id="beltC"></div><div class="a3-bins"><button type="button" data-bin="0"></button><button type="button" data-bin="1"></button></div></div><p class="a2-fb" id="beltF"></p><p class="muted arc-help">${L('Máy tính: phím ← và → (hoặc A và D). Điện thoại: chạm thùng hoặc vuốt thẻ.','Computer: ← and → keys (or A and D). Phone: tap a bin or swipe the card.')}</p>`;
+    this.area().innerHTML=`<p class="a3-rl" id="beltR"></p><div class="a3-belt run" id="beltS"><div class="a3-track"></div><div class="a3-card" id="beltC"></div><div class="a3-bins"><button type="button" data-bin="0"></button><button type="button" data-bin="1"></button></div></div><p class="a2-fb" id="beltF"></p><p class="muted arc-help">${L('Máy tính: phím ← và → (hoặc A và D). Điện thoại: chạm thùng hoặc vuốt thẻ.','Computer: ← and → keys (or A and D). Phone: tap a bin or swipe the card.')}</p>`;
     const S=$('#beltS');let sx=null;S.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;sx=e.clientX});S.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40)this.send(dx<0?0:1)});
     this.newRound();this.every(()=>this.tick(.05),50)},
   hudDraw(){const s=this.s;this.hud(hb('❤️',s.lives)+hb(L('Cấp','Lv'),s.lvl)+hb('⭐',fmtN(s.sc))+(s.streak>=3?hb('🔥',s.streak):''))},
   newRound(){const s=this.s;s.round++;let r=null;for(let k=0;k<3&&!r;k++){r=beltRound(s.items,s.kinds[(s.round+k-1)%3])}s.r=r;s.i=0;
     const bs=document.querySelectorAll('#beltS [data-bin]');r.bins.forEach((b,k)=>{bs[k].innerHTML=`${k?'':'⬅ '}${esc(b[0])}${k?' ➡':''}`});
     const rl=$('#beltR');if(rl)rl.textContent=`${L('Lượt','Round')} ${s.round} · ${r.tip}`;this.newCard();this.hudDraw()},
-  newCard(){const s=this.s,c=s.r.cards[s.i],el=$('#beltC');if(!el)return;s.cur=c;s.y=0;s.T=clamp(6.2-s.lvl*.45,2.6,6.2);s.busy=false;
+  newCard(){const s=this.s,c=s.r.cards[s.i],el=$('#beltC');if(!el)return;s.cur=c;s.y=0;s.T=clamp(7.6-s.lvl*.55,2.8,7.6);s.busy=false;
     el.className='a3-card';el.style.transition='none';el.innerHTML=`${esc(c.t)}${c.s?`<small>${esc(c.s)}</small>`:''}`;this.pos()},
   pos(){const el=$('#beltC'),S=$('#beltS');if(!el||!S)return;const h=S.clientHeight-84-el.offsetHeight;el.style.transform=`translate(-50%,${Math.max(0,this.s.y*h)}px)`},
   tick(dt){const s=this.s;if(!this.on||s.busy)return;s.y+=dt/s.T;this.pos();if(s.y>=1)this.drop()},
@@ -114,10 +114,10 @@ arcReg('xw','arcade','🧩',['Ô chữ mini','Mini crossword'],['Ô chữ dựng
 Object.assign(wordIntro(b=>L('Kỷ lục','Best')+': '+fmtN(b)+' '+L('điểm','points')+(P.best.xwN?' · '+P.best.xwN+' '+L('ô chữ đã giải','puzzles solved'):'')),{
   start(){this.stop();this.on=true;const pl=pool(P.a2src,xwOk);this.s={sc:0,solved:0,items:pl.items,dk:deck(pl.items),miss:[],seen:[]};this.puzzle();this.every(()=>this.hudDraw(),1000)},
   puzzle(){const s=this.s,want=Math.min(7,5+s.solved);let best=null;
-    for(let tries=0;tries<30;tries++){const ws=[];const used=new Set();for(let k=0;k<24;k++){const it=s.dk.next();const x=it.w.toLowerCase();if(!xwOk(it)||used.has(x))continue;used.add(x);ws.push(Object.assign({},it,{x}))}
+    for(let tries=0;tries<30;tries++){const ws=[];const used=new Set(),um=new Set();for(let k=0;k<24;k++){const it=s.dk.next();const x=it.w.toLowerCase(),m=mean(it).toLowerCase();if(!xwOk(it)||used.has(x)||um.has(m))continue;used.add(x);um.add(m);ws.push(Object.assign({},it,{x}))}
       if(ws.length<3)continue;ws.sort((a,b)=>b.x.length-a.x.length);const g=buildXW([ws[0],...shuffle(ws.slice(1))],want);if(!best||g.placed.length>best.placed.length)best=g;if(g.placed.length>=want)break}
     const g=best;s.g=g;s.fill={};s.hintN=0;s.t0=Date.now();s.done=new Set();s.sel=null;s.dir=0;
-    const cs=Math.floor(clamp(Math.min(((this.area().clientWidth||340)-8)/g.cols,46),22,46));s.cs=cs;
+    const aw=this.area().clientWidth||340,avail=(aw>700?aw-260:aw)-6;const cs=Math.floor(clamp(Math.min((avail-3*(g.cols-1))/g.cols,46),20,46));s.cs=cs;
     const at={};g.placed.forEach((p,pi)=>{for(let k=0;k<p.w.length;k++){const r=p.r+(p.d?k:0),c=p.c+(p.d?0:k);(at[r+','+c]=at[r+','+c]||[]).push(pi)}});s.at=at;
     let grid='';for(let r=0;r<g.rows;r++)for(let c=0;c<g.cols;c++){const k=r+','+c;if(at[k]){const n=g.placed.find(p=>p.r===r&&p.c===c);grid+=`<div class="c" data-rc="${k}">${n?`<i>${n.n}</i>`:''}<span></span></div>`}else grid+='<div></div>'}
     const clue=d=>g.placed.map((p,pi)=>[p,pi]).filter(([p])=>p.d===d).sort((a,b)=>a[0].n-b[0].n).map(([p,pi])=>`<p data-w="${pi}">${p.n}. ${esc(mean(p.it))} <span class="muted">(${p.w.length})</span></p>`).join('');

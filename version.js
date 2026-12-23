@@ -1,6 +1,6 @@
 /* Bloom English version. Change BLOOM_VERSION on every push, so the footer shows which version a phone runs
    and offers a reload when the site has a newer one. */
-window.BLOOM_VERSION={v:'2026-12-23 15:25',note:'Arcade có thêm 3 trò: băng chuyền phân loại, ô chữ mini, ném bóng rổ'};
+window.BLOOM_VERSION={v:'2026-12-23 15:40',note:'Ô chữ mini vừa khít màn hình điện thoại, băng chuyền chậm hơn ở cấp đầu'};
 (function(){
   function draw(newer){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
     const en=window.BLOOM&&BLOOM.lang&&BLOOM.lang()==='en';
