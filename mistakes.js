@@ -11,7 +11,7 @@ const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const today=()=>ymd(new Date());
 const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return ymd(d)};
 const T=x=>Array.isArray(x)?L(x[0],x[1]||x[0]):String(x==null?'':x);
-const CATS=[['c1','Lên C1','C1 track'],['test','Kiểm tra tháng','Monthly test'],['exam','Luyện thi','Exam prep'],['grammar','Ngữ pháp','Grammar'],['read','Đọc','Reading'],['listen','Nghe','Listening']];
+const CATS=[['ai','Chấm và bài tập AI','AI marking and drills'],['c1','Lên C1','C1 track'],['test','Kiểm tra tháng','Monthly test'],['exam','Luyện thi','Exam prep'],['grammar','Ngữ pháp','Grammar'],['read','Đọc','Reading'],['listen','Nghe','Listening']];
 const catName=c=>{const x=CATS.find(k=>k[0]===c);return x?L(x[1],x[2]):c};
 
 let M={items:{},done:0};

@@ -75,11 +75,11 @@ nav a:hover{background:rgba(255,255,255,.14)}nav a.on{background:var(--pink);col
 /* The page is at most 1240px wide, so the menu always gets its own row and wraps instead of hiding items. */
 .bar{flex-wrap:wrap;gap:6px 10px;padding-block:8px}nav{order:3;flex-basis:100%}.xp{margin-left:auto}
 header{transition:transform .25s}
-@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}nav a{text-align:center}}
+@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}nav a{text-align:center}}
 @media(max-width:700px){
 .bar{gap:6px 8px;min-height:0}.logo{font-size:22px;margin-right:auto}.xp{display:none}
 .install{min-height:34px;padding:0 10px;font-size:14px}.lang button{min-height:32px;padding:0 9px;font-size:14px}
-nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
 nav a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.15;min-height:38px;padding:5px 2px;font-size:13.5px;border-radius:12px;background:rgba(255,255,255,.12)}nav a.on{background:var(--pink)}
 header.hid{transform:translateY(-100%)}
 }
@@ -87,7 +87,7 @@ header.hid{transform:translateY(-100%)}
 <header><div class="wrap bar">
 <a class="logo" href="#home">Bloom <b>English</b></a>
 <nav id="nav">
-<a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#c1" data-en="C1 track">Lên C1</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#games" data-en="Games">Trò chơi</a>
+<a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#c1" data-en="C1 track">Lên C1</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#ai" data-en="AI practice">Luyện AI</a><a href="#work" data-en="At work">Công việc</a><a href="#games" data-en="Games">Trò chơi</a>
 </nav>
 <span class="xp" id="xpPill">0 XP</span>
 <button class="install" id="installBtn" hidden>Cài app</button>
@@ -601,6 +601,8 @@ header.hid{transform:translateY(-100%)}
 .mList{display:grid;gap:4px}.mRow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 .mRow>div{min-width:0}.mRow .mSrc,.mRow .mMeta{display:block;font-size:14px}.mRow button{flex:none;min-height:36px;width:36px;padding:0}
 </style>
+<section class="view wrap" id="v-ai"><div id="aiRoot"></div></section>
+<section class="view wrap" id="v-work"><div id="workRoot"></div></section>
 <section class="view wrap" id="v-mist">
 <h2 data-en="Mistake notebook">Sổ lỗi sai</h2>
 <p class="muted" data-en="Every question you answer wrong in lessons, the monthly test and practice tests is saved here. Get it right and it comes back after 1, 3, 7, 14 and 30 days; five in a row and it counts as mastered.">Mọi câu bạn làm sai trong bài học, bài kiểm tra tháng và đề luyện thi đều được lưu ở đây. Làm đúng thì câu sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày; đúng 5 lần liên tiếp là coi như đã nắm vững.</p>
@@ -883,7 +885,7 @@ function renderHome(){
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work'];
 let VIEW='home';
 function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
@@ -1327,15 +1329,16 @@ function micLabels(){
 async function toggleDict(target,btn){
   if(!dict)return;
   if(dictTarget){const was=dictTarget;try{await dict.stop()}catch(e){}if(was===target)return}
-  if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
+  if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'||target==='ai'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
   dict.start().catch(e=>{dictTarget=null;if(e&&e.code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}else if(e&&e.code&&e.code!=='no-speech'&&e.code!=='aborted')toast(L('Chưa bật được micro, thử lại nhé','Could not start the mic, please try again'))});
 }
-function onDictState(s){dictOn=s.state==='listening';if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
+function onDictState(s){dictOn=s.state==='listening';if(window.AI_DICTSTATE)try{window.AI_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
 function onDictText(text,final){
   if(dictTarget==='s'){if(final){sBase=(sBase?sBase+' ':'')+text;$('#sTxt').value=sBase}else $('#sTxt').value=(sBase?sBase+' ':'')+text}
   if(dictTarget==='pw'||dictTarget==='ps'){if(final)pHeard+=' '+text;const o=$('#'+dictTarget+'Out');if(o)o.textContent=L('Đang nghe: ','Listening: ')+(pHeard+' '+(final?'':text)).trim()}
   if(dictTarget==='ex'&&window.EXAM_DICT)window.EXAM_DICT(text,final);
   if(dictTarget==='c1'&&window.C1_DICT)window.C1_DICT(text,final);
+  if(dictTarget==='ai'&&window.AI_DICT)window.AI_DICT(text,final);
   if(dictTarget==='c1sh'&&window.C1_SH_TEXT)window.C1_SH_TEXT(text,final);
   if(dictTarget==='sh'){if(final)shHeard+=' '+text;$('#shOut').textContent=(shHeard+' '+(final?'':text)).trim()}
 }
@@ -1350,7 +1353,7 @@ Task: ${task}
 Learner's ${kind}:
 """${text.slice(0,4000)}"""
 ${BLOOM_CARD.format({vi,speak,crit:speak?['Fluency and development','Coherence','Vocabulary','Grammar']:['Task achievement','Organisation','Vocabulary','Grammar']})}`;
-  try{const r=await ai(prompt,{onText:({text})=>{out.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});out.innerHTML=BLOOM_CARD.html(r.text)}
+  try{const r=await ai(prompt,{onText:({text})=>{out.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});{const lk=(speak?'s:':'w:')+task;BLOOM_AILOG.add({k:speak?'speak':'write',key:lk,src:speak?['Trang Nói','Speaking page']:['Trang Viết','Writing page'],task,text,fb:r.text});out.innerHTML=BLOOM_CARD.html(r.text)+BLOOM_AILOG.after(lk)}}
   catch(e){out.textContent=e&&e.userMsg?e.userMsg:e&&e.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.');if(e&&e.code==='not_granted'){$('#sAi').hidden=true;$('#wAi').hidden=true}}
   btn.disabled=false;
 }
@@ -1966,6 +1969,10 @@ if(window.claude&&claude.use){
 <script src="exam-vocab.js"></script>
 <script src="writing-drills.js"></script>
 <script src="mistakes.js"></script>
+<script src="ai-log.js"></script>
+<script src="ai-lab.js"></script>
+<script src="work-data.js"></script>
+<script src="work.js"></script>
 <script src="pron-data.js"></script>
 <script src="pron.js"></script>
 <script src="models-write.js"></script>

@@ -75,12 +75,28 @@ const MSG={
   not_configured:['Chấm bài bằng AI chưa được bật trên trang này. Chủ trang cần thêm AI_API_KEY và AI_BASE_URL trong cài đặt Vercel.','AI feedback is not switched on for this site yet. The site owner needs to add the AI_API_KEY and AI_BASE_URL settings in Vercel.'],
   not_deployed:['Chấm bài bằng AI chỉ chạy khi trang được đưa lên Vercel.','AI feedback only works when the site runs on Vercel.'],
   bad_key:['Khóa API của trang chưa đúng hoặc đã hết hạn, nên chưa chấm được.','The site\'s API key is not valid, so feedback is not available.'],
+  need_pass:['Phần AI đang khóa. Cần nhập đúng mật khẩu để dùng.','AI features are locked. Enter the right passcode to use them.'],
   no_model:['Cổng API không có model Luna. Chủ trang cần đặt đúng tên model ở biến AI_MODEL trong Vercel.','The API gateway does not list a Luna model. The site owner needs to set the exact name in AI_MODEL in Vercel.'],
   rate_limited:['Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'],
   too_long:['Bài quá dài để chấm một lần, hãy rút ngắn bớt.','The answer is too long to mark in one go. Please shorten it.'],
   refused:['Không nhận xét được bài này.','This answer could not be reviewed.'],
   failed:['Chưa nhận xét được lúc này.','Feedback is not available right now.']
 };
+const PK='bl-ai-pass';/* not a "bloom" key, so it is never synced or exported */
+const getPass=()=>{try{return localStorage.getItem(PK)||''}catch(e){return window.__aiPass||''}};
+const setPass=p=>{window.__aiPass=p;try{localStorage.setItem(PK,p)}catch(e){}};
+let asking=null;
+function askPass(en,wrong){
+  if(asking)return asking;
+  asking=new Promise(res=>{
+    const d=document.createElement('div');d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.setAttribute('aria-labelledby','apT');
+    d.style.cssText='position:fixed;inset:0;z-index:110;background:rgba(6,18,48,.55);display:grid;place-items:center;padding:16px';
+    d.innerHTML=`<form class="card" style="max-width:400px;width:100%"><h3 id="apT">${en?'AI features are locked':'Phần AI đang khóa'}</h3><p class="muted">${wrong?(en?'That passcode is not right. Please try again.':'Mật khẩu chưa đúng, bạn nhập lại nhé.'):(en?'Enter the passcode once on this device.':'Nhập mật khẩu một lần trên máy này.')}</p><input type="password" autocomplete="current-password" aria-label="${en?'Passcode':'Mật khẩu'}"><div class="row" style="margin-top:12px"><button>${en?'Unlock':'Mở khóa'}</button><button type="button" class="ghost">${en?'Cancel':'Để sau'}</button></div></form>`;
+    const back=document.activeElement,done=v=>{d.remove();asking=null;try{back&&back.focus()}catch(e){}res(v)};
+    d.querySelector('form').addEventListener('submit',e=>{e.preventDefault();const v=d.querySelector('input').value.trim();if(v)done(v)});
+    d.querySelector('.ghost').addEventListener('click',()=>done(''));d.addEventListener('keydown',e=>{if(e.key==='Escape')done('')});
+    document.body.appendChild(d);d.querySelector('input').focus()});
+  return asking}
 function makeAi(getLang){
   const pick=code=>{const m=MSG[code]||MSG.failed;return getLang()==='en'?m[1]:m[0]};
   const fail=code=>{const e=new Error(code);e.code=code;e.userMsg=pick(code);return e};
@@ -89,7 +105,10 @@ function makeAi(getLang){
     opts=opts||{};
     if(!navigator.onLine)throw fail('offline');
     let r;
-    try{r=await fetch('/api/grade',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({prompt:String(prompt)})})}
+    const send=()=>fetch('/api/grade',{method:'POST',headers:{'content-type':'application/json','x-ai-pass':encodeURIComponent(getPass())},body:JSON.stringify({prompt:String(prompt),mode:opts.mode||'grade'})});
+    try{r=await send();
+      /* Locked site: ask for the passcode, keep it on this device only, then send again. */
+      for(let n=0;r.status===401&&n<4;n++){const p=await askPass(getLang()==='en',n>0||!!getPass());if(!p)break;setPass(p);r=await send()}}
     catch(e){throw fail(navigator.onLine?'failed':'offline')}
     if(!r.ok){let code=(r.status===404||r.status===405||r.status===501)?'not_deployed':'failed';try{const j=await r.json();if(j&&j.error)code=j.error}catch(e){}throw fail(code)}
     let text='';

@@ -180,7 +180,7 @@ Learner's answer (${wc(text)} words):
 ${BLOOM_CARD.format({vi,speak:s==='speak',crit:s==='write'?['Task achievement','Organisation','Vocabulary','Grammar']:['Fluency and development','Organisation','Vocabulary','Grammar']})}`;
   box.innerHTML=`<div class="fb" id="tAiOut">${L('Đang chấm…','Marking…')}</div>`;
   try{const r=await ai(prompt,{onText:({text})=>{const o=root.querySelector('#tAiOut');if(o)o.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});
-    c.ai[s]={text:r.text.trim(),score:BLOOM_CARD.pct(r.text)};B.save()}
+    c.ai[s]={text:r.text.trim(),score:BLOOM_CARD.pct(r.text)};BLOOM_AILOG.add({k:s,key:'lvl:'+c.k+':'+s,src:['Kiểm tra tháng','Monthly test'],task,text,fb:r.text});B.save()}
   catch(er){c.ai[s]=null;const msg=er&&er.userMsg?er.userMsg:L('Chưa chấm được lúc này. Bạn có thể dùng phần tự đánh giá.','Marking is not available right now. You can use the self-check.');box.innerHTML=`<p class="muted">${esc(msg)}</p><button class="soft" id="tAi">${L('Thử lại','Try again')}</button>`;return}
   drawAi(s)}
 function finish(){const c=T.cur,S=st();if(TT.on)ttStop();

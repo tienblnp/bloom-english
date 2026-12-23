@@ -680,7 +680,7 @@ Learner's answer:
 """${text.slice(0,5000)}"""
 ${BLOOM_CARD.format({vi,speak:kind==='speak',crit:(kind==='write'?e.rubric:e.srubric).items.map(x=>x[0]),label:P.ex==='ielts'?'Band <overall 0-9, half bands>':P.ex==='vstep'?'<overall>/10, Bậc <3, 4 or 5>':'<sum of the marks>/'+(kind==='write'?e.rubric:e.srubric).items.length*5,score:P.ex==='ielts'?'<band 0-9>':P.ex==='vstep'?'<score>/10':'<marks>/5'})}`;
   const out=document.getElementById('fb-'+k);if(out){out.hidden=false;out.textContent=L('Đang chấm…','Marking…')}btn.disabled=true;
-  try{const r=await ai(prompt,{onText:({text})=>{const o=document.getElementById('fb-'+k);if(o)o.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});st.fb[k]=r.text;const o=document.getElementById('fb-'+k);if(o)o.innerHTML=BLOOM_CARD.html(r.text)}
+  try{const r=await ai(prompt,{onText:({text})=>{const o=document.getElementById('fb-'+k);if(o)o.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});st.fb[k]=r.text;BLOOM_AILOG.add({k:kind,key:'ex:'+k+':'+task.slice(0,60),src:[e.short,e.short],task,text,fb:r.text});const o=document.getElementById('fb-'+k);if(o)o.innerHTML=BLOOM_CARD.html(r.text)+BLOOM_AILOG.after('ex:'+k+':'+task.slice(0,60))}
   catch(er){const o=document.getElementById('fb-'+k);if(o)o.textContent=er&&er.userMsg?er.userMsg:er&&er.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.')}
   btn.disabled=false;
 }

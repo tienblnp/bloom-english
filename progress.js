@@ -23,6 +23,7 @@ function mark(){try{const S=B.getS();if(!S)return;S.prog=S.prog&&typeof S.prog==
   if(o&&o.w===c.w&&o.m===c.m&&o.xp===S.xp)return;S.prog[d]={w:c.w,m:c.m,xp:S.xp||0};
   const ks=Object.keys(S.prog).sort();if(ks.length>400)ks.slice(0,ks.length-400).forEach(k=>delete S.prog[k]);B.save()}catch(e){}}
 
+window.BLOOM_LINE=(...a)=>line(...a);
 /* ---------- small SVG line chart ---------- */
 function niceMax(v){if(v<=5)return 5;const p=Math.pow(10,Math.floor(Math.log10(v))),n=v/p;return (n<=1?1:n<=2?2:n<=2.5?2.5:n<=5?5:10)*p}
 function line(cats,series,opt){opt=opt||{};const W=640,H=opt.h||260,pl=46,pr=14,pt=16,pb=40,all=series.flatMap(s=>s.v).filter(v=>v!=null);

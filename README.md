@@ -13,12 +13,12 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - Khi chạy ngoài Claude, giọng đọc dùng giọng có sẵn của trình duyệt.
 - Chấm phát âm miễn phí: dùng nhận dạng giọng nói của trình duyệt (Chrome, Edge, Safari). Firefox chưa hỗ trợ nên nút micro sẽ ẩn.
 - Cài như app: trên điện thoại bấm "Cài app" (Android) hoặc Chia sẻ → Thêm vào MH chính (iPhone). Sau lần mở đầu, trang dùng được cả khi mất mạng; riêng chấm bằng AI cần mạng.
-- Chấm bài Viết và Nói bằng AI: hàm `api/grade.js` chạy trên Vercel và gọi cổng API tương thích OpenAI (model Luna). Trong Vercel (Settings → Environment Variables) thêm `AI_API_KEY` (khóa) và `AI_BASE_URL` (địa chỉ kết thúc bằng `/v1`), rồi Redeploy. `AI_MODEL` không bắt buộc: nếu bỏ trống, trang tự chọn model có chữ "luna". Không có hai biến này thì trang dùng `ANTHROPIC_API_KEY` nếu có. Đừng ghi khóa vào mã nguồn vì repo công khai. Mỗi lần chấm có tính phí theo lượt dùng API.
+- Chấm bài Viết và Nói bằng AI: hàm `api/grade.js` chạy trên Vercel và gọi cổng API tương thích OpenAI (model Luna). Trong Vercel (Settings → Environment Variables) thêm `AI_API_KEY` (khóa) và `AI_BASE_URL` (địa chỉ kết thúc bằng `/v1`), rồi Redeploy. `AI_MODEL` không bắt buộc: nếu bỏ trống, trang tự chọn model có chữ "luna". Không có hai biến này thì trang dùng `ANTHROPIC_API_KEY` nếu có. Đừng ghi khóa vào mã nguồn vì repo công khai. Muốn khóa phần AI, thêm `AI_PASSCODE` (mật khẩu tự chọn) rồi Redeploy; mỗi máy nhập mật khẩu một lần. Mỗi lần chấm có tính phí theo lượt dùng API.
 
 - Sổ lỗi sai (`mistakes.js`, trang `#mist`): câu sai ở Lên C1, Nghe, Đọc, Ngữ pháp, Luyện thi và Kiểm tra tháng tự vào sổ, ôn lại sau 1, 3, 7, 14, 30 ngày.
 - Luyện nói theo bài nghe: trong mỗi bài nghe dài C1, sau khi trả lời hết câu hỏi, nghe từng câu rồi nói lại; micro chấm mức khớp từng từ.
 - Đồng bộ tiến độ (`cloud.js`, `api/sync.js`): tạo mã đồng bộ trên một máy, nhập mã đó trên máy khác. Cần một kho lưu: **Vercel Blob riêng tư** (Storage → Create Storage → Blob → Private, nối với dự án; không cần tài khoản khác) hoặc **Upstash for Redis**, rồi Redeploy. Biến `KV_REST_API_URL`, `KV_REST_API_TOKEN` được Vercel tự thêm.
-- Nhắc học mỗi ngày (`api/remind.js`, `sw.js`): thông báo trên điện thoại vào giờ đã chọn. Cần Redis ở trên và thêm **Upstash QStash** (biến `QSTASH_TOKEN`), rồi Redeploy. Khóa VAPID tự tạo và lưu trong Redis. Không cần máy chủ thì vẫn dùng được nút "Thêm vào lịch".
+- Nhắc học mỗi ngày (`api/remind.js`, `sw.js`): thông báo trên điện thoại vào giờ đã chọn. Dùng kho **Blob riêng tư** ở trên và lịch chạy mỗi giờ trong `vercel.json`, thông báo đến trong giờ đã chọn. Muốn đúng phút thì dùng Redis và thêm **Upstash QStash** (`QSTASH_TOKEN`). Khóa VAPID tự tạo và lưu trong kho. Không cần máy chủ thì vẫn dùng được nút "Thêm vào lịch".
 
 ## English
 
@@ -29,12 +29,12 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - Outside Claude, read-aloud uses the browser's built-in voices.
 - Free pronunciation scoring uses the browser's speech recognition (Chrome, Edge, Safari). Firefox has none, so the mic buttons stay hidden there.
 - Installable app with offline use (manifest + service worker `sw.js`). AI feedback needs a connection.
-- AI feedback for Writing and Speaking: `api/grade.js` is a Vercel function that calls an OpenAI-compatible gateway (model Luna). Set `AI_API_KEY` and `AI_BASE_URL` (ending in `/v1`) in the Vercel project (Settings → Environment Variables) and redeploy. `AI_MODEL` is optional; without it the first model with "luna" in its name is used. Without the gateway, `ANTHROPIC_API_KEY` is used if set. Never put a key in the code: this repo is public. Each request is billed by the API.
+- AI feedback for Writing and Speaking: `api/grade.js` is a Vercel function that calls an OpenAI-compatible gateway (model Luna). Set `AI_API_KEY` and `AI_BASE_URL` (ending in `/v1`) in the Vercel project (Settings → Environment Variables) and redeploy. `AI_MODEL` is optional; without it the first model with "luna" in its name is used. Without the gateway, `ANTHROPIC_API_KEY` is used if set. Never put a key in the code: this repo is public. To lock the AI features, set `AI_PASSCODE` and redeploy; each device enters it once. Each request is billed by the API.
 
 - Mistake notebook (`mistakes.js`, page `#mist`): wrong answers from the C1 track, Listening, Reading, Grammar, Exam prep and the monthly test, reviewed after 1, 3, 7, 14 and 30 days.
 - Shadowing in the long C1 listenings: after the questions, play each sentence and say it back; the mic scores the match word by word.
 - Progress sync (`cloud.js`, `api/sync.js`): create a sync code on one device and enter it on another. Needs one store: a **private Vercel Blob** store (Storage → Create Storage → Blob → Private, connected to the project; no other account) or **Upstash for Redis**, then a redeploy. Vercel sets `KV_REST_API_URL` and `KV_REST_API_TOKEN`.
-- Daily reminder (`api/remind.js`, `sw.js`): a phone notification at the chosen time. Needs the Redis store above plus **Upstash QStash** (`QSTASH_TOKEN`), then a redeploy. The VAPID key pair is created and kept in Redis. Without the server, the "Add to calendar" buttons still work.
+- Daily reminder (`api/remind.js`, `sw.js`): a phone notification at the chosen time. Uses the **private Blob** store above and the hourly cron jobs in `vercel.json`; the notification arrives within the chosen hour. For to-the-minute timing use Redis plus **Upstash QStash** (`QSTASH_TOKEN`). The VAPID key pair is created and kept in the store. Without the server, the "Add to calendar" buttons still work.
 
 ## Cấu trúc / Layout
 
@@ -48,6 +48,9 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - `mistakes.js` – sổ lỗi sai chung / site-wide mistake notebook
 - `cloud.js`, `api/sync.js`, `api/remind.js`, `api/_store.js` – đồng bộ tiến độ và nhắc học / progress sync and daily reminder
 - `web-features.js` – micro, chấm AI và cài app khi chạy trên web / mic, AI feedback and install on the web
+- `ai-lab.js` – trang Luyện AI: hội thoại, bài tập theo lỗi, đặt câu, tóm tắt, đề AI, lịch sử / AI practice page
+- `ai-log.js` – lịch sử chấm AI và so sánh hai lần viết / AI marking history
+- `work.js`, `work-data.js` – Tiếng Anh công việc / English at work
 - `ai-card.js` – bảng điểm AI cho bài viết và nói / AI score card
 - `api/_llm.js` – kết nối cổng API / gateway client
 - `api/grade.js` – hàm Vercel chấm bài bằng AI / Vercel function for AI feedback

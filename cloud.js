@@ -114,6 +114,8 @@ const standalone=()=>matchMedia('(display-mode: standalone)').matches||navigator
 const tz=()=>{try{return Intl.DateTimeFormat().resolvedOptions().timeZone||'Asia/Ho_Chi_Minh'}catch(e){return 'Asia/Ho_Chi_Minh'}};
 function keyBytes(k){const p='='.repeat((4-k.length%4)%4),s=atob((k+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(s,c=>c.charCodeAt(0))}
 async function rApi(body){const r=await fetch('/api/remind',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});let j={};try{j=await r.json()}catch(e){}j.status=r.status;return j}
+/* With hourly cron jobs the notification comes some time within the chosen hour. */
+const atT=()=>RS&&RS.hourly?L('trong khoảng ','between ')+R.time.slice(0,2)+':00'+L(' đến ',' and ')+R.time.slice(0,2)+':59':L('lúc ','at ')+R.time;
 async function pushOn(btn){
   if(!pushOk())return toast(isIOS&&!standalone()?L('Trên iPhone, hãy cài app ra màn hình chính trước rồi mở từ biểu tượng đó.','On iPhone, add the app to your Home Screen first and open it from there.'):L('Trình duyệt này chưa hỗ trợ thông báo.','This browser does not support notifications.'));
   if(!RS||!RS.configured)return toast(L('Máy chủ chưa bật thông báo. Dùng nút thêm vào lịch nhé.','Notifications are not switched on on the server yet. Use the calendar button for now.'));
@@ -123,7 +125,7 @@ async function pushOn(btn){
     if(sub&&R.key&&R.key!==RS.key){try{await sub.unsubscribe()}catch(e){}sub=null}
     if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:keyBytes(RS.key)});
     const j=await rApi({op:'set',sub:sub.toJSON(),time:R.time,tz:tz(),skip:R.skip});
-    if(!j.ok)throw new Error(j.error||'set');R.on=true;R.endpoint=sub.endpoint;R.key=RS.key;R.next=j.next;saveR();toast(L('Đã bật nhắc lúc '+R.time+' mỗi ngày','Reminder set for '+R.time+' every day'))}
+    if(!j.ok)throw new Error(j.error||'set');R.on=true;R.endpoint=sub.endpoint;R.key=RS.key;R.next=j.next;saveR();toast(L('Đã bật nhắc '+atT()+' mỗi ngày','Reminder set '+atT()+' every day'))}
   catch(e){toast(L('Chưa bật được thông báo, thử lại sau nhé','Could not turn on notifications; please try again later'))}
   finally{btn.disabled=false;draw()}}
 async function pushOff(){try{if(R.endpoint)await rApi({op:'off',endpoint:R.endpoint});const reg=await navigator.serviceWorker.ready;const s=await reg.pushManager.getSubscription();if(s)await s.unsubscribe()}catch(e){}R.on=false;R.endpoint='';saveR();draw();toast(L('Đã tắt thông báo trên máy này','Notifications are off on this device'))}
@@ -152,15 +154,15 @@ function syncHTML(){
   <p class="muted" style="margin:8px 0">${esc(st)}</p>
   <div class="row"><button id="cdNow" ${busy?'disabled':''}>${L('Đồng bộ ngay','Sync now')}</button><button class="ghost" id="cdLeave">${L('Ngừng đồng bộ trên máy này','Stop syncing on this device')}</button></div>`}
 function remHTML(){
-  let h=`<h3>${L('Nhắc học mỗi ngày','Daily study reminder')}</h3><p class="muted">${L('Chọn giờ bạn muốn được nhắc. Điện thoại sẽ báo đúng giờ đó mỗi ngày.','Pick a time and your phone will remind you every day.')}</p>
+  let h=`<h3>${L('Nhắc học mỗi ngày','Daily study reminder')}</h3><p class="muted">${L('Chọn giờ bạn muốn được nhắc. Điện thoại sẽ báo mỗi ngày.','Pick a time and your phone will remind you every day.')}</p>
   <div class="row" style="gap:10px;align-items:center"><label class="row" style="gap:6px">${L('Giờ nhắc','Time')} <input type="time" id="rmTime" value="${esc(R.time)}" style="width:auto"></label>
   <label class="row muted" style="gap:6px"><input type="checkbox" id="rmSkip" ${R.skip?'checked':''} style="width:auto"> ${L('Bỏ qua nếu hôm nay đã học','Skip if I already studied today')}</label></div>`;
   const srv=RS&&RS.configured;
   h+=`<p style="margin:14px 0 6px"><b>${L('Cách 1: Thông báo của app','Option 1: App notification')}</b></p>`;
-  if(!srv)h+=`<p class="muted" style="margin:0">${L('Chưa dùng được: máy chủ cần thêm Upstash Redis và Upstash QStash trong Vercel. Hãy dùng cách 2, chạy được ngay.','Not available yet: the server needs Upstash Redis and Upstash QStash in Vercel. Use option 2 for now.')}</p>`;
+  if(!srv)h+=`<p class="muted" style="margin:0">${L('Chưa dùng được: máy chủ cần một kho Blob riêng tư trong Vercel. Hãy dùng cách 2, chạy được ngay.','Not available yet: the server needs a private Blob store in Vercel. Use option 2 for now.')}</p>`;
   else if(!pushOk())h+=`<p class="muted" style="margin:0">${isIOS&&!standalone()?L('Trên iPhone (iOS 16.4 trở lên), hãy cài app ra màn hình chính bằng nút "Cài app", mở app từ biểu tượng đó rồi bật ở đây.','On iPhone (iOS 16.4 or later), add the app to your Home Screen with "Install app", open it from that icon, then turn this on.'):L('Trình duyệt này chưa hỗ trợ thông báo. Hãy dùng Chrome trên Android hoặc cách 2.','This browser cannot show notifications. Use Chrome on Android, or option 2.')}</p>`;
-  else if(R.on)h+=`<p class="muted" style="margin:0 0 8px">${L('Đang bật trên máy này, nhắc lúc ','On for this device, every day at ')}<b>${esc(R.time)}</b>.</p><div class="row"><button class="ghost" id="rmTest">${L('Gửi thử một thông báo','Send a test notification')}</button><button class="ghost" id="rmOff">${L('Tắt thông báo','Turn off')}</button></div>`;
-  else h+=`<div class="row"><button id="rmOn">${L('Bật thông báo trên máy này','Turn on notifications here')}</button></div>`;
+  else if(R.on)h+=`<p class="muted" style="margin:0 0 8px">${L('Đang bật trên máy này, nhắc ','On for this device, every day ')}<b>${esc(atT())}</b>.</p><div class="row"><button class="ghost" id="rmTest">${L('Gửi thử một thông báo','Send a test notification')}</button><button class="ghost" id="rmOff">${L('Tắt thông báo','Turn off')}</button></div>`;
+  else h+=`${srv&&RS.hourly?`<p class="muted" style="margin:0 0 8px">${L('Thông báo sẽ đến ','The notification comes ')}${esc(atT())}.</p>`:''}<div class="row"><button id="rmOn">${L('Bật thông báo trên máy này','Turn on notifications here')}</button></div>`;
   h+=`<p style="margin:14px 0 6px"><b>${L('Cách 2: Thêm vào lịch điện thoại','Option 2: Add to your phone calendar')}</b></p><p class="muted" style="margin:0 0 8px">${L('Tạo một sự kiện lặp lại mỗi ngày có chuông báo. Dùng được trên mọi điện thoại, kể cả khi không mở app.','Adds a daily repeating event with an alert. Works on any phone, even when the app is closed.')}</p>
   <div class="row"><button class="ghost" id="rmIcs">${L('Thêm vào lịch (iPhone, Samsung…)','Add to calendar (iPhone, Samsung…)')}</button><a href="${esc(gcalUrl())}" target="_blank" rel="noopener" id="rmG"><button class="ghost" tabindex="-1">${L('Thêm vào Google Lịch','Add to Google Calendar')}</button></a></div>`;
   return h}
@@ -185,7 +187,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest('button');i
   if(t.id==='rmIcs'){icsFile();toast(L('Mở tệp vừa tải để thêm vào lịch','Open the downloaded file to add it to your calendar'));return}
 });
 document.addEventListener('change',async e=>{const t=e.target;
-  if(t.id==='rmTime'&&/^\d{2}:\d{2}$/.test(t.value)){R.time=t.value;saveR();const g=$('#rmG');if(g)g.href=gcalUrl();if(R.on&&R.endpoint){try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s){const j=await rApi({op:'set',sub:s.toJSON(),time:R.time,tz:tz(),skip:R.skip});if(j.ok)toast(L('Đã đổi giờ nhắc sang '+R.time,'Reminder moved to '+R.time))}}catch(er){}}draw();return}
+  if(t.id==='rmTime'&&/^\d{2}:\d{2}$/.test(t.value)){R.time=t.value;saveR();const g=$('#rmG');if(g)g.href=gcalUrl();if(R.on&&R.endpoint){try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s){const j=await rApi({op:'set',sub:s.toJSON(),time:R.time,tz:tz(),skip:R.skip});if(j.ok)toast(L('Đã đổi giờ nhắc: '+atT(),'Reminder moved: '+atT()))}}catch(er){}}draw();return}
   if(t.id==='rmSkip'){R.skip=t.checked;saveR();if(R.on&&R.endpoint){try{const reg=await navigator.serviceWorker.ready,s=await reg.pushManager.getSubscription();if(s)await rApi({op:'set',sub:s.toJSON(),time:R.time,tz:tz(),skip:R.skip})}catch(er){}}return}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='cdIn'){e.preventDefault();const b=$('#cdJoin');b&&b.click()}});
