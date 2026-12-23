@@ -17,15 +17,21 @@ const TABS=[['chat','Hội thoại','Conversation'],['fix','Sửa lỗi của t�
 const U={tab:ss.get('tab','chat'),busy:false};
 const on=()=>location.hash==='#ai';
 const lang=()=>B.lang()==='vi'?'Vietnamese':'English';
+let RAW='';
 async function ask(prompt,mode,onText){const ai=B.getAi&&B.getAi();
   if(!ai)throw {userMsg:L('Phần AI chỉ chạy trên trang web đã đưa lên mạng.','AI features only work on the published website.')};
-  return (await ai(prompt,{mode,onText:onText?({text})=>onText(text):undefined,modelTier:'default'})).text}
+  return RAW=(await ai(prompt,{mode,onText:onText?({text})=>onText(text):undefined,modelTier:'default'})).text}
 const errMsg=e=>e&&e.userMsg?e.userMsg:L('Chưa làm được lúc này, bạn thử lại sau nhé.','That did not work just now. Please try again later.');
 const lines=(t,tag)=>String(t).split(/\r?\n/).map(x=>x.replace(/^[\s*\-•]+/,'').trim()).filter(x=>x.toUpperCase().startsWith(tag+'|')).map(x=>x.split('|').slice(1).map(y=>y.trim().replace(/^\*\*|\*\*$/g,'')));
 const NOTE=()=>`<p class="muted" style="font-size:14.5px;margin:10px 0 0">${L('Nội dung do AI soạn nên đôi khi có thể sai. Thấy đáp án lạ thì hãy tra lại.','Written by AI, so it can sometimes be wrong. Double-check anything that looks odd.')}</p>`;
 /* One request at a time; the button shows progress. */
 async function run(btn,label,fn){if(U.busy)return;U.busy=true;const old=btn&&btn.textContent;if(btn){btn.disabled=true;btn.textContent=label}
-  try{await fn()}catch(e){toast(errMsg(e));const m=$('#aiErr');if(m){m.hidden=false;m.textContent=errMsg(e)}}finally{U.busy=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=old}}}
+  let ok=false;
+  try{for(let n=0;;n++){try{await fn();ok=true;break}
+      /* {retry:true}: the AI answered but not in the asked format; try once more before giving up. */
+      catch(e){if(e&&e.retry&&n<1)continue;throw e}}}
+  catch(e){toast(errMsg(e));const m=$('#aiErr');if(m){m.hidden=false;m.textContent=errMsg(e)+(/[?&]aidebug/.test(location.search)?'\n'+RAW:'');m.style.whiteSpace='pre-wrap'}}
+  finally{U.busy=false;if(btn&&btn.isConnected){btn.disabled=false;btn.textContent=old}}return ok}
 
 /* ---------- multiple choice, gaps and true/false shared by "fix" and "test" ---------- */
 /* item: {t:'mc',q,o:[…],a:index,e} | {t:'tf',q,a:'T'|'F'|'NG',e} | {t:'gap',q,a:[…],e} */
@@ -90,7 +96,7 @@ async function endChat(btn){const s=scOf(chat),mine=chat.m.filter(m=>m.r==='u').
   if(wc(mine.join(' '))<40)return toast(L('Nói thêm một chút, cần ít nhất 40 từ để chấm','Say a little more: at least 40 words are needed'));
   await run(btn,L('Đang chấm…','Marking…'),async()=>{const dlg=chat.m.map(m=>(m.r==='a'?'PARTNER: ':'LEARNER: ')+m.t).join('\n').slice(-6500);
     const fb=await ask(`You are an experienced CEFR speaking examiner. Assess only the LEARNER's turns in this role-play. The learner was ${s.me}; the aim was to ${s.aim}.\nConversation:\n"""${dlg}"""\n${C.format({vi:B.lang()==='vi',speak:true,crit:['Interaction','Fluency and development','Vocabulary','Grammar']})}`,'grade');
-    if(!C.parse(fb).overall)throw {};
+    if(!C.parse(fb).overall)throw {retry:true};
     chat.fb=fb;A.add({k:'speak',key:'chat:'+chat.id,src:['Hội thoại · '+s.t[0],'Conversation · '+s.t[1]],task:s.aim,text:mine.join('\n'),fb});B.awardOnce('aichat'+chat.id,20,'speak')});
   saveChat();drawChat()}
 let mBase='',mOn=false;
@@ -118,10 +124,10 @@ function fixHTML(){const p=pool();
     `<p class="muted">${L('AI xem các lỗi gần đây của bạn rồi soạn 10 câu luyện cùng kiểu lỗi, với câu mới. Câu sai sẽ vào Sổ lỗi sai.','The AI looks at your recent mistakes and writes 10 new questions on the same points. Anything you get wrong goes to your mistake notebook.')}</p>
     ${typesHTML(0,true)?`<h4 style="margin:12px 0 4px">${L('Lỗi hay lặp lại (chạm để chỉ luyện một loại)','Repeated mistakes (tap to practise one kind only)')}</h4>`+typesHTML(0,true):''}
     <div class="row" style="margin-top:14px"><button id="aiFixGo">${fixTy?L('Soạn 10 câu về: ','Make 10 questions on: ')+esc(L(...C.TYPES[fixTy])):L('Soạn 10 câu cho tôi','Make 10 questions for me')}</button></div>`}<p id="aiErr" class="muted" hidden></p></div>`}
-async function makeFix(btn){await run(btn,L('Đang soạn, khoảng 20 giây…','Writing, about 20 seconds…'),async()=>{let p=pool();if(fixTy)p=p.filter(x=>x.ty===fixTy);p=p.slice(0,18);
+async function makeFix(btn){if(await run(btn,L('Đang soạn, khoảng 20 giây…','Writing, about 20 seconds…'),async()=>{let p=pool();if(fixTy)p=p.filter(x=>x.ty===fixTy);p=p.slice(0,18);
   const t=await ask(`A Vietnamese learner (B2 aiming for C1) made these mistakes in English:\n${p.map(x=>x.ty==='q'?`- missed the answer "${x.b}" in: ${x.a}`:`- wrote "${x.a}", should be "${x.b}"`).join('\n')}\nFind the 1 to 3 underlying patterns${fixTy?` (concentrate on: ${C.TYPES[fixTy][1]})`:''}, then write 10 new multiple-choice questions that practise those patterns in fresh sentences on varied everyday, work and study topics at B2-C1 level. Do not reuse the learner's sentences. Each question is one sentence with a single gap written ___ and four different options, only one of which is correct in standard English. Avoid options that are also acceptable.\nReply only with these lines, fields separated by |:\nFOCUS|<pattern name in ${lang()}>|<the rule in one short sentence, in ${lang()}>   (1 to 3 lines)\nQ|<sentence with ___>|<option 1>|<option 2>|<option 3>|<option 4>|<number of the correct option, 1-4>|<short explanation in ${lang()}>   (10 lines)`,'make');
-  const items=lines(t,'Q').map(mcFrom).filter(x=>x&&x.q.includes('___')).slice(0,10);if(items.length<4)throw {};
-  fix={focus:lines(t,'FOCUS').slice(0,3),items,ans:{}};ss.set('fix',fix)});draw()}
+  const items=lines(t,'Q').map(mcFrom).filter(x=>x&&x.q.includes('___')).slice(0,10);if(items.length<4)throw {retry:true};
+  fix={focus:lines(t,'FOCUS').slice(0,3),items,ans:{}};ss.set('fix',fix)}))draw()}
 
 /* ---------- 3. sentences with new words ---------- */
 let word=ss.get('word',null);
@@ -136,9 +142,9 @@ function wordHTML(){if(!word){word={ids:pickWords(),s:{},r:null};ss.set('word',w
     ${r?`<div class="aiEx">${r.ok?'✅ '+L('Dùng đúng.','Correct.'):`✏️ <b style="color:var(--ok)">${esc(r.fix)}</b>`} ${esc(r.why)}${r.up?`<br><span class="muted">${L('Tự nhiên hơn ở mức C1','More natural at C1')}: </span><i>${esc(r.up)}</i>`:''}</div>`:word.r&&word.s[i]?`<p class="aiEx muted">${L('AI chưa nhận xét câu này.','No comment on this one.')}</p>`:''}</div>`}).join('')}
   <div class="row" style="margin-top:12px">${word.r?'':`<button id="aiWGo">${L('Kiểm tra câu của tôi','Check my sentences')}</button>`}<button class="${word.r?'':'ghost'}" id="aiWNew">${L('5 từ khác','5 other words')}</button></div><p id="aiErr" class="muted" hidden></p></div>`}
 async function checkWords(btn){keep();const V=B.VOC,l=word.ids.map((id,i)=>[i,V[id],(word.s[i]||'').trim()]).filter(x=>x[2]);if(l.length<3)return toast(L('Viết ít nhất 3 câu trước nhé','Write at least 3 sentences first'));
-  await run(btn,L('Đang xem…','Checking…'),async()=>{const t=await ask(`A Vietnamese learner of English wrote one sentence for each target word. Check that the word is used with the right meaning, grammar and collocation, and that the whole sentence is correct English.\n${l.map(([i,v,s])=>`${i+1}. word: ${v.w} (${v.pos}, "${v.en}") sentence: """${s.slice(0,300)}"""`).join('\n')}\nReply only with one line per sentence, fields separated by |:\nS|<number>|<ok or fix>|<the sentence corrected with minimal changes, or the same sentence if ok>|<one short comment in ${lang()}: what was wrong, or what is good>|<a richer, natural C1 version that keeps the word and the idea>`,'make');
-    const r={};lines(t,'S').forEach(p=>{const i=+p[0]-1;if(l.some(x=>x[0]===i)&&p[2])r[i]={ok:/^ok/i.test(p[1]),fix:p[2],why:p[3]||'',up:p[4]||''}});if(!Object.keys(r).length)throw {};
-    word.r=r;ss.set('word',word);if(B.awardOnce('aiword'+word.ids[0],10,'vocab'))celebrate($('#aiBody h3'))});draw()}
+  if(await run(btn,L('Đang xem…','Checking…'),async()=>{const t=await ask(`A Vietnamese learner of English wrote one sentence for each target word. Check that the word is used with the right meaning, grammar and collocation, and that the whole sentence is correct English.\n${l.map(([i,v,s])=>`${i+1}. word: ${v.w} (${v.pos}, "${v.en}") sentence: """${s.slice(0,300)}"""`).join('\n')}\nReply only with one line per sentence, fields separated by |:\nS|<number>|<ok or fix>|<the sentence corrected with minimal changes, or the same sentence if ok>|<one short comment in ${lang()}: what was wrong, or what is good>|<a richer, natural C1 version that keeps the word and the idea>`,'make');
+    const r={};lines(t,'S').forEach(p=>{const i=+p[0]-1;if(l.some(x=>x[0]===i)&&p[2])r[i]={ok:/^ok/i.test(p[1]),fix:p[2],why:p[3]||'',up:p[4]||''}});if(!Object.keys(r).length)throw {retry:true};
+    word.r=r;ss.set('word',word);if(B.awardOnce('aiword'+word.ids[0],10,'vocab'))celebrate($('#aiBody h3'))}))draw()}
 
 /* ---------- 4. listen and summarise ---------- */
 const LS=()=>(window.C1_LESSONS||[]).filter(l=>l.kind==='listen'&&l.p);
@@ -155,8 +161,8 @@ function stopPlay(){if(!playing)return;playTok++;playing=false;B.stopSpeak();con
 async function play(){if(playing)return stopPlay();const x=LS().find(k=>k.id===sum.id);if(!x||!window.BLOOM_TTS)return;playing=true;const k=++playTok;$('#aiPlay').textContent=L('Dừng','Stop');
   try{await BLOOM_TTS.play(parts(x.p),{rate:1})}catch(e){}if(k===playTok){playing=false;const b=$('#aiPlay');if(b)b.textContent=L('Nghe bài','Play')}}
 async function markSum(btn){keep();stopMic();stopPlay();const x=LS().find(k=>k.id===sum.id);if(wc(sum.text)<40)return toast(L('Tóm tắt ít nhất 40 từ nhé','Write at least 40 words'));
-  await run(btn,L('Đang chấm…','Marking…'),async()=>{const fb=await ask(`You are an experienced C1 examiner. The learner listened to a recording and summarised it. Judge how completely and accurately the summary reports the main points, whether it uses the learner's own words, and the quality of the English.\nScript of the recording:\n"""${x.p.slice(0,6000)}"""\nLearner's summary:\n"""${sum.text.slice(0,2000)}"""\n${C.format({vi:B.lang()==='vi',points:true,crit:['Main points covered','Accuracy of content','Own words and organisation','Language']})}`,'grade');
-    if(!C.parse(fb).overall)throw {};sum.fb=fb;A.add({k:'write',key:'sum:'+x.id,src:['Tóm tắt bài nghe · '+x.t,'Listening summary · '+x.t],task:'Summary of "'+x.t+'"',text:sum.text,fb});ss.set('sum',sum);B.awardOnce('aisum'+x.id,20,'listen')});draw()}
+  if(await run(btn,L('Đang chấm…','Marking…'),async()=>{const fb=await ask(`You are an experienced C1 examiner. The learner listened to a recording and summarised it. Judge how completely and accurately the summary reports the main points, whether it uses the learner's own words, and the quality of the English.\nScript of the recording:\n"""${x.p.slice(0,6000)}"""\nLearner's summary:\n"""${sum.text.slice(0,2000)}"""\n${C.format({vi:B.lang()==='vi',points:true,crit:['Main points covered','Accuracy of content','Own words and organisation','Language']})}`,'grade');
+    if(!C.parse(fb).overall)throw {retry:true};sum.fb=fb;A.add({k:'write',key:'sum:'+x.id,src:['Tóm tắt bài nghe · '+x.t,'Listening summary · '+x.t],task:'Summary of "'+x.t+'"',text:sum.text,fb});ss.set('sum',sum);B.awardOnce('aisum'+x.id,20,'listen')}))draw()}
 
 /* ---------- 5. exam-style exercises ---------- */
 const KIND=[
@@ -184,16 +190,16 @@ async function makeTest(btn){const K=KIND.find(k=>k[0]===tk),top=TOP[tp>=0?tp:Ma
     wf:`a 180-220 word text at C1 level with 8 numbered gaps written (1)___ to (8)___, each filled by a word formed from a given root (use prefixes, suffixes and negatives).`}[tk];
   const form={tf:`T|<statement>|<T, F or NG>|<short explanation in ${lang()} quoting the passage>   (6 lines)`,mc:`Q|<question>|<option 1>|<option 2>|<option 3>|<option 4>|<number of the correct option, 1-4>|${ex}   (6 lines)`,
     cl:`Q|Gap <number>|<option 1>|<option 2>|<option 3>|<option 4>|<number of the correct option, 1-4>|${ex}   (8 lines, in order)`,oc:`G|<gap number>|<answer, or answers separated by />|${ex}   (8 lines, in order)`,wf:`G|<gap number>|<answer>|<ROOT WORD>|${ex}   (8 lines, in order)`}[tk];
-  await run(btn,L('Đang soạn, khoảng 30 giây…','Writing, about 30 seconds…'),async()=>{const t=await ask(`Write an original exam-style exercise on the topic "${top}": ${what} Do not copy any published text, and avoid invented statistics or quotes from real people.\nReply only with these lines, fields separated by |:\nTITLE|<title>\nTEXT|<one paragraph>   (one line per paragraph)\n${form}`,'make');
+  if(await run(btn,L('Đang soạn, khoảng 30 giây…','Writing, about 30 seconds…'),async()=>{const t=await ask(`Write an original exam-style exercise on the topic "${top}": ${what} Do not copy any published text, and avoid invented statistics or quotes from real people.\nReply only with these lines, fields separated by |:\nTITLE|<title>\nTEXT|<one paragraph>   (one line per paragraph)\n${form}`,'make');
     const text=lines(t,'TEXT').map(p=>p.join(' ')).filter(Boolean);let items=[];
     if(tk==='tf')items=lines(t,'T').map(p=>{const a=(p[1]||'').toUpperCase().replace(/[^A-Z]/g,''),k=a==='T'||a==='TRUE'?'T':a==='F'||a==='FALSE'?'F':a==='NG'||a==='NOTGIVEN'?'NG':'';return p[0]&&k?{t:'tf',q:p[0],a:k,e:p.slice(2).join(' | ')}:null});
     else if(tk==='mc'||tk==='cl')items=lines(t,'Q').map(mcFrom);
     else items=lines(t,'G').map(p=>{const a=(p[1]||'').split('/').map(x=>x.trim()).filter(Boolean);if(!a.length)return null;return tk==='wf'?{t:'gap',q:(p[2]||'').toUpperCase(),a,e:p.slice(3).join(' | ')}:{t:'gap',q:'',a,e:p.slice(2).join(' | ')}});
     /* Gap exercises only make sense when every gap and answer is there. */
-    if(gaps){const all=text.join(' ');if(items.length!==N||items.some(x=>!x)||Array.from({length:N},(_,i)=>all.includes('('+(i+1)+')')).includes(false))throw {userMsg:L('AI soạn đề chưa đủ câu, bạn bấm lại một lần nữa nhé.','The exercise came back incomplete. Please press the button again.')}}
+    if(gaps){const all=text.join(' ');if(items.length!==N||items.some(x=>!x)||Array.from({length:N},(_,i)=>all.includes('('+(i+1)+')')).includes(false))throw {retry:true,userMsg:L('AI soạn đề chưa đủ câu, bạn bấm lại một lần nữa nhé.','The exercise came back incomplete. Please press the button again.')}}
     else{items=items.filter(Boolean);if(items.length<4)throw {}}
-    if(!text.length)throw {};
-    test={kind:tk,name:L(K[1],K[2]),title:(lines(t,'TITLE')[0]||[top]).join(' '),text,items,ans:{},done:false};ss.set('test',test)});draw()}
+    if(!text.length)throw {retry:true};
+    test={kind:tk,name:L(K[1],K[2]),title:(lines(t,'TITLE')[0]||[top]).join(' '),text,items,ans:{},done:false};ss.set('test',test)}))draw()}
 function checkTest(){keep();const miss=test.items.filter((x,i)=>test.ans[i]===undefined||test.ans[i]==='').length;if(miss&&!test.warn){test.warn=1;return toast(L('Còn '+miss+' câu chưa làm. Bấm Nộp bài lần nữa để nộp luôn.',miss+' not answered yet. Press again to hand it in anyway.'))}
   test.done=true;ss.set('test',test);const n=test.items.filter((x,i)=>good(x,test.ans[i])).length;test.items.forEach((x,i)=>{if((test.kind==='tf'||test.kind==='mc')&&test.ans[i]!==undefined&&!good(x,test.ans[i]))toMist(test.kind==='tf'||test.kind==='mc'?Object.assign({},x,{q:test.title+': '+x.q}):x,test.ans[i],['Đề AI soạn','AI-made exercise'])});
   B.awardOnce('aitest'+test.title.slice(0,20),5+n,'read');draw();if(n>=test.items.length-1)celebrate($('h3'))}
