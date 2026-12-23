@@ -35,6 +35,10 @@ function add(sn){if(!sn||sn.q==null||sn.a==null)return;const cat=sn.cat||'other'
 const list=c=>Object.entries(M.items).filter(([k,m])=>!c||c==='all'||m.cat===c);
 const due=c=>list(c).filter(([k,m])=>m.due<=today());
 
+/* Grammar mistakes link back to the matching lesson of the grammar course. */
+function lesson(m){if(!m||m.cat!=='grammar')return null;if(m.g&&window.GR_TITLE&&window.GR_TITLE(m.g))return {id:m.g,sure:1};
+  try{return window.GR_GUESS?window.GR_GUESS(m.src,T(m.q)+' '+ansText(m)):null}catch(e){return null}}
+const lessonBtn=(m,small)=>{const g=lesson(m);if(!g)return '';return `<button class="${small?'ghost mLes':'soft'}" data-mles="${esc(g.id)}">📖 ${g.sure?L('Học lại bài','Revisit the lesson'):L('Bài có thể liên quan','Related lesson')}: ${esc(window.GR_TITLE(g.id))}</button>`};
 /* ---------- UI ---------- */
 const root=document.getElementById('mistRoot');
 const VIEW_ON=()=>!!root&&location.hash==='#mist';
@@ -49,7 +53,7 @@ function qHTML(){const rv=U.rv,id=rv.ids[rv.i],m=M.items[id];if(!m)return '';con
   else if(m.t==='tfng'||m.t==='yn'){const ch=m.t==='yn'?[['Y','YES'],['N','NO'],['NG','NOT GIVEN']]:[['T','TRUE'],['F','FALSE'],['NG','NOT GIVEN']];h+=`<div class="opts mTri">${ch.map(c=>`<button data-mv="${c[0]}" class="${an?(c[0]===m.a?'right':(v===c[0]?'wrong':'')):''}" ${an?'disabled':''}>${c[1]}</button>`).join('')}</div>`}
   else if(m.t==='match')h+=`<div>${m.opts.map(o=>`<div><b>${esc(o[0])}</b> ${esc(o[1])}</div>`).join('')}</div><div class="opts mTri">${m.opts.map(o=>`<button data-mv="${esc(o[0])}" class="${an?(o[0]===m.a?'right':(v===o[0]?'wrong':'')):''}" ${an?'disabled':''}>${esc(o[0])}</button>`).join('')}</div>`;
   else h+=`<div class="row" style="flex-wrap:nowrap"><input id="mGapIn" value="${esc(v||'')}" ${an?'disabled':''} autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Gõ đáp án','Type your answer')}"><button data-mcheck ${an?'hidden':''}>${L('Kiểm tra','Check')}</button></div>`;
-  if(an)h+=`<p class="mFb ${rv.ok?'ok':'no'}"><b>${rv.ok?L('Đúng rồi!','Correct!'):L('Chưa đúng.','Not quite.')}</b> ${L('Đáp án','Answer')}: <b>${esc(ansText(m))}</b>${m.e?(/[.!?]$/.test(ansText(m))?' ':'. ')+esc(T(m.e)):''}${!rv.ok&&m.y!=null&&m.y!==''?`<br><span class="muted">${L('Lần trước bạn trả lời','Last time you answered')}: ${esc(T(m.y))}</span>`:''}</p><div class="row"><button data-mnext>${rv.i<rv.ids.length-1?L('Câu tiếp','Next'):L('Xong','Finish')} →</button><button class="ghost" data-mstop>${L('Dừng ôn','Stop')}</button></div>`;
+  if(an)h+=`<p class="mFb ${rv.ok?'ok':'no'}"><b>${rv.ok?L('Đúng rồi!','Correct!'):L('Chưa đúng.','Not quite.')}</b> ${L('Đáp án','Answer')}: <b>${esc(ansText(m))}</b>${m.e?(/[.!?]$/.test(ansText(m))?' ':'. ')+esc(T(m.e)):''}${!rv.ok&&m.y!=null&&m.y!==''?`<br><span class="muted">${L('Lần trước bạn trả lời','Last time you answered')}: ${esc(T(m.y))}</span>`:''}</p>${!rv.ok?`<div class="row" style="margin-bottom:8px">${lessonBtn(m)}</div>`:''}<div class="row"><button data-mnext>${rv.i<rv.ids.length-1?L('Câu tiếp','Next'):L('Xong','Finish')} →</button><button class="ghost" data-mstop>${L('Dừng ôn','Stop')}</button></div>`;
   return h+'</div>'}
 function render(){if(!root)return;const all=list(U.f),d=due(U.f);
   let h=`<div class="exMStats mStats"><div><b>${due().length}</b><span>${L('đến hạn hôm nay','due today')}</span></div><div><b>${list().length}</b><span>${L('đang theo dõi','in notebook')}</span></div><div><b>${M.done||0}</b><span>${L('đã nắm vững','mastered')}</span></div></div>`;
@@ -57,7 +61,7 @@ function render(){if(!root)return;const all=list(U.f),d=due(U.f);
   if(U.rv&&U.rv.ids.length){root.innerHTML=h+qHTML();const inp=root.querySelector('#mGapIn');if(inp&&!U.rv.done){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();answer(inp.value)}}}return}
   if(U.rv&&U.rv.fin)h+=`<div class="card mFin"><b>${U.rv.fin.ok}/${U.rv.fin.n}</b> ${L('câu đúng trong lượt ôn này','correct this round')}</div>`;
   h+=`<div class="row" style="margin:6px 0 18px">${d.length?`<button data-mstart="due">${L('Ôn câu đến hạn','Review due questions')} (${Math.min(20,d.length)})</button>`:`<span class="badge">${L('Không có câu nào đến hạn hôm nay','Nothing due today')}</span>`}${all.length?`<button class="ghost" data-mstart="all">${L('Ôn ngẫu nhiên','Random review')} (${Math.min(20,all.length)})</button>`:''}</div>`;
-  if(all.length){h+=`<div class="card"><h3 style="font-size:21px">${L('Danh sách câu sai','Saved questions')}</h3><div class="mList">${all.sort((a,b)=>a[1].due<b[1].due?-1:a[1].due>b[1].due?1:b[1].at-a[1].at).slice(0,300).map(([k,m])=>`<div class="mRow"><div><span class="muted mSrc">${esc(catName(m.cat))} · ${esc(T(m.src))}</span>${esc(T(m.q).slice(0,160))}<span class="muted mMeta">${L('Sai','Wrong')} ${m.n||1} ${L('lần','time'+((m.n||1)>1?'s':''))} · ${m.due<=today()?L('ôn hôm nay','due today'):L('ôn ngày ','due ')+m.due.split('-').reverse().slice(0,2).join('/')}</span></div><button class="ghost" data-mdel="${esc(k)}" aria-label="${L('Xóa câu này','Remove')}">✕</button></div>`).join('')}</div></div>`}
+  if(all.length){h+=`<div class="card"><h3 style="font-size:21px">${L('Danh sách câu sai','Saved questions')}</h3><div class="mList">${all.sort((a,b)=>a[1].due<b[1].due?-1:a[1].due>b[1].due?1:b[1].at-a[1].at).slice(0,300).map(([k,m])=>`<div class="mRow"><div><span class="muted mSrc">${esc(catName(m.cat))} · ${esc(T(m.src))}</span>${esc(T(m.q).slice(0,160))}${lessonBtn(m,1)}<span class="muted mMeta">${L('Sai','Wrong')} ${m.n||1} ${L('lần','time'+((m.n||1)>1?'s':''))} · ${m.due<=today()?L('ôn hôm nay','due today'):L('ôn ngày ','due ')+m.due.split('-').reverse().slice(0,2).join('/')}</span></div><button class="ghost" data-mdel="${esc(k)}" aria-label="${L('Xóa câu này','Remove')}">✕</button></div>`).join('')}</div></div>`}
   else h+=`<div class="card"><p class="muted" style="margin:0">${L('Chưa có câu sai nào ở đây. Làm bài ở Lên C1, Nghe, Đọc, Ngữ pháp, Luyện thi hoặc Kiểm tra tháng; câu nào sai sẽ tự vào sổ.','No mistakes saved here yet. Do lessons in C1 track, Listening, Reading, Grammar, Exam prep or the monthly test; anything you get wrong lands here.')}</p></div>`;
   root.innerHTML=h}
 function answer(v){const rv=U.rv;if(!rv||rv.done)return;const id=rv.ids[rv.i],m=M.items[id];if(!m)return;rv.v=v;rv.done=true;rv.ok=isOk(m,v);if(rv.ok)rv.cnt++;
@@ -71,6 +75,7 @@ root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retur
   if(t.dataset.mstart){const pool=(t.dataset.mstart==='due'?due(U.f):list(U.f)).map(x=>x[0]);const s=B.shuffle(pool).slice(0,20);U.rv={ids:s,i:0,done:false,cnt:0};render();return}
   if(t.dataset.mv!==undefined){const m=M.items[U.rv.ids[U.rv.i]];answer(m.t==='mc'?+t.dataset.mv:t.dataset.mv);return}
   if(t.dataset.mcheck!==undefined){const inp=root.querySelector('#mGapIn');if(inp&&inp.value.trim())answer(inp.value);return}
+  if(t.dataset.mles){if(window.GR_OPEN)window.GR_OPEN(t.dataset.mles);return}
   if(t.dataset.mnext!==undefined)return next();
   if(t.dataset.mstop!==undefined){U.rv=null;render();return}
   if(t.dataset.mdel){delete M.items[t.dataset.mdel];save();render();toast(L('Đã xóa câu khỏi sổ','Removed from the notebook'));return}

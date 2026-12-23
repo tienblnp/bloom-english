@@ -592,6 +592,7 @@ header.hid{transform:translateY(-100%)}
 #mistRoot .mQ{margin-bottom:18px}#mistRoot .mQt{font-size:19px;font-weight:600;white-space:pre-line}
 #mistRoot .mTri{display:flex;flex-wrap:wrap;gap:8px}#mistRoot .mTri button{flex:1 1 8em;text-align:center}
 #mistRoot .mFb{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--bg)}#mistRoot .mFb.ok b:first-child{color:var(--ok)}#mistRoot .mFb.no b:first-child{color:var(--bad)}
+#mistRoot .mLes{min-height:34px;padding:2px 10px;font-size:14px;margin:4px 0 2px;display:inline-block}
 #mistRoot .mFin{margin-bottom:14px;font-size:18px}#mistRoot .mFin b{font-family:"Baloo 2",sans-serif;font-size:28px}
 .mList{display:grid;gap:4px}.mRow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
 .mRow>div{min-width:0}.mRow .mSrc,.mRow .mMeta{display:block;font-size:14px}.mRow button{flex:none;min-height:36px;width:36px;padding:0}
@@ -867,7 +868,7 @@ function renderHome(){
   const due=srsDue().length,rvOk=!due&&S.rvDay===today();
   $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
     +`<a href="#vocab" data-jump="rvCard" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
-    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
+    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.GRC_PLAN?window.GRC_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
   if(window.DAY_PLAN)window.DAY_PLAN();
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
