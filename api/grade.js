@@ -1,8 +1,10 @@
 // Bloom English: AI feedback for Writing and Speaking.
-// Runs as a Vercel function (Node.js runtime). The Claude API key is read from the
-// ANTHROPIC_API_KEY environment variable set in the Vercel project settings.
-// It is never sent to the browser.
+// Runs as a Vercel function (Node.js runtime). Keys are read from environment variables set in the
+// Vercel project settings and are never sent to the browser:
+//   AI_API_KEY + AI_BASE_URL  an OpenAI-compatible gateway, model Luna (see _llm.js); used first
+//   ANTHROPIC_API_KEY         the Claude API, used when the gateway is not set
 import Anthropic from "@anthropic-ai/sdk";
+import { hasGateway, streamText } from "./_llm.js";
 
 const MODEL = "claude-opus-5-5";
 const MAX_PROMPT_CHARS = 12000;
@@ -30,7 +32,8 @@ const json = (status, body) =>
   });
 
 async function handler(req) {
-  const configured = !!(process.env.ANTHROPIC_API_KEY || "").trim();
+  const gateway = hasGateway();
+  const configured = gateway || !!(process.env.ANTHROPIC_API_KEY || "").trim();
 
   if (req.method === "GET") return json(200, { configured });
   if (req.method !== "POST") return json(405, { error: "method_not_allowed" });
@@ -58,12 +61,17 @@ async function handler(req) {
   if (!prompt.trim()) return json(400, { error: "bad_request" });
   if (prompt.length > MAX_PROMPT_CHARS) return json(413, { error: "too_long" });
 
-  const client = new Anthropic({ maxRetries: 1 });
   const encoder = new TextEncoder();
 
   const stream = new ReadableStream({
     async start(controller) {
       try {
+        if (gateway) {
+          for await (const t of streamText(SYSTEM, prompt)) controller.enqueue(encoder.encode(t));
+          controller.close();
+          return;
+        }
+        const client = new Anthropic({ maxRetries: 1 });
         const msgStream = client.beta.messages.stream({
           model: MODEL,
           max_tokens: 8000,
@@ -84,7 +92,7 @@ async function handler(req) {
         }
       } catch (err) {
         const status = err && err.status;
-        const code = status === 429 || status === 529 ? "rate_limited" : status === 401 || status === 403 ? "bad_key" : "failed";
+        const code = err && ["no_model", "refused"].includes(err.code) ? err.code : status === 429 || status === 529 ? "rate_limited" : status === 401 || status === 403 ? "bad_key" : "failed";
         controller.enqueue(encoder.encode("\n[[BLOOM_ERROR:" + code + "]]"));
       }
       controller.close();

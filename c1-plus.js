@@ -169,7 +169,7 @@ function renderStep(b){const c=T.cur,f=form(),s=SECT[c.step]?SECT[c.step][0]:'do
   if(s==='write'||s==='speak')drawAi(s);if(s==='listen')tick2()}
 function tick2(){const bar=root.querySelector('#c1Bar');if(!bar||!T.cur)return;const n=TT.chunks.length;bar.style.width=(TT.lid==='test'&&n?Math.min(TT.i,n)/n*100:0)+'%';const p=root.querySelector('#tPlay');if(p){p.textContent=TT.on?L('Dừng','Stop'):T.cur.plays?L('Nghe lần 2','Play again'):L('Nghe','Play');p.disabled=!TT.on&&T.cur.plays>=2}}
 async function drawAi(s){const box=root.querySelector('#tAiBox');if(!box)return;const c=T.cur,a=c.ai[s];const ok=await aiStatus();if(!root.querySelector('#tAiBox'))return;
-  if(a&&a.text){box.innerHTML=`<div class="fb">${esc(a.text)}</div>${typeof a.score==='number'?`<p><b>${L('AI ước lượng','AI estimate')}: ${band(a.score)} · ${a.score}%</b></p>`:''}<button class="ghost" id="tAi">${L('Chấm lại bằng AI','Mark again with AI')}</button>`;return}
+  if(a&&a.text){box.innerHTML=`<div class="fb">${BLOOM_CARD.html(a.text)}</div>${typeof a.score==='number'?`<p><b>${L('AI ước lượng','AI estimate')}: ${band(a.score)} · ${a.score}%</b></p>`:''}<button class="ghost" id="tAi">${L('Chấm lại bằng AI','Mark again with AI')}</button>`;return}
   box.innerHTML=ok?`<button class="soft" id="tAi">${L('Chấm bằng AI','Mark with AI')}</button> <span class="muted">${L('Cần ít nhất ','Needs at least ')+(s==='write'?80:40)+L(' từ.',' words.')}</span>`:`<p class="muted">${L('Chấm bằng AI chưa bật trên trang này, nên phần này dùng tự đánh giá bên dưới.','AI marking is not switched on for this site, so this part uses the self-check below.')}</p>`}
 async function runAi(s,btn){const c=T.cur,f=form(),text=c.text[s],vi=B.lang()==='vi';const ai=B.getAi&&B.getAi();if(!ai)return;if(wc(text)<(s==='write'?80:40))return toast(L('Hãy viết hoặc nói thêm trước khi chấm','Write or say a bit more first'));
   const task=s==='write'?f.write.task:f.speak.task;const box=root.querySelector('#tAiBox');btn.disabled=true;
@@ -177,12 +177,10 @@ async function runAi(s,btn){const c=T.cur,f=form(),text=c.text[s],vi=B.lang()===
 Task: ${task}
 Learner's answer (${wc(text)} words):
 """${text.slice(0,5000)}"""
-Reply in ${vi?'Vietnamese, keeping English examples in English':'English'}, plain text, no markdown, at most 180 words: one line with the estimated CEFR level and why, two strengths, two most important fixes with corrected examples.
-The very last line must be exactly in this form, in English: LEVEL=<B1|B2|B2+|C1|C2> SCORE=<0-100>, where SCORE follows this scale: below B2 0-39, B2 40-59, B2+ 60-77, C1 78-92, C2 93-100.`;
+${BLOOM_CARD.format({vi,speak:s==='speak',crit:s==='write'?['Task achievement','Organisation','Vocabulary','Grammar']:['Fluency and development','Organisation','Vocabulary','Grammar']})}`;
   box.innerHTML=`<div class="fb" id="tAiOut">${L('Đang chấm…','Marking…')}</div>`;
-  try{const r=await ai(prompt,{onText:({text})=>{const o=root.querySelector('#tAiOut');if(o)o.textContent=text.replace(/LEVEL=.*$/s,'')},modelTier:'default'});
-    const m=r.text.match(/LEVEL\s*=\s*(B1|B2\+?|C1|C2)\s*SCORE\s*=\s*(\d{1,3})/i);const LV={B1:25,B2:50,'B2+':68,C1:85,C2:96};
-    c.ai[s]={text:r.text.replace(/\n?\s*LEVEL\s*=.*$/is,'').trim(),score:m?Math.max(0,Math.min(100,+m[2]||LV[m[1].toUpperCase()]||0)):null};B.save()}
+  try{const r=await ai(prompt,{onText:({text})=>{const o=root.querySelector('#tAiOut');if(o)o.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});
+    c.ai[s]={text:r.text.trim(),score:BLOOM_CARD.pct(r.text)};B.save()}
   catch(er){c.ai[s]=null;const msg=er&&er.userMsg?er.userMsg:L('Chưa chấm được lúc này. Bạn có thể dùng phần tự đánh giá.','Marking is not available right now. You can use the self-check.');box.innerHTML=`<p class="muted">${esc(msg)}</p><button class="soft" id="tAi">${L('Thử lại','Try again')}</button>`;return}
   drawAi(s)}
 function finish(){const c=T.cur,S=st();if(TT.on)ttStop();

@@ -72,9 +72,10 @@ function dictation(){
 /* ---------- AI feedback through /api/grade ---------- */
 const MSG={
   offline:['Cần có mạng để chấm bài bằng AI. Bài của bạn vẫn được giữ nguyên trên máy.','AI feedback needs an internet connection. Your answer is still saved here.'],
-  not_configured:['Chấm bài bằng AI chưa được bật trên trang này. Chủ trang cần thêm khóa ANTHROPIC_API_KEY trong cài đặt Vercel.','AI feedback is not switched on for this site yet. The site owner needs to add the ANTHROPIC_API_KEY setting in Vercel.'],
+  not_configured:['Chấm bài bằng AI chưa được bật trên trang này. Chủ trang cần thêm AI_API_KEY và AI_BASE_URL trong cài đặt Vercel.','AI feedback is not switched on for this site yet. The site owner needs to add the AI_API_KEY and AI_BASE_URL settings in Vercel.'],
   not_deployed:['Chấm bài bằng AI chỉ chạy khi trang được đưa lên Vercel.','AI feedback only works when the site runs on Vercel.'],
   bad_key:['Khóa API của trang chưa đúng hoặc đã hết hạn, nên chưa chấm được.','The site\'s API key is not valid, so feedback is not available.'],
+  no_model:['Cổng API không có model Luna. Chủ trang cần đặt đúng tên model ở biến AI_MODEL trong Vercel.','The API gateway does not list a Luna model. The site owner needs to set the exact name in AI_MODEL in Vercel.'],
   rate_limited:['Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'],
   too_long:['Bài quá dài để chấm một lần, hãy rút ngắn bớt.','The answer is too long to mark in one go. Please shorten it.'],
   refused:['Không nhận xét được bài này.','This answer could not be reviewed.'],

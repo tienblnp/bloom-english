@@ -71,7 +71,7 @@ function wcText(t,n){if(t.kind==='write'){const [a,b]=t.words;return n+' '+L('t�
 function resText(o){if(typeof o.sc!=='number')return '';const how=o.ai&&typeof o.ai.score==='number'?L('AI ước lượng','AI estimate'):L('Tự chấm','Self-check');return `<b style="color:${bandCol(o.sc)}">${L('Điểm tốt nhất','Best result')}: ${band(o.sc)} · ${o.sc}%</b> <span class="muted">(${how}${o.d?', '+o.d.split('-').reverse().slice(0,2).join('/'):''})</span>`}
 
 async function drawAi(){const t=task(W.id[W.kind]);const el=q('#wsAi');if(!t||!el)return;const o=store(t.id);const ok=await (CTX&&CTX.aiStatus?CTX.aiStatus():Promise.resolve(false));const el2=q('#wsAi');if(!el2||task(W.id[W.kind])!==t)return;
-  if(o.ai&&o.ai.text){el2.innerHTML=`<div class="fb">${esc(o.ai.text)}</div>${typeof o.ai.score==='number'?`<p style="margin:8px 0 0"><b>${L('AI ước lượng','AI estimate')}: ${band(o.ai.score)} · ${o.ai.score}%</b></p>`:''}${ok?`<button class="ghost" id="wsAiBtn" style="margin-top:8px">${L('Chấm lại bằng AI','Mark again with AI')}</button>`:''}`;return}
+  if(o.ai&&o.ai.text){el2.innerHTML=`<div class="fb">${BLOOM_CARD.html(o.ai.text)}</div>${typeof o.ai.score==='number'?`<p style="margin:8px 0 0"><b>${L('AI ước lượng','AI estimate')}: ${band(o.ai.score)} · ${o.ai.score}%</b></p>`:''}${ok?`<button class="ghost" id="wsAiBtn" style="margin-top:8px">${L('Chấm lại bằng AI','Mark again with AI')}</button>`:''}`;return}
   el2.innerHTML=ok?`<button class="soft" id="wsAiBtn">${L('Chấm bằng AI','Mark with AI')}</button> <span class="muted">${L('Cần ít nhất ','Needs at least ')+minWords(t)+L(' từ.',' words.')}</span>`:`<p class="muted" style="margin:0">${L('Chấm bằng AI chưa bật trên trang này, nên bạn dùng phần tự chấm bên dưới. Khi AI được bật, nút chấm sẽ hiện ở đây.','AI marking is not switched on for this site yet, so use the self-check below. When AI is on, the button appears here.')}</p>`}
 function promptFor(t,text){const vi=B.lang()==='vi',typ=TYPE[t.type][1].toLowerCase();
   const crit=t.kind==='write'?`Use the Cambridge C1 Advanced writing criteria: Content (are all parts of the task covered?), Communicative Achievement (register and format right for a ${typ}, holding the reader's attention), Organisation (paragraphing, linking, logical flow) and Language (range and accuracy of vocabulary and grammar).`
@@ -80,14 +80,12 @@ function promptFor(t,text){const vi=B.lang()==='vi',typ=TYPE[t.type][1].toLowerC
 Task: ${t.task}${t.points?'\nPoints to cover: '+t.points.join('; '):''}${t.words?'\nRequired length: '+t.words.join('-')+' words.':''}
 Learner's answer (${wc(text)} words):
 """${text.slice(0,6000)}"""
-Reply in ${vi?'Vietnamese, keeping every English example in English':'English'}, plain text, no markdown, at most 220 words: one line with the estimated CEFR level and the main reason; two strengths; the three most important fixes, each with a corrected version of the learner's own sentence; one C1 phrase they could have used.
-The very last line must be exactly in this form, in English: LEVEL=<B1|B2|B2+|C1|C2> SCORE=<0-100>, where SCORE follows this scale: below B2 0-39, B2 40-59, B2+ 60-77, C1 78-92, C2 93-100.`}
+${BLOOM_CARD.format({vi,speak:t.kind==='speak',crit:t.kind==='write'?['Content','Communicative Achievement','Organisation','Language']:['Fluency and development','Organisation','Vocabulary','Grammar']})}`}
 async function runAi(btn){const t=task(W.id[W.kind]);if(!t)return;const o=store(t.id);const ai=B.getAi&&B.getAi();if(!ai)return;if(wc(o.text)<minWords(t))return toast(L('Cần ít nhất '+minWords(t)+' từ trước khi chấm','Write at least '+minWords(t)+' words first'));
   btn.disabled=true;const el=q('#wsAi');el.innerHTML=`<div class="fb" id="wsAiOut">${L('Đang chấm…','Marking…')}</div>`;
-  try{const r=await ai(promptFor(t,o.text),{onText:({text})=>{const x=q('#wsAiOut');if(x)x.textContent=text.replace(/LEVEL=.*$/s,'')},modelTier:'default'});
-    const m=r.text.match(/LEVEL\s*=\s*(B1|B2\+?|C1|C2)\s*SCORE\s*=\s*(\d{1,3})/i);const LV={B1:25,B2:50,'B2+':68,C1:85,C2:96};
-    const score=m?Math.max(0,Math.min(100,+m[2]||LV[m[1].toUpperCase()]||0)):null;
-    o.ai={text:r.text.replace(/\n?\s*LEVEL\s*=.*$/is,'').trim(),score};if(score!=null)record(t,o,score);B.save()}
+  try{const r=await ai(promptFor(t,o.text),{onText:({text})=>{const x=q('#wsAiOut');if(x)x.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});
+    const score=BLOOM_CARD.pct(r.text);
+    o.ai={text:r.text.trim(),score};if(score!=null)record(t,o,score);B.save()}
   catch(er){const msg=er&&er.userMsg?er.userMsg:L('Chưa chấm được lúc này. Bạn có thể dùng phần tự chấm.','Marking is not available right now. You can use the self-check.');const el2=q('#wsAi');if(el2)el2.innerHTML=`<p class="muted">${esc(msg)}</p><button class="soft" id="wsAiBtn">${L('Thử lại','Try again')}</button>`;return}
   drawAi();const r=q('#wsRes');if(r)r.innerHTML=resText(o)}
 function record(t,o,score){const first=typeof o.sc!=='number';if(t.wk&&window.C1_EXT&&C1_EXT.path)setTimeout(()=>{try{C1_EXT.path.sync()}catch(e){}},2600);o.sc=Math.max(typeof o.sc==='number'?o.sc:0,score);o.d=today();

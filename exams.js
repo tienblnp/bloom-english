@@ -133,7 +133,7 @@ function writeHTML(w,k){const txt=st.text[k]||'',n=wc(txt),ai=B.getAi&&B.getAi()
   <p class="exWc ${n>=w.words?'ok':''}" id="exWc">${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${w.words}${P.ex==='cae'?'–260':'+'}</p>
   <div class="row">${ai?`<button data-act="ai" data-kind="write" data-k="${k}">${L('Chấm bằng AI theo tiêu chí ','AI marking: ')}${esc(ex().short)}</button>`:''}<button class="ghost" data-act="wdone" data-k="${k}">${L('Nộp bài (+20 XP)','Submit (+20 XP)')}</button></div>
   <div class="row exExport"><button class="ghost exAdd" data-act="wsave" data-k="${k}">⬇ ${L('Tải bài viết & nhận xét','Download essay & feedback')}</button><button class="ghost exAdd" data-act="wprint" data-k="${k}">🖨 ${L('In / lưu PDF','Print / save PDF')}</button></div>
-  <div class="exFb" id="fb-${k}" ${st.fb[k]?'':'hidden'}>${esc(st.fb[k]||'')}</div>
+  <div class="exFb" id="fb-${k}" ${st.fb[k]?'':'hidden'}>${BLOOM_CARD.html(st.fb[k]||'')}</div>
   ${w.model?`<details class="exModel"><summary>${L('Xem bài mẫu C1 và phân tích','See the C1 model answer and notes')}</summary>${para(w.model)}<p class="exWcM">${wc(w.model)} ${L('từ','words')}</p>${w.notes?`<h4>${L('Vì sao bài này đạt C1?','Why this works at C1')}</h4><ul>${w.notes.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}</details>`:''}</div></div>`}
 function speakHTML(s,k){const txt=st.text[k]||'',ai=B.getAi&&B.getAi();
   return `<div class="grid2 exSet"><div class="card"><h3 class="exT">${esc(L(s.part[0],s.part[1]))}</h3><p class="muted">${esc(L(s.ins[0],s.ins[1]))}</p>
@@ -145,7 +145,7 @@ function speakHTML(s,k){const txt=st.text[k]||'',ai=B.getAi&&B.getAi();
   <div class="row">${B.hasDict&&B.hasDict()?`<button class="soft" data-act="mic" data-k="${k}">🎙 ${L('Nói vào micro','Speak into mic')}</button>`:''}${ai?`<button data-act="ai" data-kind="speak" data-k="${k}">${L('Nhận xét bằng AI','AI feedback')}</button>`:''}<button class="soft" data-act="rec" data-k="${k}">⏺ ${L('Ghi âm để nghe lại','Record to play back')}</button><button class="ghost" data-act="sdone" data-k="${k}">${L('Hoàn thành (+15 XP)','Done (+15 XP)')}</button></div>
   ${recUrl[k]?`<div class="exRec"><p class="muted">${L('Bản ghi của bạn (chỉ lưu tạm trong trang này):','Your recording (kept only while this page is open):')}</p><audio controls src="${recUrl[k]}"></audio></div>`:''}
   <div id="flu-${k}">${fluencyHTML(k,s.model)}</div>
-  <div class="exFb" id="fb-${k}" ${st.fb[k]?'':'hidden'}>${esc(st.fb[k]||'')}</div>
+  <div class="exFb" id="fb-${k}" ${st.fb[k]?'':'hidden'}>${BLOOM_CARD.html(st.fb[k]||'')}</div>
   ${s.model?`<details class="exModel"><summary>${L('Câu trả lời mẫu C1','C1 model answer')}</summary>${para(s.model)}<button class="soft" data-act="saymodel" data-k="${k}">▶ ${L('Nghe bài mẫu','Listen to the model')}</button></details>`:''}</div></div>`}
 
 /* ---------- placement ---------- */
@@ -263,7 +263,7 @@ function mockResultHTML(){const m=st.mock,e=ex(),res=mResults(),ai=B.getAi&&B.ge
       <div class="mkWtxt">${para(st.text[r.key]||L('(Bỏ trống)','(Blank)'))}</div>
       <div class="row" style="gap:8px;margin-top:8px"><label>${L('Điểm cho bài này','Mark for this task')} <select data-act="mkWsc" data-j="${r.j}"><option value="">—</option>${opts.map(o=>`<option value="${o}" ${v===o?'selected':''}>${P.ex==='cae'?o+'/20':o}</option>`).join('')}</select></label>${ai?`<button class="soft" data-act="ai" data-kind="write" data-k="${r.key}" data-wi="${r.wi}">${L('Chấm bằng AI','AI marking')}</button>`:''}</div>
       <p class="muted" style="font-size:14px;margin:4px 0 0">${ai?L('Bấm Chấm bằng AI rồi chọn điểm AI đưa ra.','Press AI marking, then pick the score it gives.'):L('Chưa bật AI chấm bài. Hãy so với bài mẫu và tiêu chí để tự cho điểm.','AI marking is not switched on. Compare with the model answer and criteria to give yourself a mark.')}</p>
-      <div class="exFb" id="fb-${r.key}" ${st.fb[r.key]?'':'hidden'}>${esc(st.fb[r.key]||'')}</div>
+      <div class="exFb" id="fb-${r.key}" ${st.fb[r.key]?'':'hidden'}>${BLOOM_CARD.html(st.fb[r.key]||'')}</div>
       ${w.model?`<details class="exModel"><summary>${L('Xem bài mẫu','See the model answer')}</summary>${para(w.model)}</details>`:''}${rubricHTML(e.rubric)}</div>`}).join('')}
     if(m.review&&!p.write)h+=pSteps(p.k).map((s,j)=>stepHTML(s,mpre(p.k,j))).join('');
     h+='</div>'});
@@ -517,7 +517,7 @@ function progressReport(){const K={read:'Đọc / Reading',listen:'Nghe / Listen
   if(P.place)b+=`<h2>Kiểm tra trình độ</h2><p>${esc(P.place.lv)} · ${P.place.total}/30</p>`;
   {const m=MS();b+=`<h2>Sổ lỗi sai</h2><p>${m.n} câu đang theo dõi · ${m.done} câu đã nắm vững</p>`}
   return reportDoc('Báo cáo tiến độ luyện thi',b||'<p>Chưa có dữ liệu.</p>')}
-function writingReport(k){const w=ex().writing[st.idx.write];return reportDoc((L('Bài viết','Writing')+' · '+D[P.ex].short+' · '+L(w.t[0],w.t[1])),`<h2>Đề bài</h2><pre>${esc(w.task)}</pre><h2>Bài làm (${wc(st.text[k]||'')} từ)</h2><pre>${esc(st.text[k]||'')}</pre>${st.fb[k]?`<h2>Nhận xét của AI</h2><pre>${esc(st.fb[k])}</pre>`:''}`)}
+function writingReport(k){const w=ex().writing[st.idx.write];return reportDoc((L('Bài viết','Writing')+' · '+D[P.ex].short+' · '+L(w.t[0],w.t[1])),`<h2>Đề bài</h2><pre>${esc(w.task)}</pre><h2>Bài làm (${wc(st.text[k]||'')} từ)</h2><pre>${esc(st.text[k]||'')}</pre>${st.fb[k]?`<h2>Nhận xét của AI</h2><pre>${esc(BLOOM_CARD.plain(st.fb[k]))}</pre>`:''}`)}
 function browserSave(name,html){try{const u=URL.createObjectURL(new Blob([html],{type:'text/html;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);toast(L('Đã lưu tệp','File saved'))}catch(e){toast(L('Chưa lưu được tệp','Could not save the file'))}}
 async function saveFile(name,html){if(!window.claude||!window.claude.use){browserSave(name,html);return}try{const dl=await window.claude.use('downloads');if(!dl){toast(L('Không tải tệp được ở chế độ xem này','Downloads are not available in this view'));return}await dl.save({filename:name,data:html});toast(L('Đã lưu tệp','File saved'))}catch(e){if(e&&e.code==='declined')return;toast(L('Chưa lưu được tệp','Could not save the file'))}}
 function printHTML(html){let fr=document.getElementById('exPrintFrame');if(!fr){fr=document.createElement('iframe');fr.id='exPrintFrame';fr.style.cssText='position:fixed;right:0;bottom:0;width:0;height:0;border:0';document.body.appendChild(fr)}
@@ -575,7 +575,7 @@ function drillHTML(){const list=WD[dv.c]||[];if(!list.length)return `<div class=
       h+=`<div class="exRes"><p>${L('Ý chính có trong câu của bạn','Key ideas in your sentence')}: <b>${hit.length}/${it.keys.length}</b> (${it.keys.map(x=>hit.includes(x)?'✓ '+esc(x):'○ '+esc(x)).join(' · ')})</p>${copy}<p>${L('Câu mẫu C1','C1 model')}: <i>${esc(it.model)}</i></p></div>`}
     else{const acc=dv.c==='fix'?it.a:[it.model].concat(it.alt||[]);const ok=acc.some(x=>normS(x)===normS(dv.txt));
       h+=`<div class="exRes"><p><b>${ok?'✓ '+L('Chính xác!','Correct!'):(dv.c==='combine'?L('So sánh với các cách viết mẫu:','Compare with the model answers:'):'✗ '+L('Chưa đúng.','Not quite.'))}</b></p>${(ok&&dv.c==='fix')?'':`<ul>${acc.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`}${dv.c==='fix'?`<p class="muted">${esc(L(it.ex[0],it.ex[1]))}</p>`:''}</div>`}}
-  h+=`<div class="exFb" id="fb-${k}" ${st.fb[k]?'':'hidden'}>${esc(st.fb[k]||'')}</div></div>`;return h}
+  h+=`<div class="exFb" id="fb-${k}" ${st.fb[k]?'':'hidden'}>${BLOOM_CARD.html(st.fb[k]||'')}</div></div>`;return h}
 async function drillAi(k,btn){const ai=B.getAi&&B.getAi();if(!ai)return;const it=(WD[dv.c]||[])[dv.i%(WD[dv.c]||[1]).length],vi=B.lang()==='vi';
   const prompt=`You are an IELTS/Cambridge writing teacher. A learner aiming for C1 wrote one sentence for this drill: ${dv.c==='overview'?'an overview sentence for an IELTS Task 1 chart titled "'+it.chart.title+'"':'a paraphrase of this prompt: "'+it.q+'"'}.
 Model answer: "${it.model}"
@@ -673,20 +673,14 @@ async function aiFeedback(kind,k,btn){
   const ai=B.getAi&&B.getAi(),text=st.text[k]||'';if(!ai)return;if(wc(text)<20)return toast(L('Hãy viết hoặc nói ít nhất 20 từ trước','Write or say at least 20 words first'));
   const e=ex(),vi=B.lang()==='vi';const item=kind==='write'?e.writing[st.idx.write]:e.speaking[st.idx.speak];
   const task=kind==='write'?item.task:item.qs.join(' / ');const rub=(kind==='write'?e.rubric:e.srubric).items.map(x=>x[0]).join(', ');
-  const scale=P.ex==='ielts'?'IELTS band (0–9, half bands) for each criterion and overall':P.ex==='vstep'?'VSTEP score out of 10 and the matching level (Bậc 3 B1 / Bậc 4 B2 / Bậc 5 C1)':'Cambridge C1 Advanced marks (0–5) for each criterion and an approximate Cambridge English Scale score';
   const prompt=`You are an experienced ${e.short} examiner helping a ${vi?'Vietnamese ':''}learner reach C1. Assess this ${kind==='write'?'written answer':'spoken answer (transcribed)'} strictly but kindly, using the official criteria: ${rub}.
 Task: ${task}
 ${kind==='write'?`Required length: ${item.words}${P.ex==='cae'?'–260':'+'} words. Learner wrote ${wc(text)} words.`:''}
 Learner's answer:
 """${text.slice(0,5000)}"""
-Reply in ${vi?'Vietnamese, keeping English examples in English':'English'}, plain text, no markdown symbols, max 300 words, in this order:
-1. ${scale}, one line per criterion with a short reason.
-2. ${vi?'Hai điểm mạnh.':'Two strengths.'}
-3. ${vi?'Ba lỗi hoặc điểm yếu quan trọng nhất, mỗi cái kèm câu sửa.':'Three most important errors or weaknesses, each with a correction.'}
-4. ${vi?'Ba từ hoặc cụm nâng cấp lên C1 dạng "cũ → mới".':'Three C1 upgrades as "old → new".'}
-5. ${vi?'Một việc cụ thể cần làm để tăng điểm ở lần sau.':'One concrete action to score higher next time.'}`;
+${BLOOM_CARD.format({vi,speak:kind==='speak',crit:(kind==='write'?e.rubric:e.srubric).items.map(x=>x[0]),label:P.ex==='ielts'?'Band <overall 0-9, half bands>':P.ex==='vstep'?'<overall>/10, Bậc <3, 4 or 5>':'<sum of the marks>/'+(kind==='write'?e.rubric:e.srubric).items.length*5,score:P.ex==='ielts'?'<band 0-9>':P.ex==='vstep'?'<score>/10':'<marks>/5'})}`;
   const out=document.getElementById('fb-'+k);if(out){out.hidden=false;out.textContent=L('Đang chấm…','Marking…')}btn.disabled=true;
-  try{const r=await ai(prompt,{onText:({text})=>{const o=document.getElementById('fb-'+k);if(o)o.textContent=text},modelTier:'default'});st.fb[k]=r.text;const o=document.getElementById('fb-'+k);if(o)o.textContent=r.text}
+  try{const r=await ai(prompt,{onText:({text})=>{const o=document.getElementById('fb-'+k);if(o)o.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});st.fb[k]=r.text;const o=document.getElementById('fb-'+k);if(o)o.innerHTML=BLOOM_CARD.html(r.text)}
   catch(er){const o=document.getElementById('fb-'+k);if(o)o.textContent=er&&er.userMsg?er.userMsg:er&&er.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.')}
   btn.disabled=false;
 }

@@ -301,7 +301,7 @@ header.hid{transform:translateY(-100%)}
 <div class="row" style="justify-content:space-between"><h3 style="margin:0" data-en="Your answer">Bài nói của bạn</h3><button class="mic" id="sMic" hidden></button></div>
 <p class="muted" id="sMicNote"></p>
 <textarea id="sTxt" rows="7" placeholder="Lời nói của bạn sẽ hiện ở đây..." data-en-ph="Your words will appear here..."></textarea>
-<div class="row" style="margin-top:10px"><button id="sAi" hidden data-en="Get AI feedback">Nhận xét bằng AI</button><button class="ghost" id="sDone" data-en="Finish (+15 XP)">Hoàn thành bài nói (+15 XP)</button></div>
+<div class="row" style="margin-top:10px"><button id="sAi" hidden data-en="Mark my speaking with AI">Chấm bài nói bằng AI</button><button class="ghost" id="sDone" data-en="Finish (+15 XP)">Hoàn thành bài nói (+15 XP)</button></div>
 <div class="fb" id="sFb" hidden></div>
 <h3 style="margin-top:20px;font-size:20px" data-en="Self-check against C1 criteria">Tự đánh giá theo tiêu chí C1</h3>
 <div class="check" id="sCheck"></div>
@@ -774,6 +774,7 @@ footer{background:var(--rose);color:#fff;padding:36px 0}
 <script src="readings-c1-c.js"></script>
 <script src="practice.js"></script>
 <script src="web-features.js"></script>
+<script src="ai-card.js"></script>
 <script src="audio/index.js"></script>
 <script src="audio/index-path.js"></script>
 <script src="audio/index-pron.js"></script>
@@ -1340,20 +1341,16 @@ function onDictText(text,final){
 }
 $('#sMic').addEventListener('click',e=>toggleDict('s',e.currentTarget));
 async function aiFeedback(kind,task,text,out,btn){
-  if(!ai||!text.trim())return toast(L('Hãy viết hoặc nói gì đó trước','Write or say something first'));
+  const speak=out.id==='sFb';
+  if(!ai||(text.trim().match(/\S+/g)||[]).length<20)return toast(L('Hãy viết hoặc nói ít nhất 20 từ trước','Write or say at least 20 words first'));
   out.hidden=false;out.textContent=L('Đang nhận xét...','Reviewing...');btn.disabled=true;
   const vi=LANG==='vi';
   const prompt=`You are a warm, precise English examiner helping a ${vi?'Vietnamese ':''}learner move from B2 to C1 (CEFR). Assess this ${kind}.
 Task: ${task}
 Learner's ${kind}:
 """${text.slice(0,4000)}"""
-Reply in ${vi?'Vietnamese, with English examples':'English'}, plain text, no markdown symbols, max 220 words, in this order:
-1. ${vi?'Ước lượng trình độ (B2, B2+, C1) và một câu lý do.':'Estimated level (B2, B2+, C1) with one sentence of reasoning.'}
-2. ${vi?'Hai điểm mạnh.':'Two strengths.'}
-3. ${vi?'Ba lỗi hoặc điểm yếu cụ thể, mỗi cái kèm câu sửa.':'Three specific errors or weaknesses, each with a corrected version.'}
-4. ${vi?'Ba từ hoặc cụm C1 nên thay vào, dạng "cũ → mới" kèm nghĩa tiếng Việt.':'Three C1 word or phrase upgrades, as "old → new".'}
-5. ${vi?'Một câu viết lại hay nhất của bài ở mức C1, kèm bản dịch.':'One sentence from the text rewritten at C1 level.'}`;
-  try{const r=await ai(prompt,{onText:({text})=>{out.textContent=text},modelTier:'default'});out.textContent=r.text}
+${BLOOM_CARD.format({vi,speak,crit:speak?['Fluency and development','Coherence','Vocabulary','Grammar']:['Task achievement','Organisation','Vocabulary','Grammar']})}`;
+  try{const r=await ai(prompt,{onText:({text})=>{out.innerHTML=BLOOM_CARD.html(text)},modelTier:'default'});out.innerHTML=BLOOM_CARD.html(r.text)}
   catch(e){out.textContent=e&&e.userMsg?e.userMsg:e&&e.code==='rate_limited'?L('Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'):L('Chưa nhận xét được lúc này.','Feedback is not available right now.');if(e&&e.code==='not_granted'){$('#sAi').hidden=true;$('#wAi').hidden=true}}
   btn.disabled=false;
 }
