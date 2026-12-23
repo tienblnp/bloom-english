@@ -90,7 +90,7 @@ const css=document.createElement('style');css.textContent=`
 .a2-hole:after{content:"";position:absolute;left:4%;right:4%;bottom:0;height:20%;border-radius:50% 50% 12px 12px/80% 80% 12px 12px;background:linear-gradient(#a87245,#7d5130);z-index:2;pointer-events:none}
 .a2-mole{position:absolute;left:0;right:0;bottom:21%;display:flex;flex-direction:column;align-items:center;gap:1px;transform:translateY(140%);transition:transform .12s ease-out;z-index:1;pointer-events:none}
 .a2-hole.up .a2-mole{transform:translateY(0)}
-.a2-mole .w{background:#fff;color:#3a1430;border-radius:12px;padding:2px 8px;font-weight:800;font-size:clamp(13px,3.5vw,17px);line-height:1.15;max-width:98%;text-align:center;overflow-wrap:anywhere;box-shadow:0 2px 0 #0003}
+.a2-mole .w{background:#fff;color:#0b1f52;border-radius:12px;padding:2px 8px;font-weight:800;font-size:clamp(13px,3.5vw,17px);line-height:1.15;max-width:98%;text-align:center;overflow-wrap:anywhere;box-shadow:0 2px 0 #0003}
 .a2-mole .m{font-size:clamp(36px,9vw,48px);line-height:1}
 .a2-hole.gold .a2-mole .w{background:#ffd36b}
 .a2-hole.hitok .a2-mole .w{background:#2fae86;color:#fff}.a2-hole.hitbad .a2-mole .w{background:#e0475f;color:#fff}
@@ -98,10 +98,10 @@ const css=document.createElement('style');css.textContent=`
 @keyframes a2bonk{50%{transform:scale(1.25,.7)}}
 .a2-hole .kn{position:absolute;right:8px;top:4px;font-style:normal;font-size:12px;font-weight:800;color:#2a5a2399;z-index:3}
 @media(pointer:coarse){.a2-hole .kn{display:none}}
-.a2-time{height:8px;border-radius:8px;background:#ffffff88;overflow:hidden;margin:0 0 8px}.a2-time i{display:block;height:100%;background:linear-gradient(90deg,#ff7c9e,#ffb36b);transition:width .1s linear}
+.a2-time{height:8px;border-radius:8px;background:#ffffff88;overflow:hidden;margin:0 0 8px}.a2-time i{display:block;height:100%;background:linear-gradient(90deg,#f091cc,#ffb36b);transition:width .1s linear}
 /* bomb */
 .a2-bomb{background:linear-gradient(160deg,#fff4d6,#ffe0e8);text-align:center;min-height:0}
-.a2-bq b{display:block;font-size:22px;line-height:1.3;margin-top:2px}.a2-bq small{display:block;color:#7a4a68;font-size:15px;margin-top:2px}
+.a2-bq b{display:block;font-size:22px;line-height:1.3;margin-top:2px}.a2-bq small{display:block;color:#4d5f8c;font-size:15px;margin-top:2px}
 .a2-bw{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px auto 4px;max-width:520px}
 .a2-bombi{font-size:58px;line-height:1;display:inline-block;transition:transform .2s}
 .a2-bw.hot .a2-bombi{animation:a2shk .25s infinite}
@@ -110,11 +110,11 @@ const css=document.createElement('style');css.textContent=`
 .a2-fuse i{position:absolute;left:0;top:0;bottom:0;border-radius:12px;background:repeating-linear-gradient(45deg,#8a5a35 0 6px,#a87245 6px 12px)}
 .a2-fuse span{position:absolute;top:50%;transform:translate(-50%,-55%);font-size:24px;pointer-events:none}
 .a2-slots{display:flex;flex-wrap:wrap;justify-content:center;gap:5px;margin:14px 0}
-.a2-slots span{min-width:30px;height:42px;border-bottom:4px solid #d93a66;font:800 26px/40px "Baloo 2",sans-serif;color:#3a1430;text-transform:lowercase}
+.a2-slots span{min-width:30px;height:42px;border-bottom:4px solid #09318d;font:800 26px/40px "Baloo 2",sans-serif;color:#0b1f52;text-transform:lowercase}
 .a2-slots span.fix{border-color:transparent;min-width:14px}.a2-slots span.on{background:#ffffffaa;border-radius:8px 8px 0 0}
 .a2-slots span.hint{color:#9b4fd6}.a2-slots span.miss{color:#e0475f}
 .a2-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:6px 0 10px}
-.a2-tiles button{min-width:48px;min-height:52px;padding:0 10px;font:800 24px "Baloo 2",sans-serif;border-radius:14px;background:#fff;color:#3a1430;border:3px solid #f2cdd8;box-shadow:0 3px 0 #f2cdd8;touch-action:manipulation}
+.a2-tiles button{min-width:48px;min-height:52px;padding:0 10px;font:800 24px "Baloo 2",sans-serif;border-radius:14px;background:#fff;color:#0b1f52;border:3px solid #d3def3;box-shadow:0 3px 0 #d3def3;touch-action:manipulation}
 .a2-tiles button.used{visibility:hidden}
 .a2-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}.a2-btns button{min-height:42px;font-size:15.5px}
 .a2-boom{font-size:72px;line-height:1;animation:a2pop .5s ease-out}
@@ -257,7 +257,7 @@ canvasBase(Object.assign(wordIntro(b=>L('Kỷ lục','Best')+': '+b+' '+L('lần
     this.ripples.forEach(r=>{r.x+=r.s*dt*.02;if(r.x>1.1)r.x=-.1})},
   choose(k){const s=this.s;if(s.phase!=='play'||k<0||k>3)return;s.pick=k;s.phase='jump';s.pt=0;s.jx=s.fx;s.jy=s.fy;SFX.flap()},
   land(){const s=this.s,q=s.q;if(s.pick===q.ans){s.phase='win';s.pt=0;s.jx=s.fx;s.jy=s.fy;s.n++;s.streak++;const pts=(100+(s.lvl-1)*30)*(1+Math.min(4,Math.floor(s.streak/3)))+Math.round(s.T*10);s.sc+=pts;
-      const p=this.padPos(s.pick);this.burst(p.x,p.y,['#ffd36b','#ff7c9e','#fff','#6fd3a8'],28,260,80);this.float(p.x,p.y-30,'+'+pts,'#ffd36b',24);SFX.coin();H.ok(null,this.scr(p.x,p.y));
+      const p=this.padPos(s.pick);this.burst(p.x,p.y,['#ffd36b','#f091cc','#fff','#6fd3a8'],28,260,80);this.float(p.x,p.y-30,'+'+pts,'#ffd36b',24);SFX.coin();H.ok(null,this.scr(p.x,p.y));
       this.top(q.html+`<div class="a2-fb ok" style="width:100%;margin:2px 0 0">✓ ${esc(q.full)} · <span style="font-weight:600">${esc(q.fb)}</span></div>`);
       if(s.n%5===0){s.lvl++;SFX.power();this.float(this.W/2,this.H*.5,L('Lên cấp ','Level ')+s.lvl+'!','#fff',30)}this.hudDraw()}
     else this.fail(L('Ếch rơi xuống nước!','Splash!'))},
@@ -279,7 +279,7 @@ canvasBase(Object.assign(wordIntro(b=>L('Kỷ lục','Best')+': '+b+' '+L('lần
     if(s.phase==='play'||s.phase==='jump'){const p=clamp(s.T/s.max,0,1);c.fillStyle='rgba(255,255,255,.5)';c.fillRect(10,H0*.12+6,W-20,6);c.fillStyle=p<.3?'#e0475f':'#ffd36b';c.fillRect(10,H0*.12+6,(W-20)*p,6)}
     /* pads */
     const sink=s.phase==='play'?clamp(1-s.T/2.5,0,1):0;
-    for(let k=0;k<4;k++){const p=this.padPos(k),show=s.phase==='fail'||s.phase==='win';let bg='rgba(255,255,255,.95)',fg='#3a1430',st='#2f8a4b';
+    for(let k=0;k<4;k++){const p=this.padPos(k),show=s.phase==='fail'||s.phase==='win';let bg='rgba(255,255,255,.95)',fg='#0b1f52',st='#2f8a4b';
       if(show&&k===s.q.ans){bg='#2fae86';fg='#fff'}else if(show&&k===s.pick){bg='#e0475f';fg='#fff'}
       c.save();c.globalAlpha=1-sink*.55;c.fillStyle='#3e9b4f';c.beginPath();c.ellipse(p.x,p.y+4,p.w/2+12,26,0,0,Math.PI*2);c.fill();c.fillStyle='#57b85f';c.beginPath();c.ellipse(p.x,p.y+1,p.w/2+8,22,0,0,Math.PI*2);c.fill();
       pill(c,p.x,p.y,s.q.opts[k],{size:s.fsz||15,bg,fg,h:30,stroke:k===s.sel&&s.phase==='play'?'#ffd36b':st,lw:k===s.sel&&s.phase==='play'?4:2});

@@ -136,7 +136,7 @@ function showGuide(t,steps,note){
   box=document.createElement('div');box.id='installGuide';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');
   box.style.cssText='position:fixed;inset:0;z-index:100;background:rgba(30,10,30,.45);display:flex;align-items:flex-end;justify-content:center;padding:16px';
   const card=document.createElement('div');
-  card.style.cssText='background:var(--card,#fff);color:var(--ink,#3a1430);border-radius:22px;max-width:460px;width:100%;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:16px;line-height:1.5';
+  card.style.cssText='background:var(--card,#fff);color:var(--ink,#0b1f52);border-radius:22px;max-width:460px;width:100%;padding:20px 22px;box-shadow:0 10px 40px rgba(0,0,0,.25);font-size:16px;line-height:1.5';
   const h=document.createElement('h3');h.textContent=t.title;h.style.cssText='margin:0 0 10px;font-size:20px';card.appendChild(h);
   if(note){const p=document.createElement('p');p.textContent=note;p.style.margin='0 0 10px';card.appendChild(p)}
   if(steps&&steps.length){const ol=document.createElement('ol');ol.style.cssText='margin:0 0 14px;padding-left:22px';for(const st of steps){const li=document.createElement('li');li.textContent=st;li.style.marginBottom='6px';ol.appendChild(li)}card.appendChild(ol)}

@@ -27,44 +27,44 @@ const badge=(a,b)=>`<span class="badge">${a} ${b}</span>`;
 
 /* ---------- styles ---------- */
 const css=document.createElement('style');css.textContent=`
-.g2{color:#3a1430}.g2 .tr,.g2 .muted{color:#7a4a68}.g2 .badge{background:#fff}
-.g2-slot{display:inline-grid;place-items:center;width:36px;height:46px;border-bottom:3px solid #d93a66;font:800 26px "Baloo 2",sans-serif;margin:0 3px}
+.g2{color:#0b1f52}.g2 .tr,.g2 .muted{color:#4d5f8c}.g2 .badge{background:#fff}
+.g2-slot{display:inline-grid;place-items:center;width:36px;height:46px;border-bottom:3px solid var(--rose);font:800 26px "Baloo 2",sans-serif;margin:0 3px}
 .g2-slot.miss{color:#c4314f}
 .g2-keys{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
-.g2-keys button{min-height:42px;height:42px;width:38px;padding:0;border-radius:11px;background:#fff;color:#3a1430;border:2px solid #e8c9d6;font-weight:800;font-size:17px}
+.g2-keys button{min-height:42px;height:42px;width:38px;padding:0;border-radius:11px;background:#fff;color:#0b1f52;border:2px solid #d3def3;font-weight:800;font-size:17px}
 .g2-keys button.wide{width:auto;padding:0 12px}
 .g2-keys button.hit{background:#3fb58a;border-color:#3fb58a;color:#fff}.g2-keys button.near{background:#e9b23c;border-color:#e9b23c;color:#fff}.g2-keys button.no{background:#b9aab3;border-color:#b9aab3;color:#fff}
 .g2-keys button:disabled{opacity:.55}
 .g2-petals{font-size:34px;letter-spacing:2px;text-align:center}.g2-petals span.gone{opacity:.12;filter:grayscale(1)}
-.stage.hang{background:linear-gradient(180deg,#fff0f5,#e9f7e6);min-height:0}
+.stage.hang{background:linear-gradient(180deg,#f4f8ff,#e9f7e6);min-height:0}
 .stage.wdl{background:linear-gradient(180deg,#f6f0ff,#fff4f8);min-height:0}
 .g2-wgrid{display:grid;grid-template-columns:repeat(5,52px);gap:6px;justify-content:center;margin:6px 0}
-.g2-wgrid span{height:52px;border:2px solid #e3c9d6;border-radius:10px;display:grid;place-items:center;font:800 26px "Baloo 2",sans-serif;text-transform:uppercase;background:#fff;color:#3a1430}
+.g2-wgrid span{height:52px;border:2px solid #e3c9d6;border-radius:10px;display:grid;place-items:center;font:800 26px "Baloo 2",sans-serif;text-transform:uppercase;background:#fff;color:#0b1f52}
 .g2-wgrid .g{background:#3fb58a;border-color:#3fb58a;color:#fff}.g2-wgrid .y{background:#e9b23c;border-color:#e9b23c;color:#fff}.g2-wgrid .n{background:#b9aab3;border-color:#b9aab3;color:#fff}
 .stage.rain{height:360px;padding:0;background:linear-gradient(180deg,#dcefff,#f8e9ff 70%,#ffe3ec)}
 .g2-drop{position:absolute;transform:translateX(-50%);background:#fff;border-radius:14px;padding:4px 10px;font-weight:800;font-size:17px;box-shadow:0 3px 0 #c9b6e8;text-align:center;white-space:nowrap}
-.g2-drop small{display:block;font-weight:600;color:#7a4a68;font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
+.g2-drop small{display:block;font-weight:600;color:#4d5f8c;font-size:12px;max-width:150px;overflow:hidden;text-overflow:ellipsis}
 .g2-ground{position:absolute;left:0;right:0;bottom:0;height:22px;background:#9fd49a}
-.stage.tf,.stage.sort{background:linear-gradient(150deg,#fff1e4,#ffe0ea);min-height:0;text-align:center}
-.g2-big{font:800 clamp(32px,6vw,48px)/1.1 "Baloo 2",sans-serif;color:#d93a66}
+.stage.tf,.stage.sort{background:linear-gradient(150deg,#fff1e4,#fbdff0);min-height:0;text-align:center}
+.g2-big{font:800 clamp(32px,6vw,48px)/1.1 "Baloo 2",sans-serif;color:var(--rose)}
 .g2-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
 .g2-two button{min-height:64px;font-size:20px}
 .g2-flash{min-height:26px;font-weight:700;margin-top:8px}
-.stage.pair{background:linear-gradient(160deg,#eafbf3,#f3ecff);min-height:0}
+.stage.pair{background:linear-gradient(160deg,#eafbf3,#e6edfb);min-height:0}
 .g2-cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px}
-.g2-cols button{height:auto;min-height:50px;text-align:left;background:#fff;color:#3a1430;border:2px solid #d9cdea;border-radius:16px;font-weight:700;padding:8px 12px}
-.g2-cols button.sel{border-color:#7b5cd6;background:#ece2ff}.g2-cols button.ok{background:#d2f3df;border-color:#2f8a5b;opacity:.6}
-.stage.odd,.stage.hear,.stage.clz,.stage.spl,.stage.rdl{background:linear-gradient(150deg,#f3ecff,#fff0f5);min-height:0}
+.g2-cols button{height:auto;min-height:50px;text-align:left;background:#fff;color:#0b1f52;border:2px solid #d3def3;border-radius:16px;font-weight:700;padding:8px 12px}
+.g2-cols button.sel{border-color:#3f66cc;background:#e6edfb}.g2-cols button.ok{background:#d2f3df;border-color:#2f8a5b;opacity:.6}
+.stage.odd,.stage.hear,.stage.clz,.stage.spl,.stage.rdl{background:linear-gradient(150deg,#e6edfb,#f4f8ff);min-height:0}
 .g2-fb{min-height:24px;margin:10px 0 0}
 .stage.snk{background:linear-gradient(180deg,#eafbe7,#d3f0cf);min-height:0}
 .g2-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:2px;max-width:400px;margin:10px auto;background:#b7e2b1;padding:6px;border-radius:14px}
-.g2-grid span{aspect-ratio:1;border-radius:5px;background:#e6f4e2;display:grid;place-items:center;font:800 clamp(11px,2.4vw,17px) "Baloo 2",sans-serif;color:#3a1430}
+.g2-grid span{aspect-ratio:1;border-radius:5px;background:#e6f4e2;display:grid;place-items:center;font:800 clamp(11px,2.4vw,17px) "Baloo 2",sans-serif;color:#0b1f52}
 .g2-grid .b{background:#6cc08c}.g2-grid .hd{background:#2f8a5b}.g2-grid .lt{background:#fff;box-shadow:0 2px 0 #8bbf8f}
 .g2-pad{display:grid;grid-template-columns:repeat(3,58px);gap:6px;justify-content:center}.g2-pad button{min-height:48px;padding:0;font-size:22px}
 .stage.srch{background:linear-gradient(160deg,#fff8d6,#ffeec2);min-height:0}
 .g2-ws{display:grid;grid-template-columns:repeat(9,1fr);gap:4px;max-width:430px;margin:0 auto}
-.g2-ws button{aspect-ratio:1;height:auto;min-height:0;padding:0;border-radius:9px;background:#fff;color:#3a1430;font:800 clamp(14px,3vw,20px) "Baloo 2",sans-serif;text-transform:uppercase;box-shadow:0 2px 0 #e9c46a}
-.g2-ws button.sel{background:#7b5cd6;color:#fff}.g2-ws button.fd{background:#3fb58a;color:#fff}
+.g2-ws button{aspect-ratio:1;height:auto;min-height:0;padding:0;border-radius:9px;background:#fff;color:#0b1f52;font:800 clamp(14px,3vw,20px) "Baloo 2",sans-serif;text-transform:uppercase;box-shadow:0 2px 0 #e9c46a}
+.g2-ws button.sel{background:#3f66cc;color:#fff}.g2-ws button.fd{background:#3fb58a;color:#fff}
 .g2-wl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.g2-wl span{background:#fff;border-radius:12px;padding:4px 10px;font-weight:700}.g2-wl span.fd{text-decoration:line-through;opacity:.5}
 .stage.twr{background:linear-gradient(180deg,#dff2ff,#fdf3e6);min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
 .g2-tower{display:flex;flex-direction:column-reverse;align-items:center;gap:3px}
@@ -72,9 +72,9 @@ const css=document.createElement('style');css.textContent=`
 .g2-baseline{width:80%;height:12px;background:#9a6a44;border-radius:6px;margin-top:3px}
 .stage.bngo{background:linear-gradient(150deg,#ffeef4,#eef3ff);min-height:0}
 .g2-bingo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.g2-bingo button{height:auto;min-height:62px;padding:6px 4px;border-radius:14px;background:#fff;color:#3a1430;font-weight:700;font-size:15px;box-shadow:0 3px 0 #e2c4d3;overflow-wrap:anywhere}
+.g2-bingo button{height:auto;min-height:62px;padding:6px 4px;border-radius:14px;background:#fff;color:#0b1f52;font-weight:700;font-size:15px;box-shadow:0 3px 0 #e2c4d3;overflow-wrap:anywhere}
 .g2-bingo button.mk{background:#3fb58a;color:#fff;box-shadow:none}
-.g2-mini{display:inline-grid;grid-template-columns:repeat(4,14px);gap:3px;vertical-align:middle}.g2-mini span{width:14px;height:14px;border-radius:4px;background:#e8dbe2}.g2-mini span.mk{background:#d93a66}
+.g2-mini{display:inline-grid;grid-template-columns:repeat(4,14px);gap:3px;vertical-align:middle}.g2-mini span{width:14px;height:14px;border-radius:4px;background:#e8dbe2}.g2-mini span.mk{background:var(--rose)}
 .g2-call{background:#fff;border-radius:18px;padding:12px 16px;margin-bottom:12px;font-weight:700;font-size:19px}
 .g2-baskets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:14px}
 .g2-baskets button{min-height:58px;font-size:17px}
@@ -83,9 +83,9 @@ const css=document.createElement('style');css.textContent=`
 .stage.brd .tr,.stage.brd .muted{color:#e6dcff}
 .g2-board{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
 .g2-board b{font-size:13px;text-align:center;line-height:1.2;align-self:end;padding-bottom:4px}
-.g2-board button{min-height:54px;height:auto;padding:0;border-radius:12px;background:#ffd36b;color:#3a1430;font:800 20px "Baloo 2",sans-serif}
+.g2-board button{min-height:54px;height:auto;padding:0;border-radius:12px;background:#ffd36b;color:#0b1f52;font:800 20px "Baloo 2",sans-serif}
 .g2-board button:disabled{background:#ffffff26;color:#ffffff60}
-.stage.whl{background:linear-gradient(180deg,#fff4cc,#ffe0ea);min-height:0;text-align:center}
+.stage.whl{background:linear-gradient(180deg,#fff4cc,#fbdff0);min-height:0;text-align:center}
 .g2-wheelwrap{position:relative;width:260px;height:260px;margin:18px auto 8px}
 .g2-pointer{position:absolute;left:50%;top:-16px;transform:translateX(-50%);font-size:30px;z-index:2}
 .g2-wheel{width:260px;height:260px;border-radius:50%;position:relative;border:6px solid #fff;box-shadow:0 6px 0 #e3b4c4;transition:transform 2.6s cubic-bezier(.15,.85,.2,1)}
@@ -93,22 +93,22 @@ const css=document.createElement('style');css.textContent=`
 .g2-wheel span b{position:absolute;transform:translate(-50%,-50%);white-space:nowrap;text-shadow:0 1px 2px rgba(0,0,0,.3)}
 .stage.chn{background:linear-gradient(160deg,#e9f7ff,#fff3e6);min-height:0}
 .g2-chain{display:flex;flex-direction:column;gap:8px;max-height:280px;overflow:auto;padding:4px}
-.g2-bub{max-width:88%;padding:8px 12px;border-radius:16px;background:#fff}.g2-bub.me{align-self:flex-end;background:#e3d9ff}.g2-bub b{font-size:18px}.g2-bub small{display:block;color:#7a4a68}
-.g2-need{font:800 44px "Baloo 2",sans-serif;color:#d93a66;line-height:1;text-transform:uppercase}
+.g2-bub{max-width:88%;padding:8px 12px;border-radius:16px;background:#fff}.g2-bub.me{align-self:flex-end;background:#e3d9ff}.g2-bub b{font-size:18px}.g2-bub small{display:block;color:#4d5f8c}
+.g2-need{font:800 44px "Baloo 2",sans-serif;color:var(--rose);line-height:1;text-transform:uppercase}
 .stage.tug{background:linear-gradient(180deg,#e3f3ff,#d6f0d2);min-height:0}
 .g2-rope{position:relative;height:70px;margin:24px 8px}
 .g2-rope:before{content:"";position:absolute;left:0;right:0;top:50%;height:8px;background:repeating-linear-gradient(90deg,#c69a62 0 10px,#a97c47 10px 20px);border-radius:6px;transform:translateY(-50%)}
 .g2-rope .mark{position:absolute;top:50%;transform:translate(-50%,-50%);font-size:30px;transition:left .4s}
-.g2-rope .line{position:absolute;top:0;bottom:0;width:4px;background:#d93a66;border-radius:2px}
+.g2-rope .line{position:absolute;top:0;bottom:0;width:4px;background:var(--rose);border-radius:2px}
 .g2-teams{display:flex;justify-content:space-between;font-size:36px}
 .stage.mil{background:linear-gradient(160deg,#1f1b4d,#3a2f8a);color:#fff;min-height:0}
 .stage.mil .tr,.stage.mil .muted{color:#d8d0ff}
 .g2-lad{display:grid;gap:2px;margin-top:10px;font-size:14px}
 .g2-lad div{display:flex;justify-content:space-between;padding:2px 10px;border-radius:8px}
-.g2-lad .cur{background:#ffd36b;color:#3a1430;font-weight:800}.g2-lad .safe{color:#ffd36b;font-weight:800}.g2-lad .cur.safe{color:#3a1430}
+.g2-lad .cur{background:#ffd36b;color:#0b1f52;font-weight:800}.g2-lad .safe{color:#ffd36b;font-weight:800}.g2-lad .cur.safe{color:#0b1f52}
 .g2-ll{display:flex;gap:6px;flex-wrap:wrap}.g2-ll button{min-height:40px;font-size:15px;padding:0 12px;background:#ffffff22;color:#fff;border:2px solid #ffffff55}
 .g2-aud{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;align-items:end;height:90px;margin-top:10px}
-.g2-aud div{background:#ffd36b;border-radius:6px 6px 0 0;text-align:center;font-size:12px;color:#3a1430;font-weight:800}
+.g2-aud div{background:#ffd36b;border-radius:6px 6px 0 0;text-align:center;font-size:12px;color:#0b1f52;font-weight:800}
 `;document.head.appendChild(css);
 
 /* ---------- registration ---------- */
@@ -233,7 +233,7 @@ reg('odd','vocab','🔎',['Tìm từ lạc loài','Odd one out'],['Từ nào kh�
 ['Mỗi câu có 4 từ, trong đó 3 từ cùng một nhóm: cùng nghĩa với một từ cho sẵn, hoặc cùng từ loại. Hãy tìm từ lạc loài. 10 câu mỗi ván.','Each question shows 4 words; 3 belong together, either sharing a meaning or a part of speech. Spot the odd one out. 10 questions per round.'],series({
   build(){return Array.from({length:10},(_,k)=>{if(k%2===0){const q=pick(SYN),a=pick(q[3]);return{t:'syn',q,odd:a,three:q[2]}}
     const p=pick(['noun','verb','adj']),other=pick(posNames.filter(x=>x!==p)),three=sample(pool('p'+p,v=>v.pos===p&&alpha(v.w)),3),odd=sample(pool('p'+other,v=>v.pos===other&&alpha(v.w)),1)[0];return{t:'pos',p,three,odd}})},
-  stage(it){return it.t==='syn'?`<p style="margin:0">${L('Ba từ đồng nghĩa với','Three of these mean')} <b style="font-size:24px;color:#d93a66">${esc(it.q[0])}</b> ${tr(it.q[1])}</p>`:`<p style="margin:0">${L('Ba từ là','Three of these are')} <b style="font-size:22px;color:#d93a66">${L(...POS[it.p])}</b></p>`},
+  stage(it){return it.t==='syn'?`<p style="margin:0">${L('Ba từ đồng nghĩa với','Three of these mean')} <b style="font-size:24px;color:var(--rose)">${esc(it.q[0])}</b> ${tr(it.q[1])}</p>`:`<p style="margin:0">${L('Ba từ là','Three of these are')} <b style="font-size:22px;color:var(--rose)">${L(...POS[it.p])}</b></p>`},
   q(it){return it.t==='syn'?pack('Which is the odd one out?','Từ nào lạc loài?',[it.odd[0],...it.three.map(x=>x[0])]):pack('Which is the odd one out?','Từ nào lạc loài?',[VOC[it.odd].w,...it.three.map(i=>VOC[i].w)].map(esc))},
   fb(it){return it.t==='syn'?`<b>${esc(it.odd[0])}</b> = ${esc(it.odd[1])}; ${it.three.map(x=>`${esc(x[0])} (${esc(x[1])})`).join(', ')}`:`<b>${esc(VOC[it.odd].w)}</b> ${L('là','is a')} ${posL(VOC[it.odd])}: ${esc(VOC[it.odd].vi)}`},
   title(s){return s.sc>=7?L('Mắt tinh quá! 🔎','Sharp eyes! 🔎'):L('Xong rồi!','Done!')}}));
@@ -256,7 +256,7 @@ reg('snk','vocab','🐍',['Rắn săn chữ','Letter snake'],['Ăn chữ cái th
     if(it>=0){const c=s.items[it].c;s.items.splice(it,1);if(c===s.w[s.k]){s.k++;grow=true;if(s.k>=s.w.length){s.done++;celebrate($('#snkT'));say(s.w);if(s.done>=s.goal)return this.end(true);this.newWord();return this.draw()}}else{if(this.hurt())return}}
     if(!grow)s.snake.pop();this.draw()},
   draw(){const s=this.s,S=this.S,v=VOC[s.i];this.hud(badge(L('Từ','Word'),`${s.done+1}/${s.goal}`)+hearts(s.h));const T=$('#snkT'),Gd=$('#snkG');if(!T||!Gd)return;
-    T.innerHTML=`<span style="font:800 26px 'Baloo 2',sans-serif;letter-spacing:3px">${[...s.w].map((c,k)=>`<span style="color:${k<s.k?'#2f8a5b':'#c9a9b8'}">${c}</span>`).join('')}</span> ${spk(v.w,1)}<div>${v.pic} ${esc(mean(v))}</div>`;
+    T.innerHTML=`<span style="font:800 26px 'Baloo 2',sans-serif;letter-spacing:3px">${[...s.w].map((c,k)=>`<span style="color:${k<s.k?'#2f8a5b':'#a3b2d6'}">${c}</span>`).join('')}</span> ${spk(v.w,1)}<div>${v.pic} ${esc(mean(v))}</div>`;
     const cells=[];for(let y=0;y<S;y++)for(let x=0;x<S;x++){const si=s.snake.findIndex(p=>p.x===x&&p.y===y),it=s.items.find(p=>p.x===x&&p.y===y);cells.push(si===0?'<span class="hd">👀</span>':si>0?'<span class="b"></span>':it?`<span class="lt">${it.c}</span>`:'<span></span>')}
     Gd.innerHTML=cells.join('')},
   turn(d){const s=this.s,m={u:{x:0,y:-1},d:{x:0,y:1},l:{x:-1,y:0},r:{x:1,y:0}}[d];if(!m||(m.x===-s.dir.x&&m.y===-s.dir.y))return;s.nd=m},
@@ -299,7 +299,7 @@ reg('hear','vocab','👂',['Tai thính','Sharp ears'],['Nghe từ, chọn nghĩa
   title(s){return s.sc>=8?L('Tai thính thật! 👂','Great ears! 👂'):L('Xong rồi!','Done!')}}));
 
 /* 10. Cloze */
-const blank=v=>{const stem=v.w.slice(0,Math.max(4,v.w.length-2)),m=v.ex.match(new RegExp('\\b'+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*','i'));return m?esc(v.ex).replace(esc(m[0]),'<b style="color:#d93a66">_____</b>'):null};
+const blank=v=>{const stem=v.w.slice(0,Math.max(4,v.w.length-2)),m=v.ex.match(new RegExp('\\b'+stem.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*','i'));return m?esc(v.ex).replace(esc(m[0]),'<b style="color:var(--rose)">_____</b>'):null};
 reg('clz','vocab','🧩',['Câu thiếu chữ','Missing word'],['Chọn từ hợp với câu ví dụ','Pick the word that fits the sentence'],
 ['Mỗi câu ví dụ bị khuyết một từ. Chọn từ đúng (ở dạng gốc) trong 4 từ cùng từ loại. Sau khi trả lời sẽ thấy câu đầy đủ và bản dịch. 10 câu mỗi ván.','Each example sentence is missing a word. Choose the right word (in its base form) from 4 words of the same part of speech. You will see the full sentence and translation afterwards. 10 questions per round.'],series({
   build(){return sample(pool('clz',v=>alpha(v.w)&&!!blank(v)),10)},
@@ -309,7 +309,7 @@ reg('clz','vocab','🧩',['Câu thiếu chữ','Missing word'],['Chọn từ h�
   title(s){return s.sc>=8?L('Đọc hiểu rất tốt! 🧩','Great reading! 🧩'):L('Xong rồi!','Done!')}}));
 
 /* 11. Tower */
-const TCOL=['#ff7c9e','#b79bff','#ffb36b','#6cc08c','#8fc3ff','#f6a6ff'];
+const TCOL=['#f091cc','#b79bff','#ffb36b','#6cc08c','#8fc3ff','#f6a6ff'];
 reg('twr','mix','🏗️',['Xây tháp','Tower builder'],['Mỗi câu đúng thêm một tầng','Every right answer adds a floor'],
 ['Trả lời đúng để xây thêm một tầng, trả lời sai thì tầng trên cùng rơi xuống. Xây đủ 12 tầng trong 75 giây để thắng.','Answer correctly to add a floor; a wrong answer knocks the top floor off. Build 12 floors within 75 seconds to win.'],{
   start(){this.stop();this.on=true;this.s={h:0,t:75,best:0};this.layout();this.newQ();this.draw();this.every(()=>{this.s.t--;if(this.s.t<=0)return this.end(false);this.hudDraw()},1000)},
@@ -345,7 +345,7 @@ reg('sort','grammar','🗂️',['Phân loại từ loại','Sort by part of spee
   start(){this.stop();this.on=true;this.s={t:60,sc:0,st:0,msg:''};this.next();this.every(()=>{this.s.t--;if(this.s.t<=0)return this.end();this.hudDraw()},1000)},
   next(){const s=this.s,p=pick(['noun','verb','adj','adv','noun','verb','adj']);s.i=pick(pool('sp'+p,v=>v.pos===p&&!!blank(v)));this.draw()},
   hudDraw(){const s=this.s;this.hud(badge('⏱',s.t+'s')+badge('⭐',s.sc)+(s.st>1?badge('🔥',s.st):''))},
-  draw(){const s=this.s,v=VOC[s.i];this.hudDraw();const ex=blank(v).replace('<b style="color:#d93a66">_____</b>',`<b style="color:#d93a66">${esc(v.ex.match(new RegExp('\\b'+v.w.slice(0,Math.max(4,v.w.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*','i'))[0])}</b>`);
+  draw(){const s=this.s,v=VOC[s.i];this.hudDraw();const ex=blank(v).replace('<b style="color:var(--rose)">_____</b>',`<b style="color:var(--rose)">${esc(v.ex.match(new RegExp('\\b'+v.w.slice(0,Math.max(4,v.w.length-2)).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[a-z]*','i'))[0])}</b>`);
     this.area().innerHTML=`<div class="stage sort g2"><div class="g2-big">${esc(v.w)}</div><p style="font-size:19px;margin:10px 0 0">${ex}</p>
     <div class="g2-baskets">${posNames.map(p=>`<button data-p="${p}">🧺 ${L(...POS[p])}</button>`).join('')}</div><p class="g2-flash">${s.msg}</p></div>`},
   click(t){if(!t.dataset.p)return;const s=this.s,v=VOC[s.i],ok=t.dataset.p===v.pos;
@@ -413,7 +413,7 @@ reg('brd','mix','🎯',['Bảng điểm bí ẩn','Mystery board'],['Chọn ô 1
   end(){const s=this.s;this.finish(endBox(s.pts>=1500?L('Bảng vàng! 🎯','Top of the board! 🎯'):L('Kết thúc!','Finished!'),L('Tổng điểm','Total')+`: <b>${fmt(s.pts)}</b>`),xpOf(5+Math.floor(Math.max(0,s.pts)/150)))}});
 
 /* 17. Wheel of fortune (phrases) */
-const SEG=[['×2','x2','#ff7c9e'],['+100',100,'#b79bff'],['+300',300,'#ffb36b'],['💥',0,'#7a4a68'],['+200',200,'#6cc08c'],['×3','x3','#8fc3ff'],['+500',500,'#e8932a'],['⏭',-1,'#c9a9b8']];
+const SEG=[['×2','x2','#f091cc'],['+100',100,'#b79bff'],['+300',300,'#ffb36b'],['💥',0,'#4d5f8c'],['+200',200,'#6cc08c'],['×3','x3','#8fc3ff'],['+500',500,'#e8932a'],['⏭',-1,'#a3b2d6']];
 reg('whl','phrase','🎡',['Vòng quay may mắn','Lucky wheel'],['Quay bánh xe rồi trả lời câu cụm từ','Spin, then answer a phrase question'],
 ['Quay bánh xe để nhận phần thưởng, rồi trả lời một câu về idiom, phrasal verb hoặc collocation. Đúng thì nhận thưởng (cộng điểm hoặc nhân đôi, nhân ba), sai thì mất. Ô 💥 làm mất nửa số điểm, ô ⏭ mất lượt. Có 8 lượt quay.','Spin the wheel for a prize, then answer a question about an idiom, phrasal verb or collocation. Answer right to collect (points, ×2 or ×3); answer wrong and it is gone. 💥 halves your points and ⏭ skips your turn. 8 spins.'],{
   start(){this.stop();this.on=true;this.s={pts:0,n:0,rot:0,phase:'spin',seg:null,msg:''};
