@@ -129,7 +129,8 @@ header.hid{transform:translateY(-100%)}
 <div class="garden"><span class="gtag" id="gTag"></span><svg id="gardenSvg" viewBox="0 0 500 400" role="img" aria-label="Garden"></svg></div>
 </div>
 
-<div id="todayBox" style="margin-top:40px"></div>
+<div class="card" id="goalCard" style="margin-top:36px"></div>
+<div id="todayBox" style="margin-top:28px"></div>
 <div id="dayPlan" style="margin-top:28px"></div>
 <h2 style="margin-top:48px" data-en="Today's plan">Kế hoạch hôm nay</h2>
 <p class="muted" data-en="Finish at least one activity in each part to keep your streak going.">Hoàn thành ít nhất một hoạt động ở mỗi phần để giữ chuỗi ngày học.</p>
@@ -286,6 +287,7 @@ header.hid{transform:translateY(-100%)}
 <section class="view wrap" id="v-speak">
 <h2 data-en="Speaking · Mirror Talk">Nói · Mirror Talk</h2>
 <p class="muted" data-en="Draw a prompt, prepare for 1 minute, speak for 2. If your browser allows it, press the mic to turn your speech into text and get feedback.">Rút một đề, chuẩn bị 1 phút, nói 2 phút. Nếu trình duyệt cho phép, bấm micro để chuyển lời nói thành chữ và nhận nhận xét.</p>
+<div id="pronRoot"></div>
 <div class="grid2">
 <div class="card">
 <select id="sSel" style="margin-bottom:12px" aria-label="Chọn đề / Choose a prompt"></select>
@@ -312,6 +314,7 @@ header.hid{transform:translateY(-100%)}
 <p style="font-size:20px;font-weight:700;margin-top:14px" id="shTxt"></p>
 <div class="diff" id="shOut"></div>
 </div>
+<div class="card" id="mdSpeak" style="margin-top:22px"></div>
 </section>
 
 <!-- READ -->
@@ -409,6 +412,7 @@ header.hid{transform:translateY(-100%)}
 <p id="uMsg" style="margin-top:10px"></p>
 </div>
 </div>
+<div class="card" id="mdWrite" style="margin-top:22px"></div>
 </section>
 
 <!-- GRAMMAR -->
@@ -772,6 +776,7 @@ footer{background:var(--rose);color:#fff;padding:36px 0}
 <script src="web-features.js"></script>
 <script src="audio/index.js"></script>
 <script src="audio/index-path.js"></script>
+<script src="audio/index-pron.js"></script>
 <script src="tts.js"></script>
 <script src="version.js"></script>
 <script src="bank-gram.js"></script>
@@ -807,7 +812,7 @@ const save=()=>{if(staleGo)return;try{const cur=localStorage.getItem(KEY);if(cur
   const v=JSON.stringify(S);localStorage.setItem(KEY,v);lastRaw=v;try{localStorage.setItem('bloom-saved-at',String(Date.now()))}catch(e){}}
   catch(e){if(!saveWarned){saveWarned=true;setTimeout(()=>toast(L('Không lưu được tiến độ: bộ nhớ trình duyệt đầy hoặc bị chặn. Hãy xuất tiến độ ra file ở trang chủ.','Progress could not be saved: browser storage is full or blocked. Export your progress from the home page.')),50)}}};
 /* Another window or the installed app changed progress: reload so this window shows it and does not overwrite it. */
-addEventListener('storage',e=>{if(!e.key||!e.key.startsWith('bloom')||/^bloom-(cloud|sync|saved-at|last-export|c1ui|c1ws-ui|c1voice|c1gm|c1sh-hide|lang|bi|snd)/.test(e.key))return;if(document.visibilityState==='visible')staleReload();else staleGo=true});
+addEventListener('storage',e=>{if(!e.key||!e.key.startsWith('bloom')||/^bloom-(cloud|sync|saved-at|last-export|c1ui|c1ws-ui|c1voice|c1gm|c1sh-hide|lang|bi|snd|study)/.test(e.key))return;if(document.visibilityState==='visible')staleReload();else staleGo=true});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;let cur=null;try{cur=localStorage.getItem(KEY)}catch(e){}if(staleGo||(cur!==null&&cur!==lastRaw)){staleGo=false;staleReload()}});
 /* Ask the browser to keep this site's data even when the phone is short of space. */
 try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persisted().then(p=>p||navigator.storage.persist()).catch(()=>{})}catch(e){}
@@ -873,7 +878,7 @@ function renderHome(){
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
   $('#wordbook').innerHTML=book.length?book.map(w=>`<span class="badge" title="${esc(L(w.m,w.e||w.m))}">${esc(w.w)}</span>`).join(''):`<span class="muted">${L('Chưa có từ nào.','No words yet.')}</span>`;
-  $('#xpPill').textContent=S.xp+' XP · '+L('chuỗi '+S.streak+' ngày',S.streak+'-day streak');
+  {const stk=window.GOAL_STREAK?window.GOAL_STREAK():S.streak;$('#xpPill').textContent=S.xp+' XP · '+L('chuỗi '+stk+' ngày',stk+'-day streak')}if(window.GOAL_DRAW)window.GOAL_DRAW();
 }
 
 /* ---------- Routing ---------- */
@@ -1964,6 +1969,12 @@ if(window.claude&&claude.use){
 <script src="exam-vocab.js"></script>
 <script src="writing-drills.js"></script>
 <script src="mistakes.js"></script>
+<script src="pron-data.js"></script>
+<script src="pron.js"></script>
+<script src="models-write.js"></script>
+<script src="models-speak.js"></script>
+<script src="models.js"></script>
+<script src="goals.js"></script>
 <script src="exams.js"></script>
 <script src="c1-read.js"></script>
 <script src="c1-listen.js"></script>
