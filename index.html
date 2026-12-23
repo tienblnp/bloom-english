@@ -1120,7 +1120,7 @@ function spDraw(){const box=$('#vQuiz');if(spQ.i>=spQ.items.length){if(!spQ.ende
   <div class="row"><input id="spIn" style="max-width:340px" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${L('Gõ từ bạn nghe được','Type the word you hear')}"><button id="spCheck">${L('Kiểm tra','Check')}</button><button class="ghost" id="spNext">${L('Câu tiếp','Next')}</button></div>
   <div id="spMsg" style="margin-top:12px">${!r?'':`${r.ok?`<b style="color:var(--ok)">${L('Chính xác!','Correct!')}</b>`:r.close?`<b style="color:var(--lav2)">${L('Gần đúng, sai '+r.d+' chữ cái.','Close, '+r.d+' letter(s) off.')}</b>`:`<b style="color:var(--bad)">${L('Chưa đúng.','Not quite.')}</b>`} <span class="wrow" style="gap:10px;margin-top:6px">${L('Đáp án','Answer')}: <b style="font-size:22px">${v.w}</b>${spk(v.w,1)}<span class="muted">${v.ipa}</span></span>${r.ok?'':`<span class="muted">${L('Bạn gõ','You typed')}: “${esc(r.typed)}”</span>`}`}</div>`;
   if(r)$('#spIn').value=r.typed}
-function spCheck(){if(spQ.res)return;const v=VOC[spQ.items[spQ.i]],t=$('#spIn').value.trim().toLowerCase();if(!t)return;const d=lev(v.w.toLowerCase(),t);spQ.res={typed:t,ok:d===0,close:d>0&&d<=2,d};if(d===0){spQ.score++;spQ.right.push(spQ.items[spQ.i])}spDraw();if(d===0)celebrate($('#spCheck'));else shake($('#spIn'))}
+function spCheck(){if(spQ.res)return;const v=VOC[spQ.items[spQ.i]],t=$('#spIn').value.trim().toLowerCase();if(!t)return;const d=lev(v.w.toLowerCase(),t);spQ.res={typed:t,ok:d===0,close:d>0&&d<=2,d};if(d===0){spQ.score++;spQ.right.push(spQ.items[spQ.i])}spDraw();if(d===0){celebrate($('#spCheck'));const q=spQ,k=q.i;setTimeout(()=>{if(spQ===q&&q.i===k&&q.res)spNext()},800)}else shake($('#spIn'))}
 function spNext(){if(!spQ.res)return spCheck();spQ.i++;spQ.res=null;spQ.hint=false;spDraw();if(spQ.i<spQ.items.length){spSay(1);const i=$('#spIn');if(i)i.focus()}}
 /* Unscramble */
 function scSetup(){const w=VOC[scQ.items[scQ.i]].w.toLowerCase();let L0=w.split('');let sh=shuffle(L0);for(let k=0;k<5&&sh.join('')===w;k++)sh=shuffle(L0);scQ.pool=sh;scQ.built=[];scQ.done=false;scQ.used=false}
@@ -1133,7 +1133,8 @@ function scDraw(){const box=$('#vQuiz');if(scQ.i>=scQ.items.length){if(!scQ.ende
   <div class="row"><button class="soft" id="scHint" ${scQ.done?'disabled':''}>${L('Gợi ý 1 chữ','Hint a letter')}</button><button class="ghost" id="scClear" ${scQ.done?'disabled':''}>${L('Xóa hết','Clear')}</button><button id="scNext">${scQ.done?L('Câu tiếp','Next'):L('Bỏ qua','Skip')}</button></div>
   <div id="scMsg" style="margin-top:12px">${scQ.done?`<span class="wrow" style="gap:10px"><b style="color:var(--ok)">${scQ.skipped?L('Đáp án','Answer'):L('Chính xác!','Correct!')}</b> <b style="font-size:22px">${v.w}</b>${spk(v.w,1)}<span class="muted">${v.ipa}</span></span>`:''}</div>`}
 function scTry(){const v=VOC[scQ.items[scQ.i]],w=v.w.toLowerCase(),got=scQ.built.map(t=>scQ.pool[t]).join('');if(got.length<w.length)return scDraw();
-  if(got===w){scQ.done=true;scQ.score++;scQ.right.push(scQ.items[scQ.i]);scDraw();celebrate($('#scSlots'));speak([{t:v.w,v:'airy'}],.9)}else{scDraw();shake($('#scSlots'))}}
+  if(got===w){scQ.done=true;scQ.score++;scQ.right.push(scQ.items[scQ.i]);scDraw();celebrate($('#scSlots'));speak([{t:v.w,v:'airy'}],.9);
+    const q=scQ,k=q.i;setTimeout(()=>{if(scQ===q&&q.i===k&&q.done&&!q.skipped){q.i++;if(q.i<q.items.length)scSetup();scDraw()}},800)}else{scDraw();shake($('#scSlots'))}}
 function scHint(){const w=VOC[scQ.items[scQ.i]].w.toLowerCase();let k=0;while(k<scQ.built.length&&scQ.pool[scQ.built[k]]===w[k])k++;scQ.built=scQ.built.slice(0,k);if(k>=w.length)return scTry();const t=scQ.pool.findIndex((c,j)=>c===w[k]&&!scQ.built.includes(j));if(t>=0)scQ.built.push(t);scTry()}
 $('#vxTabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;vxMode=b.dataset.m;vxDraw()});
 $('#vQuizBtn').addEventListener('click',()=>{$('#vxCard').scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})});
@@ -1158,7 +1159,8 @@ function gDraw(){
   gMsg();
 }
 function gMsg(){const el=$('#gMsg');if(!el||!gQ||gQ.i>=gQ.items.length)return;const r=gQ.res,it=gQ.items[gQ.i],v=VOC[it.id],after=r?`<span class="wrow" style="gap:10px;margin-top:8px">${spk(it.ans,1)}<b>${esc(it.ans)}</b>${spk(v.ex,1)}<span class="muted">${L('Nghe cả câu','Hear the sentence')}</span></span>`:'';el.innerHTML=(!r?'':r==='ok'?`<b style="color:var(--ok)">${L('Chính xác!','Correct!')}</b>`:r==='form'?`<b style="color:var(--ok)">${L('Đúng từ!','Right word!')}</b> ${L('Dạng đúng trong câu','Correct form here')}: <b>${it.ans}</b>`:`<b style="color:var(--bad)">${L('Chưa đúng.','Not quite.')}</b> ${L('Đáp án','Answer')}: <b>${it.ans}</b>`)+after}
-function gCheck(){if(gQ.res)return;const it=gQ.items[gQ.i],v=$('#gIn').value.trim().toLowerCase();if(!v)return;gQ.res=v===it.ans.toLowerCase()?'ok':v===VOC[it.id].w.toLowerCase()?'form':'no';if(gQ.res!=='no'){gQ.score++;vLearn(it.id);celebrate($('#gCheck'))}else shake($('#gIn'));gMsg()}
+function gCheck(){if(gQ.res)return;const it=gQ.items[gQ.i],v=$('#gIn').value.trim().toLowerCase();if(!v)return;gQ.res=v===it.ans.toLowerCase()?'ok':v===VOC[it.id].w.toLowerCase()?'form':'no';if(gQ.res!=='no'){gQ.score++;vLearn(it.id);celebrate($('#gCheck'))}else shake($('#gIn'));gMsg();
+  if(gQ.res==='ok'){const q=gQ,k=q.i;setTimeout(()=>{if(gQ===q&&q.i===k&&q.res)gNext()},800)}}
 function gNext(){if(!gQ.res)return gCheck();gQ.i++;gQ.res=null;if(gQ.i>=gQ.items.length){award(5+gQ.score*2,'vocab');vListDraw();vCard()}gDraw();const inp=$('#gIn');if(inp)inp.focus()}
 function mxShuffle(){const r=mx.rounds[mx.r];mx.L=shuffle(r);mx.R=shuffle(r);mx.done=[];mx.sel=null}
 function mxStart(){const ids=shuffle(S.vset.ids);mx={rounds:[ids.slice(0,5),ids.slice(5,10)].filter(r=>r.length),r:0,miss:0};mxShuffle();vxDraw()}
@@ -1184,11 +1186,14 @@ $('#vQuiz').addEventListener('click',e=>{
         if(mx.done.length===mx.rounds[mx.r].length)setTimeout(()=>{mx.r++;if(mx.r<mx.rounds.length)mxShuffle();else{award(Math.max(5,20-mx.miss*2),'vocab');vListDraw();vCard()}mxDraw()},800)}
       else{mx.miss++;shake(t);shake($('#vQuiz').querySelector(`[data-l="${mx.sel}"]`));$('#mxMiss').textContent=L('Nhầm','Mistakes')+': '+mx.miss}}
     return}
+  if(t.id==='vqNext'){if(vQ&&vQ.wait)vQAdv();return}
   if(t.dataset.o===undefined||!vQ||vQ.lock)return;vQ.lock=true;
   const q=vQ.qs[vQ.i],ok=+t.dataset.o===q.id;t.classList.add(ok?'right':'wrong');if(!ok){$('#vQuiz').querySelector(`button[data-o="${q.id}"]`).classList.add('right');shake(t)}else celebrate(t);
-  if(ok){vQ.score++;vQ.right.push(q.id)}
-  setTimeout(()=>{vQ.lock=false;vQ.i++;if(vQ.i>=vQ.qs.length){vQ.right.forEach(vLearn);award(5+vQ.score*2,'vocab');vListDraw();vCard()}vQDraw()},1000);
+  if(ok){vQ.score++;vQ.right.push(q.id);const q0=vQ,k=vQ.i;setTimeout(()=>{if(vQ===q0&&q0.i===k)vQAdv()},800)}
+  /* Wrong answer: keep the right one on screen until the learner presses Câu tiếp. */
+  else{vQ.wait=true;const nb=document.createElement('div');nb.className='row';nb.style.marginTop='12px';nb.innerHTML=`<button id="vqNext">${L('Câu tiếp','Next')}</button>`;$('#vQuiz').appendChild(nb);nb.firstChild.focus({preventScroll:true})}
 });
+function vQAdv(){vQ.lock=false;vQ.wait=false;vQ.i++;if(vQ.i>=vQ.qs.length){vQ.right.forEach(vLearn);award(5+vQ.score*2,'vocab');vListDraw();vCard()}vQDraw()}
 $('#vQuiz').addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='gIn')gNext();if(e.target.id==='spIn')spNext()});
 
 /* ---------- LISTEN ---------- */
