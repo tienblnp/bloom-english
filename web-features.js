@@ -77,6 +77,7 @@ const MSG={
   bad_key:['Khóa API của trang chưa đúng hoặc đã hết hạn, nên chưa chấm được.','The site\'s API key is not valid, so feedback is not available.'],
   need_pass:['Phần AI đang khóa. Cần nhập đúng mật khẩu để dùng.','AI features are locked. Enter the right passcode to use them.'],
   no_model:['Cổng API không có model Luna. Chủ trang cần đặt đúng tên model ở biến AI_MODEL trong Vercel.','The API gateway does not list a Luna model. The site owner needs to set the exact name in AI_MODEL in Vercel.'],
+  no_vision:['Model AI của trang hiện chỉ đọc được chữ, chưa xem được ảnh. Muốn dùng phần này, chủ trang cần chọn một model đọc được ảnh ở biến AI_MODEL trong Vercel.','The site\'s AI model reads text only and cannot see pictures yet. The site owner can set a model that sees pictures in AI_MODEL in Vercel.'],
   rate_limited:['Đang quá tải, thử lại sau ít phút nhé.','Busy right now, please try again in a few minutes.'],
   too_long:['Bài quá dài để chấm một lần, hãy rút ngắn bớt.','The answer is too long to mark in one go. Please shorten it.'],
   refused:['Không nhận xét được bài này.','This answer could not be reviewed.'],
@@ -105,7 +106,7 @@ function makeAi(getLang){
     opts=opts||{};
     if(!navigator.onLine)throw fail('offline');
     let r;
-    const send=()=>fetch('/api/grade',{method:'POST',headers:{'content-type':'application/json','x-ai-pass':encodeURIComponent(getPass())},body:JSON.stringify({prompt:String(prompt),mode:opts.mode||'grade'})});
+    const send=()=>fetch('/api/grade',{method:'POST',headers:{'content-type':'application/json','x-ai-pass':encodeURIComponent(getPass())},body:JSON.stringify({prompt:String(prompt),mode:opts.mode||'grade',image:opts.image||undefined})});
     try{r=await send();
       /* Locked site: ask for the passcode, keep it on this device only, then send again. */
       for(let n=0;r.status===401&&n<4;n++){const p=await askPass(getLang()==='en',n>0||!!getPass());if(!p)break;setPass(p);r=await send()}}

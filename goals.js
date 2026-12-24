@@ -20,8 +20,10 @@ const goalOn=(o,date)=>{const end=new Date(date+'T23:59:59').getTime();const ks=
 const secsOn=(o,date)=>{const x=o.d[date];if(!x||typeof x!=='object')return 0;return Object.values(x).reduce((a,v)=>a+(+v||0),0)};
 const minsOn=(o,date)=>Math.floor(secsOn(o,date)/60);
 const oldDay=date=>{const s=B.getS();return !!(s.days&&s.days[date]&&Object.keys(s.days[date]).length)};
-const met=(o,date)=>date<o.from?oldDay(date):minsOn(o,date)>=goalOn(o,date);
-function streak(o){o=o||read();let d=today(),n=0;if(!met(o,d))d=dayBefore(d);for(let i=0;i<3650&&met(o,d);i++){n++;d=dayBefore(d)}return n}
+/* a day saved by a streak shield (daily.js) keeps the streak but adds nothing to it */
+const shield=date=>{const m=B.getS().mo;return !!(m&&m.sh&&m.sh[date])};
+const reached=(o,date)=>date<o.from?oldDay(date):minsOn(o,date)>=goalOn(o,date),met=(o,date)=>shield(date)||reached(o,date);
+function streak(o){o=o||read();let d=today(),n=0;if(!met(o,d))d=dayBefore(d);for(let i=0;i<3650&&met(o,d);i++){if(!shield(d))n++;d=dayBefore(d)}return n}
 function best(o){const ds=new Set(Object.keys(o.d));const s=B.getS();Object.keys(s.days||{}).forEach(d=>{if(d<o.from)ds.add(d)});let b=0,run=0,prev='';[...ds].sort().forEach(d=>{if(!met(o,d)){run=0;prev=d;return}run=prev&&dayBefore(d)===prev&&run?run+1:1;prev=d;b=Math.max(b,run)});return Math.max(b,streak(o))}
 
 /* ---------- counting active time ---------- */
@@ -65,7 +67,7 @@ function draw(){if(!root)return;const o=read(),d=today(),g=goalNow(o),m=minsOn(o
 root&&root.addEventListener('click',e=>{const b=e.target.closest('[data-glgoal]');if(!b)return;const o=read(),v=+b.dataset.glgoal;o.g[Date.now()]=v;write(o);draw();try{B.renderHome()}catch(er){}toast(L('Mục tiêu mới: '+v+' phút mỗi ngày','New goal: '+v+' minutes a day'))});
 window.GOAL_STREAK=()=>streak();
 window.GOAL_DRAW=draw;
-window.BLOOM_GOAL={read,streak,minsOn:d=>minsOn(read(),d||today()),goal:()=>goalNow(read()),flush};
+window.BLOOM_GOAL={read,streak,best:()=>best(read()),met:d=>reached(read(),d),minsOn:d=>minsOn(read(),d||today()),goal:()=>goalNow(read()),flush};
 addEventListener('storage',e=>{if(e.key===KEY)draw()});
 document.querySelector('.lang')&&document.querySelector('.lang').addEventListener('click',()=>setTimeout(draw,0));
 draw();try{B.renderHome()}catch(e){}

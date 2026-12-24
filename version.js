@@ -2,7 +2,7 @@
    and offers a reload when the site has a newer one. A page left open (an installed app, a tab kept for hours)
    also updates itself: when it is opened again, or has been idle for a minute, it reloads into the new version,
    unless a mock exam is running or something has been typed that a reload would lose. */
-window.BLOOM_VERSION={v:'2026-12-24 22:39',note:'Phòng luyện mới, tiếng Anh cho giáo viên, tình huống có diễn biến, kho câu, bản đồ kỹ năng'};
+window.BLOOM_VERSION={v:'2026-12-24 23:09',note:'Học thích ứng, nghe ngoài đời, bản đồ từ, đọc thông minh, học qua ảnh, mở file, huy hiệu'};
 (function(){
   let newer='',last=Date.now();
   function draw(){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
@@ -17,6 +17,8 @@ window.BLOOM_VERSION={v:'2026-12-24 22:39',note:'Phòng luyện mới, tiếng A
         if(reg.installing||reg.waiting)await Promise.race([got,new Promise(r=>setTimeout(r,45000))]);
         else if(window.caches){const l=await caches.match('/version.js'),t=l?await l.text():'';if(!t.includes("v:'"+newer+"'"))for(const k of await caches.keys())if(/^bloom-v/.test(k))await caches.delete(k)}}}
     catch(e){}
+    /* give the learner a calm moment: wait up to 20 seconds for a pause before reloading */
+    for(let i=0;ok&&!ok()&&i<20;i++)await new Promise(r=>setTimeout(r,1000));
     busy=0;if(ok&&!ok()){try{sessionStorage.removeItem('bloom-autoup')}catch(e){}return}location.reload()}
   /* Safe to reload: not in an exam, not recording, nothing typed in a box, and this version has not been tried already. */
   function free(){if(document.visibilityState!=='visible'||/^#(exam|mock)/.test(location.hash)||window.BLOOM_REC_ON||document.querySelector('.mic.on'))return false;

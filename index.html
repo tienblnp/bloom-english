@@ -71,7 +71,7 @@ nav i{font-style:normal}nav>a i,nav>button i,.srchT{display:none}nav>button::aft
 #navMore[hidden]{display:none}#navMore>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:4px 8px;align-content:start}#navMore b{grid-column:1/-1;color:var(--soft);font-size:15px;padding-left:12px}
 #navMore a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.2;padding:8px 12px;border-radius:14px;min-height:46px}#navMore a:hover{background:var(--lav)}#navMore a.on{background:var(--pink);color:var(--navy)}
 #navMore :focus-visible{outline-color:var(--lav2)}.srchBtn{flex:none;min-height:40px;padding:0 14px;font-size:15px;background:rgba(255,255,255,.16);color:#fff;display:flex;gap:7px;align-items:center}
-body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#art):empty::before{content:"Đang tải…";display:block;padding:18px 0;color:var(--soft);font-weight:600}html[lang=en] body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#art):empty::before{content:"Loading…"}
+body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#realRoot,#adaptRoot,#mapRoot,#camRoot,#toolsRoot,#art):empty::before{content:"Đang tải…";display:block;padding:18px 0;color:var(--soft);font-weight:600}html[lang=en] body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#realRoot,#adaptRoot,#mapRoot,#camRoot,#toolsRoot,#art):empty::before{content:"Loading…"}
 nav>:is(a,button):hover{background:rgba(255,255,255,.14)}nav>:is(a,button).on{background:var(--pink);color:var(--navy)}
 .xp{flex:none;font-weight:700;font-size:15px;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;white-space:nowrap}
 .install{flex:none;min-height:38px;padding:0 14px;font-size:15px;border-radius:999px;background:var(--pink);color:var(--navy)}
@@ -94,7 +94,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <a class="logo" href="#home">Bloom <b>English</b></a>
 <nav id="nav" aria-label="Menu">
 <a href="#home"><i aria-hidden="true">🏡</i><span data-en="Today">Hôm nay</span></a><button id="navLearn" aria-expanded="false" aria-controls="navMore"><i aria-hidden="true">📚</i><span data-en="Learn">Học</span></button><a href="#talk"><i aria-hidden="true">💬</i><span data-en="Real life">Giao tiếp</span></a><a href="#exam"><i aria-hidden="true">🎯</i><span data-en="Exams">Luyện thi</span></a><a href="#prog"><i aria-hidden="true">📈</i><span data-en="Progress">Tiến độ</span></a>
-<div id="navMore" hidden><div><b data-en="Review">Ôn tập</b><a href="#review"><i aria-hidden="true">🔁</i><span data-en="Today's review">Ôn hôm nay</span></a><a href="#mist"><i aria-hidden="true">📓</i><span data-en="Mistakes">Sổ lỗi sai</span></a></div><div><b data-en="Skills">Kỹ năng</b><a href="#vocab"><i aria-hidden="true">🌸</i><span data-en="Vocabulary">Từ vựng</span></a><a href="#listen"><i aria-hidden="true">🎧</i><span data-en="Listening">Nghe</span></a><a href="#speak"><i aria-hidden="true">🎤</i><span data-en="Speaking">Nói</span></a><a href="#read"><i aria-hidden="true">📖</i><span data-en="Reading">Đọc</span></a><a href="#write"><i aria-hidden="true">✏️</i><span data-en="Writing">Viết</span></a><a href="#grammar"><i aria-hidden="true">🧩</i><span data-en="Grammar">Ngữ pháp</span></a><a href="#voice"><i aria-hidden="true">🔊</i><span data-en="Hear yourself">Nghe lại giọng mình</span></a></div><div><b data-en="More practice">Luyện thêm</b><a href="#c1"><i aria-hidden="true">🚀</i><span data-en="C1 track">Lên C1</span></a><a href="#week"><i aria-hidden="true">📰</i><span data-en="Topic of the week">Bài theo chủ đề</span></a><a href="#lab"><i aria-hidden="true">🧪</i><span data-en="Practice room">Phòng luyện</span></a><a href="#mock"><i aria-hidden="true">🎓</i><span data-en="AI speaking test">Thi nói với AI</span></a><a href="#ai"><i aria-hidden="true">✨</i><span data-en="AI practice">Luyện AI</span></a><a href="#work"><i aria-hidden="true">💼</i><span data-en="At work">Công việc</span></a><a href="#games"><i aria-hidden="true">🎮</i><span data-en="Games">Trò chơi</span></a></div></div>
+<div id="navMore" hidden><div><b data-en="Review">Ôn tập</b><a href="#review"><i aria-hidden="true">🔁</i><span data-en="Today's review">Ôn hôm nay</span></a><a href="#mist"><i aria-hidden="true">📓</i><span data-en="Mistakes">Sổ lỗi sai</span></a><a href="#adapt"><i aria-hidden="true">🎯</i><span data-en="Adaptive practice">Học thích ứng</span></a><a href="#tools"><i aria-hidden="true">🧰</i><span data-en="Tools">Tiện ích</span></a></div><div><b data-en="Skills">Kỹ năng</b><a href="#vocab"><i aria-hidden="true">🌸</i><span data-en="Vocabulary">Từ vựng</span></a><a href="#map"><i aria-hidden="true">🗺️</i><span data-en="Word map">Bản đồ từ</span></a><a href="#listen"><i aria-hidden="true">🎧</i><span data-en="Listening">Nghe</span></a><a href="#real"><i aria-hidden="true">📢</i><span data-en="Real-life listening">Nghe ngoài đời</span></a><a href="#speak"><i aria-hidden="true">🎤</i><span data-en="Speaking">Nói</span></a><a href="#read"><i aria-hidden="true">📖</i><span data-en="Reading">Đọc</span></a><a href="#write"><i aria-hidden="true">✏️</i><span data-en="Writing">Viết</span></a><a href="#grammar"><i aria-hidden="true">🧩</i><span data-en="Grammar">Ngữ pháp</span></a><a href="#voice"><i aria-hidden="true">🔊</i><span data-en="Hear yourself">Nghe lại giọng mình</span></a></div><div><b data-en="More practice">Luyện thêm</b><a href="#c1"><i aria-hidden="true">🚀</i><span data-en="C1 track">Lên C1</span></a><a href="#week"><i aria-hidden="true">📰</i><span data-en="Topic of the week">Bài theo chủ đề</span></a><a href="#cam"><i aria-hidden="true">📷</i><span data-en="Learn from a photo">Học qua ảnh</span></a><a href="#lab"><i aria-hidden="true">🧪</i><span data-en="Practice room">Phòng luyện</span></a><a href="#mock"><i aria-hidden="true">🎓</i><span data-en="AI speaking test">Thi nói với AI</span></a><a href="#ai"><i aria-hidden="true">✨</i><span data-en="AI practice">Luyện AI</span></a><a href="#work"><i aria-hidden="true">💼</i><span data-en="At work">Công việc</span></a><a href="#games"><i aria-hidden="true">🎮</i><span data-en="Games">Trò chơi</span></a></div></div>
 </nav>
 <button id="srchBtn" class="srchBtn" aria-label="Tìm kiếm / Search"><span aria-hidden="true">🔍</span><span class="srchT" data-en="Search">Tìm</span></button>
 <span class="xp" id="xpPill">0 XP</span>
@@ -140,6 +140,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <div class="card" id="goalCard" style="margin-top:36px"></div>
 <div id="todayBox" style="margin-top:28px"></div>
 <div id="dayPlan" style="margin-top:28px"></div>
+<div id="feedBox" style="margin-top:44px"></div>
 <h2 style="margin-top:48px" data-en="Today's plan">Kế hoạch hôm nay</h2>
 <p class="muted" data-en="Finish at least one activity in each part to keep your streak going.">Hoàn thành ít nhất một hoạt động ở mỗi phần để giữ chuỗi ngày học.</p>
 <div class="plan" id="plan"></div>
@@ -623,6 +624,11 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <section class="view wrap" id="v-review"><div id="reviewRoot"></div></section>
 <section class="view wrap" id="v-week"><div id="weekRoot"></div></section>
 <section class="view wrap" id="v-voice"><div id="voiceRoot"></div></section>
+<section class="view wrap" id="v-real"><div id="realRoot"></div></section>
+<section class="view wrap" id="v-adapt"><div id="adaptRoot"></div></section>
+<section class="view wrap" id="v-map"><div id="mapRoot"></div></section>
+<section class="view wrap" id="v-cam"><div id="camRoot"></div></section>
+<section class="view wrap" id="v-tools"><div id="toolsRoot"></div></section>
 <section class="view wrap" id="v-lab"><div id="labRoot"></div></section>
 <section class="view wrap" id="v-mock"><div id="mockRoot"></div></section>
 <section class="view wrap" id="v-work"><div id="workRoot"></div></section>
@@ -636,6 +642,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <p class="muted" data-en="Your monthly test scores, words learned and mock exams over time.">Điểm kiểm tra tháng, số từ đã thuộc và điểm thi thử theo thời gian.</p>
 <div id="coachRoot"></div>
 <div id="progRoot"></div>
+<div id="badgeRoot"></div>
 </section>
 <section class="view wrap" id="v-exam">
 <h2 data-en="Exam prep · IELTS, VSTEP, C1 Advanced">Luyện thi · IELTS, VSTEP, C1 Advanced</h2>
@@ -893,7 +900,7 @@ function renderHome(){
   const due=srsDue().length,rvOk=!due&&S.rvDay===today();
   $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
     +`<a href="#review" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
-    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.GRC_PLAN?window.GRC_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.TALK_PLAN?window.TALK_PLAN():'')+(window.COACH_PLAN?window.COACH_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
+    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.GRC_PLAN?window.GRC_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.TALK_PLAN?window.TALK_PLAN():'')+(window.COACH_PLAN?window.COACH_PLAN():'')+(window.ADAPT_PLAN?window.ADAPT_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
   if(window.DAY_PLAN)window.DAY_PLAN();
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
@@ -902,7 +909,7 @@ function renderHome(){
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work','talk','review','week','voice','mock','lab'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work','talk','review','week','voice','mock','lab','real','adapt','map','cam','tools'];
 let VIEW='home';
 function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));navLearn(false);$('#navLearn').classList.toggle('on',!!document.querySelector('#navMore a.on'));document.dispatchEvent(new CustomEvent('bloom:view',{detail:VIEW}));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
@@ -1434,7 +1441,7 @@ function rRender(){const r=RLIB[rCur];S.rcur=rCur;save();$('#rTitle').textConten
   $('#artVi').innerHTML=r.vi.map(p=>`<p>${esc(p)}</p>`).join('');const det=$('#artVi').closest('details');if(det)det.open=false;
   rOrder=shuffle(r.q.map((_,i)=>i));rDone=0;rOk=0;
   $('#rQs').innerHTML=rOrder.map((qi,n)=>{const q=r.q[qi];return `<div class="q"><p>${n+1}. ${esc(q[0])}${tr(esc(q[1]))}</p><div class="tfng" data-i="${qi}">${['T','F','NG'].map(o=>`<button class="soft" data-o="${o}">${o==='T'?'True':o==='F'?'False':'Not Given'}</button>`).join('')}</div></div>`}).join('');
-  gWord=null;glossDraw();tipHide();stopSpeak();rQ2Draw()}
+  gWord=null;glossDraw();tipHide();stopSpeak();rQ2Draw();if(window.READ_HOOK)window.READ_HOOK()}
 function rFiltered(){const s=rSearch.trim().toLowerCase();return RLIB.map((_,i)=>i).filter(i=>{const r=RLIB[i];return (rCat==='all'||r.c===rCat)&&(rLvl==='all'||r.l===rLvl)&&(!s||(r.t+' '+r.tv).toLowerCase().includes(s))})}
 function rLibDraw(){$('#rLibStat').textContent=L('Đã làm ','Completed ')+Object.keys(RD()).length+'/'+RLIB.length;
   $('#rCats').innerHTML=[['all',L('Tất cả','All'),'📚'],...Object.entries(RCAT).map(([k,c])=>[k,L(c[0],c[1]),c[2]])].map(([k,n,ic])=>`<button data-c="${k}" aria-pressed="${k===rCat}">${ic} ${n}</button>`).join('');
@@ -1987,7 +1994,7 @@ if(window.claude&&claude.use){
    body.loading is on until the last file is in; then window.__ready is set and "bloom:ready" fires.
    New files go in this list and in CORE in sw.js. */
 (function(){
-const F='readings.js readings-c1-a.js readings-c1-b.js readings-c1-c.js grammar.js games2.js arcade3.js arcade2.js arcade.js exam-manifest.js exam-place.js exam-ielts.js exam-vstep.js exam-cae.js exam-vocab.js writing-drills.js mistakes.js ai-log.js ai-lab.js work-data.js teach-data.js work.js talk-data.js talk-media.js talk-adv.js talk-art.js talk.js talk-more.js pron-data.js pron.js models-write.js models-speak.js models.js goals.js exams.js c1-read.js c1-listen.js c1-read2.js c1-listen2.js c1-tasks.js level-test.js c1-ws.js c1-game.js c1-colloc.js c1-voices.js c1-path.js c1-plus.js daily-plan.js cloud.js dict-common.js wordtap.js progress.js review.js exam-index.js search.js mock-data.js voice.js coach.js mock.js lab-data.js lab.js audio/index.js audio/index-path.js audio/index-pron.js audio/index-talk.js audio/index-new.js'.split(' ');
+const F='readings.js readings-c1-a.js readings-c1-b.js readings-c1-c.js grammar.js games2.js arcade3.js arcade2.js arcade.js exam-manifest.js exam-place.js exam-ielts.js exam-vstep.js exam-cae.js exam-vocab.js writing-drills.js mistakes.js ai-log.js ai-lab.js work-data.js teach-data.js work.js talk-data.js talk-media.js talk-adv.js talk-art.js talk.js talk-more.js pron-data.js pron.js models-write.js models-speak.js models.js goals.js exams.js c1-read.js c1-listen.js c1-read2.js c1-listen2.js c1-tasks.js level-test.js c1-ws.js c1-game.js c1-colloc.js c1-voices.js c1-path.js c1-plus.js daily-plan.js cloud.js dict-common.js wordtap.js progress.js review.js exam-index.js search.js mock-data.js voice.js coach.js mock.js lab-data.js lab.js real-data.js real.js map-data.js wordmap.js adapt.js readplus.js files.js cam.js tools.js daily.js audio/index.js audio/index-path.js audio/index-pron.js audio/index-talk.js audio/index-new.js'.split(' ');
 let left=F.length,bad=0;
 const done=()=>{if(--left)return;window.__ready=Math.round(performance.now());document.body.classList.remove('loading');document.dispatchEvent(new Event('bloom:ready'));
   try{window.BLOOM&&BLOOM.renderHome()}catch(e){}
