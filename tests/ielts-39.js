@@ -211,7 +211,7 @@ groups:[{type:'gap',ins:['Complete the notes. Write ONE WORD ONLY for each answe
  {q:'Inside the whale\'s voice box there is a cushion of ___.',a:['fat'],ex:'"found a cushion of fat inside".'},
  {q:'Whales sing at the same pitch as ships\' ___.',a:['engines'],ex:'"at just the same pitch as the engines of ships".'},
  {q:'When there was less traffic at sea, whales suffered less from ___.',a:['stress'],ex:'"the level of stress hormones in the animals had dropped".'},
- {q:'Noise could be reduced if ships travelled more ___.',a:['slowly'],ex:'"if a ship slows down by only ten per cent, it\'s very much quieter".'}]}]}
+ {q:'A ship that ___ down by ten per cent makes far less noise.',a:['slows'],ex:'"if a ship slows down by only ten per cent, it\'s very much quieter".'}]}]}
 ],
 writing:[
 {t:['Task 1 · Biểu đồ cột','Task 1 · Bar chart'],words:150,mins:20,
