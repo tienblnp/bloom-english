@@ -82,7 +82,13 @@ root.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)retur
 });
 addEventListener('hashchange',()=>{if(VIEW_ON())render()});
 }
-window.BLOOM_MIST={add,due:c=>due(c).length,count:c=>list(c).length,stats:()=>({n:list().length,done:M.done||0,due:due().length}),render};
+/* One answer from the shared review page (review.js): same schedule as in the notebook. */
+function grade(id,v){const m=M.items[id];if(!m)return null;const ok=isOk(m,v),r={ok,ans:ansText(m),e:m.e?T(m.e):'',y:m.y!=null?T(m.y):''};
+  if(ok){if(m.box>=5){delete M.items[id];M.done=(M.done||0)+1}else{m.box++;m.due=addDays(MINT[m.box])}}else{m.box=1;m.due=addDays(1);m.n=(m.n||1)+1;if(m.t==='gap')m.y=v}
+  save();return r}
+/* Questions missed in the last n days, for the weekly report (coach.js). */
+const recent=n=>{const t=Date.now()-n*864e5;return list().map(([k,m])=>m).filter(m=>m.at>=t).sort((a,b)=>(b.n||1)-(a.n||1)||b.at-a.at).map(m=>({cat:m.cat,src:T(m.src),q:T(m.q),a:ansText(m),y:m.y!=null?T(m.y):'',n:m.n||1,les:(lesson(m)||{}).id||''}))};
+window.BLOOM_MIST={ids:()=>due().sort((a,b)=>a[1].due<b[1].due?-1:1).map(x=>x[0]),get:id=>M.items[id],cat:catName,text:T,grade,recent,lessonBtn,add,due:c=>due(c).length,count:c=>list(c).length,stats:()=>({n:list().length,done:M.done||0,due:due().length}),render};
 window.MIST_PLAN=()=>{const n=list().length,d=due().length;
   return `<a href="#mist" class="${n&&!d?'done':''}"><span class="tick">${n&&!d?'✓':d?'!':''}</span><b>${L('Sổ lỗi sai','Mistakes')}</b><span class="muted">${d?L(d+' câu đến hạn ôn',d+' questions due'):n?L('Đã ôn xong hôm nay','All caught up today'):L('Câu làm sai sẽ vào đây','Questions you get wrong land here')}</span></a>`};
 render();

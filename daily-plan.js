@@ -95,8 +95,8 @@ const isDone=(b,r)=>!!(r.tick[keyOf(b)])||autoDone(b);
 
 function info(b){const l=b.id?LS.find(x=>x.id===b.id):null,tk=b.id?TS.find(x=>x.id===b.id):null;
   switch(b.k){
-    case 'rev':return {t:L('Ôn '+b.n+' từ đến hạn','Review '+b.n+' due words'),d:L('Ôn ngắt quãng giúp từ đã học không bị quên.','Spaced review keeps learned words from fading.'),href:'#vocab',jump:'rvCard'};
-    case 'mist':return {t:L('Làm lại '+b.n+' câu trong Sổ lỗi sai','Redo '+b.n+' questions from your Mistakes'),d:L('Sửa đúng lỗi cũ là cách lên điểm nhanh nhất.','Fixing old mistakes is the quickest way to gain points.'),href:'#mist'};
+    case 'rev':return {t:L('Ôn '+b.n+' từ đến hạn','Review '+b.n+' due words'),d:L('Ôn ngắt quãng giúp từ đã học không bị quên.','Spaced review keeps learned words from fading.'),href:'#review'};
+    case 'mist':return {t:L('Làm lại '+b.n+' câu trong Sổ lỗi sai','Redo '+b.n+' questions from your Mistakes'),d:L('Sửa đúng lỗi cũ là cách lên điểm nhanh nhất.','Fixing old mistakes is the quickest way to gain points.'),href:'#review'};
     case 'c1read':return {t:(/^w\d\d/.test(b.id||'')?L('Lộ trình tuần '+(+b.id.slice(1,3))+', bài đọc: ','Path week '+(+b.id.slice(1,3))+', reading: '):L('Bài đọc dài C1: ','Long C1 reading: '))+(l?l.t:''),d:L('Đọc kỹ và trả lời các câu hỏi ý chính, suy luận, thái độ.','Read closely and answer the gist, inference and attitude questions.'),href:'#c1',jump:'c1read:'+b.id};
     case 'c1listen':return {t:(/^w\d\d/.test(b.id||'')?L('Lộ trình tuần '+(+b.id.slice(1,3))+', bài nghe: ','Path week '+(+b.id.slice(1,3))+', listening: '):L('Bài nghe dài C1: ','Long C1 listening: '))+(l?l.t:''),d:L('Đọc câu hỏi trước, nghe một lần, trả lời rồi mới mở lời thoại.','Read the questions, listen once, answer, then open the transcript.'),href:'#c1',jump:'c1listen:'+b.id};
     case 'shadow':return {t:L('Shadowing 10 câu: ','Shadow 10 sentences: ')+(l?l.t:''),d:L('Nghe từng câu rồi nói lại theo, micro chấm độ khớp.','Listen to each sentence and repeat it; the mic scores the match.'),href:'#c1',jump:'c1listen:'+b.id};

@@ -113,6 +113,8 @@ EXT.rev={t:['🔁 Ôn câu','🔁 Review'],n:()=>dueS().length+dueD().length,htm
       case 'ryes':case 'rno':{const s=st().s[x.en],ok=d.x==='ryes';if(s&&(!RV.all||(s.due||0)<=day()||!ok)){s.box=ok?Math.min(BOX.length-1,(s.box||0)+1):0;s.due=day()+BOX[s.box];B.save()}
         if(ok)RV.ok++;RV.i++;RV.ph='ask';RV.res=null;A.halt();rDraw();A.badge();if(RV.i===RV.l.length){B.awardOnce('talkv',5+Math.min(15,RV.ok),'speak');st().rvd=day();B.save()}}}}};
 
+/* for the shared review page (review.js) */
+window.TALK_REV={due:dueS,dial:dueD,slot:slotOf,grade(en,ok){const s=st().s[en];if(!s)return;s.box=ok?Math.min(BOX.length-1,(s.box||0)+1):0;s.due=day()+BOX[s.box];B.save();A.badge()}};
 /* ---------- one item a day for the plan on the home page ---------- */
 const doneToday=k=>{const p=B.getS().paid||{},d=new Date(),t=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');return !!p[t+'|'+k]};
 const nextOf=(l,seen)=>{const f=l.filter(x=>!seen(x.id));return (f.length?f:l)[f.length?0:day()%l.length]};

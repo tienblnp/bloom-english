@@ -1,8 +1,9 @@
 /* Bloom English service worker: keeps the site usable offline.
-   Online, pages and files always come fresh from the network (so updates show at once);
-   offline, the last saved copy is used. AI feedback (/api/) always needs the network. */
-const VERSION='bloom-v72';
-const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/arcade.js','/arcade2.js','/arcade3.js','/exam-cae.js','/exam-ielts.js','/exam-manifest.js','/exam-place.js','/exam-vocab.js','/exam-vstep.js','/exams.js','/games2.js','/grammar.js','/practice.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/readings.js','/vocab.js','/web-features.js','/ai-card.js','/ai-log.js','/ai-lab.js','/work-data.js','/work.js','/talk-data.js','/talk-media.js','/talk-art.js','/talk.js','/talk-adv.js','/talk-more.js','/audio/index-talk.js','/bank-gram.js','/bank-pv.js','/bank-syn.js','/bank-idi.js','/bank-col.js','/bank-ord.js','/bank-imp.js','/tts.js','/audio/index.js','/version.js','/writing-drills.js','/c1-read.js','/c1-listen.js','/c1-read2.js','/c1-listen2.js','/c1-tasks.js','/c1-ws.js','/c1-game.js','/c1-colloc.js','/c1-voices.js','/c1-path.js','/audio/index-path.js','/daily-plan.js','/level-test.js','/c1-plus.js','/mistakes.js','/cloud.js','/dict-common.js','/wordtap.js','/progress.js','/pron-data.js','/pron.js','/audio/index-pron.js','/models-write.js','/models-speak.js','/models.js','/goals.js'];
+   The page and its files are saved per VERSION and served from the phone, so opening the site is quick.
+   A new version (VERSION changes on every push) is downloaded whole in the background; version.js then reloads the page.
+   Practice tests come from the network first and are saved for offline use. AI feedback (/api/) always needs the network. */
+const VERSION='bloom-v73';
+const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/vocab.js','/practice.js','/web-features.js','/ai-card.js','/tts.js','/version.js','/bank-gram.js','/bank-pv.js','/bank-syn.js','/bank-idi.js','/bank-col.js','/bank-ord.js','/bank-imp.js','/readings.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/grammar.js','/games2.js','/arcade3.js','/arcade2.js','/arcade.js','/exam-manifest.js','/exam-place.js','/exam-ielts.js','/exam-vstep.js','/exam-cae.js','/exam-vocab.js','/writing-drills.js','/mistakes.js','/ai-log.js','/ai-lab.js','/work-data.js','/work.js','/talk-data.js','/talk-media.js','/talk-adv.js','/talk-art.js','/talk.js','/talk-more.js','/pron-data.js','/pron.js','/models-write.js','/models-speak.js','/models.js','/goals.js','/exams.js','/c1-read.js','/c1-listen.js','/c1-read2.js','/c1-listen2.js','/c1-tasks.js','/level-test.js','/c1-ws.js','/c1-game.js','/c1-colloc.js','/c1-voices.js','/c1-path.js','/c1-plus.js','/daily-plan.js','/cloud.js','/dict-common.js','/wordtap.js','/progress.js','/review.js','/exam-index.js','/search.js','/mock-data.js','/voice.js','/coach.js','/mock.js','/audio/index.js','/audio/index-path.js','/audio/index-pron.js','/audio/index-talk.js','/audio/index-new.js'];
 const TESTS=[];
 for(const ex of ['ielts','vstep','cae'])for(let i=2;i<=24;i++)TESTS.push('/tests/'+ex+'-'+String(i).padStart(2,'0')+'.js');
 for(const t of ['ielts-25','ielts-26','ielts-27','ielts-28','ielts-29','ielts-30','ielts-31','ielts-32','ielts-33','ielts-34','ielts-35','ielts-36','ielts-37','ielts-38','ielts-39','ielts-40','ielts-41','ielts-42','ielts-43','ielts-44','ielts-45','ielts-46','ielts-47','ielts-48','ielts-49','ielts-50','vstep-25','vstep-26','vstep-27','vstep-28','vstep-29','vstep-30','vstep-31','vstep-32','vstep-33','vstep-34','vstep-35','vstep-36','vstep-37','vstep-38','vstep-39','vstep-40','vstep-41','vstep-42','vstep-43','vstep-44','vstep-45','vstep-46','vstep-47','vstep-48','vstep-49','vstep-50','cae-25','cae-26','cae-27','cae-28','cae-29','cae-30','cae-31','cae-32','cae-33','cae-34','cae-35','cae-36','cae-37','cae-38','cae-39','cae-40','cae-41','cae-42','cae-43','cae-44','cae-45','cae-46','cae-47','cae-48','cae-49','cae-50'])TESTS.push('/tests/'+t+'.js');
@@ -41,6 +42,10 @@ async function networkFirst(req,key){
     throw err;
   }
 }
+async function saved(req,key){
+  const c=await caches.open(VERSION),hit=await c.match(key);
+  return hit||networkFirst(req,key);
+}
 async function fontCache(req){
   const c=await caches.open('bloom-fonts-v1');
   const hit=await c.match(req);
@@ -55,10 +60,13 @@ self.addEventListener('fetch',e=>{
   if(req.method!=='GET')return;
   const url=new URL(req.url);
   if(url.origin===location.origin){
-    if(url.pathname.startsWith('/api/'))return;
+    if(url.pathname.startsWith('/api/')||url.pathname==='/sw.js')return;
     /* Recorded audio streams straight from the network (range requests cannot be cached as whole files). */
-    if(url.pathname.startsWith('/audio/')&&url.pathname!=='/audio/index.js')return;
-    if(req.mode==='navigate'){e.respondWith(networkFirst(req,'/index.html'));return}
+    if(url.pathname.startsWith('/audio/')&&!url.pathname.startsWith('/audio/index'))return;
+    /* version.js?t=… asks which version is online, so it must not come from the saved copy. */
+    if(url.pathname==='/version.js'&&url.search)return;
+    if(req.mode==='navigate'){e.respondWith(saved(req,'/index.html'));return}
+    if(CORE.includes(url.pathname)){e.respondWith(saved(req,url.pathname));return}
     e.respondWith(networkFirst(req));
     return;
   }

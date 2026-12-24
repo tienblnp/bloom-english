@@ -475,6 +475,8 @@ function renderToday(){const box=document.getElementById('todayBox');if(box&&box
 window.EXAM_TODAY=renderToday;
 document.addEventListener('click',ev=>{const a=ev.target.closest('#todayBox a[data-goto], #dayPlan a[data-goto]');if(!a)return;if(a.dataset.exam)P.ex=a.dataset.exam;if(a.dataset.test!==undefined)P.t[P.ex]=+a.dataset.test;P.tab=a.dataset.goto;if(P.tab==='read'||P.tab==='listen')st.idx[P.tab]=0;saveP();setTimeout(()=>{render();if(P.tab==='read')tmSet(curMins())},0)});
 
+/* Opens one part of one test, e.g. EXAM_OPEN('cae',7,'read',2) (search.js). */
+window.EXAM_OPEN=(k,n,part,i)=>{if(!D[k])return;P.ex=k;P.t[k]=n-1;P.tab=part||'ov';if(part&&st.idx[part]!==undefined)st.idx[part]=i||0;saveP();location.hash='#exam';setTimeout(()=>{render();if(part==='read')tmSet(curMins());scrollTo(0,0)},0)};
 /* ---------- sync across devices (db, private per user) ---------- */
 const SYNC_KEYS=[['main','bloom-b2c1-v1'],['exam','bloom-exam']];
 let syncState={on:false,at:0,msg:''};

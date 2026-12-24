@@ -57,38 +57,46 @@ body.nobi .tr{display:none}
 ::highlight(tapHover){background-color:var(--rose2)}
 </style>
 </head>
-<body>
+<body class="loading">
 
 <style>
 header{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}header :focus-visible{outline-color:#fff}
 .bar{display:flex;align-items:center;gap:12px;min-height:64px}
 .logo{font-family:"Baloo 2",sans-serif;font-size:26px;font-weight:800;color:#fff;text-decoration:none;white-space:nowrap}
 .logo b{color:var(--pink);font-weight:800}
-nav{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
-nav a{flex:none;white-space:nowrap;text-decoration:none;color:#fff;font-weight:700;padding:8px 14px;border-radius:999px;font-size:17px}
-nav a:hover{background:rgba(255,255,255,.14)}nav a.on{background:var(--pink);color:var(--navy)}
+nav{display:flex;gap:4px;flex:1;min-width:0;margin-left:10px}
+nav>a,nav>button{flex:none;display:flex;align-items:center;gap:7px;white-space:nowrap;text-decoration:none;color:#fff;font-weight:700;padding:8px 14px;border-radius:999px;font-size:17px;background:transparent;min-height:44px}
+nav i{font-style:normal}nav>a i,nav>button i,.srchT{display:none}nav>button::after{content:"";border:5px solid transparent;border-top-color:currentColor;margin:5px 0 0 1px}
+#navMore{position:absolute;z-index:30;left:0;right:0;top:100%;background:var(--card);color:var(--ink);box-shadow:0 18px 40px rgba(6,18,48,.25);padding:20px max(clamp(16px,4vw,40px),calc(50vw - 580px)) 26px;display:grid;grid-template-columns:1fr 2fr 2fr;gap:28px}
+#navMore[hidden]{display:none}#navMore>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:4px 8px;align-content:start}#navMore b{grid-column:1/-1;color:var(--soft);font-size:15px;padding-left:12px}
+#navMore a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.2;padding:8px 12px;border-radius:14px;min-height:46px}#navMore a:hover{background:var(--lav)}#navMore a.on{background:var(--pink);color:var(--navy)}
+#navMore :focus-visible{outline-color:var(--lav2)}.srchBtn{flex:none;min-height:40px;padding:0 14px;font-size:15px;background:rgba(255,255,255,.16);color:#fff;display:flex;gap:7px;align-items:center}
+body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#art):empty::before{content:"Đang tải…";display:block;padding:18px 0;color:var(--soft);font-weight:600}html[lang=en] body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#art):empty::before{content:"Loading…"}
+nav>:is(a,button):hover{background:rgba(255,255,255,.14)}nav>:is(a,button).on{background:var(--pink);color:var(--navy)}
 .xp{flex:none;font-weight:700;font-size:15px;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;white-space:nowrap}
 .install{flex:none;min-height:38px;padding:0 14px;font-size:15px;border-radius:999px;background:var(--pink);color:var(--navy)}
 .lang{flex:none;display:flex;background:rgba(255,255,255,.16);border-radius:999px;padding:3px}
 .lang button{min-height:38px;padding:0 12px;font-size:15px;background:transparent;color:#fff}
 .lang button[aria-pressed=true]{background:var(--pink);color:var(--navy)}
-/* The page is at most 1240px wide, so the menu always gets its own row and wraps instead of hiding items. */
-.bar{flex-wrap:wrap;gap:6px 10px;padding-block:8px}nav{order:3;flex-basis:100%}.xp{margin-left:auto}
-header{transition:transform .25s}
-@media(max-width:1000px){nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}nav a{text-align:center}}
-@media(max-width:700px){
-.bar{gap:6px 8px;min-height:0}.logo{font-size:22px;margin-right:auto}.xp{display:none}
-.install{min-height:34px;padding:0 10px;font-size:14px}.lang button{min-height:32px;padding:0 9px;font-size:14px}
-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px}
-nav a{display:flex;align-items:center;justify-content:center;text-align:center;white-space:normal;line-height:1.15;min-height:38px;padding:5px 2px;font-size:13.5px;border-radius:12px;background:rgba(255,255,255,.12)}nav a.on{background:var(--pink)}
-header.hid{transform:translateY(-100%)}
+@media(max-width:1000px){.xp{display:none}nav>a,nav>button{padding:8px 10px;font-size:16px}}
+/* Phones and narrow windows: slim header, menu bar at the bottom. */
+@media(max-width:900px){
+#navMore{grid-template-columns:1fr;gap:14px;overflow:auto}.srchBtn{padding:0 10px}
+.bar{gap:7px;min-height:54px}.logo{font-size:min(23px,5.5vw);margin-right:auto}
+.install{min-height:36px;padding:0 10px;font-size:14px}.lang button{min-height:34px;padding:0 9px;font-size:14px}
+nav{position:fixed;z-index:30;left:0;right:0;bottom:0;margin:0;gap:0;background:var(--blue);padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-shadow:0 -4px 18px rgba(6,18,48,.18)}
+nav>a,nav>button{flex:1 1 0;flex-direction:column;justify-content:center;gap:1px;padding:4px 2px;font-size:13px;line-height:1.2;border-radius:14px;min-height:52px}nav>a i,nav>button i{display:block;font-size:20px;line-height:1.1}nav>button::after{display:none}
+#navMore{top:auto;bottom:100%;max-height:calc(100vh - 150px);padding:16px 14px 18px;border-radius:22px 22px 0 0}#navMore>div{grid-template-columns:1fr 1fr}#navMore a{font-size:16px;padding:8px 10px}
+body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{margin-bottom:62px}
 }
 </style>
 <header><div class="wrap bar">
 <a class="logo" href="#home">Bloom <b>English</b></a>
-<nav id="nav">
-<a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#talk" data-en="Real life">Giao tiếp</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#c1" data-en="C1 track">Lên C1</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#ai" data-en="AI practice">Luyện AI</a><a href="#work" data-en="At work">Công việc</a><a href="#games" data-en="Games">Trò chơi</a>
+<nav id="nav" aria-label="Menu">
+<a href="#home"><i aria-hidden="true">🏡</i><span data-en="Today">Hôm nay</span></a><button id="navLearn" aria-expanded="false" aria-controls="navMore"><i aria-hidden="true">📚</i><span data-en="Learn">Học</span></button><a href="#talk"><i aria-hidden="true">💬</i><span data-en="Real life">Giao tiếp</span></a><a href="#exam"><i aria-hidden="true">🎯</i><span data-en="Exams">Luyện thi</span></a><a href="#prog"><i aria-hidden="true">📈</i><span data-en="Progress">Tiến độ</span></a>
+<div id="navMore" hidden><div><b data-en="Review">Ôn tập</b><a href="#review"><i aria-hidden="true">🔁</i><span data-en="Today's review">Ôn hôm nay</span></a><a href="#mist"><i aria-hidden="true">📓</i><span data-en="Mistakes">Sổ lỗi sai</span></a></div><div><b data-en="Skills">Kỹ năng</b><a href="#vocab"><i aria-hidden="true">🌸</i><span data-en="Vocabulary">Từ vựng</span></a><a href="#listen"><i aria-hidden="true">🎧</i><span data-en="Listening">Nghe</span></a><a href="#speak"><i aria-hidden="true">🎤</i><span data-en="Speaking">Nói</span></a><a href="#read"><i aria-hidden="true">📖</i><span data-en="Reading">Đọc</span></a><a href="#write"><i aria-hidden="true">✏️</i><span data-en="Writing">Viết</span></a><a href="#grammar"><i aria-hidden="true">🧩</i><span data-en="Grammar">Ngữ pháp</span></a><a href="#voice"><i aria-hidden="true">🔊</i><span data-en="Hear yourself">Nghe lại giọng mình</span></a></div><div><b data-en="More practice">Luyện thêm</b><a href="#c1"><i aria-hidden="true">🚀</i><span data-en="C1 track">Lên C1</span></a><a href="#week"><i aria-hidden="true">📰</i><span data-en="Topic of the week">Bài theo chủ đề</span></a><a href="#mock"><i aria-hidden="true">🎓</i><span data-en="AI speaking test">Thi nói với AI</span></a><a href="#ai"><i aria-hidden="true">✨</i><span data-en="AI practice">Luyện AI</span></a><a href="#work"><i aria-hidden="true">💼</i><span data-en="At work">Công việc</span></a><a href="#games"><i aria-hidden="true">🎮</i><span data-en="Games">Trò chơi</span></a></div></div>
 </nav>
+<button id="srchBtn" class="srchBtn" aria-label="Tìm kiếm / Search"><span aria-hidden="true">🔍</span><span class="srchT" data-en="Search">Tìm</span></button>
 <span class="xp" id="xpPill">0 XP</span>
 <button class="install" id="installBtn" hidden>Cài app</button>
 <div class="lang" role="group" aria-label="Ngôn ngữ / Language"><button data-lang="vi" aria-pressed="true">VI</button><button data-lang="en" aria-pressed="false">EN</button></div>
@@ -603,6 +611,10 @@ header.hid{transform:translateY(-100%)}
 </style>
 <section class="view wrap" id="v-ai"><div id="aiRoot"></div></section>
 <section class="view wrap" id="v-talk"><div id="talkRoot"></div></section>
+<section class="view wrap" id="v-review"><div id="reviewRoot"></div></section>
+<section class="view wrap" id="v-week"><div id="weekRoot"></div></section>
+<section class="view wrap" id="v-voice"><div id="voiceRoot"></div></section>
+<section class="view wrap" id="v-mock"><div id="mockRoot"></div></section>
 <section class="view wrap" id="v-work"><div id="workRoot"></div></section>
 <section class="view wrap" id="v-mist">
 <h2 data-en="Mistake notebook">Sổ lỗi sai</h2>
@@ -612,6 +624,7 @@ header.hid{transform:translateY(-100%)}
 <section class="view wrap" id="v-prog">
 <h2 data-en="Progress charts">Biểu đồ tiến bộ</h2>
 <p class="muted" data-en="Your monthly test scores, words learned and mock exams over time.">Điểm kiểm tra tháng, số từ đã thuộc và điểm thi thử theo thời gian.</p>
+<div id="coachRoot"></div>
 <div id="progRoot"></div>
 </section>
 <section class="view wrap" id="v-exam">
@@ -771,17 +784,9 @@ footer{background:var(--blue);color:#fff;padding:36px 0}
 </div></footer>
 <div class="toast" id="toast"></div>
 <script src="vocab.js"></script>
-<script src="readings.js"></script>
-<script src="readings-c1-a.js"></script>
-<script src="readings-c1-b.js"></script>
-<script src="readings-c1-c.js"></script>
 <script src="practice.js"></script>
 <script src="web-features.js"></script>
 <script src="ai-card.js"></script>
-<script src="audio/index.js"></script>
-<script src="audio/index-path.js"></script>
-<script src="audio/index-pron.js"></script>
-<script src="audio/index-talk.js"></script>
 <script src="tts.js"></script>
 <script src="version.js"></script>
 <script src="bank-gram.js"></script>
@@ -877,8 +882,8 @@ function renderHome(){
   const d=S.days[today()]||{};
   const due=srsDue().length,rvOk=!due&&S.rvDay===today();
   $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
-    +`<a href="#vocab" data-jump="rvCard" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
-    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.GRC_PLAN?window.GRC_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.TALK_PLAN?window.TALK_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
+    +`<a href="#review" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
+    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.GRC_PLAN?window.GRC_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.TALK_PLAN?window.TALK_PLAN():'')+(window.COACH_PLAN?window.COACH_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
   if(window.DAY_PLAN)window.DAY_PLAN();
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
@@ -887,13 +892,16 @@ function renderHome(){
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work','talk'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work','talk','review','week','voice','mock'];
 let VIEW='home';
-function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
+function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));navLearn(false);$('#navLearn').classList.toggle('on',!!document.querySelector('#navMore a.on'));document.dispatchEvent(new CustomEvent('bloom:view',{detail:VIEW}));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
-/* On phones the menu takes two rows: hide it while scrolling down, show it again when scrolling up. */
-{let lastY=0;const hd=document.querySelector('header'),mq=matchMedia('(max-width:700px)');addEventListener('scroll',()=>{const y=scrollY;if(!mq.matches||y<140||y<lastY-6)hd.classList.remove('hid');else if(y>lastY+6&&!hd.contains(document.activeElement))hd.classList.add('hid');lastY=y},{passive:true});addEventListener('hashchange',()=>hd.classList.remove('hid'))}
-document.addEventListener('click',e=>{const a=e.target.closest('a[data-jump]');if(!a)return;const id=a.dataset.jump,go=()=>{if(window.C1_JUMP&&window.C1_JUMP(id))return;const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};setTimeout(go,location.hash===a.getAttribute('href')?0:60)});
+/* "Học" opens a panel with every lesson page. On phones the menu is a bar at the bottom and the panel slides up from it. */
+function navLearn(open){const m=$('#navMore'),b=$('#navLearn');if(open===undefined)open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open);document.body.classList.toggle('navOpen',open)}
+$('#navLearn').addEventListener('click',()=>navLearn());
+document.addEventListener('click',e=>{if(!$('#navMore').hidden&&(!e.target.closest('#nav')||e.target.closest('#navMore a')))navLearn(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#navMore').hidden){navLearn(false);$('#navLearn').focus()}});
+document.addEventListener('click',e=>{const a=e.target.closest('a[data-jump]');if(!a)return;const id=a.dataset.jump,go=()=>{if(window.C1_JUMP&&window.C1_JUMP(id))return;const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})};const wait=()=>setTimeout(go,location.hash===a.getAttribute('href')?0:60);if(document.body.classList.contains('loading'))document.addEventListener('bloom:ready',wait,{once:true});else wait()});
 
 /* ---------- Speech helpers ---------- */
 let tts=null,dict=null,ai=null;
@@ -1331,15 +1339,16 @@ function micLabels(){
 async function toggleDict(target,btn){
   if(!dict)return;
   if(dictTarget){const was=dictTarget;try{await dict.stop()}catch(e){}if(was===target)return}
-  if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'||target==='ai'||target==='talkl'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
+  if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'||target==='ai'||target==='talkl'||(window.DICT_EXT&&DICT_EXT[target]&&!DICT_EXT[target].short)?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
   dict.start().catch(e=>{dictTarget=null;if(e&&e.code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}else if(e&&e.code&&e.code!=='no-speech'&&e.code!=='aborted')toast(L('Chưa bật được micro, thử lại nhé','Could not start the mic, please try again'))});
 }
-function onDictState(s){dictOn=s.state==='listening';if(window.TALK_DICTSTATE)try{window.TALK_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.AI_DICTSTATE)try{window.AI_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
+function onDictState(s){dictOn=s.state==='listening';{const x=window.DICT_EXT&&window.DICT_EXT[dictTarget];if(x&&x.state)try{x.state(dictOn)}catch(e){}}if(window.TALK_DICTSTATE)try{window.TALK_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.AI_DICTSTATE)try{window.AI_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
 function onDictText(text,final){
   if(dictTarget==='s'){if(final){sBase=(sBase?sBase+' ':'')+text;$('#sTxt').value=sBase}else $('#sTxt').value=(sBase?sBase+' ':'')+text}
   if(dictTarget==='pw'||dictTarget==='ps'){if(final)pHeard+=' '+text;const o=$('#'+dictTarget+'Out');if(o)o.textContent=L('Đang nghe: ','Listening: ')+(pHeard+' '+(final?'':text)).trim()}
   if(dictTarget==='ex'&&window.EXAM_DICT)window.EXAM_DICT(text,final);
   if(dictTarget==='c1'&&window.C1_DICT)window.C1_DICT(text,final);
+  {const x=window.DICT_EXT&&window.DICT_EXT[dictTarget];if(x)x.text(text,final)}
   if(dictTarget==='ai'&&window.AI_DICT)window.AI_DICT(text,final);
   if((dictTarget==='talk'||dictTarget==='talkl')&&window.TALK_DICT)window.TALK_DICT(text,final);
   if(dictTarget==='c1sh'&&window.C1_SH_TEXT)window.C1_SH_TEXT(text,final);
@@ -1402,7 +1411,7 @@ $('#art').addEventListener('click',e=>{const b=e.target.closest('.g');if(!b)retu
 const RQ=[["The brain is largely inactive when we are not focusing on a task.","Não bộ gần như không hoạt động khi ta không tập trung vào một việc.","F"],["Many people have their best ideas while doing something relaxing.","Nhiều người có ý tưởng hay nhất khi đang làm việc gì đó thư giãn.","T"],["Men report feeling more guilty about resting than women do.","Nam giới cho biết họ thấy tội lỗi khi nghỉ ngơi nhiều hơn nữ giới.","NG"],["Some psychologists believe rest should be learnt and practised.","Một số nhà tâm lý học cho rằng nghỉ ngơi cần được học và luyện tập.","T"],["The writer argues that people should give up their ambitions.","Tác giả cho rằng mọi người nên từ bỏ tham vọng.","F"]];
 /* ---------- Reading library ---------- */
 const RCAT={work:['Công việc','Work','💼'],health:['Sức khỏe','Health','🌿'],tech:['Công nghệ','Technology','📱'],env:['Môi trường','Environment','🌍'],edu:['Giáo dục','Education','🎓'],mind:['Tâm lý','Psychology','🧠'],culture:['Văn hóa & xã hội','Culture & society','🎭'],sci:['Khoa học','Science','🔬'],travel:['Du lịch & Việt Nam','Travel & Vietnam','🧳'],money:['Tiền bạc & kinh doanh','Money & business','💰']};
-const RLIB=[{t:'The quiet power of doing nothing',tv:'Sức mạnh thầm lặng của việc không làm gì',c:'mind',l:'C1',en:ART.split('\n').map(p=>p.replace(/<g m="([^"|]+)\|([^"]+)">([^<]+)<\/g>/g,'[$3|$1|$2]')),vi:ART_VI,q:RQ}].concat(Array.isArray(window.READINGS)?window.READINGS:[]);
+const RLIB=[{t:'The quiet power of doing nothing',tv:'Sức mạnh thầm lặng của việc không làm gì',c:'mind',l:'C1',en:ART.split('\n').map(p=>p.replace(/<g m="([^"|]+)\|([^"]+)">([^<]+)<\/g>/g,'[$3|$1|$2]')),vi:ART_VI,q:RQ}];
 const RDICT=Object.assign({},window.READ_DICT||{},ARTV);
 window.BLOOM_DATA=Object.assign(window.BLOOM_DATA||{},{RLIB});
 const RD=()=>S.rdone||(S.rdone={});
@@ -1450,7 +1459,8 @@ $('#rQ2').addEventListener('click',e=>{const b=e.target.closest('button[data-q2]
 $('#rQs').addEventListener('click',e=>{const b=e.target.closest('button[data-o]');if(!b)return;const box=b.parentElement;if(box.dataset.done)return;box.dataset.done=1;const r=RLIB[rCur],ans=r.q[+box.dataset.i][2],ok=b.dataset.o===ans;
   [...box.children].forEach(x=>{if(x.dataset.o===ans){x.style.background='var(--ok)';x.style.color='#fff'}else if(x===b){x.style.background='var(--bad)';x.style.color='#fff'}});if(ok)celebrate(b);else{shake(b);const q=r.q[+box.dataset.i];MIST({cat:'read',src:r.t,t:'tfng',q:[q[0]+' ('+q[1]+')',q[0]],a:ans,y:b.dataset.o})}
   rDone++;if(ok)rOk++;if(rDone===r.q.length){RD()[rCur]=Math.max(RD()[rCur]||0,rOk);save();awardOnce('rd'+rCur,4+rOk*3,'read');rMetaDraw();rLibDraw()}});
-rRender();
+/* The rest of the library arrives a moment later (see the loader at the end of the page). */
+window.READ_ADD=()=>{window.READ_ADD=null;RLIB.push(...(Array.isArray(window.READINGS)?window.READINGS:[]));Object.assign(RDICT,window.READ_DICT||{},ARTV);rCur=Math.min(RLIB.length-1,Math.max(0,+(S.rcur||0)||0));RGPOOL=null;rQ2S=null;rRender();rLibDraw()};
 const ORD=[
  [["Remote work was once seen as a temporary fix.","Làm việc từ xa từng được xem là giải pháp tạm thời."],["However, many companies have since made it permanent.","Tuy nhiên, từ đó nhiều công ty đã biến nó thành lâu dài."],["This shift has brought clear benefits, such as lower office costs.","Sự thay đổi này mang lại lợi ích rõ ràng, chẳng hạn chi phí văn phòng thấp hơn."],["Yet it has also raised concerns about isolation among younger staff.","Nhưng nó cũng làm dấy lên lo ngại về sự cô lập ở nhân viên trẻ."],["As a result, a growing number of firms are now adopting hybrid models.","Vì vậy, ngày càng nhiều công ty chuyển sang mô hình làm việc kết hợp."]],
  [["Learning a language as an adult is often described as frustrating.","Học ngoại ngữ khi trưởng thành thường được mô tả là dễ nản."],["One reason is that adults are more afraid of making mistakes than children.","Một lý do là người lớn sợ mắc lỗi hơn trẻ em."],["This fear, in turn, makes them reluctant to speak.","Nỗi sợ này, đến lượt nó, khiến họ ngại nói."],["Without regular speaking practice, however, fluency rarely improves.","Tuy nhiên, nếu không luyện nói thường xuyên, độ trôi chảy hiếm khi cải thiện."],["The key, then, is to treat errors as a natural part of progress.","Vậy nên, điều then chốt là xem lỗi sai như một phần tự nhiên của tiến bộ."]],
@@ -1889,7 +1899,10 @@ G.syn=gameBase('syn',{icon:'🍎',desc:['Mỗi cây có 6 quả nhưng chỉ 3 q
     if(t.dataset.fr!==undefined&&!s.done){const k=+t.dataset.fr,f=s.fr[k];if(f.st)return;f.st=f.ok?'got':'worm';if(f.ok)s.got++;else s.worms++;if(s.fr.filter(x=>x.st==='got').length===3)s.done=true;this.draw();const b=this.area().querySelector(`[data-fr="${k}"]`);if(f.ok){celebrate(b);speak([{t:f.w,v:'airy'}],.9)}else shake(b)}},
   end(){const s=this.s;this.finish(endBox(s.worms<=3?L('Vườn cây trĩu quả! 🍎','A bumper harvest! 🍎'):L('Thu hoạch xong rồi!','Harvest done!'),L('Bạn hái được','You picked')+` <b>${s.got}</b> `+L('quả đồng nghĩa và gặp','synonyms and met')+` <b>${s.worms}</b> `+L('chú sâu.','worms.')),Math.max(8,Math.min(25,5+s.got-s.worms)))}});
 
-window.BLOOM={renderHome,G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,chime,toast,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM,colQ,lang:()=>LANG,getS:()=>S,save,award,awardOnce,stopSpeak,getAi:()=>ai,toggleDict,hasDict:()=>!!dict,lcsMark,dictTarget:()=>dictTarget,srsDueN:()=>srsDue().length};
+window.BLOOM={renderHome,G,gameBase,VOC,L,shuffle,pick,rnd,celebrate,shake,esc,tr,spk,speak,chime,toast,makeQ,qHTML,pack,hearts,nextBtn,endBox,fmt,POS,IDI,COL,PV,SYN,GRAM,colQ,lang:()=>LANG,getS:()=>S,save,award,awardOnce,stopSpeak,getAi:()=>ai,toggleDict,hasDict:()=>!!dict,lcsMark,dictTarget:()=>dictTarget,srsDueN:()=>srsDue().length,openRead:rOpen,openListen:lGo,
+  /* words for the shared review page (review.js) */
+  srs:{due:()=>shuffle(srsDue()).sort((a,b)=>S.srs[a].due<S.srs[b].due?-1:S.srs[a].due>S.srs[b].due?1:0),item:rvItem,names:RVG,next:(k,g)=>fmtIv(srsNext(S.srs[k],g).iv),
+    grade(k,g){const c=S.srs[k];if(!c)return;const nx=srsNext(c,g);c.ef=nx.ef;c.n=nx.n;c.iv=nx.iv;c.due=addDays(nx.iv);c.last=today();if(g===0)c.lap=(c.lap||0)+1;S.rvDay=today();save();if(!rv)rvDraw()}}};
 const MIST=sn=>{try{window.BLOOM_MIST&&window.BLOOM_MIST.add(sn)}catch(e){}};
 /* ---------- Reset ---------- */
 let rArm=false;
@@ -1959,52 +1972,19 @@ if(window.claude&&claude.use){
 }
 }
 </script>
-<script src="grammar.js"></script>
-<script src="games2.js"></script>
-<script src="arcade3.js"></script>
-<script src="arcade2.js"></script>
-<script src="arcade.js"></script>
-<script src="exam-manifest.js"></script>
-<script src="exam-place.js"></script>
-<script src="exam-ielts.js"></script>
-<script src="exam-vstep.js"></script>
-<script src="exam-cae.js"></script>
-<script src="exam-vocab.js"></script>
-<script src="writing-drills.js"></script>
-<script src="mistakes.js"></script>
-<script src="ai-log.js"></script>
-<script src="ai-lab.js"></script>
-<script src="work-data.js"></script>
-<script src="work.js"></script>
-<script src="talk-data.js"></script>
-<script src="talk-media.js"></script>
-<script src="talk-adv.js"></script>
-<script src="talk-art.js"></script>
-<script src="talk.js"></script>
-<script src="talk-more.js"></script>
-<script src="pron-data.js"></script>
-<script src="pron.js"></script>
-<script src="models-write.js"></script>
-<script src="models-speak.js"></script>
-<script src="models.js"></script>
-<script src="goals.js"></script>
-<script src="exams.js"></script>
-<script src="c1-read.js"></script>
-<script src="c1-listen.js"></script>
-<script src="c1-read2.js"></script>
-<script src="c1-listen2.js"></script>
-<script src="c1-tasks.js"></script>
-<script src="level-test.js"></script>
-<script src="c1-ws.js"></script>
-<script src="c1-game.js"></script>
-<script src="c1-colloc.js"></script>
-<script src="c1-voices.js"></script>
-<script src="c1-path.js"></script>
-<script src="c1-plus.js"></script>
-<script src="daily-plan.js"></script>
-<script src="cloud.js"></script>
-<script src="dict-common.js"></script>
-<script src="wordtap.js"></script>
-<script src="progress.js"></script>
+<script>
+/* The page shows as soon as the script above has run. Everything else loads here in the background, in this order.
+   body.loading is on until the last file is in; then window.__ready is set and "bloom:ready" fires.
+   New files go in this list and in CORE in sw.js. */
+(function(){
+const F='readings.js readings-c1-a.js readings-c1-b.js readings-c1-c.js grammar.js games2.js arcade3.js arcade2.js arcade.js exam-manifest.js exam-place.js exam-ielts.js exam-vstep.js exam-cae.js exam-vocab.js writing-drills.js mistakes.js ai-log.js ai-lab.js work-data.js work.js talk-data.js talk-media.js talk-adv.js talk-art.js talk.js talk-more.js pron-data.js pron.js models-write.js models-speak.js models.js goals.js exams.js c1-read.js c1-listen.js c1-read2.js c1-listen2.js c1-tasks.js level-test.js c1-ws.js c1-game.js c1-colloc.js c1-voices.js c1-path.js c1-plus.js daily-plan.js cloud.js dict-common.js wordtap.js progress.js review.js exam-index.js search.js mock-data.js voice.js coach.js mock.js audio/index.js audio/index-path.js audio/index-pron.js audio/index-talk.js audio/index-new.js'.split(' ');
+let left=F.length,bad=0;
+const done=()=>{if(--left)return;window.__ready=Math.round(performance.now());document.body.classList.remove('loading');document.dispatchEvent(new Event('bloom:ready'));
+  try{window.BLOOM&&BLOOM.renderHome()}catch(e){}
+  if(bad&&window.BLOOM)BLOOM.toast(BLOOM.L('Có phần chưa tải được. Bạn kiểm tra mạng rồi mở lại trang nhé.','Some parts did not load. Check your connection and open the page again.'))};
+F.forEach(f=>{const e=document.createElement('script');e.src=f;e.async=false;
+  e.onload=()=>{if(f==='readings-c1-c.js'&&window.READ_ADD)window.READ_ADD();done()};e.onerror=()=>{bad++;done()};document.body.appendChild(e)});
+})();
+</script>
 </body>
 </html>

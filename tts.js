@@ -40,7 +40,7 @@
   function hashKey(s){let h1=0x811c9dc5,h2=5381;for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);h1=Math.imul(h1^c,16777619)>>>0;h2=(Math.imul(h2,33)+c)>>>0}return ('000000'+h1.toString(36)).slice(-7)+('000000'+h2.toString(36)).slice(-7)}
   const audioKey=(slot,sent)=>hashKey((slot%SLOTS)+'|'+sent);
   const AUD={keys:null,el:null,pre:null,fin:null,bad:0};
-  function keys(){if(AUD.keys)return AUD.keys;const k=window.BLOOM_AUDIO_KEYS;if(typeof k==='string'&&k){AUD.keys=new Set(k.split(' '))}return AUD.keys}
+  function keys(){const k=window.BLOOM_AUDIO_KEYS;/* the lists arrive one by one */if(typeof k==='string'&&k&&AUD.src!==k){AUD.src=k;AUD.keys=new Set(k.split(' '))}return AUD.keys}
   function fileFor(key){return '/audio/'+key.slice(0,2)+'/'+key+'.mp3'}
   function audioPlan(text,slot){const ks=keys();if(!ks||AUD.bad>=3)return null;const ss=sentences(text);if(!ss.length)return null;
     /* the speaker's own voice first; otherwise any recorded voice (single words and reading texts are recorded in voice 0) */
