@@ -604,10 +604,19 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 #mistRoot .mQ{margin-bottom:18px}#mistRoot .mQt{font-size:19px;font-weight:600;white-space:pre-line}
 #mistRoot .mTri{display:flex;flex-wrap:wrap;gap:8px}#mistRoot .mTri button{flex:1 1 8em;text-align:center}
 #mistRoot .mFb{margin-top:12px;padding:10px 14px;border-radius:14px;background:var(--bg)}#mistRoot .mFb.ok b:first-child{color:var(--ok)}#mistRoot .mFb.no b:first-child{color:var(--bad)}
-#mistRoot .mLes{min-height:34px;padding:2px 10px;font-size:14px;margin:4px 0 2px;display:inline-block}
 #mistRoot .mFin{margin-bottom:14px;font-size:18px}#mistRoot .mFin b{font-family:"Baloo 2",sans-serif;font-size:28px}
-.mList{display:grid;gap:4px}.mRow{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
-.mRow>div{min-width:0}.mRow .mSrc,.mRow .mMeta{display:block;font-size:14px}.mRow button{flex:none;min-height:36px;width:36px;padding:0}
+.mList{display:grid;gap:4px}.mRow{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+.mRow>div{min-width:0;flex:1 1 auto}.mRow .mSrc,.mRow .mMeta{display:block;font-size:14px}.mRow .mTxt{display:block;margin:2px 0;white-space:pre-line}
+.mRow>button{flex:none;min-height:36px;width:36px;height:36px;padding:0;margin-top:2px}
+/* Sổ lỗi sai: long words, links and Vietnamese text wrap inside their boxes; lesson buttons grow to fit their text. */
+#mistRoot,#mistRoot p,#mistRoot .mRow,#mistRoot .opts button,#mistRoot .mFb{overflow-wrap:anywhere;word-break:normal}
+#mistRoot .mLes,#mistRoot button.soft[data-mles]{display:block;width:auto;max-width:100%;height:auto;min-height:36px;padding:6px 14px;border-radius:14px;text-align:left;white-space:normal;line-height:1.35}
+#mistRoot .mLes{margin:6px 0 2px;font-size:14px}
+#mistRoot button.soft[data-mles]{font-size:15px;min-height:40px}
+#mistRoot .mStats{display:grid;grid-template-columns:repeat(3,minmax(0,150px));gap:8px}#mistRoot .mStats>div{min-width:0;padding:8px 10px}#mistRoot .mStats span{line-height:1.3}
+#mistRoot .tabs{flex-wrap:wrap}#mistRoot .tabs button{max-width:100%;height:auto;white-space:normal}
+#mistRoot .row>button{max-width:100%;height:auto;white-space:normal}
+#mistRoot input{min-width:0;flex:1 1 auto}
 </style>
 <section class="view wrap" id="v-ai"><div id="aiRoot"></div></section>
 <section class="view wrap" id="v-talk"><div id="talkRoot"></div></section>

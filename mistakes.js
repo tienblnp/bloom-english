@@ -39,6 +39,9 @@ const due=c=>list(c).filter(([k,m])=>m.due<=today());
 function lesson(m){if(!m||m.cat!=='grammar')return null;if(m.g&&window.GR_TITLE&&window.GR_TITLE(m.g))return {id:m.g,sure:1};
   try{return window.GR_GUESS?window.GR_GUESS(m.src,T(m.q)+' '+ansText(m)):null}catch(e){return null}}
 const lessonBtn=(m,small)=>{const g=lesson(m);if(!g)return '';return `<button class="${small?'ghost mLes':'soft'}" data-mles="${esc(g.id)}">📖 ${g.sure?L('Học lại bài','Revisit the lesson'):L('Bài có thể liên quan','Related lesson')}: ${esc(window.GR_TITLE(g.id))}</button>`};
+/* Source line without repeating the part name ("Đọc · Đọc · …"), and list text cut at a word with "…". */
+const srcLine=m=>{const c=catName(m.cat),s=T(m.src).trim();return !s?c:s.toLowerCase().startsWith(c.toLowerCase())?s:c+' · '+s};
+const short=t=>{t=String(t);if(t.length<=170)return t;const c=t.slice(0,160),i=c.lastIndexOf(' ');return (i>110?c.slice(0,i):c).replace(/[\s,.;:]+$/,'')+' …'};
 /* ---------- UI ---------- */
 const root=document.getElementById('mistRoot');
 const VIEW_ON=()=>!!root&&location.hash==='#mist';
@@ -46,7 +49,7 @@ const U={f:'all',rv:null};
 function chips(){const all=list();const cs=CATS.filter(([c])=>all.some(([k,m])=>m.cat===c));if(!cs.length)return '';
   return `<div class="tabs" role="group" aria-label="${L('Lọc theo phần','Filter by part')}"><button data-mf="all" aria-pressed="${U.f==='all'}">${L('Tất cả','All')} (${all.length})</button>${cs.map(([c,v,e])=>`<button data-mf="${c}" aria-pressed="${U.f===c}">${L(v,e)} (${list(c).length})</button>`).join('')}</div>`}
 function qHTML(){const rv=U.rv,id=rv.ids[rv.i],m=M.items[id];if(!m)return '';const v=rv.v,an=rv.done;
-  let h=`<div class="mQ card"><p class="muted">${rv.i+1}/${rv.ids.length} · ${esc(catName(m.cat))} · ${esc(T(m.src))} · ${L('hộp','box')} ${m.box}/5</p>`;
+  let h=`<div class="mQ card"><p class="muted">${rv.i+1}/${rv.ids.length} · ${esc(srcLine(m))} · ${L('hộp','box')} ${m.box}/5</p>`;
   if(m.ins)h+=`<p><b>${esc(T(m.ins))}</b></p>`;
   h+=`<p class="mQt">${esc(T(m.q))}</p>`;
   if(m.t==='mc')h+=`<div class="opts">${m.o.map((o,j)=>`<button data-mv="${j}" class="${an?(j===m.a?'right':(v===j?'wrong':'')):''}" ${an?'disabled':''}>${esc(T(o))}</button>`).join('')}</div>`;
@@ -61,7 +64,7 @@ function render(){if(!root)return;const all=list(U.f),d=due(U.f);
   if(U.rv&&U.rv.ids.length){root.innerHTML=h+qHTML();const inp=root.querySelector('#mGapIn');if(inp&&!U.rv.done){inp.focus();inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();answer(inp.value)}}}return}
   if(U.rv&&U.rv.fin)h+=`<div class="card mFin"><b>${U.rv.fin.ok}/${U.rv.fin.n}</b> ${L('câu đúng trong lượt ôn này','correct this round')}</div>`;
   h+=`<div class="row" style="margin:6px 0 18px">${d.length?`<button data-mstart="due">${L('Ôn câu đến hạn','Review due questions')} (${Math.min(20,d.length)})</button>`:`<span class="badge">${L('Không có câu nào đến hạn hôm nay','Nothing due today')}</span>`}${all.length?`<button class="ghost" data-mstart="all">${L('Ôn ngẫu nhiên','Random review')} (${Math.min(20,all.length)})</button>`:''}</div>`;
-  if(all.length){h+=`<div class="card"><h3 style="font-size:21px">${L('Danh sách câu sai','Saved questions')}</h3><div class="mList">${all.sort((a,b)=>a[1].due<b[1].due?-1:a[1].due>b[1].due?1:b[1].at-a[1].at).slice(0,300).map(([k,m])=>`<div class="mRow"><div><span class="muted mSrc">${esc(catName(m.cat))} · ${esc(T(m.src))}</span>${esc(T(m.q).slice(0,160))}${lessonBtn(m,1)}<span class="muted mMeta">${L('Sai','Wrong')} ${m.n||1} ${L('lần','time'+((m.n||1)>1?'s':''))} · ${m.due<=today()?L('ôn hôm nay','due today'):L('ôn ngày ','due ')+m.due.split('-').reverse().slice(0,2).join('/')}</span></div><button class="ghost" data-mdel="${esc(k)}" aria-label="${L('Xóa câu này','Remove')}">✕</button></div>`).join('')}</div></div>`}
+  if(all.length){h+=`<div class="card"><h3 style="font-size:21px">${L('Danh sách câu sai','Saved questions')}</h3><div class="mList">${all.sort((a,b)=>a[1].due<b[1].due?-1:a[1].due>b[1].due?1:b[1].at-a[1].at).slice(0,300).map(([k,m])=>`<div class="mRow"><div><span class="muted mSrc">${esc(srcLine(m))}</span><span class="mTxt">${esc(short(T(m.q)))}</span>${lessonBtn(m,1)}<span class="muted mMeta">${L('Sai','Wrong')} ${m.n||1} ${L('lần','time'+((m.n||1)>1?'s':''))} · ${m.due<=today()?L('ôn hôm nay','due today'):L('ôn ngày ','due ')+m.due.split('-').reverse().slice(0,2).join('/')}</span></div><button class="ghost" data-mdel="${esc(k)}" aria-label="${L('Xóa câu này','Remove')}">✕</button></div>`).join('')}</div></div>`}
   else h+=`<div class="card"><p class="muted" style="margin:0">${L('Chưa có câu sai nào ở đây. Làm bài ở Lên C1, Nghe, Đọc, Ngữ pháp, Luyện thi hoặc Kiểm tra tháng; câu nào sai sẽ tự vào sổ.','No mistakes saved here yet. Do lessons in C1 track, Listening, Reading, Grammar, Exam prep or the monthly test; anything you get wrong lands here.')}</p></div>`;
   root.innerHTML=h}
 function answer(v){const rv=U.rv;if(!rv||rv.done)return;const id=rv.ids[rv.i],m=M.items[id];if(!m)return;rv.v=v;rv.done=true;rv.ok=isOk(m,v);if(rv.ok)rv.cnt++;
