@@ -52,7 +52,7 @@ groups:[
 {type:'gap',ins:['Complete the sentences. Use ONE WORD ONLY from the passage for each answer.','Hoàn thành câu. Dùng CHỈ MỘT TỪ trong bài cho mỗi chỗ trống.'],items:[
  {q:'Percival Everitt\'s machine of 1883 sold ___.',a:['postcards'],ex:'"set up a machine that sold postcards".'},
  {q:'Coffee at the Automat came from a spout shaped like the head of a ___.',a:['dolphin'],ex:'"a spout in the shape of a dolphin\'s head".'},
- {q:'In Grenoble, a machine was invented that prints ___ for people to read.',a:['stories'],ex:'"A short story dispenser, invented in the French city of Grenoble".'}]},
+ {q:'In Grenoble, a machine was invented that prints a short ___.',a:['story'],ex:'"A short story dispenser, invented in the French city of Grenoble".'}]},
 {type:'mc',ins:MC4,items:[
  {q:'Why did Richard Carlile use a machine to sell books?',o:['To reduce his costs','To serve customers at night','To avoid being punished','To attract railway passengers'],a:2,ex:'"so that nobody could be accused of having sold them".'},
  {q:'What contributed to the decline of the Automat?',o:['Inflation and fast food','Poor quality','The bad behaviour of the guests','A shortage of glass'],a:0,ex:'"The nickel had long since ceased to be worth anything, and people had discovered that they could eat hamburgers in their cars".'},
