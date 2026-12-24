@@ -87,7 +87,7 @@ header.hid{transform:translateY(-100%)}
 <header><div class="wrap bar">
 <a class="logo" href="#home">Bloom <b>English</b></a>
 <nav id="nav">
-<a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#c1" data-en="C1 track">Lên C1</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#ai" data-en="AI practice">Luyện AI</a><a href="#work" data-en="At work">Công việc</a><a href="#games" data-en="Games">Trò chơi</a>
+<a href="#home" data-en="Home">Trang chủ</a><a href="#vocab" data-en="Vocabulary">Từ vựng</a><a href="#listen" data-en="Listening">Nghe</a><a href="#speak" data-en="Speaking">Nói</a><a href="#talk" data-en="Real life">Giao tiếp</a><a href="#read" data-en="Reading">Đọc</a><a href="#write" data-en="Writing">Viết</a><a href="#grammar" data-en="Grammar">Ngữ pháp</a><a href="#c1" data-en="C1 track">Lên C1</a><a href="#exam" data-en="Exam prep">Luyện thi</a><a href="#ai" data-en="AI practice">Luyện AI</a><a href="#work" data-en="At work">Công việc</a><a href="#games" data-en="Games">Trò chơi</a>
 </nav>
 <span class="xp" id="xpPill">0 XP</span>
 <button class="install" id="installBtn" hidden>Cài app</button>
@@ -602,6 +602,7 @@ header.hid{transform:translateY(-100%)}
 .mRow>div{min-width:0}.mRow .mSrc,.mRow .mMeta{display:block;font-size:14px}.mRow button{flex:none;min-height:36px;width:36px;padding:0}
 </style>
 <section class="view wrap" id="v-ai"><div id="aiRoot"></div></section>
+<section class="view wrap" id="v-talk"><div id="talkRoot"></div></section>
 <section class="view wrap" id="v-work"><div id="workRoot"></div></section>
 <section class="view wrap" id="v-mist">
 <h2 data-en="Mistake notebook">Sổ lỗi sai</h2>
@@ -780,6 +781,7 @@ footer{background:var(--blue);color:#fff;padding:36px 0}
 <script src="audio/index.js"></script>
 <script src="audio/index-path.js"></script>
 <script src="audio/index-pron.js"></script>
+<script src="audio/index-talk.js"></script>
 <script src="tts.js"></script>
 <script src="version.js"></script>
 <script src="bank-gram.js"></script>
@@ -876,7 +878,7 @@ function renderHome(){
   const due=srsDue().length,rvOk=!due&&S.rvDay===today();
   $('#plan').innerHTML=PLAN.map(([k,v,e,dv,de])=>`<a href="#${k}" class="${d[k]?'done':''}"><span class="tick">${d[k]?'✓':''}</span><b>${L(v,e)}</b><span class="muted">${L(dv,de)}</span></a>`).join('')
     +`<a href="#vocab" data-jump="rvCard" class="${rvOk?'done':''}"><span class="tick">${rvOk?'✓':''}</span><b>${L('Ôn tập','Review')}</b><span class="muted">${due?L(due+' từ đến hạn hôm nay',due+' words due today'):srsKeys().length?L('Đã ôn xong hôm nay','All caught up today'):L('Từ đã học sẽ quay lại đây','Learned words come back here')}</span></a>`
-    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.GRC_PLAN?window.GRC_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
+    +(window.PATH_PLAN?window.PATH_PLAN():'')+(window.C1_PLAN?window.C1_PLAN():'')+(window.GRC_PLAN?window.GRC_PLAN():'')+(window.MIST_PLAN?window.MIST_PLAN():'')+(window.TALK_PLAN?window.TALK_PLAN():'')+(window.PROG_PLAN?window.PROG_PLAN():'');
   if(window.DAY_PLAN)window.DAY_PLAN();
   $('#roadmap').innerHTML=[...PLAN,['games','Trò chơi','Games']].map(([k,v,e])=>{const c=S.count[k]||0,p=Math.min(100,Math.round(c/30*100));return `<div class="rm"><span>${L(v,e)}</span><div class="prog"><i style="width:${p}%"></i></div><span class="muted">${p}%</span></div>`}).join('');
   const book=S.learned.map(i=>({w:VOC[i].w,m:VOC[i].vi,e:VOC[i].en})).concat(S.words.filter(x=>!S.learned.some(i=>VOC[i].w===x.w)));
@@ -885,7 +887,7 @@ function renderHome(){
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work','talk'];
 let VIEW='home';
 function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
@@ -1332,13 +1334,14 @@ async function toggleDict(target,btn){
   if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'||target==='ai'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
   dict.start().catch(e=>{dictTarget=null;if(e&&e.code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}else if(e&&e.code&&e.code!=='no-speech'&&e.code!=='aborted')toast(L('Chưa bật được micro, thử lại nhé','Could not start the mic, please try again'))});
 }
-function onDictState(s){dictOn=s.state==='listening';if(window.AI_DICTSTATE)try{window.AI_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
+function onDictState(s){dictOn=s.state==='listening';if(window.TALK_DICTSTATE)try{window.TALK_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.AI_DICTSTATE)try{window.AI_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
 function onDictText(text,final){
   if(dictTarget==='s'){if(final){sBase=(sBase?sBase+' ':'')+text;$('#sTxt').value=sBase}else $('#sTxt').value=(sBase?sBase+' ':'')+text}
   if(dictTarget==='pw'||dictTarget==='ps'){if(final)pHeard+=' '+text;const o=$('#'+dictTarget+'Out');if(o)o.textContent=L('Đang nghe: ','Listening: ')+(pHeard+' '+(final?'':text)).trim()}
   if(dictTarget==='ex'&&window.EXAM_DICT)window.EXAM_DICT(text,final);
   if(dictTarget==='c1'&&window.C1_DICT)window.C1_DICT(text,final);
   if(dictTarget==='ai'&&window.AI_DICT)window.AI_DICT(text,final);
+  if(dictTarget==='talk'&&window.TALK_DICT)window.TALK_DICT(text,final);
   if(dictTarget==='c1sh'&&window.C1_SH_TEXT)window.C1_SH_TEXT(text,final);
   if(dictTarget==='sh'){if(final)shHeard+=' '+text;$('#shOut').textContent=(shHeard+' '+(final?'':text)).trim()}
 }
@@ -1973,6 +1976,10 @@ if(window.claude&&claude.use){
 <script src="ai-lab.js"></script>
 <script src="work-data.js"></script>
 <script src="work.js"></script>
+<script src="talk-data.js"></script>
+<script src="talk-media.js"></script>
+<script src="talk-art.js"></script>
+<script src="talk.js"></script>
 <script src="pron-data.js"></script>
 <script src="pron.js"></script>
 <script src="models-write.js"></script>
