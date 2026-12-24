@@ -1331,7 +1331,7 @@ function micLabels(){
 async function toggleDict(target,btn){
   if(!dict)return;
   if(dictTarget){const was=dictTarget;try{await dict.stop()}catch(e){}if(was===target)return}
-  if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'||target==='ai'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
+  if(dict.setMode)dict.setMode(target==='s'||target==='ex'||target==='c1'||target==='ai'||target==='talkl'?'long':'short');dictTarget=target;dictBtn=btn;sBase=target==='s'?$('#sTxt').value:'';if(target==='sh')shHeard='';if(target==='pw'||target==='ps'){pHeard='';pRes[target]=null;const o=$('#'+target+'Out');if(o)o.textContent=L('Đang nghe...','Listening...')}
   dict.start().catch(e=>{dictTarget=null;if(e&&e.code==='not_granted'){dict=null;$('#sMic').hidden=true;$('#shMic').hidden=true;pDraw();toast(L('Micro bị tắt, bạn có thể gõ thay','Mic is off, you can type instead'))}else if(e&&e.code&&e.code!=='no-speech'&&e.code!=='aborted')toast(L('Chưa bật được micro, thử lại nhé','Could not start the mic, please try again'))});
 }
 function onDictState(s){dictOn=s.state==='listening';if(window.TALK_DICTSTATE)try{window.TALK_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.AI_DICTSTATE)try{window.AI_DICTSTATE(dictOn,dictTarget)}catch(e){}if(window.C1_DICTSTATE)try{window.C1_DICTSTATE(dictOn,dictTarget)}catch(e){}if(dictBtn)dictBtn.classList.toggle('on',dictOn);micLabels();if(!dictOn){const t=dictTarget;dictTarget=null;if(t==='sh')scoreShadow();if(t==='pw'||t==='ps')scorePron(t)}}
@@ -1341,7 +1341,7 @@ function onDictText(text,final){
   if(dictTarget==='ex'&&window.EXAM_DICT)window.EXAM_DICT(text,final);
   if(dictTarget==='c1'&&window.C1_DICT)window.C1_DICT(text,final);
   if(dictTarget==='ai'&&window.AI_DICT)window.AI_DICT(text,final);
-  if(dictTarget==='talk'&&window.TALK_DICT)window.TALK_DICT(text,final);
+  if((dictTarget==='talk'||dictTarget==='talkl')&&window.TALK_DICT)window.TALK_DICT(text,final);
   if(dictTarget==='c1sh'&&window.C1_SH_TEXT)window.C1_SH_TEXT(text,final);
   if(dictTarget==='sh'){if(final)shHeard+=' '+text;$('#shOut').textContent=(shHeard+' '+(final?'':text)).trim()}
 }
@@ -1978,8 +1978,10 @@ if(window.claude&&claude.use){
 <script src="work.js"></script>
 <script src="talk-data.js"></script>
 <script src="talk-media.js"></script>
+<script src="talk-adv.js"></script>
 <script src="talk-art.js"></script>
 <script src="talk.js"></script>
+<script src="talk-more.js"></script>
 <script src="pron-data.js"></script>
 <script src="pron.js"></script>
 <script src="models-write.js"></script>

@@ -63,14 +63,18 @@ function build(){const rk=ranking(),used=new Set(),items=[];
   const main=pt?{s:pt.kind,m:12,k:pt.kind==='read'?'c1read':pt.kind==='listen'?'c1listen':'ws',id:pt.id}:block(rk.order[0],true,used);used.add(usedKey(main));
   const side=block(pt?(rk.order[0]===pt.kind?rk.order[1]||rk.order[0]:rk.order[0]):rk.order[1]||rk.order[0],false,used);used.add(usedKey(side));
   const filler=()=>{for(const k of ['col','kwt','formal'])if(EXT().col&&!used.has(k)){used.add(k);return {k,s:k==='col'?'vocab':k==='kwt'?'grammar':'write',m:5,n:1}}return {k:'game',s:'vocab',m:5}};
-  items.push(srs?{k:'rev',s:'vocab',m:5,n:srs}:filler());
-  items.push(mist?{k:'mist',s:'mix',m:5,n:mist}:filler());
-  items.push(main,side);
-  return {v:1,rk:rk.order.slice(0,2),src:rk.src,items}}
+  /* Something from "Giao tiếp" every day: it takes a warm-up place when reviews leave one free, otherwise the second focus. */
+  let tk=null;try{tk=window.TALK_TODAY?window.TALK_TODAY():null}catch(e){}
+  if(srs)items.push({k:'rev',s:'vocab',m:5,n:srs});
+  if(mist)items.push({k:'mist',s:'mix',m:5,n:mist});
+  const both=items.length===2;
+  if(!tk)while(items.length<2)items.push(filler());else if(!both){if(!items.length)items.push(filler());items.push({k:'talk',id:tk,s:'speak',m:5})}
+  items.push(main,tk&&both?{k:'talk',id:tk,s:'speak',m:8}:side);
+  return {v:2,rk:rk.order.slice(0,2),src:rk.src,items}}
 
 function rec(){const all=dpAll(),d=today();let r=all[d];if(!r||typeof r!=='object'||!r.p){r=all[d]=Object.assign(r&&typeof r==='object'?r:{},{p:JSON.stringify(build())});if(!r.tick||typeof r.tick!=='object')r.tick={};prune();B.save()}if(!r.tick||typeof r.tick!=='object')r.tick={};return r}
 function prune(){const all=dpAll(),keys=Object.keys(all).sort();keys.slice(0,Math.max(0,keys.length-40)).forEach(k=>delete all[k])}
-function plan(){try{const p=JSON.parse(rec().p);if(p&&Array.isArray(p.items))return p}catch(e){}const r=rec();r.p=JSON.stringify(build());B.save();return JSON.parse(r.p)}
+function plan(){try{const p=JSON.parse(rec().p);if(p&&Array.isArray(p.items)&&(p.v===2||rec().ok))return p}catch(e){}const r=rec();r.p=JSON.stringify(build());B.save();return JSON.parse(r.p)}
 const keyOf=b=>b.k+(b.id?':'+b.id:'');
 
 /* Has the work for this block been done today? */
@@ -84,6 +88,7 @@ function autoDone(b){const s=S(),t=today(),c=c1(),col=EXT().col&&EXT().col.today
     case 'col':return (col.col||0)>=1;
     case 'kwt':return (col.kwt||0)>=(b.n||1);
     case 'formal':return (col.formal||0)>=3;
+    case 'talk':return !!window.TALK_DONE&&window.TALK_DONE(b.id,t);
     case 'game':return Object.keys(paid).some(k=>k.startsWith(t+'|c1gm'));
     default:return false}}
 const isDone=(b,r)=>!!(r.tick[keyOf(b)])||autoDone(b);
@@ -102,6 +107,7 @@ function info(b){const l=b.id?LS.find(x=>x.id===b.id):null,tk=b.id?TS.find(x=>x.
     case 'kwt':return {t:L('Biến đổi câu: '+(b.n||1)+' vòng 6 câu','Key word transformation: '+(b.n||1)+' round'+((b.n||1)>1?'s':'')+' of 6'),d:L('Luyện ngữ pháp C1 qua dạng bài viết lại câu với từ khóa.','Practise C1 grammar by rewriting sentences with a key word.'),href:'#c1',jump:'c1col:kwt'};
     case 'formal':return {t:L('Viết lại trang trọng: 3 câu','Make it formal: 3 sentences'),d:L('Đổi câu thân mật sang văn viết học thuật, so với bản mẫu.','Turn casual sentences into formal writing and compare with models.'),href:'#c1',jump:'c1col:formal'};
     case 'game':return {t:L('Trò chơi từ C1: một ván','C1 word game: one round'),d:L('Ôn từ khóa trong các bài đọc và bài nghe C1.','Revise key words from the C1 lessons.'),href:'#c1',jump:'c1game'};
+    case 'talk':{const x=window.TALK_INFO&&window.TALK_INFO(b.id)||{t:'',d:''};return {t:x.t,d:x.d,href:'#talk',jump:'talk:'+b.id}}
     case 'gram':return {t:L('Một bài ngữ pháp','One grammar lesson'),d:L('Chọn một chủ điểm ngữ pháp và làm bài tập.','Pick a grammar topic and do its exercises.'),href:'#grammar'};
     case 'readv':return {t:L('Một bài đọc trong mục Đọc','One text in Reading'),d:L('Đọc nhanh lấy ý chính, rồi đọc lại tìm chi tiết.','Skim for the gist, then read again for detail.'),href:'#read'};
     case 'listenv':return {t:L('Nghe và chép chính tả','Listening and dictation'),d:L('Nghe từng câu và chép lại chính xác.','Listen to each sentence and write it down exactly.'),href:'#listen'};
