@@ -2,7 +2,7 @@
    and offers a reload when the site has a newer one. A page left open (an installed app, a tab kept for hours)
    also updates itself: when it is opened again, or has been idle for a minute, it reloads into the new version,
    unless a mock exam is running or something has been typed that a reload would lose. */
-window.BLOOM_VERSION={v:'2026-12-24 17:24',note:'Giao tiếp: ôn câu, phản xạ 5 giây, kể theo tranh, giọng nhiều nước, hội thoại B2–C1'};
+window.BLOOM_VERSION={v:'2026-12-24 20:30',note:'Sổ lỗi sai: sửa khung và chữ bị tràn, nút Học lại bài'};
 (function(){
   let newer='',last=Date.now();
   function draw(){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
