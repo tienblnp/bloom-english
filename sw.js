@@ -1,11 +1,11 @@
 /* Bloom English service worker: keeps the site usable offline.
    Online, pages and files always come fresh from the network (so updates show at once);
    offline, the last saved copy is used. AI feedback (/api/) always needs the network. */
-const VERSION='bloom-v52';
+const VERSION='bloom-v53';
 const CORE=['/','/index.html','/manifest.webmanifest','/icons/icon-192.png','/icons/icon-512.png','/icons/icon-maskable-512.png','/icons/apple-touch-icon.png','/arcade.js','/arcade2.js','/arcade3.js','/exam-cae.js','/exam-ielts.js','/exam-manifest.js','/exam-place.js','/exam-vocab.js','/exam-vstep.js','/exams.js','/games2.js','/grammar.js','/practice.js','/readings-c1-a.js','/readings-c1-b.js','/readings-c1-c.js','/readings.js','/vocab.js','/web-features.js','/ai-card.js','/ai-log.js','/ai-lab.js','/work-data.js','/work.js','/bank-gram.js','/bank-pv.js','/bank-syn.js','/bank-idi.js','/bank-col.js','/bank-ord.js','/bank-imp.js','/tts.js','/audio/index.js','/version.js','/writing-drills.js','/c1-read.js','/c1-listen.js','/c1-read2.js','/c1-listen2.js','/c1-tasks.js','/c1-ws.js','/c1-game.js','/c1-colloc.js','/c1-voices.js','/c1-path.js','/audio/index-path.js','/daily-plan.js','/level-test.js','/c1-plus.js','/mistakes.js','/cloud.js','/dict-common.js','/wordtap.js','/progress.js','/pron-data.js','/pron.js','/audio/index-pron.js','/models-write.js','/models-speak.js','/models.js','/goals.js'];
 const TESTS=[];
 for(const ex of ['ielts','vstep','cae'])for(let i=2;i<=24;i++)TESTS.push('/tests/'+ex+'-'+String(i).padStart(2,'0')+'.js');
-for(const t of ['ielts-25','ielts-26','ielts-27','ielts-28','ielts-29','ielts-30','ielts-31','ielts-32','ielts-33','ielts-34','ielts-35','vstep-25','vstep-26','vstep-27','vstep-28','vstep-29','vstep-30','vstep-31','vstep-32','vstep-33','vstep-34','cae-25','cae-26','cae-27','cae-28','cae-29','cae-30','cae-31','cae-32','cae-33','cae-34'])TESTS.push('/tests/'+t+'.js');
+for(const t of ['ielts-25','ielts-26','ielts-27','ielts-28','ielts-29','ielts-30','ielts-31','ielts-32','ielts-33','ielts-34','ielts-35','ielts-36','vstep-25','vstep-26','vstep-27','vstep-28','vstep-29','vstep-30','vstep-31','vstep-32','vstep-33','vstep-34','vstep-35','cae-25','cae-26','cae-27','cae-28','cae-29','cae-30','cae-31','cae-32','cae-33','cae-34','cae-35'])TESTS.push('/tests/'+t+'.js');
 
 self.addEventListener('install',e=>{
   e.waitUntil((async()=>{
