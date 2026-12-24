@@ -178,7 +178,7 @@ document.querySelector('.lang')&&document.querySelector('.lang').addEventListene
 function open(key){const [k,id]=String(key).split(':');if(!EXT[k]&&!ML[k]&&k!=='conv')return;U.tab=k;if(id){if(k==='conv'){U.cat='all';U.id=id}else U[k]=id}change();if(EXT[k]&&id&&EXT[k].open)EXT[k].open(id);toMain()}
 function recall(id){U.tab='conv';U.cat='all';U.id=id;change();roleStart((st().d[id]&&st().d[id].box||0)%2,true)}
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-jump^="talk:"]');if(a)setTimeout(()=>open(a.dataset.jump.slice(5)),60)});
-window.TALK_APP={EXT,U,ML,TC,st,day,GAP,MIC,micStart,micOff,halt,say,col,noMic,star,isSaved,recall,open,draw,change,$,$$,root,on,badge:()=>{const n=$('[data-tt=rev] i');if(n&&EXT.rev)n.textContent=EXT.rev.n()||''}};
+window.TALK_APP={save,EXT,U,ML,TC,st,day,GAP,MIC,micStart,micOff,halt,say,col,noMic,star,isSaved,recall,open,draw,change,$,$$,root,on,badge:()=>{const n=$('[data-tt=rev] i');if(n&&EXT.rev)n.textContent=EXT.rev.n()||''}};
 /* The home page plan links here. */
 window.TALK_PLAN=()=>{const n=Object.keys(st().c).length;return `<a href="#talk"><span class="tick">💬</span><b>${L('Giao tiếp','Real-life English')}</b><span class="muted">${L('Hội thoại, cảnh phim, bài hát','Conversations, film scenes, songs')} · ${n}/${TC.length}</span></a>`};
 
