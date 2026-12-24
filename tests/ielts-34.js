@@ -203,7 +203,7 @@ groups:[{type:'gap',ins:['Complete the notes. Write ONE WORD ONLY for each answe
  {q:'Soap is made by heating a fat with an alkali, originally from ___.',a:['ashes','ash'],ex:'"an alkali, which was originally obtained from ashes".'},
  {q:'In Babylon it was used for cleaning ___.',a:['wool'],ex:'"It was used for cleaning wool before it was dyed".'},
  {q:'The Romans cleaned their skin with ___.',a:['oil'],ex:'"They rubbed their skin with oil and then scraped it off".'},
- {q:'Northern Europeans made soap from the fat of ___.',a:['animals'],ex:'"people had to use animal fat".'},
+ {q:'Northern Europeans had to make soap from ___ fat.',a:['animal'],ex:'"people had to use animal fat".'},
  {q:'In England, soap was subject to a ___ until 1853.',a:['tax'],ex:'"In England there was a tax on it from 1712 until 1853".'},
  {q:'Leblanc produced the alkali cheaply from ___.',a:['salt'],ex:'"producing the alkali from common salt".'},
  {q:'Semmelweis told doctors to wash their ___.',a:['hands'],ex:'"ordered his colleagues to wash their hands".'},
