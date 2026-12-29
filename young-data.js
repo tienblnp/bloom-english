@@ -127,7 +127,7 @@ const Mread=[
  ['👩🐕','A happy ending','A woman arrived at twelve o’clock. She was very happy to see her dog, Pip. She gave Max a thank-you card.']
  ],[['Max lived with his ___.','grandmother'],['Max heard a noise in the ___.','morning'],['The dog was sitting by the ___.','door'],['Max gave the dog some ___.','water'],['The collar had a ___ on it.','phone number'],['The woman came at ___.','twelve o’clock'],['Pip was the name of the ___.','dog']],3),
  part('Look and write','Quan sát tranh và viết','Look at the picture. Complete the sentences, answer the questions, then write two sentences.',
- [q('The boy is playing ___.','football'),q('There are two ___ on the blanket.','apples'),q('What colour is the girl’s shirt?','red'),q('Where is the dog?','under the tree',null,{accept:['by the tree','next to the tree']}),open('Write a sentence about the woman.','The woman is riding a bike.','Describe the woman accurately; use a complete sentence.'),open('Write another sentence about the picture.','The girl is reading a book.','Write a different true sentence with a subject and a verb.')],
+ [q('The boy is playing ___.','football'),q('There are two ___ on the table.','apples'),q('What colour is the girl’s shirt?','red'),q('Where is the dog?','under the tree',null,{accept:['by the tree','next to the tree']}),open('Write a sentence about the woman.','The woman is next to a bicycle.','Describe the woman accurately; use a complete sentence.'),open('Write another sentence about the picture.','The girl is reading a book.','Write a different true sentence with a subject and a verb.')],
  {kind:'writingpicture',scene:'park',exampleText:'Example: The sun is shining.'})
 ];
 const Fread=[

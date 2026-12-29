@@ -1,20 +1,28 @@
 /* Young Learners: independent, on-device practice. All prompts and pictures are original. */
 (function(){
 'use strict';
-const root=document.getElementById('youngRoot'), D=window.BLOOM_YLE_DATA, B=window.BLOOM;
+const root=document.getElementById('youngRoot'), D=window.BLOOM_YLE_DATA, B=window.BLOOM, ART=window.BLOOM_YLE_ART;
+const SETS=window.BLOOM_YLE_SETS||(D&&Object.fromEntries(Object.entries(D).map(([k,v])=>[k,[{...v,id:1,title:'First adventure',titleVi:'Chuyến phiêu lưu đầu tiên'}]])));
 if(!root||!D||!B)return;
 const L=B.L, E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const key='bloom-young-learners-v1', papers=['listen','read','speak'];
 const titles={listen:['🎧','Listening','Nghe'],read:['📖','Reading & Writing','Đọc & Viết'],speak:['🎤','Speaking','Nói']};
 const col={red:'#dd4c54',blue:'#4394ef',green:'#3cb575',yellow:'#f6c941',pink:'#f18fbb',purple:'#9a71d7',orange:'#f2a253',brown:'#a9754c',black:'#383838'};
-let store={level:'movers',history:[],mistakes:{},vocab:{}},level='movers',tab='home',run=null,vi=0,flipped=false,token=0,playing=false,writeNotice='';
+let store={level:'movers',history:[],mistakes:{},vocab:{},sets:{},audio:{accent:'en-GB',speed:'natural',voices:[]}},level='movers',setNo=1,tab='home',run=null,vi=0,flipped=false,token=0,playing=false,writeNotice='';
 try{const old=JSON.parse(localStorage.getItem(key));if(old&&typeof old==='object')store={...store,...old}}catch(e){}
 if(!Array.isArray(store.history))store.history=[];
 if(!store.mistakes||typeof store.mistakes!=='object')store.mistakes={};
 if(!store.vocab||typeof store.vocab!=='object')store.vocab={};
 if(D[store.level])level=store.level;
+if(!store.sets||typeof store.sets!=='object')store.sets={};
+if(!store.audio||typeof store.audio!=='object')store.audio={accent:'en-GB',speed:'natural',voices:[]};
+if(!Array.isArray(store.audio.voices))store.audio.voices=[];
+const validSet=(l,n)=>Number.isInteger(+n)&&+n>=1&&+n<=SETS[l].length?+n:1;
+setNo=validSet(level,store.sets[level]);
+const setOf=x=>+x.set||1, scoped=x=>x.level===level&&setOf(x)===setNo, pad=n=>String(n).padStart(2,'0');
+const setLabel=()=>L('Bộ đề ','Set ')+pad(setNo);
 function save(){try{localStorage.setItem(key,JSON.stringify(store))}catch(e){writeNotice=L('Không lưu được tiến độ trên thiết bị này.','Progress could not be saved on this device.')}}
-const data=()=>D[level], paperName=p=>titles[p][0]+' '+titles[p][1], current=()=>data()[run.paper][run.part];
+const data=()=>SETS[level][setNo-1], paperName=p=>titles[p][0]+' '+titles[p][1], current=()=>data()[run.paper][run.part];
 const active=()=>/^#young(?:-(movers|flyers))?$/.test(location.hash);
 const total=p=>data()[p].reduce((n,x)=>n+x.questions.length,0);
 const id=(p,i)=>p+'-'+i;
@@ -53,7 +61,8 @@ function stop(){token++;playing=false;try{window.BLOOM_TTS?.stop()}catch(e){}}
 function clock(){if(!run?.deadline||run.done)return '';const sec=Math.max(0,Math.ceil((run.deadline-Date.now())/1000));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function updateClock(){if(!run||!run.deadline||run.done)return;const el=root.querySelector('[data-clock]');if(el)el.textContent=clock();if(Date.now()>=run.deadline){finish(true)}}
 setInterval(updateClock,500);
-function setLevel(l){if(!D[l])return;if(run&&!run.done&&!confirm(L('Đổi cấp độ sẽ bỏ bài đang làm. Bạn có muốn tiếp tục?','Changing level discards this unfinished attempt. Continue?')))return;stop();run=null;level=store.level=l;tab='home';vi=0;flipped=false;save();render()}
+function setLevel(l){if(!D[l])return;if(run&&!run.done&&!confirm(L('Đổi cấp độ sẽ bỏ bài đang làm. Bạn có muốn tiếp tục?','Changing level discards this unfinished attempt. Continue?')))return;stop();run=null;level=store.level=l;setNo=validSet(l,store.sets[l]);tab='home';vi=0;flipped=false;save();render()}
+function setSet(n){n=validSet(level,n);if(n===setNo)return;if(run&&!run.done&&!confirm(L('Đổi bộ đề sẽ bỏ bài đang làm. Tiếp tục?','Changing the set discards the unfinished paper. Continue?'))){render();return}stop();run=null;setNo=n;store.sets[level]=n;tab='home';vi=0;flipped=false;save();render(true)}
 function start(p,i,mode){
  if(!papers.includes(p)||!data()[p][i])return;
  if(run&&!run.done&&!confirm(L('Bỏ bài đang làm để bắt đầu bài mới?','Discard this attempt and start a new one?')))return;
@@ -74,12 +83,12 @@ function compute(){
 }
 function persist(){
  const {rows,stats}=compute();
- const hist={id:assessmentKey(),level,paper:run.paper,mode:run.mode,parts:[...run.parts],date:run.date,correct:stats.correct,assessed:stats.assessed,total:stats.total};
+ const hist={id:assessmentKey(),level,set:setNo,paper:run.paper,mode:run.mode,parts:[...run.parts],date:run.date,correct:stats.correct,assessed:stats.assessed,total:stats.total};
  const old=store.history.findIndex(h=>h.id===hist.id);if(old<0)store.history.unshift(hist);else store.history[old]=hist;
- store.history=store.history.slice(0,150);
+ store.history=store.history.slice(0,1200);
  for(const r of rows){
-   const k=level+'-'+r.k;
-   if(r.ok===false)store.mistakes[k]={level,paper:run.paper,part:r.i,index:r.j,answer:typeof r.a==='object'?{...r.a}:String(r.a??''),date:run.date};
+   const k=level+(setNo===1?'':'-s'+setNo)+'-'+r.k;
+   if(r.ok===false)store.mistakes[k]={level,set:setNo,paper:run.paper,part:r.i,index:r.j,answer:typeof r.a==='object'?{...r.a}:String(r.a??''),date:run.date};
    else if(r.ok===true)delete store.mistakes[k];
  }
  save();return {rows,stats};
@@ -95,27 +104,28 @@ function resultMark(k,mark){
 }
 function resultBadge(n,total){const b=total?Math.max(0,Math.min(5,Math.round(n/total*5))):0;return '🛡️'.repeat(b)+'<span class="yl-faint">'+'🛡️'.repeat(5-b)+'</span>'}
 function home(){
- const d=data(),recent=store.history.filter(x=>x.level===level),done=new Set(recent.flatMap(x=>x.parts.map(i=>id(x.paper,i))));
- return `<div class="yl-hero"><div><p class="yl-kicker">CAMBRIDGE YOUNG LEARNERS · ${d.level}</p><h2>${E(d.name)}</h2><p>${L('Học từng phần, làm đề thử và tự tin bước vào phòng thi.','Practise each part, take a mock paper and feel ready for your exam.')}</p><div class="yl-pills"><span>🎧 25 ${L('câu','questions')}</span><span>📖 ${total('read')} ${L('câu','questions')}</span><span>🎤 4 Parts</span></div></div><div class="yl-heroart" aria-hidden="true"><span>🌼</span><span>📚</span><span>🦋</span></div></div><div class="yl-section-title"><h3>${L('Luyện tập theo từng kỹ năng','Practise by skill')}</h3><span class="muted">${done.size}/${papers.reduce((n,p)=>n+d[p].length,0)} Parts</span></div><div class="yl-paper-grid">${papers.map(p=>{
+ const d=data(),recent=store.history.filter(scoped),done=new Set(recent.flatMap(x=>x.parts.map(i=>id(x.paper,i))));
+ return `<div class="yl-hero"><div><p class="yl-kicker">CAMBRIDGE YOUNG LEARNERS · ${d.level}</p><h2>${E(d.name)}</h2><p class="yl-theme-name">${E(L(d.titleVi,d.title))} · ${setLabel()}</p><p>${L('Học từng phần, làm đề thử và tự tin bước vào phòng thi.','Practise each part, take a mock paper and feel ready for your exam.')}</p><div class="yl-pills"><span>🎧 25 ${L('câu','questions')}</span><span>📖 ${total('read')} ${L('câu','questions')}</span><span>🎤 4 Parts</span></div></div><div class="yl-heroart" aria-hidden="true"><span>🌼</span><span>📚</span><span>🦋</span></div></div><div class="yl-section-title"><h3>${L('Luyện tập theo từng kỹ năng','Practise by skill')}</h3><span class="muted">${done.size}/${papers.reduce((n,p)=>n+d[p].length,0)} Parts</span></div><div class="yl-paper-grid">${papers.map(p=>{
  const count=d[p].length,t=p==='speak'?(level==='movers'?'5–7':'7–9'):d.times[p],countText=p==='speak'?'4 Parts':count+' Parts · '+total(p)+' '+L('câu','questions');
  return `<article class="yl-paper card"><div class="yl-paper-title"><span class="yl-skill-icon">${titles[p][0]}</span><div><h3>${E(titles[p][1])}</h3><div class="muted">${countText} · ${t} ${L('phút','min')}</div></div></div><div class="yl-parts">${d[p].map((part,i)=>`<button class="yl-part" data-action="start" data-paper="${p}" data-part="${i}" data-mode="practice"><span><b>Part ${i+1}</b> · ${E(L(part.vi,part.title))}</span><span class="yl-part-check">${done.has(id(p,i))?'✓':'›'}</span></button>`).join('')}</div><button class="yl-primary" data-action="start" data-paper="${p}" data-part="0" data-mode="mock">${p==='speak'?L('Thi nói thử','Speaking mock'):L('Thi thử cả bài','Full timed paper')}</button></article>`
- }).join('')}</div><div class="yl-note"><b>${L('Bộ đề luyện tập 01','Practice set 01')}</b> · ${L('Một bộ đề tự soạn đủ phần cho mỗi cấp độ, theo định dạng Cambridge thi trên giấy. Không phải đề thi chính thức. Bài nghe dùng giọng đọc trên thiết bị; các bài viết và nói mở cần phụ huynh đánh giá.','One original full-format set per level, based on the Cambridge paper-based exam. Not official exam papers. Listening uses the device voice; open writing and speaking need parent review.')} <a href="${E(d.official)}" target="_blank" rel="noopener">${L('Định dạng chính thức','Official format')}</a></div>`;
+ }).join('')}</div><div class="yl-note"><b>${L('20 bộ đề luyện tập','20 practice sets')}</b> · ${L('Mỗi cấp độ có 20 bộ đề tự soạn theo chủ đề, đủ các Part theo định dạng Cambridge thi trên giấy. Bộ 2–20 được tạo từ ngân hàng tình huống và từ vựng; không phải đề thi chính thức. Bài nghe dùng giọng tiếng Anh của thiết bị; các bài viết và nói mở cần phụ huynh đánh giá.','Twenty themed practice sets per level, based on the Cambridge paper-based format. Sets 2–20 are generated from original topic and vocabulary banks, not official tests. Listening uses the device’s English voices; open writing and speaking need parent review.')} <a href="${E(d.official)}" target="_blank" rel="noopener">${L('Định dạng chính thức','Official format')}</a></div>`;
 }
-function photo(icon,label=''){return `<span class="yl-photo" role="img" aria-label="${E(label||'picture')}">${E(icon)}</span>`}
-function scenePark(which){
+function photo(icon,label='',theme='park',sequence=false){return ART?ART.photoHTML(icon,label,theme,sequence):`<span class="yl-photo" role="img" aria-label="${E(label||'picture')}">${E(icon)}</span>`}
+function scenePark(which,spec){
  const b=which==='B';
+ if(ART)return ART.pictureHTML(spec||{theme:'park',shirt:b?'blue':'red',shirtHex:b?'#3278d0':'#d74d62',count:b?1:2,animal:b?'cat':'dog',actionIcon:b?'🪁':'⚽'},which);
  return `<div class="yl-park" role="img" aria-label="${E(b?'Picture B: blue shirt, one apple, cat, kite':'Picture A: red shirt, two apples, dog, football')}"><div class="yl-sky">☀️ ☁️</div><div class="yl-park-field"><div class="yl-park-cell">🌳${b?'🐈':'🐕'}</div><div class="yl-park-cell"><span class="yl-shirt" style="background:${b?'#3278d0':'#d74d62'}">👧🏻</span>📖</div><div class="yl-park-cell">👦🏽${b?'🪁':'⚽'}</div><div class="yl-park-cell">🧺${b?'🍎':'🍎🍎'}</div><div class="yl-park-cell">👩🏻🚲</div><div class="yl-park-cell">🌼🌷🌼</div></div></div>`;
 }
-function pictureSequence(pics){return `<div class="yl-sequence">${pics.map(([img,caption],i)=>`<div><span class="yl-num">${i+1}</span>${photo(img,'Picture '+(i+1))}${caption&&!/^\d+$/.test(caption)?`<small>${E(caption)}</small>`:''}</div>`).join('')}</div>`}
+function pictureSequence(pics,theme='park'){return `<div class="yl-sequence">${pics.map(([img,caption],i)=>`<div><span class="yl-num">${i+1}</span>${photo(img,'Picture '+(i+1),theme,true)}${caption&&!/^\d+$/.test(caption)?`<small>${E(caption)}</small>`:''}</div>`).join('')}</div>`}
 function wordCards(cards){return `<div class="yl-wordbank">${cards.map(c=>`<div>${c.icon?photo(c.icon,c.word):''}<b>${E(c.word)}</b></div>`).join('')}</div>`}
 function partVisual(p){
  switch(p.kind){
- case 'people':return `<div class="yl-scene yl-landscape"><div class="yl-sky">☁️ 🌤️ 🌳</div><div class="yl-scene-grid">${p.people.map(([letter,person,object,colour,place])=>`<button type="button" class="yl-person" data-action="person" data-value="${letter}" aria-label="Person ${letter}, ${E(place)}"><span class="yl-num">${letter}</span><span class="yl-shirt" style="background:${colour}">${person}</span><span class="yl-object">${object}</span><small>${E(place)}</small></button>`).join('')}</div></div><p class="muted">${L('Chọn tên trong danh sách, rồi chạm nhân vật trên tranh hoặc chọn chữ cái.','Select a name and tap the person, or choose a letter.')}</p>`;
+ case 'people':if(ART)return ART.sceneHTML(p.sceneTheme||'park',p.people)+`<p class="muted">${L('Chọn tên trong danh sách, rồi chạm nhân vật trên tranh hoặc chọn chữ cái.','Select a name, then tap the person or choose a letter.')}</p>`;return `<div class="yl-scene yl-landscape"><div class="yl-sky">☁️ 🌤️ 🌳</div><div class="yl-scene-grid">${p.people.map(([letter,person,object,colour,place])=>`<button type="button" class="yl-person" data-action="person" data-value="${letter}" aria-label="Person ${letter}, ${E(place)}"><span class="yl-num">${letter}</span><span class="yl-shirt" style="background:${colour}">${person}</span><span class="yl-object">${object}</span><small>${E(place)}</small></button>`).join('')}</div></div><p class="muted">${L('Chọn tên trong danh sách, rồi chạm nhân vật trên tranh hoặc chọn chữ cái.','Select a name and tap the person, or choose a letter.')}</p>`;
  case 'match':return `<div class="yl-image-grid">${p.images.map((x,i)=>`<button class="yl-image" aria-label="Picture ${'ABCDEFGH'[i]}, ${E(x.label)}" data-action="person" data-value="${'ABCDEFGH'[i]}"><b>${'ABCDEFGH'[i]}</b>${photo(x.icon,x.label)}</button>`).join('')}</div><p class="muted">${L('Ví dụ: A đã dùng. Chọn tên rồi chạm tranh hoặc chọn chữ cái.','Example: A is used. Select a name and tap the picture or choose a letter.')}</p>`;
  case 'form':return `<div class="yl-paperhead">📝 ${E(p.heading)}</div>`;
  case 'colour':{
  const vals=p.questions.map((q,j)=>run.answers[answerKey(run.paper,run.part,j)]).filter(a=>a&&a.target);
- return `<div class="yl-scene yl-landscape"><div class="yl-sky">🌤️ ☁️</div><div class="yl-scene-grid yl-color-scene">${p.scene.map(([name,icon,place])=>{
+ return `<div class="yl-scene yl-landscape yl-colour-scene">${ART?ART.colorBackdrop(p.sceneTheme||'park'):'<div class="yl-sky">🌤️ ☁️</div>'}<div class="yl-scene-grid yl-color-scene">${p.scene.map(([name,icon,place])=>{
  const a=vals.find(x=>x.target===name),value=a?.value||'',fill=col[value]|| (name==='sun'?'#f6c941':'#fff');
  return `<button class="yl-object-tile" data-action="target" data-value="${name}" aria-label="${E(name)} near ${E(place)}" style="background:${name==='boat'?'#d8edfc':'#f4f9ed'}"><canvas class="yl-drawing" width="160" height="100" data-draw="${name}" data-fill="${fill}" data-word="${E(col[value]?'':value)}"></canvas><small>${E(place)}</small></button>`}).join('')}</div></div><p class="muted">${L('Chọn câu, chạm vật trên tranh, sau đó tô màu hoặc ghi chữ.','Choose a question, tap an object, then colour it or write a word.')}</p>`;
  }
@@ -124,13 +134,16 @@ function partVisual(p){
  case 'gapstory':return `<div class="yl-passage">${E(p.story)}</div>${wordCards(p.bank)}`;
  case 'grammar':return `<div class="yl-passage">${E(p.story)}</div>`;
  case 'story':return p.sections.map(([icon,title,t])=>`<article class="yl-story-section"><div class="yl-story-icon">${photo(icon,title)}</div><div><h4>${E(title)}</h4><p>${E(t)}</p></div></article>`).join('');
- case 'writingpicture':return scenePark('A');
- case 'writingstory':return pictureSequence(p.pictures);
+ case 'writingpicture':return scenePark('A',p.sceneSpec);
+ case 'writingstory':return pictureSequence(p.pictures,p.sceneTheme);
  case 'speaking':
-  return (p.visual==='difference'?`<div class="yl-difference"><div><b>Picture A</b>${scenePark('A')}</div><div><b>Picture B</b>${scenePark('B')}</div></div>`:p.pictures?pictureSequence(p.pictures):p.groups?`<div class="yl-odd">${p.groups.map((g,i)=>`<div><b>Group ${i+1}</b><div>${g.map(x=>photo(x)).join('')}</div></div>`).join('')}</div>`:p.exchange?`<div class="yl-exchange"><div><b>Oliver's class</b><span>🏛️ Science museum</span><span>📅 Tuesday</span><span>🚌 Coach</span></div><div><b>Emma's class</b><span>📍 Where? ______</span><span>📅 When? ______</span><span>🚍 How? ______</span></div></div>`:'')+
+  return (p.visual==='difference'?`<div class="yl-difference"><div><b>Picture A</b>${scenePark('A',p.sceneSpecs?.[0])}</div><div><b>Picture B</b>${scenePark('B',p.sceneSpecs?.[1])}</div></div>`:p.pictures?pictureSequence(p.pictures,p.sceneTheme):p.groups?`<div class="yl-odd">${p.groups.map((g,i)=>`<div><b>Group ${i+1}</b><div>${g.map(x=>photo(x)).join('')}</div></div>`).join('')}</div>`:p.exchangeData?exchangeVisual(p):p.exchange?`<div class="yl-exchange"><div><b>Oliver's class</b><span>🏛️ Science museum</span><span>📅 Tuesday</span><span>🚌 Coach</span></div><div><b>Emma's class</b><span>📍 Where? ______</span><span>📅 When? ______</span><span>🚍 How? ______</span></div></div>`:'')+
   (p.intro?`<div class="yl-example"><b>Beginning:</b> ${E(p.intro)} <button class="soft" data-action="say" data-text="${E(p.intro)}">🔊</button></div>`:'');
  default:return '';
  }
+}
+function exchangeVisual(p){
+ const [a,b]=p.exchangeData;return `<div class="yl-exchange"><div><b>${E(a.name)} — Your card</b><span>📍 ${E(a.place)}</span><span>📅 ${E(a.day)}</span><span>🚌 ${E(a.transport)}</span></div><div><b>${E(b.name)} — Examiner's card</b><span>📍 Where? ${run.answers[answerKey(run.paper,run.part,3)]?E(b.place):'______'}</span><span>📅 When? ${run.answers[answerKey(run.paper,run.part,4)]?E(b.day):'______'}</span><span>🚌 How? ${run.answers[answerKey(run.paper,run.part,5)]?E(b.transport):'______'}</span></div></div>`
 }
 function inputChoice(q,a,k){
  if(q.kind==='pictures')return `<div class="yl-image-grid yl-three">${q.options.map(o=>`<button class="yl-image ${a===o.value?'chosen':''}" data-action="pick" data-key="${k}" data-value="${o.value}" aria-pressed="${a===o.value}"><b>${o.value}</b>${photo(o.icon,o.label)}</button>`).join('')}</div>`;
@@ -148,18 +161,24 @@ function colorInputs(q,a,k,p){
 function question(p,q,j){
  const k=answerKey(run.paper,run.part,j),a=run.answers[k],selected=j===run.chosen&&['people','match','colour'].includes(p.kind);
  return `<div class="yl-question ${selected?'yl-selected':''}" data-question="${j}"><div class="yl-question-title"><button class="yl-num yl-number-btn" data-action="selectq" data-index="${j}" aria-label="Question ${j+1}">${j+1}</button><b>${q.icon?E(q.icon)+' ':''}${E(q.prompt)}</b>${touched(q,a)?'<span class="yl-done-dot" aria-label="Answered">✓</span>':''}</div>
- ${q.kind==='person'||q.kind==='match'?selectLetters(q,a,k,p):q.kind==='colour'||q.kind==='write'?colorInputs(q,a,k,p):q.kind==='open'?(run.paper==='speak'?`<div class="row"><button class="soft" data-action="say" data-text="${E(q.prompt)}">🔊 ${L('Nghe câu hỏi','Listen to question')}</button><button class="${a?'yl-option chosen':'yl-option'}" data-action="spoken" data-key="${k}" aria-pressed="${!!a}">${a?'✓ ':''}${L('Con đã nói xong','I have answered aloud')}</button></div>`:`<textarea data-answer="${k}" rows="${p.kind==='writingstory'?5:2}" spellcheck="false" aria-label="${E(q.prompt)}" placeholder="${L('Viết bằng tiếng Anh','Write in English')}">${E(a||'')}</textarea>${p.kind==='writingstory'?`<small data-wordcount="${k}">${String(a||'').trim().split(/\s+/).filter(Boolean).length} words · 20+</small>`:''}`):inputChoice(q,a,k)}
+ ${q.kind==='person'||q.kind==='match'?selectLetters(q,a,k,p):q.kind==='colour'||q.kind==='write'?colorInputs(q,a,k,p):q.kind==='open'?(run.paper==='speak'?`<div class="row"><button class="soft" data-action="say" data-text="${E(q.prompt)}">🔊 ${L('Nghe câu hỏi','Listen to question')}</button><button class="${a?'yl-option chosen':'yl-option'}" data-action="spoken" data-key="${k}" aria-pressed="${!!a}">${a?'✓ ':''}${L('Con đã nói xong','I have answered aloud')}</button>${q.examiner&&a?`<button class="soft" data-action="say" data-text="${E(q.examiner)}">🔊 ${L('Nghe câu trả lời','Hear examiner reply')}</button>`:''}</div>`:`<textarea data-answer="${k}" rows="${p.kind==='writingstory'?5:2}" spellcheck="false" aria-label="${E(q.prompt)}" placeholder="${L('Viết bằng tiếng Anh','Write in English')}">${E(a||'')}</textarea>${p.kind==='writingstory'?`<small data-wordcount="${k}">${String(a||'').trim().split(/\s+/).filter(Boolean).length} words · 20+</small>`:''}`):inputChoice(q,a,k)}
  </div>`;
 }
+function voiceList(){try{return window.BLOOM_TTS?.voices?.()||[]}catch(e){return []}}
+function audioSettings(){
+ const vs=voiceList(),a=store.audio,accent=a.accent||'en-GB',speed=a.speed||'natural';
+ return `<details class="yl-audio-settings"><summary>🎙️ ${L('Giọng đọc & tốc độ','Voice & speed')}</summary><div class="yl-settings-grid"><label>${L('Giọng ưu tiên','Preferred accent')}<select data-audio="accent"><option value="en-GB" ${accent==='en-GB'?'selected':''}>${L('Anh-Anh','British English')}</option><option value="en-US" ${accent==='en-US'?'selected':''}>${L('Anh-Mỹ','American English')}</option><option value="auto" ${accent==='auto'?'selected':''}>${L('Tự động','Automatic')}</option></select></label><label>${L('Tốc độ luyện tập','Practice speed')}<select data-audio="speed"><option value="slow" ${speed==='slow'?'selected':''}>${L('Chậm','Slow')}</option><option value="natural" ${speed==='natural'?'selected':''}>${L('Tự nhiên','Natural')}</option></select></label>${[0,1].map(i=>`<label>${i===0?L('Giọng 1','Voice 1'):L('Giọng 2','Voice 2')}<select data-audio="voice${i}"><option value="">${L('Tự chọn giọng rõ, tự nhiên nhất','Automatically choose a natural voice')}</option>${vs.map(v=>`<option value="${E(v.name)}" ${a.voices?.[i]===v.name?'selected':''}>${E(v.name)} (${E(v.lang)})</option>`).join('')}</select></label>`).join('')}</div><p class="muted">${L('Ưu tiên giọng tiếng Anh tự nhiên có sẵn trên thiết bị, hai giọng khác nhau nếu có. Bài thi thử dùng tốc độ mặc định và giới hạn hai lượt nghe mỗi Part.','Uses natural English voices available on the device, with two distinct voices when available. Mock papers use the default rate and two plays per Part.')}</p><button class="soft" data-action="testvoice">🔊 ${L('Nghe thử hai giọng','Test both voices')}</button></details>`
+}
+function audioOpts(isMock=false){const flag=store.audio.speed==='slow'&&!isMock;return {rate:flag?.82:level==='movers'?.91: .96,accent:store.audio.accent||'en-GB',voiceNames:store.audio.voices||[],natural:true,preferDevice:true,gap:350}}
 function audioToolbar(p){
  if(run.paper!=='listen')return '';
  const count=run.plays[run.part]||0,limit=run.mode==='mock'&&count>=2;
- return `<div class="yl-audio"><div><b>🎧 ${L('Nghe bài','Listen to the recording')}</b><small>${run.mode==='mock'?L('Đã nghe '+count+'/2 lần',count+'/2 plays used'):L('Luyện tập: có thể nghe lại không giới hạn','Practice: replay as often as you like')}</small></div><button class="yl-primary" data-action="audio" ${playing||limit?'disabled':''}>${playing?L('Đang phát…','Playing…'):'▶ '+L('Nghe','Play')}</button><button class="ghost" data-action="stop" ${playing?'':'disabled'}>${L('Dừng','Stop')}</button></div>`;
+ return `<div class="yl-audio"><div><b>🎧 ${L('Nghe bài','Listen to the recording')}</b><small>${run.mode==='mock'?L('Đã nghe '+count+'/2 lần',count+'/2 plays used'):L('Luyện tập: có thể nghe lại không giới hạn','Practice: replay as often as you like')}</small></div><button class="yl-primary" data-action="audio" ${playing||limit?'disabled':''}>${playing?L('Đang phát…','Playing…'):'▶ '+L('Nghe','Play')}</button><button class="ghost" data-action="stop" ${playing?'':'disabled'}> ${L('Dừng','Stop')}</button></div>${audioSettings()}`;
 }
 function runPage(){
  if(run.done)return resultPage();
  const p=current(),n=run.parts.length,idx=run.parts.indexOf(run.part),timer=clock(),all=expected();
- return `<div class="yl-runhead"><button class="ghost" data-action="home">‹ ${L('Danh sách bài','All papers')}</button><div><b>${E(data().name)} · ${paperName(run.paper)}</b><div class="muted">${run.mode==='mock'?L('Thi thử','Mock paper'):L('Luyện từng Part','Part practice')}</div></div>${timer?`<span class="yl-clock" data-clock aria-label="${L('Thời gian còn lại','Time remaining')}">${timer}</span>`:''}</div><div class="yl-progressline"><div class="yl-progress"><i style="width:${Math.round(answered()/all*100)}%"></i></div><b data-answercount>${answered()}/${all}</b></div>
+ return `<div class="yl-runhead"><button class="ghost" data-action="home">‹ ${L('Danh sách bài','All papers')}</button><div><b> ${E(data().name)} · ${setLabel()} · ${paperName(run.paper)}</b><div class="muted">${run.mode==='mock'?L('Thi thử','Mock paper'):L('Luyện từng Part','Part practice')}</div></div>${timer?`<span class="yl-clock" data-clock aria-label="${L('Thời gian còn lại','Time remaining')}">${timer}</span>`:''}</div><div class="yl-progressline"><div class="yl-progress"><i style="width:${Math.round(answered()/all*100)}%"></i></div><b data-answercount>${answered()}/${all}</b></div>
  ${n>1?`<div class="yl-parttabs" role="group" aria-label="Parts">${run.parts.map(i=>`<button data-action="part" data-index="${i}" aria-pressed="${i===run.part}" class="${i===run.part?'chosen':'ghost'}">Part ${i+1}</button>`).join('')}</div>`:''}
  <div class="yl-task card"><div class="yl-tasktop"><div><p class="yl-kicker">PART ${run.part+1}</p><h3>${E(p.title)}</h3><p class="muted">${E(L(p.vi,p.title))}</p></div><span class="yl-count">${p.questions.length} ${L('câu','tasks')}</span></div><p class="yl-instruction" lang="en">${E(p.instruction)}</p>${p.exampleText?`<div class="yl-example">${E(p.exampleText)}</div>`:''}
  ${audioToolbar(p)}${partVisual(p)}<div class="yl-questions">${p.questions.map((q,j)=>question(p,q,j)).join('')}</div></div>
@@ -168,7 +187,7 @@ function runPage(){
 }
 function resultPage(){
  const {rows,stats}=compute(),scored=stats.assessed,all=stats.total,approx=scored===all;
- return `<div class="yl-result card"><div class="yl-result-flower">🌸</div><h3>${run.timeout?L('Hết giờ! Bài đã được nộp','Time is up! Paper submitted'):L('Hoàn thành bài luyện!','Practice complete!')}</h3><p>${E(data().name)} · ${paperName(run.paper)}</p><div class="yl-score">${stats.correct}<span> / ${scored}</span></div><p>${L('câu đạt trong số câu đã chấm','correct out of assessed tasks')}${stats.pending?' · '+stats.pending+' '+L('câu cần phụ huynh chấm','need parent review'):''}</p>
+ return `<div class="yl-result card"><div class="yl-result-flower">🌸</div><h3>${run.timeout?L('Hết giờ! Bài đã được nộp','Time is up! Paper submitted'):L('Hoàn thành bài luyện!','Practice complete!')}</h3><p> ${E(data().name)} · ${setLabel()} · ${paperName(run.paper)}</p><div class="yl-score">${stats.correct}<span> / ${scored}</span></div><p>${L('câu đạt trong số câu đã chấm','correct out of assessed tasks')}${stats.pending?' · '+stats.pending+' '+L('câu cần phụ huynh chấm','need parent review'):''}</p>
  ${run.mode==='mock'&&approx?`<div class="yl-shields">${resultBadge(stats.correct,all)}</div><small>${L('Khiên minh hoạ theo tỉ lệ đúng, không phải quy đổi điểm Cambridge.','Illustrative shields based on task accuracy, not official Cambridge scoring.')}</small>`:''}
  <div class="row yl-center"><button class="yl-primary" data-action="home">${L('Về danh sách bài','Back to papers')}</button><button class="ghost" data-action="retry">${L('Làm lại','Try again')}</button>${run.mode==='mock'&&run.paper!=='speak'?`<button class="soft" data-action="nextpaper">${L('Thi kỹ năng kế tiếp','Next mock paper')}</button>`:''}</div></div>
  <h3 class="yl-reviewtitle">${L('Xem đáp án và tự đánh giá','Review answers and assess')}</h3>${rows.map(({i,j,k,p,q,a,ok})=>`<article class="yl-review-item card"><span class="yl-mark ${ok===true?'ok':ok===false?'bad':'pending'}">${ok===true?'✓':ok===false?'×':'?'}</span><div><small>Part ${i+1} · Question ${j+1}</small><b>${E(q.prompt)}</b><p>${L('Câu trả lời: ','Your answer: ')}${E(valueText(q,a,p))}</p><p class="yl-answer"><b>${q.kind==='open'?L('Gợi ý: ','Model: '):L('Đáp án: ','Answer: ')}</b>${E(feedbackAnswer(q,p))}</p>${q.kind==='open'?`<p class="muted">${E(q.check)}</p><div class="row"><button class="yl-option ${run.marks[k]==='yes'?'chosen':''}" data-action="mark" data-key="${k}" data-value="yes">${L('✓ Đạt','✓ Meets criteria')}</button><button class="yl-option ${run.marks[k]==='no'?'chosen':''}" data-action="mark" data-key="${k}" data-value="no">${L('Cần luyện thêm','Needs practice')}</button></div>`:''}</div></article>`).join('')}
@@ -176,26 +195,30 @@ function resultPage(){
 }
 function vocab(){
  const w=data().vocab[vi],known=store.vocab[level]||[],is=known.includes(w[0]);
- return `<div class="yl-section-title"><h3>${L('Thẻ từ vựng','Vocabulary flashcards')}</h3><span class="muted">${known.length}/${data().vocab.length} ${L('đã nhớ','learned')}</span></div><div class="yl-flash card"><span class="yl-kicker">${vi+1} / ${data().vocab.length}</span><div class="yl-flashart">${E(w[1])}</div><h2>${E(flipped?w[2]:w[0])}</h2><p class="muted">${E(flipped?w[0]:L('Bấm lật thẻ để xem nghĩa','Flip the card to see the meaning'))}</p><div class="row yl-center"><button class="soft" data-action="say" data-text="${E(w[0])}">🔊 ${L('Nghe từ','Hear word')}</button><button class="yl-primary" data-action="flip">${L('Lật thẻ','Flip card')}</button><button class="ghost" data-action="known">${is?'✓ ':''}${is?L('Đã nhớ','Learned'):L('Con đã nhớ','I know it')}</button></div></div><div class="row yl-center"><button class="ghost" data-action="prevvoc">‹ ${L('Từ trước','Previous')}</button><button class="yl-primary" data-action="nextvoc">${L('Từ tiếp','Next')} ›</button></div><div class="yl-wordbank yl-vocgrid">${data().vocab.map((x,i)=>`<button class="ghost" data-action="voc" data-index="${i}" aria-pressed="${i===vi}">${E(x[1])} ${E(x[0])} ${known.includes(x[0])?'✓':''}</button>`).join('')}</div>`;
+ return `<div class="yl-section-title"><h3>${L('Thẻ từ vựng','Vocabulary flashcards')}</h3><span class="muted">${data().vocab.filter(x=>known.includes(x[0])).length}/${data().vocab.length} ${L('đã nhớ','learned')}</span></div><div class="yl-flash card"><span class="yl-kicker">${vi+1} / ${data().vocab.length}</span><div class="yl-flashart">${E(w[1])}</div><h2>${E(flipped?w[2]:w[0])}</h2><p class="muted">${E(flipped?w[0]:L('Bấm lật thẻ để xem nghĩa','Flip the card to see the meaning'))}</p><div class="row yl-center"><button class="soft" data-action="say" data-text="${E(w[0])}">🔊 ${L('Nghe từ','Hear word')}</button><button class="yl-primary" data-action="flip">${L('Lật thẻ','Flip card')}</button><button class="ghost" data-action="known">${is?'✓ ':''}${is?L('Đã nhớ','Learned'):L('Con đã nhớ','I know it')}</button></div></div><div class="row yl-center"><button class="ghost" data-action="prevvoc">‹ ${L('Từ trước','Previous')}</button><button class="yl-primary" data-action="nextvoc">${L('Từ tiếp','Next')} ›</button></div><div class="yl-wordbank yl-vocgrid">${data().vocab.map((x,i)=>`<button class="ghost" data-action="voc" data-index="${i}" aria-pressed="${i===vi}">${E(x[1])} ${E(x[0])} ${known.includes(x[0])?'✓':''}</button>`).join('')}</div>`;
 }
 function mistakes(){
- const items=Object.values(store.mistakes).filter(x=>x.level===level).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+ const items=Object.values(store.mistakes).filter(scoped).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
  return `<h3>${L('Sổ lỗi sai của bé','My mistake notebook')}</h3><p class="muted">${L('Làm lại Part để sửa lỗi. Câu đúng sẽ tự được gỡ khỏi sổ.','Retry the Part to fix mistakes. Correct answers leave the notebook.')}</p>${items.length?items.map(x=>{
  const p=data()[x.paper]?.[x.part],q=p?.questions[x.index];if(!q)return '';
  return `<div class="yl-mist card"><div><small>${paperName(x.paper)} · Part ${x.part+1}</small><b>${E(q.prompt)}</b><p>${L('Đã trả lời: ','Answered: ')}${E(valueText(q,x.answer,p))}</p><p class="yl-answer">${L('Đáp án: ','Answer: ')}${E(feedbackAnswer(q,p))}</p></div><button class="soft" data-action="start" data-paper="${x.paper}" data-part="${x.part}" data-mode="practice">${L('Luyện lại','Retry')}</button></div>`;
  }).join(''):`<div class="card yl-empty">🌷 <b>${L('Chưa có lỗi sai','No mistakes yet')}</b><p>${L('Bắt đầu một bài luyện nhé!','Start a practice Part!')}</p></div>`}`;
 }
 function progress(){
- const h=store.history.filter(x=>x.level===level),mock=papers.map(p=>h.find(x=>x.paper===p&&x.mode==='mock'));
- return `<h3>${L('Tiến độ riêng của bé','My learning progress')}</h3><div class="yl-stats">${papers.map((p,i)=>{const m=mock[i],pc=h.filter(x=>x.paper===p);return `<div class="card"><b>${paperName(p)}</b><strong>${m?m.correct+'/'+m.assessed:'—'}</strong><small>${m?L('Đề thi thử gần nhất','Latest mock paper'):L('Chưa thi thử','No mock yet')}</small>${m&&m.assessed===m.total?`<div>${resultBadge(m.correct,m.total)}</div>`:''}<p class="muted">${pc.length} ${L('lượt luyện','attempts')}</p></div>`}).join('')}</div><p class="muted">${L('Khiên chỉ là minh hoạ theo tỉ lệ câu đã đạt. Cambridge có cách chấm riêng. Tiến độ lưu riêng trên trình duyệt này, không cộng XP hoặc đồng bộ với tài khoản B2–C1.','Shields are illustrative, based on task accuracy. Cambridge uses its own marking. Progress is stored separately on this browser and does not change adult XP or sync.')}</p><h3>${L('Lịch sử','History')}</h3>${h.length?`<div class="yl-history">${h.map(x=>`<div><span>${paperName(x.paper)} · ${x.mode==='mock'?L('Thi thử','Mock'):x.parts.map(i=>'Part '+(i+1)).join(', ')}<small>${new Date(x.date).toLocaleDateString(B.lang()==='en'?'en-GB':'vi-VN')}</small></span><b>${x.correct}/${x.assessed}${x.assessed<x.total?' · '+L('chờ chấm','pending'):''}</b></div>`).join('')}</div>`:`<p class="muted">${L('Chưa có bài hoàn thành.','No completed practice yet.')}</p>`}`;
+ const all=store.history.filter(x=>x.level===level),h=all.filter(scoped),covered=new Set(all.filter(x=>x.mode==='mock').map(x=>setOf(x)+'-'+x.paper)),complete=SETS[level].filter(s=>papers.every(p=>covered.has(s.id+'-'+p))).length,mock=papers.map(p=>h.find(x=>x.paper===p&&x.mode==='mock'));
+ return `<h3>${L('Tiến độ riêng của bé','My learning progress')}</h3><div class="yl-summary card"><div><strong>${complete}/${SETS[level].length}</strong><span>${L('Bộ đã thi đủ 3 kỹ năng','Sets with all 3 mock papers')}</span></div><div><strong>${all.length}</strong><span>${L('Lượt luyện toàn cấp độ','Attempts across the level')}</span></div></div><h4>${setLabel()} · ${E(L(data().titleVi,data().title))}</h4><div class="yl-stats">${papers.map((p,i)=>{const m=mock[i],pc=h.filter(x=>x.paper===p);return `<div class="card"><b>${paperName(p)}</b><strong>${m?m.correct+'/'+m.assessed:'—'}</strong><small>${m?L('Đề thi thử gần nhất','Latest mock paper'):L('Chưa thi thử','No mock yet')}</small>${m&&m.assessed===m.total?`<div>${resultBadge(m.correct,m.total)}</div>`:''}<p class="muted">${pc.length} ${L('lượt luyện','attempts')}</p></div>`}).join('')}</div><p class="muted">${L('Khiên chỉ là minh hoạ theo tỉ lệ câu đã đạt. Cambridge có cách chấm riêng. Tiến độ lưu riêng trên trình duyệt này, không cộng XP hoặc đồng bộ với tài khoản B2–C1.','Shields are illustrative, based on task accuracy. Cambridge uses its own marking. Progress is stored separately on this browser and does not change adult XP or sync.')}</p><h3>${L('Lịch sử','History')}</h3>${h.length?`<div class="yl-history">${h.map(x=>`<div><span>${paperName(x.paper)} · ${x.mode==='mock'?L('Thi thử','Mock'):x.parts.map(i=>'Part '+(i+1)).join(', ')}<small>${new Date(x.date).toLocaleDateString(B.lang()==='en'?'en-GB':'vi-VN')}</small></span><b>${x.correct}/${x.assessed}${x.assessed<x.total?' · '+L('chờ chấm','pending'):''}</b></div>`).join('')}</div>`:`<p class="muted">${L('Chưa có bài hoàn thành.','No completed practice yet.')}</p>`}`;
+}
+function setPicker(){
+ const sets=SETS[level],locked=!!(run&&!run.done);
+ return `<div class="yl-setbar"><div class="yl-setintro"><b>${L('Chọn bộ đề','Choose practice set')}</b><small>${sets.length} ${L('bộ đủ các Part','full-format sets')}</small></div><select data-set aria-label="${L('Bộ đề luyện thi','Practice set')}" ${locked?'disabled':''}>${sets.map(x=>`<option value="${x.id}" ${x.id===setNo?'selected':''}>${L('Bộ','Set')} ${pad(x.id)} · ${E(L(x.titleVi,x.title))}</option>`).join('')}</select><button class="ghost" aria-label="${L('Bộ trước','Previous set')}" data-action="setprev" ${locked||setNo===1?'disabled':''}>‹</button><button class="ghost" aria-label="${L('Bộ tiếp','Next set')}" data-action="setnext" ${locked||setNo===sets.length?'disabled':''}>›</button></div>`
 }
 function render(scroll=false){
  if(!root)return;
  const modeTabs=[['home','Luyện thi','Exam practice'],['vocab','Từ vựng','Vocabulary'],['mistakes','Sổ lỗi sai','Mistakes'],['progress','Tiến độ','Progress']];
  root.innerHTML=`<div class="yl-head"><a class="yl-back" href="#exam">‹ ${L('Luyện thi chung','All exams')}</a><div class="yl-levels" role="group" aria-label="Level">${Object.keys(D).map(k=>`<button data-action="level" data-value="${k}" aria-pressed="${level===k}" class="${level===k?'chosen':'ghost'}">${D[k].name}</button>`).join('')}</div></div>
  <div class="yl-nav" role="group" aria-label="Young Learners">${modeTabs.map(([k,v,e])=>`<button data-action="tab" data-value="${k}" aria-pressed="${tab===k||(k==='home'&&tab==='run')}" class="${tab===k||(k==='home'&&tab==='run')?'chosen':'soft'}">${L(v,e)}</button>`).join('')}</div>
- ${tab==='run'&&run?runPage():tab==='vocab'?vocab():tab==='mistakes'?mistakes():tab==='progress'?progress():home()}${writeNotice?`<p class="muted">${E(writeNotice)}</p>`:''}`;
- root.querySelectorAll('canvas[data-draw]').forEach(drawObject);
+ ${setPicker()}${tab==='run'&&run?runPage():tab==='vocab'?vocab():tab==='mistakes'?mistakes():tab==='progress'?progress():home()}${writeNotice?`<p class="muted">${E(writeNotice)}</p>`:''}`;
+ root.querySelectorAll('canvas[data-draw]').forEach(drawObject);if(ART)ART.render(root);
  if(scroll&&active())root.scrollIntoView({block:'start',behavior:'auto'});
 }
 function setTab(t){
@@ -216,23 +239,25 @@ async function playAudio(){
  if(run.mode==='mock'&&count>=2)return;
  if(!window.BLOOM_TTS){B.toast(L('Thiết bị chưa hỗ trợ phát giọng đọc.','Audio is not available on this device.'));return}
  playing=true;run.plays[i]=count+1;const t=++token;render();let res;
- try{res=await window.BLOOM_TTS.play(current().audio,{rate:level==='movers'?.83:.9})}catch(e){res='fail'}
+ try{res=await window.BLOOM_TTS.play(current().audio.map((x,j)=>({...x,pause:x.pause??(j%2?1850:350)})),audioOpts(run.mode==='mock'))}catch(e){res='fail'}
  if(t!==token||run!==rr||run.done)return;
  playing=false;if(res==='fail')run.plays[i]=count;
  if(res==='fail')B.toast(L('Không phát được bài nghe. Thử lại hoặc kiểm tra giọng tiếng Anh của thiết bị.','Could not play the audio. Try again or check the device voice.'));
  render()
 }
-function say(t){stop();if(window.BLOOM_TTS)window.BLOOM_TTS.play([{t,who:0}],{rate:level==='movers'?.82:.9})}
+function say(t){stop();if(window.BLOOM_TTS)window.BLOOM_TTS.play([{t,who:0}],audioOpts())}
 root.addEventListener('input',e=>{
  const el=e.target;
  if(el.dataset.answer)put(el.dataset.answer,el.value,false);
  if(el.dataset.colorword){setColour(el.dataset.colorword,'value',el.value,false);const a=run?.answers[el.dataset.colorword];if(a?.target){const cv=[...root.querySelectorAll('canvas[data-draw]')].find(x=>x.dataset.draw===a.target);if(cv){cv.dataset.word=el.value;drawObject(cv)}}}
 });
-root.addEventListener('change',e=>{if(e.target.dataset.target)setColour(e.target.dataset.target,'target',e.target.value)});
+root.addEventListener('change',e=>{const a=e.target.dataset;if(a.target)setColour(a.target,'target',e.target.value);if('set'in a)setSet(+e.target.value);if(a.audio){const val=e.target.value;if(a.audio==='voice0'||a.audio==='voice1')store.audio.voices[+a.audio.slice(-1)]=val;else store.audio[a.audio]=val;save()}});
 root.addEventListener('click',e=>{
  const b=e.target.closest('[data-action]');if(!b||b.disabled)return;
  const {action,value,paper,part,mode,index,key:k,text}=b.dataset;
  if(action==='level'){setLevel(value);return}
+ if(action==='setprev'||action==='setnext'){setSet(setNo+(action==='setnext'?1:-1));return}
+ if(action==='testvoice'){stop();window.BLOOM_TTS?.play([{t:'Hello! Welcome to Bloom English.',who:0,pause:800},{t:'Are you ready? Let us listen and have fun!',who:1}],audioOpts());return}
  if(action==='tab'){setTab(value);return}
  if(action==='start'){start(paper,+part,mode);return}
  if(action==='say'){say(text);return}
@@ -265,6 +290,16 @@ function drawObject(canvas){
  function line(x1,y1,x2,y2){ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
  function rect(x,y,w,h){ctx.fillRect(x,y,w,h);ctx.strokeRect(x,y,w,h)}
  switch(draw){
+ case 'balloon':oval(80,39,29,32);shape([[77,70],[83,70],[88,76],[72,76]]);ctx.beginPath();ctx.moveTo(80,76);ctx.quadraticCurveTo(105,90,72,99);ctx.stroke();break;
+ case 'cup':ctx.beginPath();ctx.moveTo(40,25);ctx.lineTo(49,85);ctx.quadraticCurveTo(80,95,111,85);ctx.lineTo(120,25);ctx.closePath();ctx.fill();ctx.stroke();oval(80,25,40,9);ctx.beginPath();ctx.arc(119,52,18,-Math.PI/2,Math.PI/2);ctx.stroke();break;
+ case 'book':shape([[25,20],[76,28],[135,20],[135,82],[80,89],[25,82]]);line(80,29,80,88);line(35,39,66,43);line(90,43,124,37);break;
+ case 'flower':line(80,53,80,98);shape([[80,78],[43,66],[51,87],[80,92]]);for(let j=0;j<5;j++){let a=j*2*Math.PI/5;oval(80+Math.cos(a)*23,36+Math.sin(a)*23,17,17)}ctx.save();ctx.fillStyle='#f5cc52';oval(80,36,13,13);ctx.restore();break;
+ case 'basket':ctx.beginPath();ctx.arc(80,43,34,Math.PI,0);ctx.stroke();shape([[31,43],[129,43],[117,91],[43,91]]);for(let i=0;i<4;i++)line(43,54+i*9,118,54+i*9);break;
+ case 'bottle':rect(65,10,30,17);shape([[65,27],[55,40],[53,92],[107,92],[105,40],[95,27]]);line(56,62,104,62);line(56,76,104,76);break;
+ case 'fish':oval(76,50,40,26);shape([[111,50],[143,24],[143,76]]);ctx.save();ctx.fillStyle='#283c53';oval(50,45,4,4);ctx.restore();line(45,59,60,60);break;
+ case 'leaf':ctx.beginPath();ctx.moveTo(37,78);ctx.bezierCurveTo(17,22,97,12,135,20);ctx.bezierCurveTo(122,76,81,94,37,78);ctx.closePath();ctx.fill();ctx.stroke();line(28,90,120,29);break;
+ case 'chair':rect(47,10,66,46);rect(37,56,86,13);line(48,70,48,96);line(111,70,111,96);break;
+ case 'box':shape([[30,39],[80,20],[130,39],[80,58]]);shape([[30,39],[80,58],[80,93],[30,73]]);shape([[80,58],[130,39],[130,73],[80,93]]);break;
  case 'sun':oval(80,50,24,24);for(let i=0;i<8;i++){const a=i*Math.PI/4;line(80+Math.cos(a)*33,50+Math.sin(a)*33,80+Math.cos(a)*43,50+Math.sin(a)*43)}break;
  case 'kite':shape([[80,6],[117,36],[80,70],[43,36]]);line(80,6,80,70);line(43,36,117,36);ctx.beginPath();ctx.moveTo(80,70);ctx.bezierCurveTo(120,100,48,81,53,96);ctx.stroke();break;
  case 'ball':oval(80,50,37,37);ctx.beginPath();ctx.moveTo(44,50);ctx.bezierCurveTo(70,20,96,80,116,50);ctx.stroke();ctx.beginPath();ctx.moveTo(80,13);ctx.bezierCurveTo(55,35,55,65,80,87);ctx.stroke();break;
@@ -285,6 +320,8 @@ const style=document.createElement('style');
 style.id='yl-css';
 style.textContent=`
 #youngRoot{scroll-margin-top:85px;max-width:1120px;margin:auto}
+.yl-setbar{display:grid;grid-template-columns:minmax(140px,1fr) minmax(200px,2.4fr) auto auto;gap:8px;align-items:center;padding:12px 14px;margin-bottom:15px;border:1px solid var(--line);border-radius:16px;background:var(--card)}.yl-setintro b,.yl-setintro small{display:block}.yl-setintro small{font-size:13px;color:var(--soft)}.yl-setbar select{min-height:45px}.yl-setbar button{font-size:24px!important;padding:5px 14px!important;min-width:44px}.yl-theme-name{font-weight:800;color:#254b85}.yl-summary{display:flex;gap:26px;margin:12px 0;padding:14px!important}.yl-summary div{flex:1}.yl-summary strong{display:block;font-size:30px;color:var(--rose)}.yl-summary span{font-size:15px}.yl-audio-settings{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:10px 14px;margin:8px 0 14px}.yl-audio-settings summary{font-weight:700;cursor:pointer}.yl-settings-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}.yl-settings-grid label{font-weight:700;font-size:15px}.yl-settings-grid select{margin-top:4px}.yl-artscene{position:relative;margin:14px 0;border:2px solid #a6bcc5;border-radius:18px;overflow:hidden;background:#e0eedf}.yl-artscene canvas,.yl-fullpicture{display:block;width:100%;height:auto;border-radius:16px}.yl-fullpicture{border:2px solid #abc3c8;margin:9px 0}.yl-art-hit{position:absolute!important;transform:translate(-50%,-50%);width:12%;height:24%;padding:0!important;min-width:30px;border:1px solid transparent;background:transparent!important;color:transparent!important;border-radius:15px!important}.yl-art-hit:hover,.yl-art-hit:focus-visible{border:3px solid var(--rose);background:rgba(244,240,194,.30)!important;color:var(--ink)!important}.yl-pictocanvas{display:block;width:min(100%,164px);height:auto;border:1px solid #adbeca;border-radius:12px;object-fit:contain}.yl-storycanvas{width:100%;max-width:100%;border-radius:12px;margin:8px 0}.yl-colour-scene{position:relative;background:#e3f0db!important}.yl-colourback{position:absolute;width:100%;height:100%;object-fit:cover;inset:0;opacity:.8}.yl-colour-scene .yl-color-scene{position:relative;padding:14px;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}.yl-colour-scene .yl-object-tile{background:rgba(255,255,255,.68)!important;border:1px solid rgba(83,103,110,.45);border-radius:16px}.yl-colour-scene .yl-object-tile:hover{border-color:#09318d}.yl-odd .yl-pictocanvas{width:78px}.yl-story-icon .yl-pictocanvas{width:100px}.yl-image-grid .yl-pictocanvas{max-width:145px}.yl-sequence .yl-num{position:absolute;top:4px;left:4px;z-index:1}
+@media(max-width:650px){.yl-setbar{grid-template-columns:1fr auto auto}.yl-setintro{grid-column:1/-1}.yl-setbar select{grid-column:1/2;font-size:14px;padding:8px}.yl-settings-grid{grid-template-columns:1fr}.yl-colour-scene .yl-color-scene{grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;gap:6px}.yl-art-hit{width:15%;height:28%}.yl-summary{gap:12px}.yl-summary span{font-size:13px}.yl-odd .yl-pictocanvas{width:56px}}
 #youngRoot button{min-height:44px;font-size:16px;border-radius:14px;padding:8px 15px;line-height:1.35}
 #youngRoot .yl-primary{background:var(--rose);color:var(--on);font-weight:700}
 .yl-head,.yl-section-title,.yl-runhead,.yl-tasktop,.yl-progressline,.yl-bottom{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}

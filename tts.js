@@ -86,15 +86,21 @@
   /* items: [{t:text, who:speaker number or name}]; opt: {rate, onItem(i), lang}. Resolves 'end', 'stopped' or 'fail'. */
   async function play(items,opt){opt=opt||{};stop();const tok=++S.tok;
     const slotOf=[],names0=[];items.forEach(it=>{let w=(it||{}).who;if(typeof w!=='number'){if(!names0.includes(w))names0.push(w);w=names0.indexOf(w)}slotOf.push(Math.max(0,w))});
-    const plans=items.map((it,i)=>audioPlan((it||{}).t,slotOf[i]));
+    if(opt.preferDevice&&has())await waitVoices(OS==='desktop'?800:2000);if(tok!==S.tok)return 'stopped';
+    const device=opt.preferDevice&&has()&&enVoices().length>0;
+    const plans=items.map((it,i)=>device?null:audioPlan((it||{}).t,slotOf[i]));
     if(!has()&&!plans.every(Boolean)){S.lastErr='nosupport';help('nosupport',true);return 'fail'}
     if(has()&&!plans.every(Boolean))await waitVoices(OS==='desktop'?800:2000);if(tok!==S.tok)return 'stopped';
     const gap=Date.now()-S.cancelAt;if(gap<350)await sleep(350-gap);if(tok!==S.tok)return 'stopped';
     const vs=has()?enVoices():[],names=[];
+    const rank=v=>((opt.accent&&opt.accent!=='auto'&&langOf(v).toLowerCase().startsWith(opt.accent.toLowerCase()))?100:0)+(/natural|neural|premium|enhanced|google|microsoft.*online/i.test(v.name)?30:0)+(v.localService?2:0);
+    const ranked=vs.slice().sort((a,b)=>rank(b)-rank(a)),selected=[];
+    function pickVoice(w){if(!opt.natural)return vs.length?vs[Math.max(0,w)%vs.length]:null;if(selected[w])return selected[w];const preferred=vs.find(v=>v.name===opt.voiceNames?.[w]);return selected[w]=preferred||ranked.find(v=>!selected.includes(v))||ranked[w%ranked.length]||null}
+    const pauseFor=it=>Math.min(1800,Math.max(100,Number(it.pause)||opt.gap||350));
     if(has()&&S.loaded&&!vs.length&&!plans.every(Boolean)){S.lastErr='novoice';help('novoice',true)}
     for(let i=0;i<items.length;i++){
       const it=items[i]||{};let w=it.who;if(typeof w!=='number'){if(!names.includes(w))names.push(w);w=names.indexOf(w)}
-      const voice=vs.length?vs[Math.max(0,w)%vs.length]:null,pitch=vs.length<2&&w%2===1?.85:0;
+      const voice=pickVoice(Math.max(0,w)),pitch=vs.length<2&&w%2===1?.85:0;
       let lang=voice?langOf(voice):(opt.lang||'en-US'),useVoice=voice;
       if(opt.onItem)try{opt.onItem(i)}catch(e){}
       const plan=plans[i];
@@ -102,7 +108,7 @@
         for(let j=0;j<plan.length;j++){r=await playFile(plan[j],opt.rate,tok,plan[j+1]||(plans[i+1]||[])[0]);if(tok!==S.tok)return 'stopped';
           if(r==='notallowed'){toastMsg(L('Trình duyệt chặn tiếng. Bấm nút nghe một lần nữa nhé.','The browser blocked the sound. Tap the play button once more.'));return 'fail'}
           if(r!=='end')break;if(j<plan.length-1)await sleep(90)}
-        if(r==='end'){AUD.bad=0;if(i<items.length-1)await sleep(220);continue}
+        if(r==='end'){AUD.bad=0;if(i<items.length-1)await sleep(opt.natural?pauseFor(it):220);continue}
         AUD.bad++;S.lastErr='audio-file';if(!has())return 'fail'}
       for(const p of pieces(it.t)){
         let r='',tries=0;
@@ -116,6 +122,7 @@
           break}
         if(r!=='end'){if(!S.okOnce||r==='nostart'||r==='stuck'||/unavailable|synthesis/.test(r)){help(r==='nostart'||r==='stuck'?'silent':'error',true);return 'fail'}}
       }
+      if(opt.natural&&i<items.length-1)await sleep(pauseFor(it));
     }
     return tok===S.tok?'end':'stopped'}
 
