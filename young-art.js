@@ -73,14 +73,14 @@ function drawProp(c,prop,x,y,k=1){
  }
  c.restore();return done
 }
-function person(c,x,y,s=1,shirt='#4e85c6',i=0,prop=''){
+function person(c,x,y,s=1,shirt='#4e85c6',i=0,prop='',female=i%3===2){
  c.save();c.translate(x,y);c.scale(s,s);shadow(c,0,47,31,7);
  // shoes, trousers, shirt, arms, hair, face
  const trousers=pick(['#465d79','#6b727c','#455a72','#725e81','#436d70'],i);line(c,-9,19,-13+(i%3-1)*4,43,trousers,9);line(c,9,19,14+(i%3-1)*4,43,trousers,9);oval(c,-17,46,12,5,'#644d4a','#55413e',1);oval(c,19,46,12,5,'#644d4a','#55413e',1);
  const face=skin[i%skin.length];line(c,-19,-9,-32,15,face,8);line(c,19,-9,29,14,face,8);
  path(c,[[-20,-20],[20,-20],[24,19],[-24,19]],shirt,'#40596e',2);
  if(i%3===0)rect(c,-15,3,30,8,'rgba(255,255,255,.35)',null,2);else if(i%3===1)rect(c,-1,-8,9,9,'rgba(255,255,255,.35)',null,2);else line(c,-11,1,12,1,'rgba(255,255,255,.6)',3);
- const hair=pick(['#574133','#3d373d','#a5673b','#63463b','#392e33'],i);if(i%3===2){oval(c,-14,-27,9,20,hair,null);oval(c,13,-27,9,20,hair,null)}oval(c,0,-38,18,20,face,'#796051',1.6);
+ const hair=pick(['#574133','#3d373d','#a5673b','#63463b','#392e33'],i);if(female){oval(c,-14,-27,9,20,hair,null);oval(c,13,-27,9,20,hair,null)}oval(c,0,-38,18,20,face,'#796051',1.6);
  c.beginPath();c.arc(0,-42,19,Math.PI,Math.PI*2);c.lineTo(19,-36);c.quadraticCurveTo(5,-51,-18,-37);c.closePath();c.fillStyle=pick(['#574133','#3d373d','#a5673b','#63463b','#392e33'],i);c.fill();
  oval(c,-6,-38,1.7,2,'#343c44',null);oval(c,6,-38,1.7,2,'#343c44',null);
  c.beginPath();c.arc(0,-33,5,0.15,Math.PI-.15);c.strokeStyle='#8a5956';c.lineWidth=1.3;c.stroke();
@@ -99,14 +99,14 @@ function drawScene(canvas,p){
  person(c,w*.73,h*.61,1.23,'#3e81c5',1,p.actionIcon||'⚽');
  table(c,w*.48,h*.82,w*.23);
  for(let i=0;i<(p.count||2);i++)apple(c,w*.40+i*w*.05,h*.82-13,.8);
- person(c,w*.87,h*.78,.9,'#9562bd',4,'🚲');
+ person(c,w*.87,h*.78,.9,'#9562bd',4,'🚲',true);
  if(p.label)label(c,p.label,w*.50,h*.052,16,'#29465b');
 }
 function drawPeople(canvas,p){
  const c=canvas.getContext('2d');if(!c)return;
  const w=canvas.width,h=canvas.height;landscape(c,p.theme||'park',w,h);
  for(let i=0;i<p.people.length;i++){
-  const [letter,_,prop,shirt,place]=p.people[i];const [px,py]=layouts[i],x=px*w,y=py*h;
+  const [letter,icon,prop,shirt,place]=p.people[i];const [px,py]=layouts[i],x=px*w,y=py*h;
   // small environmental anchor improves location recognition.
   if(/bench|seat/.test(place))bench(c,x-35,y+27,.75);
   if(/table|desk|stall|shop/.test(place))table(c,x-39,y+20,70);
@@ -117,7 +117,7 @@ function drawPeople(canvas,p){
   if(/wall/.test(place)){for(let a=0;a<3;a++){rect(c,x-51,y+4+a*10,104,9,'#caad9d','#ac9381',1,1)}}
   if(/stall|shop/.test(place)){marketStall(c,x-57,y-31,102,45)}
 
-  person(c,x,y,1.06,shirt,i,prop);
+  person(c,x,y,1.06,shirt,i,prop,/👧|👩/u.test(icon));
   oval(c,x-42,y-38,16,16,'#fff6dd','#82724d',2);label(c,letter,x-42,y-38,18);
   rect(c,x-48,y+52,96,21,'#fff9ec','#c2b7a1',6,1);label(c,place,x,y+63,12,'#27394d');
  }
