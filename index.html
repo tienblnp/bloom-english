@@ -71,7 +71,7 @@ nav i{font-style:normal}nav>a i,nav>button i,.srchT{display:none}nav>button::aft
 #navMore[hidden]{display:none}#navMore>div{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:4px 8px;align-content:start}#navMore b{grid-column:1/-1;color:var(--soft);font-size:15px;padding-left:12px}
 #navMore a{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;line-height:1.2;padding:8px 12px;border-radius:14px;min-height:46px}#navMore a:hover{background:var(--lav)}#navMore a.on{background:var(--pink);color:var(--navy)}
 #navMore :focus-visible{outline-color:var(--lav2)}.srchBtn{flex:none;min-height:40px;padding:0 14px;font-size:15px;background:rgba(255,255,255,.16);color:#fff;display:flex;gap:7px;align-items:center}
-body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#realRoot,#adaptRoot,#mapRoot,#camRoot,#toolsRoot,#art):empty::before{content:"Đang tải…";display:block;padding:18px 0;color:var(--soft);font-weight:600}html[lang=en] body.loading :is(#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#realRoot,#adaptRoot,#mapRoot,#camRoot,#toolsRoot,#art):empty::before{content:"Loading…"}
+body.loading :is(#youngRoot,#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#realRoot,#adaptRoot,#mapRoot,#camRoot,#toolsRoot,#art):empty::before{content:"Đang tải…";display:block;padding:18px 0;color:var(--soft);font-weight:600}html[lang=en] body.loading :is(#youngRoot,#exRoot,#mistRoot,#progRoot,#aiRoot,#talkRoot,#workRoot,#dayPlan,#reviewRoot,#weekRoot,#voiceRoot,#mockRoot,#labRoot,#realRoot,#adaptRoot,#mapRoot,#camRoot,#toolsRoot,#art):empty::before{content:"Loading…"}
 nav>:is(a,button):hover{background:rgba(255,255,255,.14)}nav>:is(a,button).on{background:var(--pink);color:var(--navy)}
 .xp{flex:none;font-weight:700;font-size:15px;background:rgba(255,255,255,.16);padding:6px 12px;border-radius:999px;white-space:nowrap}
 .install{flex:none;min-height:38px;padding:0 14px;font-size:15px;border-radius:999px;background:var(--pink);color:var(--navy)}
@@ -144,6 +144,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <h2 style="margin-top:48px" data-en="Today's plan">Kế hoạch hôm nay</h2>
 <p class="muted" data-en="Finish at least one activity in each part to keep your streak going.">Hoàn thành ít nhất một hoạt động ở mỗi phần để giữ chuỗi ngày học.</p>
 <div class="plan" id="plan"></div>
+<div class="card" style="margin-top:16px"><h3 data-en="Children’s exam practice">Luyện thi dành cho bé</h3><p class="muted" data-en="Cambridge A1 Movers &amp; A2 Flyers · separate progress">Cambridge A1 Movers &amp; A2 Flyers · tiến độ riêng</p><a href="#young" style="font-weight:700" data-en="Open Young Learners">Vào luyện thi Movers &amp; Flyers</a></div>
 
 <div class="grid2" style="margin-top:36px">
 <div class="card">
@@ -645,10 +646,13 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <div id="badgeRoot"></div>
 </section>
 <section class="view wrap" id="v-exam">
-<h2 data-en="Exam prep · IELTS, VSTEP, C1 Advanced">Luyện thi · IELTS, VSTEP, C1 Advanced</h2>
+<h2 data-en="Exam practice">Luyện thi</h2>
+<div class="card" style="margin-bottom:22px;background:var(--lav)"><h3 data-en="Cambridge Young Learners · For children">Cambridge Young Learners · Dành cho bé</h3><p class="muted" data-en="Practise all three papers with original questions, images and audio. Separate learning progress for children.">Luyện đủ ba bài thi theo format Cambridge, có tranh, giọng đọc và tiến độ riêng cho bé.</p><div class="grid2" style="gap:12px"><a class="card" style="display:block;text-decoration:none;color:var(--ink);padding:16px" href="#young-movers"><strong style="font-size:24px;color:var(--rose)">🌱 A1 Movers</strong><span class="muted" style="display:block" data-en="5 Listening · 6 Reading &amp; Writing · 4 Speaking Parts">5 Part Nghe · 6 Part Đọc &amp; Viết · 4 Part Nói</span></a><a class="card" style="display:block;text-decoration:none;color:var(--ink);padding:16px" href="#young-flyers"><strong style="font-size:24px;color:var(--rose)">🦋 A2 Flyers</strong><span class="muted" style="display:block" data-en="5 Listening · 7 Reading &amp; Writing · 4 Speaking Parts">5 Part Nghe · 7 Part Đọc &amp; Viết · 4 Part Nói</span></a></div></div>
+<h3>IELTS · VSTEP · Cambridge C1 Advanced</h3>
 <p class="muted" data-en="Practise in the real exam formats: long C1 reading and listening tasks with varied question types, Use of English, model answers and marking criteria for Writing and Speaking, a placement test and timed mock tests.">Luyện đúng định dạng đề thật: bài đọc và bài nghe dài mức C1 với nhiều dạng câu hỏi, Use of English, bài mẫu và tiêu chí chấm cho Viết và Nói, bài kiểm tra trình độ đầu vào và đề thi thử có bấm giờ.</p>
 <div id="exRoot"></div>
 </section>
+<section class="view wrap" id="v-young"><div id="youngRoot"></div></section>
 <section class="view wrap" id="v-games">
 <h2 data-en="Games">Trò chơi</h2>
 <p class="muted" data-en="Thirty-nine games for C1 vocabulary, phrases and grammar. Filter by skill below; questions are shuffled, so every round is different.">Ba mươi chín trò chơi luyện từ vựng, cụm từ và ngữ pháp C1. Lọc theo kỹ năng bên dưới; câu hỏi được xáo ngẫu nhiên nên mỗi ván đều khác.</p>
@@ -909,9 +913,9 @@ function renderHome(){
 }
 
 /* ---------- Routing ---------- */
-const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','games','mist','prog','ai','work','talk','review','week','voice','mock','lab','real','adapt','map','cam','tools'];
+const VIEWS=['home','vocab','listen','speak','read','write','grammar','c1','exam','young','games','mist','prog','ai','work','talk','review','week','voice','mock','lab','real','adapt','map','cam','tools'];
 let VIEW='home';
-function route(){const h=location.hash.slice(1);VIEW=VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW));navLearn(false);$('#navLearn').classList.toggle('on',!!document.querySelector('#navMore a.on'));document.dispatchEvent(new CustomEvent('bloom:view',{detail:VIEW}));if(h&&VIEWS.includes(h))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
+function route(){const h=location.hash.slice(1);VIEW=/^young-(movers|flyers)$/.test(h)?'young':VIEWS.includes(h)?h:'home';if(VIEW!=='games'&&typeof gReset==='function')gReset();VIEWS.forEach(x=>$('#v-'+x).classList.toggle('on',x===VIEW));document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+VIEW||(VIEW==='young'&&a.getAttribute('href')==='#exam')));navLearn(false);$('#navLearn').classList.toggle('on',!!document.querySelector('#navMore a.on'));document.dispatchEvent(new CustomEvent('bloom:view',{detail:VIEW}));if(h&&(VIEWS.includes(h)||VIEW==='young'))window.scrollTo(0,0);if(VIEW==='home'&&window.EXAM_TODAY)try{window.EXAM_TODAY()}catch(e){}}
 addEventListener('hashchange',route);
 /* "Học" opens a panel with every lesson page. On phones the menu is a bar at the bottom and the panel slides up from it. */
 function navLearn(open){const m=$('#navMore'),b=$('#navLearn');if(open===undefined)open=m.hidden;m.hidden=!open;b.setAttribute('aria-expanded',open);document.body.classList.toggle('navOpen',open)}
@@ -1994,7 +1998,7 @@ if(window.claude&&claude.use){
    body.loading is on until the last file is in; then window.__ready is set and "bloom:ready" fires.
    New files go in this list and in CORE in sw.js. */
 (function(){
-const F='readings.js readings-c1-a.js readings-c1-b.js readings-c1-c.js grammar.js games2.js arcade3.js arcade2.js arcade.js exam-manifest.js exam-place.js exam-ielts.js exam-vstep.js exam-cae.js exam-vocab.js writing-drills.js mistakes.js ai-log.js ai-lab.js work-data.js teach-data.js work.js talk-data.js talk-media.js talk-adv.js talk-art.js talk.js talk-more.js pron-data.js pron.js models-write.js models-speak.js models.js goals.js exams.js c1-read.js c1-listen.js c1-read2.js c1-listen2.js c1-tasks.js level-test.js c1-ws.js c1-game.js c1-colloc.js c1-voices.js c1-path.js c1-plus.js daily-plan.js cloud.js dict-common.js wordtap.js progress.js review.js exam-index.js search.js mock-data.js voice.js coach.js mock.js lab-data.js lab.js real-data.js real.js map-data.js wordmap.js adapt.js readplus.js files.js cam.js tools.js daily.js audio/index.js audio/index-path.js audio/index-pron.js audio/index-talk.js audio/index-new.js'.split(' ');
+const F='young-data.js young-learners.js readings.js readings-c1-a.js readings-c1-b.js readings-c1-c.js grammar.js games2.js arcade3.js arcade2.js arcade.js exam-manifest.js exam-place.js exam-ielts.js exam-vstep.js exam-cae.js exam-vocab.js writing-drills.js mistakes.js ai-log.js ai-lab.js work-data.js teach-data.js work.js talk-data.js talk-media.js talk-adv.js talk-art.js talk.js talk-more.js pron-data.js pron.js models-write.js models-speak.js models.js goals.js exams.js c1-read.js c1-listen.js c1-read2.js c1-listen2.js c1-tasks.js level-test.js c1-ws.js c1-game.js c1-colloc.js c1-voices.js c1-path.js c1-plus.js daily-plan.js cloud.js dict-common.js wordtap.js progress.js review.js exam-index.js search.js mock-data.js voice.js coach.js mock.js lab-data.js lab.js real-data.js real.js map-data.js wordmap.js adapt.js readplus.js files.js cam.js tools.js daily.js audio/index.js audio/index-path.js audio/index-pron.js audio/index-talk.js audio/index-new.js'.split(' ');
 let left=F.length,bad=0;
 const done=()=>{if(--left)return;window.__ready=Math.round(performance.now());document.body.classList.remove('loading');document.dispatchEvent(new Event('bloom:ready'));
   try{window.BLOOM&&BLOOM.renderHome()}catch(e){}

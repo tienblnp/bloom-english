@@ -2,7 +2,7 @@
    and offers a reload when the site has a newer one. A page left open (an installed app, a tab kept for hours)
    also updates itself: when it is opened again, or has been idle for a minute, it reloads into the new version,
    unless a mock exam is running or something has been typed that a reload would lose. */
-window.BLOOM_VERSION={v:'2026-12-24 23:09',note:'Học thích ứng, nghe ngoài đời, bản đồ từ, đọc thông minh, học qua ảnh, mở file, huy hiệu'};
+window.BLOOM_VERSION={v:'2026-12-29 20:28',note:'Cambridge A1 Movers và A2 Flyers · luyện theo Part và thi thử'};
 (function(){
   let newer='',last=Date.now();
   function draw(){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
@@ -21,7 +21,7 @@ window.BLOOM_VERSION={v:'2026-12-24 23:09',note:'Học thích ứng, nghe ngoài
     for(let i=0;ok&&!ok()&&i<20;i++)await new Promise(r=>setTimeout(r,1000));
     busy=0;if(ok&&!ok()){try{sessionStorage.removeItem('bloom-autoup')}catch(e){}return}location.reload()}
   /* Safe to reload: not in an exam, not recording, nothing typed in a box, and this version has not been tried already. */
-  function free(){if(document.visibilityState!=='visible'||/^#(exam|mock)/.test(location.hash)||window.BLOOM_REC_ON||document.querySelector('.mic.on'))return false;
+  function free(){if(document.visibilityState!=='visible'||/^#(exam|mock|young)/.test(location.hash)||window.BLOOM_REC_ON||document.querySelector('.mic.on'))return false;
     for(const f of document.querySelectorAll('textarea,input[type=text],input:not([type])'))if(f.value&&f.value.trim().length>2&&f.offsetParent)return false;return true}
   function safe(){try{if(sessionStorage.getItem('bloom-autoup')===newer)return false}catch(e){}return free()}
   function auto(){if(!newer||!safe())return;try{sessionStorage.setItem('bloom-autoup',newer)}catch(e){}update(()=>free()&&Date.now()-last>2500)}
