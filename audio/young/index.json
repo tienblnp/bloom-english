@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "files": {
+    "movers-01-1": {
+      "file": "/audio/young/movers-01-1.mp3",
+      "duration": 84.984,
+      "status": "pilot",
+      "language": "en-GB",
+      "voices": "Two synthetic British voices"
+    },
+    "flyers-01-1": {
+      "file": "/audio/young/flyers-01-1.mp3",
+      "duration": 88.536,
+      "status": "pilot",
+      "language": "en-GB",
+      "voices": "Two synthetic British voices"
+    }
+  }
+}
