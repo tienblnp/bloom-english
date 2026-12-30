@@ -13,14 +13,10 @@ for (const level of ["movers","flyers"]) {
     if (set.listen.length!==5) throw Error("Expected five Listening parts");
     for (const [index,part] of set.listen.entries()) {
       const rows=part.audio.map((r,i)=>{
-        if(typeof r.t!=="string" || !r.t.trim() || ![0,1].includes(r.who)) throw Error("Invalid audio script: "+level+" "+set.id+" "+index);
-        // Retain explicit pauses; give children time on question boundaries.
-        const answerPause=index===4?6:index===1?5.2:4.0;
-        const declared=Number(r.pause||0);
-        const gap=declared>=1500?Math.max(declared/1000,answerPause):
-          r.who===1?answerPause:Math.max(.38,declared/1000);
-        return {text:r.t.trim(),voice:r.who,pause:gap};
+        if(typeof r.t!=="string" || !r.t.trim() || ![0,1,2].includes(r.who)||!Number.isFinite(r.pause)) throw Error("Invalid audio script: "+level+" "+set.id+" "+index);
+        return {text:r.t.trim(),voice:r.who,pause:r.pause/1000,...(r.repeatStart?{repeatStart:true}:{})};
       });
+      if(rows.filter(r=>r.repeatStart).length!==1)throw Error("Missing repeat position");
       const id=level+"-"+String(set.id).padStart(2,"0")+"-"+(index+1);
       const hash=createHash("sha256").update(JSON.stringify(part.audio)).digest("hex");
       result.push({id,level,set:set.id,part:index+1,hash,rows});

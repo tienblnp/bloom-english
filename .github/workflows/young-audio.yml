@@ -2,28 +2,29 @@ name: British English listening audio
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [upgrade-yle-audio-20261230]
     paths:
       - 'tools/young-audio-export.mjs'
       - 'tools/young-audio-render.py'
       - 'tools/young-audio-publish.mjs'
+      - 'tools/upgrade-young-examiner.py'
       - '.github/workflows/young-audio.yml'
       - 'young-data.js'
       - 'young-bank.js'
 concurrency:
-  group: young-listening-audio
+  group: young-listening-audio-${{ github.ref_name }}
   cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   render:
-    name: Render British voices (batch ${{ matrix.shard }})
-    runs-on: ubuntu-latest
-    timeout-minutes: 90
+    name: Render narrated British voices (batch ${{ matrix.shard }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,36 +38,70 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Install open-source speech synthesis dependencies
+      - name: Install British speech synthesis dependencies
         run: |
           sudo apt-get update -qq
           sudo apt-get install -y espeak-ng ffmpeg
-          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
-          python -m pip install 'kokoro==0.9.4' 'misaki[en]' 'numpy<3'
-      - name: Render exact scripts
-        run: python tools/young-audio-render.py --shard ${{ matrix.shard }} --shards 8 --out rendered-yle
+          python -m pip install --retries 3 --timeout 60 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --retries 3 --timeout 60 'kokoro==0.9.4' 'misaki[en]' 'numpy<3'
+      - name: Render narrated practice
+        run: python tools/young-audio-render.py --shard ${{ matrix.shard }} --shards 12 --out rendered-yle
       - uses: actions/upload-artifact@v4
         with:
           name: yle-${{ matrix.shard }}
           path: rendered-yle/
-          retention-days: 3
+          retention-days: 5
+          if-no-files-found: error
+  examiner:
+    name: Fix flagged examiner prompts
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            enhance-data.js
+            tools/extra-audio-export.mjs
+            tools/upgrade-young-examiner.py
+            audio/young/examiner/index.json
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install speech synthesis
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --retries 3 --timeout 60 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --retries 3 --timeout 60 'kokoro==0.9.4' 'misaki[en]' 'numpy<3'
+      - run: python tools/upgrade-young-examiner.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: examiner-quality
+          path: examiner-quality/
+          retention-days: 5
           if-no-files-found: error
   publish:
-    name: Verify and publish MP3s
-    needs: render
-    runs-on: ubuntu-latest
+    name: Verify and stage all revised MP3s
+    needs: [render, examiner]
+    runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
+          ref: ${{ github.ref_name }}
           filter: blob:none
           sparse-checkout: |
             young-data.js
             young-bank.js
             tools/young-audio-export.mjs
             tools/young-audio-publish.mjs
+            tools/extra-audio-export.mjs
+            enhance-data.js
             audio/young
             sw.js
             version.js
@@ -75,12 +110,28 @@ jobs:
         with:
           pattern: yle-*
           path: rendered-yle
-      - run: sudo apt-get install -y ffmpeg
-      - run: node tools/young-audio-publish.mjs
-      - name: Commit only validated audio and version files
+      - uses: actions/download-artifact@v4
+        with:
+          name: examiner-quality
+          path: examiner-quality
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          node tools/young-audio-publish.mjs
+          cp examiner-quality/* audio/young/examiner/
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import {execFileSync} from 'node:child_process';
+          const files=JSON.parse(fs.readFileSync('audio/young/index.json')).files;
+          const examiner=JSON.parse(fs.readFileSync('audio/young/examiner/index.json')).files;
+          const scripts=JSON.parse(execFileSync('node',['tools/extra-audio-export.mjs'])).filter(x=>x.kind==='examiner');
+          if(Object.keys(files).length!==200||Object.keys(examiner).length!==scripts.length)throw Error('Missing audio');
+          for(const x of scripts)if(examiner[x.text]?.file!=='/audio/young/examiner/'+x.id+'.mp3')throw Error('Missing examiner '+x.text);
+          for(const x of [...Object.values(files),...Object.values(examiner)])execFileSync('ffmpeg',['-v','error','-xerror','-i','.'+x.file,'-f','null','-']);
+          console.log('Validated full decoding and exact manifest coverage: '+Object.keys(files).length+' Listening, '+Object.keys(examiner).length+' Speaking');
+          JS
+      - name: Commit validated audio to the tested branch
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add audio/young version.js sw.js
-          git diff --cached --quiet || git commit -m "Publish AI British English audio for all 200 Young Learners Listening parts"
-          git push origin HEAD:main
+          git diff --cached --quiet || git commit -m "Publish validated narrated British audio with clear spelling and examples"
+          git push origin HEAD:${{ github.ref_name }}

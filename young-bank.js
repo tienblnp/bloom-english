@@ -121,7 +121,7 @@ function makeListening(t,f,seed,words){
  const formRows=f?[['Family name',family],['Age',String(age)],['Meeting place: the '+placeWords.slice(0,-1).join(' ')+' ___',placeWords.at(-1)],['Activity: '+activityWords.slice(0,-1).join(' ')+' ___',activityWords.at(-1)],['Meeting time',tm]]:[['Name',name],['Age',String(age)],['Day',t.day],['Bring',t.bring],['Meeting time',tm]];
  const l2=part('Listen and write','Nghe và điền thông tin','Listen and write a word, short name or number on each line.',formRows.map(([p,a],i)=>q(p,a,null,i===4?{accept:[tm.replace(':','.'),spokenTime(tm)]}:{})),{
  kind:'form',heading:t.title+' — '+(f?'Booking form':'Activity form'),exampleText:'Example: Group: Blue. Listen carefully to the spelling and numbers.',
- audio:audio(['Hello! Are you in the Blue group?','Yes, I am.',{t:'What is your '+(f?'family name':'name')+'?',who:0},{t:idName+'. '+spell(idName)+'.',who:1,pause:2300},{t:'How old are you?',who:0},{t:'I am '+age+' years old.',who:1,pause:2300},...(f?[{t:'Where are you meeting us?',who:0},{t:'At the '+t.place+'.',who:1,pause:2300},{t:'What would you like to do?',who:0},{t:'I would like to '+t.activity+'.',who:1,pause:2300}]:[{t:'Which day are you coming?',who:0},{t:'On '+t.day+'.',who:1,pause:2300},{t:'Please remember to bring '+articles(t.bring)+'.',who:0},{t:'All right, I will bring it.',who:1,pause:2300}]),{t:'Meet at '+spokenTime(tm)+'.',who:0},{t:'Wonderful, thank you!',who:1,pause:2100}])
+ audio:audio(['Hello! Are you with the Blue group?','Yes, I am.',{t:'What is your '+(f?'family name':'name')+'?',who:0},{t:idName+'. '+spell(idName)+'.',who:1,pause:2300},{t:'How old are you?',who:0},{t:'I am '+age+' years old.',who:1,pause:2300},...(f?[{t:'Where are you meeting us?',who:0},{t:'At the '+t.place+'.',who:1,pause:2300},{t:'What would you like to do?',who:0},{t:'I would like to '+t.activity+'.',who:1,pause:2300}]:[{t:'Which day are you coming?',who:0},{t:'On '+t.day+'.',who:1,pause:2300},{t:'Please remember to bring '+articles(t.bring)+'.',who:0},{t:pluralWords.has(t.bring)?'All right, I will bring them.':'All right, I will bring it.',who:1,pause:2300}]),{t:'Meet at '+spokenTime(tm)+'.',who:0},{t:'Wonderful, thank you!',who:1,pause:2100}])
  });
  const pool=sample([...new Map(words.map(w=>[dict[w].icon,w])).values()],8,seed+130),imgs=shuffle(pool,seed+131).map(w=>pic(dict[w].icon,w)),mapIds=sample([1,2,3,4,5,6,7],5,seed+133),mapNames=sample(names,6,seed+134);
  const l3=part('Listen and match pictures','Nghe và ghép tranh','Listen and choose the letter of the correct picture for each person.',mapIds.map((k,i)=>q(mapNames[i+1],'ABCDEFGH'[k],null,{kind:'match',icon:scenePeople[i]})),{
@@ -274,7 +274,7 @@ function makeSpeaking(t,f,seed,st,spec){
  });
  const pOdd=part('Odd one out','Tìm tranh khác nhóm','For each set of four pictures, choose the one that is different and explain why.',odd,{kind:'speaking',groups});
  const pOther=part('Personal questions','Hỏi đáp cá nhân','Answer the questions aloud in English.',[
-  open('Do you enjoy visiting a '+t.place+'? Why?', 'Yes, I do. It is interesting and fun.','Give your own answer and a reason.'),
+  open('Do you enjoy visiting '+articles(t.place)+'? Why?', 'Yes, I do. It is interesting and fun.','Give your own answer and a reason.'),
   open('What do you usually do on '+t.day+'?', 'I usually spend time with my family.','Describe your routine.'),
   open(f?'Tell me about a time you travelled by '+t.transport+'.':'What do you like doing with your friends?',f?'Last week I travelled with my family. It was a nice journey.':'I like playing games with my friends.','Give a relevant detail in a clear sentence.'),
   open(f?'What would you like to do next weekend? Why?':'What is your favourite thing to eat?',f?'I would like to '+t.activity+' because it is fun.':'I like '+stripped(t.treat)+'.','Give your own answer.')
@@ -296,5 +296,62 @@ function makeSet(t,level){
 }
 window.BLOOM_YLE_SETS={};
 for(const level of ['movers','flyers'])window.BLOOM_YLE_SETS[level]=[{...BASE[level],id:1,title:'First adventure',titleVi:'Chuyến phiêu lưu đầu tiên'},...THEMES.map(t=>makeSet(t,level))];
+// Original, narrated listening scripts. Preserve all question objects and answer keys.
+const numberWords=['one','two','three','four','five'];
+const listenIntro=[
+ 'Look at the picture and the names. Match each name to the correct person.',
+ 'Look at the form. Write one word or number in each gap.',
+ 'Look at the pictures. Match each person or place to the correct picture.',
+ 'Listen to five short conversations. Choose the picture that answers each question.',
+ 'Look at the picture. Listen and colour the objects or write words as instructed.'
+];
+function ennarrate(p,index,setId){
+ const source=p.audio, out=[];
+ const row=(t,who,pause,extra={})=>({t,who,pause,...extra});
+ const narrator=(t,pause=700,extra={})=>out.push(row(t,2,pause,extra));
+ const clean=t=>t.trim().replace(/^That is right\. Three\.\s*/,'').replace(/^Question\s+(?:one|two|three|four|five|[1-5])\.\s*/i,'').replace(/^(?:Now question one|Two|Three|Four|Five)\.\s*/,'');
+ const gap=[5200,6500,5500,5200,7500][index];
+ function dialogue(rows,lastPause){
+  rows.forEach((r,i)=>out.push(row(clean(r.t),i%2,i===rows.length-1?lastPause:450)));
+ }
+ narrator('Part '+numberWords[index]+'. '+listenIntro[index]+' Take a moment to look.',6500);
+ narrator('Here is an example.',650);
+ let groups=[];
+ if(index===3){
+  for(const r of source){
+   if(/^Question\s+[1-5]\./i.test(r.t))groups.push([r]);
+   else if(groups.length)groups.at(-1).push(r);
+  }
+  // This example is intentionally original and not a scored question.
+  narrator('Which animal is it?',550);
+  dialogue([{t:'Is it a dog?'},{t:"No, it is a cat."}],500);
+  narrator('Choose the picture of the cat.',5000);
+ }else if(index===2&&setId===1){
+  // The first original set embeds its worked example in the first exchange.
+  const first=source[0].t, split=first.indexOf('. ')+1;
+  if(split<1)throw Error('Missing example sentence');
+  dialogue([{t:first.slice(0,split)},{t:'I see the example.'}],5000);
+  const amended=source.length===9?[...source.slice(0,6),{t:'What did you see at the café?'},source[6],...source.slice(7)]:source;
+  groups=Array.from({length:5},(_,i)=>amended.slice(i*2,i*2+2).map((r,j)=>i===0&&j===0?{...r,t:first.slice(split+1)}:r));
+ }else{
+  dialogue(source.slice(0,2),5000);
+  groups=Array.from({length:5},(_,i)=>source.slice(2+i*2,4+i*2));
+ }
+ if(groups.length!==5||groups.some(g=>g.length<2))throw Error('Five complete listening exchanges required: '+setId+' Part '+(index+1)+' '+groups.map(g=>g.length).join(','));
+ narrator('Now the questions.',1000,{repeatStart:true});
+ groups.forEach((g,i)=>{
+  // Narrator reads the numbered question, while the two characters have a conversation.
+  if(index===3){
+   narrator('Number '+numberWords[i]+'. '+clean(g[0].t),650);
+   dialogue(g.slice(1),gap);
+  }else{
+   narrator('Number '+numberWords[i]+'.',450);
+   dialogue(g,gap);
+  }
+ });
+ narrator('That is the end of Part '+numberWords[index]+'.',1200);
+ return {...p,audio:out};
+}
+for(const sets of Object.values(window.BLOOM_YLE_SETS))for(const set of sets)set.listen=set.listen.map((p,i)=>ennarrate(p,i,set.id));
 window.BLOOM_YLE_ART_THEME=Object.fromEntries(THEMES.map(t=>[t.scene,{title:t.title,icon:t.icon,place:t.place}]));
 })();

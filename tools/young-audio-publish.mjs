@@ -10,7 +10,7 @@ for(const dir of readdirSync(root,{withFileTypes:true}).filter(p=>p.isDirectory(
   const folder=join(root,dir.name);
   const manifest=JSON.parse(readFileSync(join(folder,"manifest.json"),"utf8"));
   for(const [id,row] of Object.entries(manifest)){
-    if(manifests.has(id)||!expected.has(id)||row.scriptSha256!==expected.get(id).hash||row.language!=="en-GB")throw Error("Mismatched or duplicate audio: "+id);
+    if(manifests.has(id)||!expected.has(id)||row.scriptSha256!==expected.get(id).hash||row.language!=="en-GB"||row.qualityRevision!==3||!Number.isFinite(row.repeatFrom)||row.repeatFrom<=0||row.repeatFrom>=row.duration)throw Error("Mismatched or duplicate audio: "+id);
     const file=join(folder,id+".mp3");
     if(statSync(file).size<15000||!Number.isFinite(row.duration)||row.duration<15)throw Error("Bad audio "+id);
     const probe=JSON.parse(execFileSync("ffprobe",["-v","error","-show_streams","-show_format","-of","json",file],{encoding:"utf8"}));
@@ -26,9 +26,9 @@ for(const id of [...expected.keys()].sort()){
   copyFileSync(file,join("audio/young",id+".mp3"));
   files[id]=row;
 }
-writeFileSync("audio/young/index.json",JSON.stringify({version:2,files},null,2)+"\n");
+writeFileSync("audio/young/index.json",JSON.stringify({version:3,files},null,2)+"\n");
 const time=new Date(Date.now()+7*3600000).toISOString().slice(0,16).replace("T"," ");
-const version=readFileSync("version.js","utf8").replace(/v:'[^']+'/,"v:'"+time+"'").replace(/note:'[^']*'/,"note:'200 Part Listening Movers & Flyers · audio AI Anh-Anh'");
+const version=readFileSync("version.js","utf8").replace(/v:'[^']+'/,"v:'"+time+"'").replace(/note:'[^']*'/,"note:'Movers & Flyers · audio Anh-Anh, ví dụ và hai lượt nghe'");
 writeFileSync("version.js",version);
 const sw=readFileSync("sw.js","utf8").replace(/const VERSION='bloom-v(\d+)'/,(_,i)=>"const VERSION='bloom-v"+(+i+1)+"'");
 writeFileSync("sw.js",sw);
