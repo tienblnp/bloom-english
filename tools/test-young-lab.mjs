@@ -10,7 +10,7 @@ for(const [id,c] of Object.entries(cues.files)){assert.equal(c.hash,baseFiles[id
 const html='<!doctype html><meta charset="utf-8"><style>body{font:16px Arial} button{padding:8px;margin:3px} .card{padding:10px;border:1px solid #ddd} :root{--card:white;--line:#ddd;--ink:#222;--lav:#f4edff;--soft:#666;--lav2:#a9c} </style><div id="youngRoot"></div><script>window.BLOOM={L:(vi,en)=>vi,lang:()=>"vi",toast:t=>window.__toast=t};window.BLOOM_TTS={stop(){},play:async()=>"end"};navigator.serviceWorker.register("/sw.js");</script><script src="/young-data.js"></script><script src="/young-bank.js"></script><script src="/young-art.js"></script><script src="/young-learners.js"></script>';
 const server=http.createServer(async(req,res)=>{
  try{const p=new URL(req.url,'http://localhost').pathname;
- if(p==='/__yle_test'){res.writeHead(200,{'Content-Type':'text/html'});res.end(html);return}
+ if(p==='/__yle_test'||p==='/index.html'||p==='/'){res.writeHead(200,{'Content-Type':'text/html'});res.end(html);return}
  const fp=path.join(rootDir,p);let bytes;try{bytes=await fs.readFile(fp)}catch{if(p.startsWith('/audio/young/')&&p.endsWith('.mp3')){res.writeHead(404);res.end();return}bytes=Buffer.from('')}
  const mime=p.endsWith('.mp3')?'audio/mpeg':p.endsWith('.json')?'application/json':p.endsWith('.js')?'text/javascript':p.endsWith('.html')?'text/html':'application/octet-stream';
  const rg=/^bytes=(\d+)-(\d*)$/.exec(req.headers.range||'');
