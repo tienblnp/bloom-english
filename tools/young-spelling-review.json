@@ -3,381 +3,681 @@
   "parts": 80,
   "sequences": 101,
   "letterOccurrences": 439,
-  "minimumWaveformCorrelation": 0.9726,
-  "minimumGapSeconds": 0.38,
+  "minimumWaveformCorrelation": 0.97538,
+  "minimumGapSeconds": 0.3799,
   "bank": {
-    "voice": "bf_emma",
+    "voice": "British neural letter-name candidates; same Emma voice preferred",
     "letters": {
-      "A": {
-        "phonemes": "ˈA",
-        "duration": 0.3,
-        "sha256": "d78a633d3365ebf81475f1de6f5304f57fc0a15da097df77f5870e084b6fab86",
-        "asr": "The letter is. A.",
-        "asrMatch": true,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is. A.",
-          "The letter is, is. A.",
-          "The letter is. A."
-        ]
-      },
-      "B": {
-        "phonemes": "bˈiː",
-        "duration": 0.28,
-        "sha256": "0cb2f317e4a9d95a303b99b4736d0f348c27c31ad23bba80ae908aad59eaf56f",
-        "asr": "The letter is, is, is, is, is. The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
-          "The letter is, is, is, is, is. The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is"
-        ]
-      },
-      "C": {
-        "phonemes": "sˈiː",
-        "duration": 0.3,
-        "sha256": "016452e14fd28ff1b7c589828591a74897e2784f4c357ffa861da98f87197321",
-        "asr": "The letter is. Save.",
-        "asrMatch": false,
-        "style": 0,
-        "speed": 0.88,
-        "candidateReads": [
-          "The letter is. Save."
-        ]
-      },
-      "D": {
-        "phonemes": "dˈiː",
-        "duration": 0.3,
-        "sha256": "8b75de205b694d8f6fc50a41bb7cbf19fa7451e631bd8bc9602b9e4ffbc71a91",
-        "asr": "The letter is, is. Date.",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is, is. Date.",
-          "The letter is.",
-          "The letter is, is. Date."
-        ]
-      },
       "E": {
         "phonemes": "ˈiː",
-        "duration": 0.28,
-        "sha256": "3848fa3d0e7916234cb3e6eb75614b516bb70798bf311c69065dbb559bb9d7ce",
-        "asr": "The letter is. Date.",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
-          "The letter is. Date."
-        ]
-      },
-      "F": {
-        "phonemes": "ˈɛf",
-        "duration": 0.25,
-        "sha256": "703eaa00583924028d8fc45521341718158473700504d82fa18e39b80d56ebaa",
-        "asr": "The letter is, is. F.",
+        "duration": 0.73175,
+        "sha256": "fc20a19a62f05daf472b83f1ca26aab6375a800ef8e956d5191a052c54abce8b",
+        "asr": "Write the letter E.",
         "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is...",
-          "The letter is, is. F.",
-          "The letter is. F-E-R-E-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S"
-        ]
-      },
-      "G": {
-        "phonemes": "ʤˈiː",
-        "duration": 0.3,
-        "sha256": "b550c9d19daf539b077597f845de046f2c846531fc46e40e949e5c32b451ca75",
-        "asr": "The letter is.",
-        "asrMatch": false,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is.",
-          "The letter is.",
-          "The letter is."
-        ]
-      },
-      "H": {
-        "phonemes": "ˈAʧ",
-        "duration": 0.26,
-        "sha256": "2cc1ac308ebc5c91482ea8b4fe5191ed5d857c3ef877c4155f881029f3a87bb6",
-        "asr": "The letter is, is, eight.",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is.",
-          "The letter is. Eight.",
-          "The letter is, is, eight."
-        ]
-      },
-      "I": {
-        "phonemes": "ˈI",
-        "duration": 0.23,
-        "sha256": "eff3b2e0472f43b189074ca05f74b14f91e42e548a8a1ba118fcbc737edd0628",
-        "asr": "The letter is, is. I.",
-        "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is.",
-          "The letter is, is. I.",
-          "The letter is. Eyes."
-        ]
-      },
-      "J": {
-        "phonemes": "ʤˈA",
-        "duration": 0.4,
-        "sha256": "e8f4ca3c4a11764b26ef3afcb5da41cfa02ea9c5aed7b775aef12b9317c8157d",
-        "asr": "The letter is, is. J",
-        "asrMatch": true,
-        "style": 0,
-        "speed": 0.88,
-        "candidateReads": [
-          "The letter is, is. J",
-          "The letter is.",
-          "The letter is is. J.D.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S."
+        "sequenceAsr": "M-E-X.",
+        "sequenceMatch": true,
+        "source": "carrier-end",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-A-X.",
+            "carrier": "Write the letter. Date.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M-A-D-X-D-D-M-A-",
+            "carrier": "Write the letter early.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "M-A-T-E-X-T-E-M-",
+            "carrier": "Write the letter. An e.",
+            "sequenceMatch": false,
+            "carrierMatch": true
+          },
+          {
+            "source": "carrier-end",
+            "recognition": "M-E-X.",
+            "carrier": "Write the letter E.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
       "K": {
         "phonemes": "kˈA",
         "duration": 0.29,
         "sha256": "e814bfb13afcc4557916783e787a481c512c92b3e3057e81ca0570cedfb8fa7a",
-        "asr": "The letter is is. K.",
+        "asr": "Write the letter K.",
         "asrMatch": true,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is. Case.",
-          "The letter is is. K.",
-          "The letter is is. K."
-        ]
-      },
-      "L": {
-        "phonemes": "ˈɛl",
-        "duration": 0.33,
-        "sha256": "c8a5d5eb8f8542fb10fb80ef4f809c22d6d0173cc33f968a1ac917b05511ed0d",
-        "asr": "The letter is, is. L.",
-        "asrMatch": true,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is. Else.",
-          "The letter is.",
-          "The letter is, is. L."
-        ]
-      },
-      "M": {
-        "phonemes": "ˈɛm",
-        "duration": 0.37,
-        "sha256": "b6c65b801c9eca32e5dac029eb4c0a62839175702fc920ba21c725bb40b46f19",
-        "asr": "The letter is, is. M.",
-        "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is.",
-          "The letter is, is. M.",
-          "The letter is. End."
-        ]
-      },
-      "N": {
-        "phonemes": "ˈɛn",
-        "duration": 0.38,
-        "sha256": "3ac4c68fbc90f37591b8dc90238ba7986dc099a13987c868fa7e9777cfd30594",
-        "asr": "The letter is. End.",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is. End.",
-          "The letter is.",
-          "The letter is. End."
-        ]
-      },
-      "O": {
-        "phonemes": "ˈQ",
-        "duration": 0.32,
-        "sha256": "5c266d272512d8e0d3e0c4f59528d8a06d0cf7bb969caf112407972a44e45ded",
-        "asr": "The letter is. Those.",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is, is, goes.",
-          "The letter is.",
-          "The letter is. Those."
-        ]
-      },
-      "P": {
-        "phonemes": "pˈiː",
-        "duration": 0.28,
-        "sha256": "2dcd0befc7f211ad5f93f9b9c379a05073d950a7b2d236be9cdc72cbcb2a66af",
-        "asr": "The letter is. People.",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is, is. People.",
-          "The letter is. People."
+        "sequenceAsr": "M K X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M K X.",
+            "carrier": "Write the letter K.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
       "Q": {
         "phonemes": "kjˈuː",
         "duration": 0.32,
         "sha256": "2433e74da1d93891ffc1b7a4cc9b6eae90cdb0940ead26b6a759d363866a75fc",
-        "asr": "The letter is, is. Queue.",
+        "asr": "Write the letter Q.",
         "asrMatch": true,
-        "style": 0,
-        "speed": 0.88,
-        "candidateReads": [
-          "The letter is, is. Queue.",
-          "The letter is.",
-          "The letter is, is, q."
+        "sequenceAsr": "M-Q-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-Q-X.",
+            "carrier": "Write the letter Q.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
-      "R": {
-        "phonemes": "ˈɑː",
-        "duration": 0.35,
-        "sha256": "0056d246070835e9b803f5b6a65d4e4fc30d4bfd4c9a913a3b7698e53d6b22ff",
-        "asr": "The letter is. Earth.",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is. Us.",
-          "The letter is.",
-          "The letter is. Earth."
+      "W": {
+        "phonemes": "dˈʌbəl jˌuː",
+        "duration": 0.64,
+        "sha256": "dddf168e733945d85ae8d4af96cbcd1e0f4befd5b1ef11c9af1baa91f6b3c004",
+        "asr": "Write the letter W.",
+        "asrMatch": true,
+        "sequenceAsr": "M.W.X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M.W.X.",
+            "carrier": "Write the letter W.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
-      "S": {
-        "phonemes": "ˈɛs",
-        "duration": 0.33,
-        "sha256": "2c28983bccf493d88f9edf3fcda776e2a62a5adea164099ceba365d873537de6",
-        "asr": "The letter is. S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S",
+      "B": {
+        "phonemes": "bˈiː",
+        "duration": 0.8508333333333333,
+        "sha256": "348406dd4f2688c753e3787ed998f938fc0b5218296c91537c059a1f7e19e8fa",
+        "asr": "Write the letter. A B.",
         "asrMatch": true,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is. S.",
-          "The letter is s.",
-          "The letter is. S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S"
+        "sequenceAsr": "MBX.",
+        "sequenceMatch": true,
+        "source": "explicit-0.78",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M B X.",
+            "carrier": "Write the letter, babe.",
+            "sequenceMatch": true,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M-A-B-X-S-M-A-B-",
+            "carrier": "Write the letter. A B.",
+            "sequenceMatch": false,
+            "carrierMatch": true
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "MBX.",
+            "carrier": "Write the letter. A B.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "H": {
+        "phonemes": "ˈAʧ",
+        "duration": 0.831125,
+        "sha256": "55c2f5f7e160920e7391caef1e6b03aa6f102c79f38c35531a874056c028202c",
+        "asr": "Write the letter H.",
+        "asrMatch": true,
+        "sequenceAsr": "M H X.",
+        "sequenceMatch": true,
+        "source": "carrier-end",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-8-X.",
+            "carrier": "Write the letter A.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M-N-H-X.",
+            "carrier": "Write the letter. An H.",
+            "sequenceMatch": false,
+            "carrierMatch": true
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "M-L-H-X.",
+            "carrier": "Write the letter, an H.",
+            "sequenceMatch": false,
+            "carrierMatch": true
+          },
+          {
+            "source": "carrier-end",
+            "recognition": "M H X.",
+            "carrier": "Write the letter H.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "N": {
+        "phonemes": "ˈɛn",
+        "duration": 0.6919583333333333,
+        "sha256": "760be93c09ceeb3ebef684ba94c605a24c4f6b1b7b74d9cd49614ccf2da347de",
+        "asr": "Write the letter N.",
+        "asrMatch": true,
+        "sequenceAsr": "M-N-X.",
+        "sequenceMatch": true,
+        "source": "carrier-end",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M and X.",
+            "carrier": "Write the letter. End.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M and then X.",
+            "carrier": "Write the letter as end.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "M, then X.",
+            "carrier": "Write the letter. At end.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "carrier-end",
+            "recognition": "M-N-X.",
+            "carrier": "Write the letter N.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
       "T": {
         "phonemes": "tˈiː",
         "duration": 0.29,
         "sha256": "7a36e2dabd03156bcc12f9f5e81c9fe052e45ce8a8c80df231cbdac7c6d27071",
-        "asr": "The letter is is. T.",
+        "asr": "Write the letter T.",
         "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is. Teeth.",
-          "The letter is is. T.",
-          "The letter is."
+        "sequenceAsr": "M-T-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-T-X.",
+            "carrier": "Write the letter T.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "Z": {
+        "phonemes": "zˈɛd",
+        "duration": 0.4,
+        "sha256": "741f0a821d2cd5fcbd6c814d239c55abd2cfef28bf4c8cc29c685d0bf6f25906",
+        "asr": "Write the letter to Z.",
+        "asrMatch": true,
+        "sequenceAsr": "M-Z-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-Z-X.",
+            "carrier": "Write the letter to Z.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "C": {
+        "phonemes": "sˈiː",
+        "duration": 0.7569583333333333,
+        "sha256": "df4a7d781628911a7d12fe9e0c813d494b6254ffdce23265794eb0ae2bd8e9ab",
+        "asr": "Write the letter, er, C.",
+        "asrMatch": true,
+        "sequenceAsr": "M. C. X.",
+        "sequenceMatch": true,
+        "source": "explicit-0.68",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-C-X.",
+            "carrier": "Write the letter. Save.",
+            "sequenceMatch": true,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M. C. X.",
+            "carrier": "Write the letter, er, C.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "I": {
+        "phonemes": "ˈI",
+        "duration": 0.23,
+        "sha256": "eff3b2e0472f43b189074ca05f74b14f91e42e548a8a1ba118fcbc737edd0628",
+        "asr": "Write the letter I.",
+        "asrMatch": true,
+        "sequenceAsr": "M-I-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-I-X.",
+            "carrier": "Write the letter I.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "O": {
+        "phonemes": "ˈQ",
+        "duration": 0.7075416666666666,
+        "sha256": "9cd4dd1479055577965070a49be787b4d4b928c5d3cfaa1e4d6cef263c662b7c",
+        "asr": "Write the letter O.",
+        "asrMatch": true,
+        "sequenceAsr": "M-O-X-",
+        "sequenceMatch": true,
+        "source": "carrier-end",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M. Those. X.",
+            "carrier": "Write the letter. Those.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M, Z, O, X.",
+            "carrier": "Write the letter. Hello.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "M. Hello. X.",
+            "carrier": "Write the letter, although...",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "carrier-end",
+            "recognition": "M-O-X-",
+            "carrier": "Write the letter O.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
       "U": {
         "phonemes": "jˈuː",
         "duration": 0.26,
         "sha256": "5765f6e32a91ff02f4941d94870195f9700f7bee3294771b8235d4ffb35bebce",
-        "asr": "The letter is, is, you.",
+        "asr": "Write the letter U.",
         "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is, is used.",
-          "The letter is, is, you.",
-          "The letter is used."
+        "sequenceAsr": "M-U-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-U-X.",
+            "carrier": "Write the letter U.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
-      "V": {
-        "phonemes": "vˈiː",
-        "duration": 0.28,
-        "sha256": "170083dce5710a6fb3f5c248b2a7c50f2020c5158db0941087aba1918a646ed2",
-        "asr": "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is,",
-        "asrMatch": false,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
-          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is,"
+      "F": {
+        "phonemes": "ˈɛf",
+        "duration": 0.25,
+        "sha256": "f72774c0856e620b784d8ba83ee17e9a5d543305d3949ad944d8b624c596ac53",
+        "asr": "Write the letter F.",
+        "asrMatch": true,
+        "sequenceAsr": "M-F-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-F-X.",
+            "carrier": "Write the letter F.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
-      "W": {
-        "phonemes": "dˈʌbəl jˌuː",
-        "duration": 0.64,
-        "sha256": "91e9b1b86fa0c650c65da399524a35ec0ffcf7b7db21810f6b869e9ef80d9717",
-        "asr": "The letter is. W.",
+      "L": {
+        "phonemes": "ˈɛl",
+        "duration": 0.33,
+        "sha256": "bcd54feeb67d8f6370d6a49d723c7daadea6cb1e99c8d3986b89af735c1bfb50",
+        "asr": "Write the letter L.",
         "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is. W.",
-          "The letter is. W.",
-          "The letter is. W."
+        "sequenceAsr": "M L X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M L X.",
+            "carrier": "Write the letter L.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "R": {
+        "phonemes": "ˈɑː",
+        "duration": 0.7265,
+        "sha256": "0ecfd44d42d9802a357800c0f895cc6240ab6e83538ef5fe3cdfdf06de8779de",
+        "asr": "Write the letter R.",
+        "asrMatch": true,
+        "sequenceAsr": "M-R-X.",
+        "sequenceMatch": true,
+        "source": "carrier-end",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-O-S-X.",
+            "carrier": "Write the letter. Erd.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M, letter X.",
+            "carrier": "Write the letter later.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "M. The. X.",
+            "carrier": "Write the letter. It's a...",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "carrier-end",
+            "recognition": "M-R-X.",
+            "carrier": "Write the letter R.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
       "X": {
         "phonemes": "ˈɛks",
         "duration": 0.24,
-        "sha256": "b39ee53dd93f86d621bba2a3e2958ae216d3a372a855802fdf63b6f111e911e0",
-        "asr": "The letter is, is. X.",
+        "sha256": "4f0ad804790a81fc4ec00406b7c5fe707f6484c6d6a9bc82b311a3123b20bc1f",
+        "asr": "Write the letter X.",
         "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is, is. Sex.",
-          "The letter is, is. X.",
-          "The letter is, is, x, y, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z,"
+        "sequenceAsr": "M-X-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-X-X.",
+            "carrier": "Write the letter X.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "A": {
+        "phonemes": "ˈA",
+        "duration": 0.3,
+        "sha256": "84b11dfd5e74930f0467829a0f994da3a3edd78ee3b5085b009ca2f446b79a51",
+        "asr": "Write the letter A.",
+        "asrMatch": true,
+        "sequenceAsr": "M-A-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-A-X.",
+            "carrier": "Write the letter A.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "G": {
+        "phonemes": "ʤˈiː",
+        "duration": 0.3,
+        "sha256": "92ce970c8db03a71bf8fe5fc4430d8385c0b1fc12d1b9e1d7c6bfe66e39ed6de",
+        "asr": "Write the letter G.",
+        "asrMatch": true,
+        "sequenceAsr": "M.G.X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M.G.X.",
+            "carrier": "Write the letter G.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "M": {
+        "phonemes": "ˈɛm",
+        "duration": 0.37,
+        "sha256": "3a3c1ffbc807c22a87dc6cf9ae57cb9fe5271290047d4b05c520daea06edba81",
+        "asr": "Write the letter M.",
+        "asrMatch": true,
+        "sequenceAsr": "M-M-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-M-X.",
+            "carrier": "Write the letter M.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "S": {
+        "phonemes": "ˈɛs",
+        "duration": 0.33,
+        "sha256": "79466546d4ffe917a61632b7d77f9d3ac0bfd68fbdfd61f4129d93c09fc7cd2c",
+        "asr": "Write the letter S.",
+        "asrMatch": true,
+        "sequenceAsr": "M-S-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-S-X.",
+            "carrier": "Write the letter S.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
       "Y": {
         "phonemes": "wˈI",
         "duration": 0.32,
         "sha256": "c7c77d79e8364c05bb97babf76eeb108b529c20adf58d1dacb88a7035312eb6e",
-        "asr": "The letter is as Y.",
+        "asr": "Write the letter Y.",
         "asrMatch": true,
-        "style": 1,
-        "speed": 0.9,
-        "candidateReads": [
-          "The letter is, is. Wise.",
-          "The letter is as Y.",
-          "The letter is is. Wise."
+        "sequenceAsr": "M. Y. X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M. Y. X.",
+            "carrier": "Write the letter Y.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       },
-      "Z": {
-        "phonemes": "zˈɛd",
-        "duration": 0.4,
-        "sha256": "02294431739d49cae9620c6b3c4b12812fa7b7f1dc66124b056006453e08e96f",
-        "asr": "The letter is. Z.",
+      "D": {
+        "phonemes": "dˈiː",
+        "duration": 0.7824166666666666,
+        "sha256": "b369af9525775f6194c66806b02c065680be2e9009006758fd63649b41faa6b9",
+        "asr": "Write the letter D.",
         "asrMatch": true,
-        "style": 2,
-        "speed": 0.84,
-        "candidateReads": [
-          "The letter is as. Does ed.",
-          "The letter is. Z.",
-          "The letter is. Z."
+        "sequenceAsr": "M-D-X.",
+        "sequenceMatch": true,
+        "source": "carrier-end",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M. D. X.",
+            "carrier": "Write the letter. Date.",
+            "sequenceMatch": true,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M. R. D. X.",
+            "carrier": "Write the letter. rd",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "M. D. X.",
+            "carrier": "Write the letter adi.",
+            "sequenceMatch": true,
+            "carrierMatch": false
+          },
+          {
+            "source": "carrier-end",
+            "recognition": "M-D-X.",
+            "carrier": "Write the letter D.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "J": {
+        "phonemes": "ʤˈA",
+        "duration": 0.4,
+        "sha256": "d6b4c02b598a22d4594039245e645cea3f0dec8373d97306aae54cf9e3e385d0",
+        "asr": "Write the letter. J",
+        "asrMatch": true,
+        "sequenceAsr": "M.J.X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M.J.X.",
+            "carrier": "Write the letter. J",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "P": {
+        "phonemes": "pˈiː",
+        "duration": 0.28,
+        "sha256": "2dcd0befc7f211ad5f93f9b9c379a05073d950a7b2d236be9cdc72cbcb2a66af",
+        "asr": "Write the letter. P.",
+        "asrMatch": true,
+        "sequenceAsr": "M-P-X.",
+        "sequenceMatch": true,
+        "source": "context-v1",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M-P-X.",
+            "carrier": "Write the letter. P.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
+        ]
+      },
+      "V": {
+        "phonemes": "vˈiː",
+        "duration": 0.4756666666666667,
+        "sha256": "097ee3dd476d086b774dacfb9915a82cdf07737bca282080913cf5648fc2975b",
+        "asr": "Write the letter V.",
+        "asrMatch": true,
+        "sequenceAsr": "M-V-X.",
+        "sequenceMatch": true,
+        "source": "piper-cori",
+        "candidates": [
+          {
+            "source": "context-v1",
+            "recognition": "M phase X.",
+            "carrier": "Write the letter V's.",
+            "sequenceMatch": false,
+            "carrierMatch": false
+          },
+          {
+            "source": "explicit-0.68",
+            "recognition": "M. The V. X.",
+            "carrier": "Write the letter a-v.",
+            "sequenceMatch": false,
+            "carrierMatch": true
+          },
+          {
+            "source": "explicit-0.78",
+            "recognition": "M of e, x.",
+            "carrier": "Write the letter. A V.",
+            "sequenceMatch": false,
+            "carrierMatch": true
+          },
+          {
+            "source": "carrier-end",
+            "recognition": "M-V-X-V-V-V-X-V-",
+            "carrier": "Write the letter V.",
+            "sequenceMatch": false,
+            "carrierMatch": true
+          },
+          {
+            "source": "piper-cori",
+            "recognition": "M-V-X.",
+            "carrier": "Write the letter V.",
+            "sequenceMatch": true,
+            "carrierMatch": true
+          }
         ]
       }
     },
-    "sequences": {
-      "DAISY": "Date. A. I. S. Y.",
-      "IVY": "I. Phase. Y.",
-      "BOOKS": "B. Those. Those. K. S.",
-      "WEST": "W.A.S.T.",
-      "GATE": "G.A.T.A.",
-      "OPEN": "Those. People. The. End.",
-      "MAY": "M. A. Y.",
-      "THROW": "T. A. R. O. W.",
-      "ABCDEFGHIJKLM": "A, B, C, D, A, F, G, A, I, J, K, L, M.",
-      "NOPQRSTUVWXYZ": "And those. P. Q. R. S. T. U. V. W. X. Y. Z."
-    }
+    "sequences": {}
   }
 }

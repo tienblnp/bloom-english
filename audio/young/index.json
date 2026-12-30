@@ -13,7 +13,7 @@
     },
     "flyers-01-2": {
       "file": "/audio/young/flyers-01-2.mp3",
-      "duration": 113.325,
+      "duration": 115.112,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -48,12 +48,12 @@
             {
               "letter": "E",
               "start": 39.175,
-              "end": 39.455
+              "end": 39.9068
             },
             {
               "letter": "R",
-              "start": 39.835,
-              "end": 40.185
+              "start": 40.2867,
+              "end": 41.0132
             }
           ]
         },
@@ -62,38 +62,38 @@
           "timings": [
             {
               "letter": "H",
-              "start": 68.28,
-              "end": 68.54
+              "start": 69.1082,
+              "end": 69.9394
             },
             {
               "letter": "I",
-              "start": 68.92,
-              "end": 69.15
+              "start": 70.3194,
+              "end": 70.5494
             },
             {
               "letter": "L",
-              "start": 69.53,
-              "end": 69.86
+              "start": 70.9294,
+              "end": 71.2594
             },
             {
               "letter": "L",
-              "start": 70.24,
-              "end": 70.57
+              "start": 71.6394,
+              "end": 71.9694
             },
             {
               "letter": "T",
-              "start": 70.95,
-              "end": 71.24
+              "start": 72.3494,
+              "end": 72.6394
             },
             {
               "letter": "O",
-              "start": 71.62,
-              "end": 71.94
+              "start": 73.0194,
+              "end": 73.7269
             },
             {
               "letter": "P",
-              "start": 72.32,
-              "end": 72.6
+              "start": 74.1069,
+              "end": 74.3869
             }
           ]
         }
@@ -121,7 +121,7 @@
     },
     "flyers-01-5": {
       "file": "/audio/young/flyers-01-5.mp3",
-      "duration": 116.315,
+      "duration": 118.113,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -136,27 +136,27 @@
             {
               "letter": "B",
               "start": 83.75,
-              "end": 84.03
+              "end": 84.6008
             },
             {
               "letter": "O",
-              "start": 84.41,
-              "end": 84.73
+              "start": 84.9808,
+              "end": 85.6884
             },
             {
               "letter": "O",
-              "start": 85.11,
-              "end": 85.43
+              "start": 86.0684,
+              "end": 86.7759
             },
             {
               "letter": "K",
-              "start": 85.81,
-              "end": 86.1
+              "start": 87.1559,
+              "end": 87.4459
             },
             {
               "letter": "S",
-              "start": 86.48,
-              "end": 86.81
+              "start": 87.8259,
+              "end": 88.1559
             }
           ]
         },
@@ -165,23 +165,23 @@
           "timings": [
             {
               "letter": "W",
-              "start": 100.81,
-              "end": 101.45
+              "start": 102.1559,
+              "end": 102.7959
             },
             {
               "letter": "E",
-              "start": 101.83,
-              "end": 102.11
+              "start": 103.1759,
+              "end": 103.9077
             },
             {
               "letter": "S",
-              "start": 102.49,
-              "end": 102.82
+              "start": 104.2877,
+              "end": 104.6177
             },
             {
               "letter": "T",
-              "start": 103.2,
-              "end": 103.49
+              "start": 104.9977,
+              "end": 105.2877
             }
           ]
         }
@@ -199,7 +199,7 @@
     },
     "flyers-02-2": {
       "file": "/audio/young/flyers-02-2.mp3",
-      "duration": 106.125,
+      "duration": 106.825,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -234,12 +234,12 @@
             {
               "letter": "O",
               "start": 38.87,
-              "end": 39.19
+              "end": 39.5775
             },
             {
               "letter": "N",
-              "start": 39.57,
-              "end": 39.95
+              "start": 39.9575,
+              "end": 40.6495
             }
           ]
         }
@@ -267,7 +267,7 @@
     },
     "flyers-02-5": {
       "file": "/audio/young/flyers-02-5.mp3",
-      "duration": 114.925,
+      "duration": 115.884,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -312,17 +312,17 @@
             {
               "letter": "H",
               "start": 100.53,
-              "end": 100.79
+              "end": 101.3611
             },
             {
               "letter": "O",
-              "start": 101.17,
-              "end": 101.49
+              "start": 101.7411,
+              "end": 102.4487
             },
             {
               "letter": "P",
-              "start": 101.87,
-              "end": 102.15
+              "start": 102.8287,
+              "end": 103.1087
             }
           ]
         }
@@ -340,7 +340,7 @@
     },
     "flyers-03-2": {
       "file": "/audio/young/flyers-03-2.mp3",
-      "duration": 105.605,
+      "duration": 106.369,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -375,12 +375,12 @@
             {
               "letter": "O",
               "start": 38.355,
-              "end": 38.675
+              "end": 39.0625
             },
             {
               "letter": "R",
-              "start": 39.055,
-              "end": 39.405
+              "start": 39.4425,
+              "end": 40.169
             }
           ]
         }
@@ -408,7 +408,7 @@
     },
     "flyers-03-5": {
       "file": "/audio/young/flyers-03-5.mp3",
-      "duration": 115.13,
+      "duration": 116.733,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -423,22 +423,22 @@
             {
               "letter": "O",
               "start": 82.65,
-              "end": 82.97
+              "end": 83.3575
             },
             {
               "letter": "P",
-              "start": 83.35,
-              "end": 83.63
+              "start": 83.7375,
+              "end": 84.0175
             },
             {
               "letter": "E",
-              "start": 84.01,
-              "end": 84.29
+              "start": 84.3975,
+              "end": 85.1293
             },
             {
               "letter": "N",
-              "start": 84.67,
-              "end": 85.05
+              "start": 85.5093,
+              "end": 86.2013
             }
           ]
         },
@@ -447,23 +447,23 @@
           "timings": [
             {
               "letter": "W",
-              "start": 99.675,
-              "end": 100.315
+              "start": 100.8263,
+              "end": 101.4663
             },
             {
               "letter": "E",
-              "start": 100.695,
-              "end": 100.975
+              "start": 101.8462,
+              "end": 102.578
             },
             {
               "letter": "S",
-              "start": 101.355,
-              "end": 101.685
+              "start": 102.958,
+              "end": 103.288
             },
             {
               "letter": "T",
-              "start": 102.065,
-              "end": 102.355
+              "start": 103.668,
+              "end": 103.958
             }
           ]
         }
@@ -481,7 +481,7 @@
     },
     "flyers-04-2": {
       "file": "/audio/young/flyers-04-2.mp3",
-      "duration": 105.385,
+      "duration": 107.033,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -496,27 +496,27 @@
             {
               "letter": "B",
               "start": 35.57,
-              "end": 35.85
+              "end": 36.4208
             },
             {
               "letter": "R",
-              "start": 36.23,
-              "end": 36.58
+              "start": 36.8008,
+              "end": 37.5273
             },
             {
               "letter": "O",
-              "start": 36.96,
-              "end": 37.28
+              "start": 37.9073,
+              "end": 38.6149
             },
             {
               "letter": "W",
-              "start": 37.66,
-              "end": 38.3
+              "start": 38.9949,
+              "end": 39.6349
             },
             {
               "letter": "N",
-              "start": 38.68,
-              "end": 39.06
+              "start": 40.0149,
+              "end": 40.7068
             }
           ]
         }
@@ -544,7 +544,7 @@
     },
     "flyers-04-5": {
       "file": "/audio/young/flyers-04-5.mp3",
-      "duration": 115.185,
+      "duration": 116.907,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -569,12 +569,12 @@
             {
               "letter": "R",
               "start": 84.615,
-              "end": 84.965
+              "end": 85.3415
             },
             {
               "letter": "K",
-              "start": 85.345,
-              "end": 85.635
+              "start": 85.7215,
+              "end": 86.0115
             }
           ]
         },
@@ -583,23 +583,23 @@
           "timings": [
             {
               "letter": "B",
-              "start": 100.06,
-              "end": 100.34
+              "start": 100.4365,
+              "end": 101.2873
             },
             {
               "letter": "O",
-              "start": 100.72,
-              "end": 101.04
+              "start": 101.6673,
+              "end": 102.3749
             },
             {
               "letter": "O",
-              "start": 101.42,
-              "end": 101.74
+              "start": 102.7549,
+              "end": 103.4624
             },
             {
               "letter": "K",
-              "start": 102.12,
-              "end": 102.41
+              "start": 103.8424,
+              "end": 104.1324
             }
           ]
         }
@@ -617,7 +617,7 @@
     },
     "flyers-05-2": {
       "file": "/audio/young/flyers-05-2.mp3",
-      "duration": 104.855,
+      "duration": 106.447,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -637,22 +637,22 @@
             {
               "letter": "R",
               "start": 36.375,
-              "end": 36.725
+              "end": 37.1015
             },
             {
               "letter": "E",
-              "start": 37.105,
-              "end": 37.385
+              "start": 37.4815,
+              "end": 38.2133
             },
             {
               "letter": "E",
-              "start": 37.765,
-              "end": 38.045
+              "start": 38.5932,
+              "end": 39.325
             },
             {
               "letter": "N",
-              "start": 38.425,
-              "end": 38.805
+              "start": 39.705,
+              "end": 40.397
             }
           ]
         }
@@ -680,7 +680,7 @@
     },
     "flyers-05-5": {
       "file": "/audio/young/flyers-05-5.mp3",
-      "duration": 114.745,
+      "duration": 116.727,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -700,17 +700,17 @@
             {
               "letter": "H",
               "start": 83.735,
-              "end": 83.995
+              "end": 84.5661
             },
             {
               "letter": "O",
-              "start": 84.375,
-              "end": 84.695
+              "start": 84.9461,
+              "end": 85.6537
             },
             {
               "letter": "P",
-              "start": 85.075,
-              "end": 85.355
+              "start": 86.0337,
+              "end": 86.3137
             }
           ]
         },
@@ -719,23 +719,23 @@
           "timings": [
             {
               "letter": "B",
-              "start": 99.68,
-              "end": 99.96
+              "start": 100.6387,
+              "end": 101.4895
             },
             {
               "letter": "L",
-              "start": 100.34,
-              "end": 100.67
+              "start": 101.8695,
+              "end": 102.1995
             },
             {
               "letter": "U",
-              "start": 101.05,
-              "end": 101.31
+              "start": 102.5795,
+              "end": 102.8395
             },
             {
               "letter": "E",
-              "start": 101.69,
-              "end": 101.97
+              "start": 103.2195,
+              "end": 103.9513
             }
           ]
         }
@@ -753,7 +753,7 @@
     },
     "flyers-06-2": {
       "file": "/audio/young/flyers-06-2.mp3",
-      "duration": 104.285,
+      "duration": 104.856,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -768,22 +768,22 @@
             {
               "letter": "H",
               "start": 35.37,
-              "end": 35.63
+              "end": 36.2011
             },
             {
               "letter": "I",
-              "start": 36.01,
-              "end": 36.24
+              "start": 36.5811,
+              "end": 36.8111
             },
             {
               "letter": "L",
-              "start": 36.62,
-              "end": 36.95
+              "start": 37.1911,
+              "end": 37.5211
             },
             {
               "letter": "L",
-              "start": 37.33,
-              "end": 37.66
+              "start": 37.9011,
+              "end": 38.2311
             }
           ]
         }
@@ -811,7 +811,7 @@
     },
     "flyers-06-5": {
       "file": "/audio/young/flyers-06-5.mp3",
-      "duration": 115.565,
+      "duration": 116.393,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -831,17 +831,17 @@
             {
               "letter": "E",
               "start": 84.17,
-              "end": 84.45
+              "end": 84.9018
             },
             {
               "letter": "S",
-              "start": 84.83,
-              "end": 85.16
+              "start": 85.2818,
+              "end": 85.6118
             },
             {
               "letter": "T",
-              "start": 85.54,
-              "end": 85.83
+              "start": 85.9917,
+              "end": 86.2818
             }
           ]
         },
@@ -850,23 +850,23 @@
           "timings": [
             {
               "letter": "S",
-              "start": 100.38,
-              "end": 100.71
+              "start": 100.8317,
+              "end": 101.1617
             },
             {
               "letter": "T",
-              "start": 101.09,
-              "end": 101.38
+              "start": 101.5417,
+              "end": 101.8317
             },
             {
               "letter": "A",
-              "start": 101.76,
-              "end": 102.06
+              "start": 102.2117,
+              "end": 102.5118
             },
             {
               "letter": "R",
-              "start": 102.44,
-              "end": 102.79
+              "start": 102.8918,
+              "end": 103.6183
             }
           ]
         }
@@ -884,7 +884,7 @@
     },
     "flyers-07-2": {
       "file": "/audio/young/flyers-07-2.mp3",
-      "duration": 105.01,
+      "duration": 105.843,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -899,27 +899,27 @@
             {
               "letter": "C",
               "start": 35.495,
-              "end": 35.795
+              "end": 36.252
             },
             {
               "letter": "L",
-              "start": 36.175,
-              "end": 36.505
+              "start": 36.632,
+              "end": 36.962
             },
             {
               "letter": "A",
-              "start": 36.885,
-              "end": 37.185
+              "start": 37.342,
+              "end": 37.642
             },
             {
               "letter": "R",
-              "start": 37.565,
-              "end": 37.915
+              "start": 38.022,
+              "end": 38.7485
             },
             {
               "letter": "K",
-              "start": 38.295,
-              "end": 38.585
+              "start": 39.1285,
+              "end": 39.4185
             }
           ]
         }
@@ -947,7 +947,7 @@
     },
     "flyers-07-5": {
       "file": "/audio/young/flyers-07-5.mp3",
-      "duration": 114.91,
+      "duration": 116.708,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -962,22 +962,22 @@
             {
               "letter": "B",
               "start": 83.0,
-              "end": 83.28
+              "end": 83.8508
             },
             {
               "letter": "O",
-              "start": 83.66,
-              "end": 83.98
+              "start": 84.2308,
+              "end": 84.9384
             },
             {
               "letter": "O",
-              "start": 84.36,
-              "end": 84.68
+              "start": 85.3184,
+              "end": 86.0259
             },
             {
               "letter": "K",
-              "start": 85.06,
-              "end": 85.35
+              "start": 86.4059,
+              "end": 86.6959
             }
           ]
         },
@@ -986,23 +986,23 @@
           "timings": [
             {
               "letter": "G",
-              "start": 99.825,
-              "end": 100.125
+              "start": 101.1709,
+              "end": 101.4709
             },
             {
               "letter": "A",
-              "start": 100.505,
-              "end": 100.805
+              "start": 101.8509,
+              "end": 102.1509
             },
             {
               "letter": "T",
-              "start": 101.185,
-              "end": 101.475
+              "start": 102.5309,
+              "end": 102.8209
             },
             {
               "letter": "E",
-              "start": 101.855,
-              "end": 102.135
+              "start": 103.2009,
+              "end": 103.9327
             }
           ]
         }
@@ -1020,7 +1020,7 @@
     },
     "flyers-08-2": {
       "file": "/audio/young/flyers-08-2.mp3",
-      "duration": 104.885,
+      "duration": 105.713,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1055,12 +1055,12 @@
             {
               "letter": "E",
               "start": 38.275,
-              "end": 38.555
+              "end": 39.0067
             },
             {
               "letter": "R",
-              "start": 38.935,
-              "end": 39.285
+              "start": 39.3867,
+              "end": 40.1133
             }
           ]
         }
@@ -1088,7 +1088,7 @@
     },
     "flyers-08-5": {
       "file": "/audio/young/flyers-08-5.mp3",
-      "duration": 114.75,
+      "duration": 116.16,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1103,22 +1103,22 @@
             {
               "letter": "B",
               "start": 82.675,
-              "end": 82.955
+              "end": 83.5258
             },
             {
               "letter": "L",
-              "start": 83.335,
-              "end": 83.665
+              "start": 83.9058,
+              "end": 84.2358
             },
             {
               "letter": "U",
-              "start": 84.045,
-              "end": 84.305
+              "start": 84.6158,
+              "end": 84.8758
             },
             {
               "letter": "E",
-              "start": 84.685,
-              "end": 84.965
+              "start": 85.2558,
+              "end": 85.9876
             }
           ]
         },
@@ -1127,23 +1127,23 @@
           "timings": [
             {
               "letter": "S",
-              "start": 99.615,
-              "end": 99.945
+              "start": 100.6376,
+              "end": 100.9676
             },
             {
               "letter": "T",
-              "start": 100.325,
-              "end": 100.615
+              "start": 101.3476,
+              "end": 101.6376
             },
             {
               "letter": "O",
-              "start": 100.995,
-              "end": 101.315
+              "start": 102.0176,
+              "end": 102.7251
             },
             {
               "letter": "P",
-              "start": 101.695,
-              "end": 101.975
+              "start": 103.1051,
+              "end": 103.3851
             }
           ]
         }
@@ -1161,7 +1161,7 @@
     },
     "flyers-09-2": {
       "file": "/audio/young/flyers-09-2.mp3",
-      "duration": 105.65,
+      "duration": 106.102,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1181,22 +1181,22 @@
             {
               "letter": "E",
               "start": 36.455,
-              "end": 36.735
+              "end": 37.1868
             },
             {
               "letter": "W",
-              "start": 37.115,
-              "end": 37.755
+              "start": 37.5667,
+              "end": 38.2067
             },
             {
               "letter": "I",
-              "start": 38.135,
-              "end": 38.365
+              "start": 38.5868,
+              "end": 38.8167
             },
             {
               "letter": "S",
-              "start": 38.745,
-              "end": 39.075
+              "start": 39.1968,
+              "end": 39.5267
             }
           ]
         }
@@ -1224,7 +1224,7 @@
     },
     "flyers-09-5": {
       "file": "/audio/young/flyers-09-5.mp3",
-      "duration": 115.255,
+      "duration": 115.632,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1254,7 +1254,7 @@
             {
               "letter": "R",
               "start": 85.16,
-              "end": 85.51
+              "end": 85.8865
             }
           ]
         },
@@ -1263,23 +1263,23 @@
           "timings": [
             {
               "letter": "P",
-              "start": 100.11,
-              "end": 100.39
+              "start": 100.4865,
+              "end": 100.7665
             },
             {
               "letter": "L",
-              "start": 100.77,
-              "end": 101.1
+              "start": 101.1465,
+              "end": 101.4765
             },
             {
               "letter": "A",
-              "start": 101.48,
-              "end": 101.78
+              "start": 101.8565,
+              "end": 102.1565
             },
             {
               "letter": "Y",
-              "start": 102.16,
-              "end": 102.48
+              "start": 102.5365,
+              "end": 102.8565
             }
           ]
         }
@@ -1297,7 +1297,7 @@
     },
     "flyers-10-2": {
       "file": "/audio/young/flyers-10-2.mp3",
-      "duration": 104.24,
+      "duration": 105.639,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1312,27 +1312,27 @@
             {
               "letter": "B",
               "start": 35.52,
-              "end": 35.8
+              "end": 36.3708
             },
             {
               "letter": "A",
-              "start": 36.18,
-              "end": 36.48
+              "start": 36.7508,
+              "end": 37.0508
             },
             {
               "letter": "K",
-              "start": 36.86,
-              "end": 37.15
+              "start": 37.4308,
+              "end": 37.7208
             },
             {
               "letter": "E",
-              "start": 37.53,
-              "end": 37.81
+              "start": 38.1008,
+              "end": 38.8326
             },
             {
               "letter": "R",
-              "start": 38.19,
-              "end": 38.54
+              "start": 39.2126,
+              "end": 39.9391
             }
           ]
         }
@@ -1360,7 +1360,7 @@
     },
     "flyers-10-5": {
       "file": "/audio/young/flyers-10-5.mp3",
-      "duration": 115.235,
+      "duration": 116.838,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1390,7 +1390,7 @@
             {
               "letter": "E",
               "start": 85.03,
-              "end": 85.31
+              "end": 85.7618
             }
           ]
         },
@@ -1399,23 +1399,23 @@
           "timings": [
             {
               "letter": "O",
-              "start": 100.06,
-              "end": 100.38
+              "start": 100.5118,
+              "end": 101.2193
             },
             {
               "letter": "P",
-              "start": 100.76,
-              "end": 101.04
+              "start": 101.5993,
+              "end": 101.8793
             },
             {
               "letter": "E",
-              "start": 101.42,
-              "end": 101.7
+              "start": 102.2593,
+              "end": 102.991
             },
             {
               "letter": "N",
-              "start": 102.08,
-              "end": 102.46
+              "start": 103.371,
+              "end": 104.063
             }
           ]
         }
@@ -1433,7 +1433,7 @@
     },
     "flyers-11-2": {
       "file": "/audio/young/flyers-11-2.mp3",
-      "duration": 104.845,
+      "duration": 105.689,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1453,22 +1453,22 @@
             {
               "letter": "C",
               "start": 36.055,
-              "end": 36.355
+              "end": 36.812
             },
             {
               "letter": "O",
-              "start": 36.735,
-              "end": 37.055
+              "start": 37.192,
+              "end": 37.8995
             },
             {
               "letter": "T",
-              "start": 37.435,
-              "end": 37.725
+              "start": 38.2795,
+              "end": 38.5695
             },
             {
               "letter": "T",
-              "start": 38.105,
-              "end": 38.395
+              "start": 38.9495,
+              "end": 39.2395
             }
           ]
         }
@@ -1496,7 +1496,7 @@
     },
     "flyers-11-5": {
       "file": "/audio/young/flyers-11-5.mp3",
-      "duration": 114.82,
+      "duration": 115.584,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1521,12 +1521,12 @@
             {
               "letter": "O",
               "start": 84.305,
-              "end": 84.625
+              "end": 85.0125
             },
             {
               "letter": "P",
-              "start": 85.005,
-              "end": 85.285
+              "start": 85.3925,
+              "end": 85.6725
             }
           ]
         },
@@ -1535,23 +1535,23 @@
           "timings": [
             {
               "letter": "P",
-              "start": 99.685,
-              "end": 99.965
+              "start": 100.0725,
+              "end": 100.3525
             },
             {
               "letter": "A",
-              "start": 100.345,
-              "end": 100.645
+              "start": 100.7325,
+              "end": 101.0325
             },
             {
               "letter": "R",
-              "start": 101.025,
-              "end": 101.375
+              "start": 101.4125,
+              "end": 102.139
             },
             {
               "letter": "K",
-              "start": 101.755,
-              "end": 102.045
+              "start": 102.519,
+              "end": 102.809
             }
           ]
         }
@@ -1569,7 +1569,7 @@
     },
     "flyers-12-2": {
       "file": "/audio/young/flyers-12-2.mp3",
-      "duration": 106.15,
+      "duration": 106.85,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1604,12 +1604,12 @@
             {
               "letter": "O",
               "start": 38.87,
-              "end": 39.19
+              "end": 39.5775
             },
             {
               "letter": "N",
-              "start": 39.57,
-              "end": 39.95
+              "start": 39.9575,
+              "end": 40.6495
             }
           ]
         }
@@ -1637,7 +1637,7 @@
     },
     "flyers-12-5": {
       "file": "/audio/young/flyers-12-5.mp3",
-      "duration": 115.65,
+      "duration": 116.609,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1682,17 +1682,17 @@
             {
               "letter": "H",
               "start": 101.255,
-              "end": 101.515
+              "end": 102.0861
             },
             {
               "letter": "O",
-              "start": 101.895,
-              "end": 102.215
+              "start": 102.4661,
+              "end": 103.1737
             },
             {
               "letter": "P",
-              "start": 102.595,
-              "end": 102.875
+              "start": 103.5537,
+              "end": 103.8337
             }
           ]
         }
@@ -1710,7 +1710,7 @@
     },
     "flyers-13-2": {
       "file": "/audio/young/flyers-13-2.mp3",
-      "duration": 105.93,
+      "duration": 106.694,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1745,12 +1745,12 @@
             {
               "letter": "O",
               "start": 38.355,
-              "end": 38.675
+              "end": 39.0625
             },
             {
               "letter": "R",
-              "start": 39.055,
-              "end": 39.405
+              "start": 39.4425,
+              "end": 40.169
             }
           ]
         }
@@ -1778,7 +1778,7 @@
     },
     "flyers-13-5": {
       "file": "/audio/young/flyers-13-5.mp3",
-      "duration": 116.555,
+      "duration": 118.158,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1793,22 +1793,22 @@
             {
               "letter": "O",
               "start": 84.0,
-              "end": 84.32
+              "end": 84.7075
             },
             {
               "letter": "P",
-              "start": 84.7,
-              "end": 84.98
+              "start": 85.0875,
+              "end": 85.3675
             },
             {
               "letter": "E",
-              "start": 85.36,
-              "end": 85.64
+              "start": 85.7475,
+              "end": 86.4793
             },
             {
               "letter": "N",
-              "start": 86.02,
-              "end": 86.4
+              "start": 86.8593,
+              "end": 87.5512
             }
           ]
         },
@@ -1817,23 +1817,23 @@
           "timings": [
             {
               "letter": "W",
-              "start": 101.1,
-              "end": 101.74
+              "start": 102.2512,
+              "end": 102.8912
             },
             {
               "letter": "E",
-              "start": 102.12,
-              "end": 102.4
+              "start": 103.2712,
+              "end": 104.003
             },
             {
               "letter": "S",
-              "start": 102.78,
-              "end": 103.11
+              "start": 104.383,
+              "end": 104.713
             },
             {
               "letter": "T",
-              "start": 103.49,
-              "end": 103.78
+              "start": 105.093,
+              "end": 105.383
             }
           ]
         }
@@ -1851,7 +1851,7 @@
     },
     "flyers-14-2": {
       "file": "/audio/young/flyers-14-2.mp3",
-      "duration": 105.185,
+      "duration": 106.832,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1866,27 +1866,27 @@
             {
               "letter": "B",
               "start": 35.57,
-              "end": 35.85
+              "end": 36.4208
             },
             {
               "letter": "R",
-              "start": 36.23,
-              "end": 36.58
+              "start": 36.8008,
+              "end": 37.5273
             },
             {
               "letter": "O",
-              "start": 36.96,
-              "end": 37.28
+              "start": 37.9073,
+              "end": 38.6149
             },
             {
               "letter": "W",
-              "start": 37.66,
-              "end": 38.3
+              "start": 38.9949,
+              "end": 39.6349
             },
             {
               "letter": "N",
-              "start": 38.68,
-              "end": 39.06
+              "start": 40.0149,
+              "end": 40.7068
             }
           ]
         }
@@ -1914,7 +1914,7 @@
     },
     "flyers-14-5": {
       "file": "/audio/young/flyers-14-5.mp3",
-      "duration": 115.01,
+      "duration": 116.732,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -1939,12 +1939,12 @@
             {
               "letter": "R",
               "start": 84.415,
-              "end": 84.765
+              "end": 85.1415
             },
             {
               "letter": "K",
-              "start": 85.145,
-              "end": 85.435
+              "start": 85.5215,
+              "end": 85.8115
             }
           ]
         },
@@ -1953,23 +1953,23 @@
           "timings": [
             {
               "letter": "B",
-              "start": 99.885,
-              "end": 100.165
+              "start": 100.2615,
+              "end": 101.1123
             },
             {
               "letter": "O",
-              "start": 100.545,
-              "end": 100.865
+              "start": 101.4923,
+              "end": 102.1999
             },
             {
               "letter": "O",
-              "start": 101.245,
-              "end": 101.565
+              "start": 102.5799,
+              "end": 103.2874
             },
             {
               "letter": "K",
-              "start": 101.945,
-              "end": 102.235
+              "start": 103.6674,
+              "end": 103.9574
             }
           ]
         }
@@ -1987,7 +1987,7 @@
     },
     "flyers-15-2": {
       "file": "/audio/young/flyers-15-2.mp3",
-      "duration": 105.78,
+      "duration": 107.372,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2007,22 +2007,22 @@
             {
               "letter": "R",
               "start": 36.375,
-              "end": 36.725
+              "end": 37.1015
             },
             {
               "letter": "E",
-              "start": 37.105,
-              "end": 37.385
+              "start": 37.4815,
+              "end": 38.2133
             },
             {
               "letter": "E",
-              "start": 37.765,
-              "end": 38.045
+              "start": 38.5932,
+              "end": 39.325
             },
             {
               "letter": "N",
-              "start": 38.425,
-              "end": 38.805
+              "start": 39.705,
+              "end": 40.397
             }
           ]
         }
@@ -2050,7 +2050,7 @@
     },
     "flyers-15-5": {
       "file": "/audio/young/flyers-15-5.mp3",
-      "duration": 115.395,
+      "duration": 117.376,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2070,17 +2070,17 @@
             {
               "letter": "H",
               "start": 84.235,
-              "end": 84.495
+              "end": 85.0661
             },
             {
               "letter": "O",
-              "start": 84.875,
-              "end": 85.195
+              "start": 85.4461,
+              "end": 86.1537
             },
             {
               "letter": "P",
-              "start": 85.575,
-              "end": 85.855
+              "start": 86.5337,
+              "end": 86.8137
             }
           ]
         },
@@ -2089,23 +2089,23 @@
           "timings": [
             {
               "letter": "B",
-              "start": 100.33,
-              "end": 100.61
+              "start": 101.2887,
+              "end": 102.1395
             },
             {
               "letter": "L",
-              "start": 100.99,
-              "end": 101.32
+              "start": 102.5195,
+              "end": 102.8495
             },
             {
               "letter": "U",
-              "start": 101.7,
-              "end": 101.96
+              "start": 103.2295,
+              "end": 103.4895
             },
             {
               "letter": "E",
-              "start": 102.34,
-              "end": 102.62
+              "start": 103.8695,
+              "end": 104.6012
             }
           ]
         }
@@ -2123,7 +2123,7 @@
     },
     "flyers-16-2": {
       "file": "/audio/young/flyers-16-2.mp3",
-      "duration": 103.435,
+      "duration": 104.006,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2138,22 +2138,22 @@
             {
               "letter": "H",
               "start": 35.37,
-              "end": 35.63
+              "end": 36.2011
             },
             {
               "letter": "I",
-              "start": 36.01,
-              "end": 36.24
+              "start": 36.5811,
+              "end": 36.8111
             },
             {
               "letter": "L",
-              "start": 36.62,
-              "end": 36.95
+              "start": 37.1911,
+              "end": 37.5211
             },
             {
               "letter": "L",
-              "start": 37.33,
-              "end": 37.66
+              "start": 37.9011,
+              "end": 38.2311
             }
           ]
         }
@@ -2181,7 +2181,7 @@
     },
     "flyers-16-5": {
       "file": "/audio/young/flyers-16-5.mp3",
-      "duration": 114.99,
+      "duration": 115.818,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2201,17 +2201,17 @@
             {
               "letter": "E",
               "start": 83.82,
-              "end": 84.1
+              "end": 84.5517
             },
             {
               "letter": "S",
-              "start": 84.48,
-              "end": 84.81
+              "start": 84.9317,
+              "end": 85.2618
             },
             {
               "letter": "T",
-              "start": 85.19,
-              "end": 85.48
+              "start": 85.6418,
+              "end": 85.9317
             }
           ]
         },
@@ -2220,23 +2220,23 @@
           "timings": [
             {
               "letter": "S",
-              "start": 99.805,
-              "end": 100.135
+              "start": 100.2567,
+              "end": 100.5867
             },
             {
               "letter": "T",
-              "start": 100.515,
-              "end": 100.805
+              "start": 100.9668,
+              "end": 101.2567
             },
             {
               "letter": "A",
-              "start": 101.185,
-              "end": 101.485
+              "start": 101.6368,
+              "end": 101.9368
             },
             {
               "letter": "R",
-              "start": 101.865,
-              "end": 102.215
+              "start": 102.3167,
+              "end": 103.0433
             }
           ]
         }
@@ -2254,7 +2254,7 @@
     },
     "flyers-17-2": {
       "file": "/audio/young/flyers-17-2.mp3",
-      "duration": 104.76,
+      "duration": 105.593,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2269,27 +2269,27 @@
             {
               "letter": "C",
               "start": 35.495,
-              "end": 35.795
+              "end": 36.252
             },
             {
               "letter": "L",
-              "start": 36.175,
-              "end": 36.505
+              "start": 36.632,
+              "end": 36.962
             },
             {
               "letter": "A",
-              "start": 36.885,
-              "end": 37.185
+              "start": 37.342,
+              "end": 37.642
             },
             {
               "letter": "R",
-              "start": 37.565,
-              "end": 37.915
+              "start": 38.022,
+              "end": 38.7485
             },
             {
               "letter": "K",
-              "start": 38.295,
-              "end": 38.585
+              "start": 39.1285,
+              "end": 39.4185
             }
           ]
         }
@@ -2317,7 +2317,7 @@
     },
     "flyers-17-5": {
       "file": "/audio/young/flyers-17-5.mp3",
-      "duration": 115.46,
+      "duration": 117.258,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2332,22 +2332,22 @@
             {
               "letter": "B",
               "start": 83.65,
-              "end": 83.93
+              "end": 84.5008
             },
             {
               "letter": "O",
-              "start": 84.31,
-              "end": 84.63
+              "start": 84.8808,
+              "end": 85.5884
             },
             {
               "letter": "O",
-              "start": 85.01,
-              "end": 85.33
+              "start": 85.9684,
+              "end": 86.6759
             },
             {
               "letter": "K",
-              "start": 85.71,
-              "end": 86.0
+              "start": 87.0559,
+              "end": 87.3459
             }
           ]
         },
@@ -2356,23 +2356,23 @@
           "timings": [
             {
               "letter": "G",
-              "start": 100.375,
-              "end": 100.675
+              "start": 101.7209,
+              "end": 102.0209
             },
             {
               "letter": "A",
-              "start": 101.055,
-              "end": 101.355
+              "start": 102.4009,
+              "end": 102.7009
             },
             {
               "letter": "T",
-              "start": 101.735,
-              "end": 102.025
+              "start": 103.0809,
+              "end": 103.3709
             },
             {
               "letter": "E",
-              "start": 102.405,
-              "end": 102.685
+              "start": 103.7509,
+              "end": 104.4827
             }
           ]
         }
@@ -2390,7 +2390,7 @@
     },
     "flyers-18-2": {
       "file": "/audio/young/flyers-18-2.mp3",
-      "duration": 106.01,
+      "duration": 106.838,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2425,12 +2425,12 @@
             {
               "letter": "E",
               "start": 38.275,
-              "end": 38.555
+              "end": 39.0067
             },
             {
               "letter": "R",
-              "start": 38.935,
-              "end": 39.285
+              "start": 39.3867,
+              "end": 40.1133
             }
           ]
         }
@@ -2458,7 +2458,7 @@
     },
     "flyers-18-5": {
       "file": "/audio/young/flyers-18-5.mp3",
-      "duration": 114.875,
+      "duration": 116.285,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2473,22 +2473,22 @@
             {
               "letter": "B",
               "start": 83.0,
-              "end": 83.28
+              "end": 83.8508
             },
             {
               "letter": "L",
-              "start": 83.66,
-              "end": 83.99
+              "start": 84.2308,
+              "end": 84.5608
             },
             {
               "letter": "U",
-              "start": 84.37,
-              "end": 84.63
+              "start": 84.9408,
+              "end": 85.2008
             },
             {
               "letter": "E",
-              "start": 85.01,
-              "end": 85.29
+              "start": 85.5808,
+              "end": 86.3126
             }
           ]
         },
@@ -2497,23 +2497,23 @@
           "timings": [
             {
               "letter": "S",
-              "start": 99.74,
-              "end": 100.07
+              "start": 100.7626,
+              "end": 101.0926
             },
             {
               "letter": "T",
-              "start": 100.45,
-              "end": 100.74
+              "start": 101.4726,
+              "end": 101.7626
             },
             {
               "letter": "O",
-              "start": 101.12,
-              "end": 101.44
+              "start": 102.1426,
+              "end": 102.8501
             },
             {
               "letter": "P",
-              "start": 101.82,
-              "end": 102.1
+              "start": 103.2301,
+              "end": 103.5101
             }
           ]
         }
@@ -2531,7 +2531,7 @@
     },
     "flyers-19-2": {
       "file": "/audio/young/flyers-19-2.mp3",
-      "duration": 105.275,
+      "duration": 105.727,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2551,22 +2551,22 @@
             {
               "letter": "E",
               "start": 36.455,
-              "end": 36.735
+              "end": 37.1868
             },
             {
               "letter": "W",
-              "start": 37.115,
-              "end": 37.755
+              "start": 37.5667,
+              "end": 38.2067
             },
             {
               "letter": "I",
-              "start": 38.135,
-              "end": 38.365
+              "start": 38.5868,
+              "end": 38.8167
             },
             {
               "letter": "S",
-              "start": 38.745,
-              "end": 39.075
+              "start": 39.1968,
+              "end": 39.5267
             }
           ]
         }
@@ -2594,7 +2594,7 @@
     },
     "flyers-19-5": {
       "file": "/audio/young/flyers-19-5.mp3",
-      "duration": 115.48,
+      "duration": 115.856,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2624,7 +2624,7 @@
             {
               "letter": "R",
               "start": 85.685,
-              "end": 86.035
+              "end": 86.4115
             }
           ]
         },
@@ -2633,23 +2633,23 @@
           "timings": [
             {
               "letter": "P",
-              "start": 100.335,
-              "end": 100.615
+              "start": 100.7115,
+              "end": 100.9915
             },
             {
               "letter": "L",
-              "start": 100.995,
-              "end": 101.325
+              "start": 101.3715,
+              "end": 101.7015
             },
             {
               "letter": "A",
-              "start": 101.705,
-              "end": 102.005
+              "start": 102.0815,
+              "end": 102.3815
             },
             {
               "letter": "Y",
-              "start": 102.385,
-              "end": 102.705
+              "start": 102.7615,
+              "end": 103.0815
             }
           ]
         }
@@ -2667,7 +2667,7 @@
     },
     "flyers-20-2": {
       "file": "/audio/young/flyers-20-2.mp3",
-      "duration": 104.69,
+      "duration": 106.089,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2682,27 +2682,27 @@
             {
               "letter": "B",
               "start": 35.52,
-              "end": 35.8
+              "end": 36.3708
             },
             {
               "letter": "A",
-              "start": 36.18,
-              "end": 36.48
+              "start": 36.7508,
+              "end": 37.0508
             },
             {
               "letter": "K",
-              "start": 36.86,
-              "end": 37.15
+              "start": 37.4308,
+              "end": 37.7208
             },
             {
               "letter": "E",
-              "start": 37.53,
-              "end": 37.81
+              "start": 38.1008,
+              "end": 38.8326
             },
             {
               "letter": "R",
-              "start": 38.19,
-              "end": 38.54
+              "start": 39.2126,
+              "end": 39.9391
             }
           ]
         }
@@ -2730,7 +2730,7 @@
     },
     "flyers-20-5": {
       "file": "/audio/young/flyers-20-5.mp3",
-      "duration": 115.135,
+      "duration": 116.738,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2760,7 +2760,7 @@
             {
               "letter": "E",
               "start": 85.08,
-              "end": 85.36
+              "end": 85.8118
             }
           ]
         },
@@ -2769,23 +2769,23 @@
           "timings": [
             {
               "letter": "O",
-              "start": 99.96,
-              "end": 100.28
+              "start": 100.4117,
+              "end": 101.1193
             },
             {
               "letter": "P",
-              "start": 100.66,
-              "end": 100.94
+              "start": 101.4993,
+              "end": 101.7793
             },
             {
               "letter": "E",
-              "start": 101.32,
-              "end": 101.6
+              "start": 102.1593,
+              "end": 102.891
             },
             {
               "letter": "N",
-              "start": 101.98,
-              "end": 102.36
+              "start": 103.271,
+              "end": 103.963
             }
           ]
         }
@@ -2803,7 +2803,7 @@
     },
     "movers-01-2": {
       "file": "/audio/young/movers-01-2.mp3",
-      "duration": 108.945,
+      "duration": 109.427,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2818,27 +2818,27 @@
             {
               "letter": "D",
               "start": 37.895,
-              "end": 38.195
+              "end": 38.6774
             },
             {
               "letter": "A",
-              "start": 38.625,
-              "end": 38.925
+              "start": 39.1074,
+              "end": 39.4074
             },
             {
               "letter": "I",
-              "start": 39.355,
-              "end": 39.585
+              "start": 39.8374,
+              "end": 40.0674
             },
             {
               "letter": "S",
-              "start": 40.015,
-              "end": 40.345
+              "start": 40.4974,
+              "end": 40.8274
             },
             {
               "letter": "Y",
-              "start": 40.775,
-              "end": 41.095
+              "start": 41.2574,
+              "end": 41.5774
             }
           ]
         }
@@ -2866,7 +2866,7 @@
     },
     "movers-01-5": {
       "file": "/audio/young/movers-01-5.mp3",
-      "duration": 117.41,
+      "duration": 117.787,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2891,12 +2891,12 @@
             {
               "letter": "R",
               "start": 103.54,
-              "end": 103.89
+              "end": 104.2665
             },
             {
               "letter": "K",
-              "start": 104.32,
-              "end": 104.61
+              "start": 104.6965,
+              "end": 104.9865
             }
           ]
         }
@@ -2914,7 +2914,7 @@
     },
     "movers-02-2": {
       "file": "/audio/young/movers-02-2.mp3",
-      "duration": 106.21,
+      "duration": 106.406,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2934,12 +2934,12 @@
             {
               "letter": "V",
               "start": 36.65,
-              "end": 36.93
+              "end": 37.1257
             },
             {
               "letter": "A",
-              "start": 37.36,
-              "end": 37.66
+              "start": 37.5557,
+              "end": 37.8557
             }
           ]
         }
@@ -2967,7 +2967,7 @@
     },
     "movers-02-5": {
       "file": "/audio/young/movers-02-5.mp3",
-      "duration": 116.885,
+      "duration": 117.273,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2992,12 +2992,12 @@
             {
               "letter": "O",
               "start": 102.855,
-              "end": 103.175
+              "end": 103.5625
             },
             {
               "letter": "P",
-              "start": 103.605,
-              "end": 103.885
+              "start": 103.9925,
+              "end": 104.2725
             }
           ]
         }
@@ -3179,7 +3179,7 @@
     },
     "movers-04-5": {
       "file": "/audio/young/movers-04-5.mp3",
-      "duration": 116.425,
+      "duration": 117.577,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3194,22 +3194,22 @@
             {
               "letter": "O",
               "start": 100.875,
-              "end": 101.195
+              "end": 101.5825
             },
             {
               "letter": "P",
-              "start": 101.625,
-              "end": 101.905
+              "start": 102.0125,
+              "end": 102.2925
             },
             {
               "letter": "E",
-              "start": 102.335,
-              "end": 102.615
+              "start": 102.7225,
+              "end": 103.4543
             },
             {
               "letter": "N",
-              "start": 103.045,
-              "end": 103.425
+              "start": 103.8843,
+              "end": 104.5763
             }
           ]
         }
@@ -3227,7 +3227,7 @@
     },
     "movers-05-2": {
       "file": "/audio/young/movers-05-2.mp3",
-      "duration": 107.55,
+      "duration": 108.885,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3242,27 +3242,27 @@
             {
               "letter": "E",
               "start": 36.17,
-              "end": 36.45
+              "end": 36.9017
             },
             {
               "letter": "T",
-              "start": 36.88,
-              "end": 37.17
+              "start": 37.3317,
+              "end": 37.6217
             },
             {
               "letter": "H",
-              "start": 37.6,
-              "end": 37.86
+              "start": 38.0517,
+              "end": 38.8829
             },
             {
               "letter": "A",
-              "start": 38.29,
-              "end": 38.59
+              "start": 39.3129,
+              "end": 39.6129
             },
             {
               "letter": "N",
-              "start": 39.02,
-              "end": 39.4
+              "start": 40.0429,
+              "end": 40.7348
             }
           ]
         }
@@ -3290,7 +3290,7 @@
     },
     "movers-05-5": {
       "file": "/audio/young/movers-05-5.mp3",
-      "duration": 116.535,
+      "duration": 116.912,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3315,12 +3315,12 @@
             {
               "letter": "R",
               "start": 102.465,
-              "end": 102.815
+              "end": 103.1915
             },
             {
               "letter": "K",
-              "start": 103.245,
-              "end": 103.535
+              "start": 103.6215,
+              "end": 103.9115
             }
           ]
         }
@@ -3338,7 +3338,7 @@
     },
     "movers-06-2": {
       "file": "/audio/young/movers-06-2.mp3",
-      "duration": 106.06,
+      "duration": 106.256,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3358,12 +3358,12 @@
             {
               "letter": "V",
               "start": 36.68,
-              "end": 36.96
+              "end": 37.1557
             },
             {
               "letter": "Y",
-              "start": 37.39,
-              "end": 37.71
+              "start": 37.5857,
+              "end": 37.9057
             }
           ]
         }
@@ -3391,7 +3391,7 @@
     },
     "movers-06-5": {
       "file": "/audio/young/movers-06-5.mp3",
-      "duration": 116.255,
+      "duration": 117.214,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3411,17 +3411,17 @@
             {
               "letter": "H",
               "start": 101.535,
-              "end": 101.795
+              "end": 102.3661
             },
             {
               "letter": "O",
-              "start": 102.225,
-              "end": 102.545
+              "start": 102.7961,
+              "end": 103.5037
             },
             {
               "letter": "P",
-              "start": 102.975,
-              "end": 103.255
+              "start": 103.9337,
+              "end": 104.2137
             }
           ]
         }
@@ -3439,7 +3439,7 @@
     },
     "movers-07-2": {
       "file": "/audio/young/movers-07-2.mp3",
-      "duration": 106.51,
+      "duration": 107.92,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3459,17 +3459,17 @@
             {
               "letter": "H",
               "start": 36.815,
-              "end": 37.075
+              "end": 37.6461
             },
             {
               "letter": "E",
-              "start": 37.505,
-              "end": 37.785
+              "start": 38.0761,
+              "end": 38.8079
             },
             {
               "letter": "O",
-              "start": 38.215,
-              "end": 38.535
+              "start": 39.2379,
+              "end": 39.9454
             }
           ]
         }
@@ -3497,7 +3497,7 @@
     },
     "movers-07-5": {
       "file": "/audio/young/movers-07-5.mp3",
-      "duration": 116.655,
+      "duration": 117.107,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3517,17 +3517,17 @@
             {
               "letter": "E",
               "start": 101.895,
-              "end": 102.175
+              "end": 102.6268
             },
             {
               "letter": "S",
-              "start": 102.605,
-              "end": 102.935
+              "start": 103.0567,
+              "end": 103.3868
             },
             {
               "letter": "T",
-              "start": 103.365,
-              "end": 103.655
+              "start": 103.8167,
+              "end": 104.1068
             }
           ]
         }
@@ -3603,7 +3603,7 @@
     },
     "movers-08-5": {
       "file": "/audio/young/movers-08-5.mp3",
-      "duration": 116.55,
+      "duration": 117.896,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3618,22 +3618,22 @@
             {
               "letter": "B",
               "start": 101.05,
-              "end": 101.33
+              "end": 101.9008
             },
             {
               "letter": "O",
-              "start": 101.76,
-              "end": 102.08
+              "start": 102.3308,
+              "end": 103.0384
             },
             {
               "letter": "O",
-              "start": 102.51,
-              "end": 102.83
+              "start": 103.4684,
+              "end": 104.1759
             },
             {
               "letter": "K",
-              "start": 103.26,
-              "end": 103.55
+              "start": 104.6059,
+              "end": 104.8959
             }
           ]
         }
@@ -3651,7 +3651,7 @@
     },
     "movers-09-2": {
       "file": "/audio/young/movers-09-2.mp3",
-      "duration": 108.535,
+      "duration": 108.992,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3676,17 +3676,17 @@
             {
               "letter": "C",
               "start": 37.895,
-              "end": 38.195
+              "end": 38.652
             },
             {
               "letter": "A",
-              "start": 38.625,
-              "end": 38.925
+              "start": 39.082,
+              "end": 39.382
             },
             {
               "letter": "S",
-              "start": 39.355,
-              "end": 39.685
+              "start": 39.812,
+              "end": 40.142
             }
           ]
         }
@@ -3714,7 +3714,7 @@
     },
     "movers-09-5": {
       "file": "/audio/young/movers-09-5.mp3",
-      "duration": 116.84,
+      "duration": 117.863,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3729,22 +3729,22 @@
             {
               "letter": "B",
               "start": 101.4,
-              "end": 101.68
+              "end": 102.2508
             },
             {
               "letter": "L",
-              "start": 102.11,
-              "end": 102.44
+              "start": 102.6808,
+              "end": 103.0108
             },
             {
               "letter": "U",
-              "start": 102.87,
-              "end": 103.13
+              "start": 103.4408,
+              "end": 103.7008
             },
             {
               "letter": "E",
-              "start": 103.56,
-              "end": 103.84
+              "start": 104.1308,
+              "end": 104.8626
             }
           ]
         }
@@ -3762,7 +3762,7 @@
     },
     "movers-10-2": {
       "file": "/audio/young/movers-10-2.mp3",
-      "duration": 107.83,
+      "duration": 109.697,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3777,27 +3777,27 @@
             {
               "letter": "C",
               "start": 36.145,
-              "end": 36.445
+              "end": 36.902
             },
             {
               "letter": "H",
-              "start": 36.875,
-              "end": 37.135
+              "start": 37.332,
+              "end": 38.1631
             },
             {
               "letter": "L",
-              "start": 37.565,
-              "end": 37.895
+              "start": 38.5931,
+              "end": 38.9231
             },
             {
               "letter": "O",
-              "start": 38.325,
-              "end": 38.645
+              "start": 39.3531,
+              "end": 40.0606
             },
             {
               "letter": "E",
-              "start": 39.075,
-              "end": 39.355
+              "start": 40.4906,
+              "end": 41.2224
             }
           ]
         }
@@ -3825,7 +3825,7 @@
     },
     "movers-10-5": {
       "file": "/audio/young/movers-10-5.mp3",
-      "duration": 116.585,
+      "duration": 116.962,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3855,7 +3855,7 @@
             {
               "letter": "R",
               "start": 103.235,
-              "end": 103.585
+              "end": 103.9615
             }
           ]
         }
@@ -3873,7 +3873,7 @@
     },
     "movers-11-2": {
       "file": "/audio/young/movers-11-2.mp3",
-      "duration": 106.425,
+      "duration": 107.049,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3898,12 +3898,12 @@
             {
               "letter": "N",
               "start": 37.21,
-              "end": 37.59
+              "end": 37.902
             },
             {
               "letter": "N",
-              "start": 38.02,
-              "end": 38.4
+              "start": 38.332,
+              "end": 39.0239
             }
           ]
         }
@@ -3931,7 +3931,7 @@
     },
     "movers-11-5": {
       "file": "/audio/young/movers-11-5.mp3",
-      "duration": 115.96,
+      "duration": 116.412,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3961,7 +3961,7 @@
             {
               "letter": "E",
               "start": 102.68,
-              "end": 102.96
+              "end": 103.4117
             }
           ]
         }
@@ -3979,7 +3979,7 @@
     },
     "movers-12-2": {
       "file": "/audio/young/movers-12-2.mp3",
-      "duration": 107.53,
+      "duration": 108.439,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4009,12 +4009,12 @@
             {
               "letter": "C",
               "start": 38.27,
-              "end": 38.57
+              "end": 39.027
             },
             {
               "letter": "E",
-              "start": 39.0,
-              "end": 39.28
+              "start": 39.457,
+              "end": 40.1887
             }
           ]
         }
@@ -4042,7 +4042,7 @@
     },
     "movers-12-5": {
       "file": "/audio/young/movers-12-5.mp3",
-      "duration": 116.685,
+      "duration": 117.073,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4067,12 +4067,12 @@
             {
               "letter": "O",
               "start": 102.655,
-              "end": 102.975
+              "end": 103.3625
             },
             {
               "letter": "P",
-              "start": 103.405,
-              "end": 103.685
+              "start": 103.7925,
+              "end": 104.0725
             }
           ]
         }
@@ -4090,7 +4090,7 @@
     },
     "movers-13-2": {
       "file": "/audio/young/movers-13-2.mp3",
-      "duration": 106.375,
+      "duration": 107.334,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4105,22 +4105,22 @@
             {
               "letter": "H",
               "start": 36.095,
-              "end": 36.355
+              "end": 36.9261
             },
             {
               "letter": "U",
-              "start": 36.785,
-              "end": 37.045
+              "start": 37.3561,
+              "end": 37.6161
             },
             {
               "letter": "G",
-              "start": 37.475,
-              "end": 37.775
+              "start": 38.0461,
+              "end": 38.3461
             },
             {
               "letter": "O",
-              "start": 38.205,
-              "end": 38.525
+              "start": 38.7761,
+              "end": 39.4837
             }
           ]
         }
@@ -4196,7 +4196,7 @@
     },
     "movers-14-2": {
       "file": "/audio/young/movers-14-2.mp3",
-      "duration": 106.9,
+      "duration": 107.524,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4211,22 +4211,22 @@
             {
               "letter": "N",
               "start": 36.195,
-              "end": 36.575
+              "end": 36.887
             },
             {
               "letter": "I",
-              "start": 37.005,
-              "end": 37.235
+              "start": 37.317,
+              "end": 37.547
             },
             {
               "letter": "N",
-              "start": 37.665,
-              "end": 38.045
+              "start": 37.977,
+              "end": 38.6689
             },
             {
               "letter": "A",
-              "start": 38.475,
-              "end": 38.775
+              "start": 39.0989,
+              "end": 39.3989
             }
           ]
         }
@@ -4254,7 +4254,7 @@
     },
     "movers-14-5": {
       "file": "/audio/young/movers-14-5.mp3",
-      "duration": 117.025,
+      "duration": 118.177,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4269,22 +4269,22 @@
             {
               "letter": "O",
               "start": 101.475,
-              "end": 101.795
+              "end": 102.1825
             },
             {
               "letter": "P",
-              "start": 102.225,
-              "end": 102.505
+              "start": 102.6125,
+              "end": 102.8925
             },
             {
               "letter": "E",
-              "start": 102.935,
-              "end": 103.215
+              "start": 103.3225,
+              "end": 104.0543
             },
             {
               "letter": "N",
-              "start": 103.645,
-              "end": 104.025
+              "start": 104.4843,
+              "end": 105.1762
             }
           ]
         }
@@ -4355,7 +4355,7 @@
     },
     "movers-15-5": {
       "file": "/audio/young/movers-15-5.mp3",
-      "duration": 116.51,
+      "duration": 116.886,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4380,12 +4380,12 @@
             {
               "letter": "R",
               "start": 102.44,
-              "end": 102.79
+              "end": 103.1665
             },
             {
               "letter": "K",
-              "start": 103.22,
-              "end": 103.51
+              "start": 103.5965,
+              "end": 103.8865
             }
           ]
         }
@@ -4403,7 +4403,7 @@
     },
     "movers-16-2": {
       "file": "/audio/young/movers-16-2.mp3",
-      "duration": 107.23,
+      "duration": 108.329,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4418,22 +4418,22 @@
             {
               "letter": "E",
               "start": 35.82,
-              "end": 36.1
+              "end": 36.5517
             },
             {
               "letter": "V",
-              "start": 36.53,
-              "end": 36.81
+              "start": 36.9817,
+              "end": 37.4574
             },
             {
               "letter": "I",
-              "start": 37.24,
-              "end": 37.47
+              "start": 37.8874,
+              "end": 38.1174
             },
             {
               "letter": "E",
-              "start": 37.9,
-              "end": 38.18
+              "start": 38.5474,
+              "end": 39.2792
             }
           ]
         }
@@ -4461,7 +4461,7 @@
     },
     "movers-16-5": {
       "file": "/audio/young/movers-16-5.mp3",
-      "duration": 116.305,
+      "duration": 117.265,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4481,17 +4481,17 @@
             {
               "letter": "H",
               "start": 101.585,
-              "end": 101.845
+              "end": 102.4161
             },
             {
               "letter": "O",
-              "start": 102.275,
-              "end": 102.595
+              "start": 102.8461,
+              "end": 103.5537
             },
             {
               "letter": "P",
-              "start": 103.025,
-              "end": 103.305
+              "start": 103.9837,
+              "end": 104.2637
             }
           ]
         }
@@ -4509,7 +4509,7 @@
     },
     "movers-17-2": {
       "file": "/audio/young/movers-17-2.mp3",
-      "duration": 106.655,
+      "duration": 107.137,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4529,17 +4529,17 @@
             {
               "letter": "D",
               "start": 36.85,
-              "end": 37.15
+              "end": 37.6324
             },
             {
               "letter": "A",
-              "start": 37.58,
-              "end": 37.88
+              "start": 38.0624,
+              "end": 38.3624
             },
             {
               "letter": "M",
-              "start": 38.31,
-              "end": 38.68
+              "start": 38.7924,
+              "end": 39.1624
             }
           ]
         }
@@ -4567,7 +4567,7 @@
     },
     "movers-17-5": {
       "file": "/audio/young/movers-17-5.mp3",
-      "duration": 116.53,
+      "duration": 116.982,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4587,17 +4587,17 @@
             {
               "letter": "E",
               "start": 101.77,
-              "end": 102.05
+              "end": 102.5018
             },
             {
               "letter": "S",
-              "start": 102.48,
-              "end": 102.81
+              "start": 102.9317,
+              "end": 103.2618
             },
             {
               "letter": "T",
-              "start": 103.24,
-              "end": 103.53
+              "start": 103.6917,
+              "end": 103.9818
             }
           ]
         }
@@ -4615,7 +4615,7 @@
     },
     "movers-18-2": {
       "file": "/audio/young/movers-18-2.mp3",
-      "duration": 107.715,
+      "duration": 108.543,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4635,22 +4635,22 @@
             {
               "letter": "R",
               "start": 36.625,
-              "end": 36.975
+              "end": 37.3515
             },
             {
               "letter": "E",
-              "start": 37.405,
-              "end": 37.685
+              "start": 37.7815,
+              "end": 38.5132
             },
             {
               "letter": "Y",
-              "start": 38.115,
-              "end": 38.435
+              "start": 38.9432,
+              "end": 39.2632
             },
             {
               "letter": "A",
-              "start": 38.865,
-              "end": 39.165
+              "start": 39.6932,
+              "end": 39.9933
             }
           ]
         }
@@ -4678,7 +4678,7 @@
     },
     "movers-18-5": {
       "file": "/audio/young/movers-18-5.mp3",
-      "duration": 116.475,
+      "duration": 117.821,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4693,22 +4693,22 @@
             {
               "letter": "B",
               "start": 100.975,
-              "end": 101.255
+              "end": 101.8258
             },
             {
               "letter": "O",
-              "start": 101.685,
-              "end": 102.005
+              "start": 102.2558,
+              "end": 102.9634
             },
             {
               "letter": "O",
-              "start": 102.435,
-              "end": 102.755
+              "start": 103.3934,
+              "end": 104.1009
             },
             {
               "letter": "K",
-              "start": 103.185,
-              "end": 103.475
+              "start": 104.5309,
+              "end": 104.8209
             }
           ]
         }
@@ -4726,7 +4726,7 @@
     },
     "movers-19-2": {
       "file": "/audio/young/movers-19-2.mp3",
-      "duration": 107.14,
+      "duration": 108.361,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4741,27 +4741,27 @@
             {
               "letter": "O",
               "start": 36.045,
-              "end": 36.365
+              "end": 36.7525
             },
             {
               "letter": "S",
-              "start": 36.795,
-              "end": 37.125
+              "start": 37.1825,
+              "end": 37.5125
             },
             {
               "letter": "C",
-              "start": 37.555,
-              "end": 37.855
+              "start": 37.9425,
+              "end": 38.6995
             },
             {
               "letter": "A",
-              "start": 38.285,
-              "end": 38.585
+              "start": 39.1295,
+              "end": 39.4295
             },
             {
               "letter": "R",
-              "start": 39.015,
-              "end": 39.365
+              "start": 39.8595,
+              "end": 40.586
             }
           ]
         }
@@ -4789,7 +4789,7 @@
     },
     "movers-19-5": {
       "file": "/audio/young/movers-19-5.mp3",
-      "duration": 116.39,
+      "duration": 117.413,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4804,22 +4804,22 @@
             {
               "letter": "B",
               "start": 100.95,
-              "end": 101.23
+              "end": 101.8008
             },
             {
               "letter": "L",
-              "start": 101.66,
-              "end": 101.99
+              "start": 102.2308,
+              "end": 102.5608
             },
             {
               "letter": "U",
-              "start": 102.42,
-              "end": 102.68
+              "start": 102.9908,
+              "end": 103.2508
             },
             {
               "letter": "E",
-              "start": 103.11,
-              "end": 103.39
+              "start": 103.6808,
+              "end": 104.4126
             }
           ]
         }
@@ -4837,7 +4837,7 @@
     },
     "movers-20-2": {
       "file": "/audio/young/movers-20-2.mp3",
-      "duration": 108.98,
+      "duration": 109.432,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4862,22 +4862,22 @@
             {
               "letter": "E",
               "start": 37.925,
-              "end": 38.205
+              "end": 38.6568
             },
             {
               "letter": "L",
-              "start": 38.635,
-              "end": 38.965
+              "start": 39.0868,
+              "end": 39.4168
             },
             {
               "letter": "I",
-              "start": 39.395,
-              "end": 39.625
+              "start": 39.8468,
+              "end": 40.0767
             },
             {
               "letter": "A",
-              "start": 40.055,
-              "end": 40.355
+              "start": 40.5067,
+              "end": 40.8068
             }
           ]
         }
@@ -4905,7 +4905,7 @@
     },
     "movers-20-5": {
       "file": "/audio/young/movers-20-5.mp3",
-      "duration": 116.51,
+      "duration": 116.886,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4935,12 +4935,12 @@
             {
               "letter": "R",
               "start": 103.16,
-              "end": 103.51
+              "end": 103.8865
             }
           ]
         }
       ]
     }
   },
-  "spellingRevision": 1
+  "spellingRevision": 2
 }
