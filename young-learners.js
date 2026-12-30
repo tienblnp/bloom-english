@@ -57,14 +57,27 @@ function valueText(q,a,p){
 function touched(q,a){return q.kind==='colour'||q.kind==='write'?!!(a&&a.target&&a.value):!!String(a??'').trim()}
 function answered(){if(!run)return 0;return run.parts.reduce((n,i)=>n+data()[run.paper][i].questions.filter((q,j)=>touched(q,run.answers[answerKey(run.paper,i,j)])).length,0)}
 function expected(){return run.parts.reduce((n,i)=>n+data()[run.paper][i].questions.length,0)}
-let recordedPlayer=null,recordedResolve=null,recordedTimer=null,recordingIndex={},examinerIndex={},examinerPending=false,examinerLoaded=false,recordingLoaded=false,recordingLoading=false,mediaStatus='';
+let recordedPlayer=null,recordedResolve=null,recordedTimer=null,recordingIndex={},examinerIndex={},examinerPending=false,examinerLoaded=false,recordingLoaded=false,recordingLoading=false,mediaStatus='',recordedFailure='',usingDevice=false;
 const recordingKey=(l,n,i)=>l+'-'+pad(n)+'-'+(i+1);
 function availableRecording(l=level,n=setNo,i=run?.part||0){const k=recordingKey(l,n,i);return recordingIndex[k]?.file||''}
-function stopRecorded(){if(recordedTimer){clearTimeout(recordedTimer);recordedTimer=null}if(recordedPlayer){recordedPlayer.pause();recordedPlayer.onended=recordedPlayer.onerror=recordedPlayer.ontimeupdate=null;recordedPlayer=null}if(recordedResolve){const r=recordedResolve;recordedResolve=null;r('stopped')}mediaStatus=''}
-function stop(){token++;playing=false;stopRecorded();try{window.BLOOM_TTS?.stop()}catch(e){}}
+function stopRecorded(){if(recordedTimer){clearTimeout(recordedTimer);recordedTimer=null}if(recordedPlayer){recordedPlayer.pause();recordedPlayer.onended=recordedPlayer.onerror=recordedPlayer.ontimeupdate=recordedPlayer.onplaying=recordedPlayer.onwaiting=recordedPlayer.onstalled=null;recordedPlayer=null}if(recordedResolve){const r=recordedResolve;recordedResolve=null;r('stopped')}mediaStatus=''}
+function stop(){token++;playing=false;usingDevice=false;stopRecorded();try{window.BLOOM_TTS?.stop()}catch(e){}}
 async function loadExaminer(){if(examinerLoaded||examinerPending||typeof fetch!=='function')return;examinerPending=true;try{const r=await fetch('/audio/young/examiner/index.json',{cache:'no-cache'});if(!r.ok)return;const j=await r.json();for(const [text,x] of Object.entries(j.files||{}))if(x?.language==='en-GB'&&/^\/audio\/young\/examiner\/[a-f0-9]{20}\.mp3$/.test(x.file))examinerIndex[text]=x.file;examinerLoaded=true;if(active()&&!playing&&!(run&&!run.done))render()}catch(e){}finally{examinerPending=false}}
-async function loadRecordings(){loadExaminer();if(recordingLoading||recordingLoaded||typeof fetch!=='function')return;recordingLoading=true;try{const r=await fetch('/audio/young/index.json',{cache:'no-cache'});if(!r.ok)throw Error('missing index');const j=await r.json();const files={};for(const [k,x] of Object.entries(j.files||{})){if(/^(movers|flyers)-[0-9]{2}-[1-5]$/.test(k)&&x&&typeof x.file==='string'&&/^\/audio\/young\/[a-z0-9-]+\.mp3$/.test(x.file))files[k]=x}recordingIndex=files;recordingLoaded=true;if(active()&&!playing&&!(run&&!run.done))render()}catch(e){}finally{recordingLoading=false}}
-function playRecorded(url,rate){return new Promise(resolve=>{try{const a=new Audio();recordedPlayer=a;let done=false;const finish=r=>{if(done)return;done=true;clearTimeout(recordedTimer);a.onended=a.onerror=a.ontimeupdate=a.onplaying=null;if(recordedPlayer===a){recordedPlayer=null;recordedResolve=null}resolve(r)};recordedResolve=finish;a.preload='auto';a.src=url;a.playbackRate=rate;a.onplaying=()=>{clearTimeout(recordedTimer);mediaStatus='';};a.onended=()=>finish('end');a.onerror=()=>finish('fail');a.ontimeupdate=()=>{const el=root.querySelector('[data-audioprogress]');if(el&&Number.isFinite(a.duration))el.textContent=Math.floor(a.currentTime/60)+':'+pad(Math.floor(a.currentTime%60))+' / '+Math.floor(a.duration/60)+':'+pad(Math.floor(a.duration%60))};recordedTimer=setTimeout(()=>{a.pause();finish('fail')},15000);const p=a.play();if(p&&p.catch)p.catch(()=>finish('fail'))}catch(e){resolve('fail')}})}
+async function loadRecordings(){loadExaminer();if(recordingLoading||recordingLoaded||typeof fetch!=='function')return;recordingLoading=true;try{const r=await fetch('/audio/young/index.json',{cache:'no-cache'});if(!r.ok)throw Error('missing index');const j=await r.json();const files={};for(const [k,x] of Object.entries(j.files||{})){if(/^(movers|flyers)-[0-9]{2}-[1-5]$/.test(k)&&x&&typeof x.file==='string'&&/^\/audio\/young\/[a-z0-9-]+\.mp3$/.test(x.file))files[k]=x}recordingIndex=files;recordingLoaded=Object.keys(files).length===200;if(active()&&!playing&&!(run&&!run.done))render()}catch(e){}finally{recordingLoading=false}}
+// Refresh an incomplete inventory without interrupting a child's active paper.
+setInterval(()=>{if(active()&&!(run&&!run.done)&&(!recordingLoaded||!examinerLoaded))loadRecordings()},60000);
+function playRecorded(url,rate){return new Promise(resolve=>{try{
+ const a=new Audio();recordedPlayer=a;let done=false,lastTime=-1;
+ const clearWatch=()=>{if(recordedTimer){clearTimeout(recordedTimer);recordedTimer=null}};
+ const finish=r=>{if(done)return;done=true;clearWatch();a.onended=a.onerror=a.ontimeupdate=a.onplaying=a.onwaiting=a.onstalled=null;if(recordedPlayer===a){recordedPlayer=null;recordedResolve=null}resolve(r)};
+ const arm=()=>{if(done||recordedPlayer!==a)return;clearWatch();recordedTimer=setTimeout(()=>{a.pause();finish('fail')},20000)};
+ recordedResolve=finish;a.preload='auto';a.src=url;a.playbackRate=rate;
+ a.onplaying=()=>{clearWatch();mediaStatus=''};a.onwaiting=arm;a.onstalled=arm;
+ a.onended=()=>finish('end');a.onerror=()=>finish('fail');
+ a.ontimeupdate=()=>{if(a.currentTime>lastTime){lastTime=a.currentTime;clearWatch()}const el=root.querySelector('[data-audioprogress]');if(el&&Number.isFinite(a.duration))el.textContent=Math.floor(a.currentTime/60)+':'+pad(Math.floor(a.currentTime%60))+' / '+Math.floor(a.duration/60)+':'+pad(Math.floor(a.duration%60))};
+ arm();const p=a.play();if(p&&p.catch)p.catch(()=>finish('fail'))
+ }catch(e){if(recordedResolve)recordedResolve('fail');else{recordedPlayer=null;resolve('fail')}}})}
+
 
 function clock(){if(!run?.deadline||run.done)return '';const sec=Math.max(0,Math.ceil((run.deadline-Date.now())/1000));return Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}
 function updateClock(){if(!run||!run.deadline||run.done)return;const el=root.querySelector('[data-clock]');if(el)el.textContent=clock();if(Date.now()>=run.deadline){finish(true)}}
@@ -181,8 +194,8 @@ function audioSettings(rec=false){
 function audioOpts(isMock=false){const flag=store.audio.speed==='slow'&&!isMock;return {rate:flag?.82:level==='movers'?.91: .96,accent:store.audio.accent||'en-GB',voiceNames:store.audio.voices||[],natural:true,preferDevice:true,gap:350}}
 function audioToolbar(p){
  if(run.paper!=='listen')return '';
- const count=run.plays[run.part]||0,limit=run.mode==='mock'&&count>=2,rec=availableRecording();
- return `<div class="yl-audio"><div><b>🎧 ${L('Nghe bài','Listen to the recording')}</b><small>${rec?recordingIndex[recordingKey(level,setNo,run.part)]?.status==='pilot'?L('🎙️ Audio AI Anh-Anh ghi sẵn (MP3 · bản thử)','🎙️ Recorded British English AI audio (MP3 · pilot)'):L('🎙️ Audio AI Anh-Anh ghi sẵn (MP3)','🎙️ Recorded British English AI audio (MP3)'):L('Giọng đọc thiết bị (chưa có MP3 cho Part này)','Device voice (MP3 not available for this Part yet)')}</small><small data-audioprogress>${mediaStatus}</small><small>${run.mode==='mock'?L('Đã nghe '+count+'/2 lần',count+'/2 plays used'):L('Luyện tập: có thể nghe lại không giới hạn','Practice: replay as often as you like')}</small></div><button class="yl-primary" data-action="audio" ${playing||limit?'disabled':''}>${playing?L('Đang phát…','Playing…'):'▶ '+L('Nghe','Play')}</button><button class="ghost" data-action="stop" ${playing?'':'disabled'}> ${L('Dừng','Stop')}</button></div>${audioSettings(!!rec)}`;
+ const count=run.plays[run.part]||0,limit=run.mode==='mock'&&count>=2,rec=availableRecording(),failed=recordedFailure===recordingKey(level,setNo,run.part);
+ return `<div class="yl-audio"><div><b>🎧 ${L('Nghe bài','Listen to the recording')}</b><small>${usingDevice?L('Giọng thiết bị dự phòng (không phải MP3)','Backup device voice (not MP3)'):rec?recordingIndex[recordingKey(level,setNo,run.part)]?.status==='pilot'?L('🎙️ Audio AI Anh-Anh ghi sẵn (MP3 · bản thử)','🎙️ Recorded British English AI audio (MP3 · pilot)'):L('🎙️ Audio AI Anh-Anh ghi sẵn (MP3)','🎙️ Recorded British English AI audio (MP3)'):L('Giọng đọc thiết bị (chưa có MP3 cho Part này)','Device voice (MP3 not available for this Part yet)')}</small><small data-audioprogress>${mediaStatus}</small><small>${run.mode==='mock'?L('Đã nghe '+count+'/2 lần',count+'/2 plays used'):L('Luyện tập: có thể nghe lại không giới hạn','Practice: replay as often as you like')}</small></div><button class="yl-primary" data-action="audio" ${playing||limit?'disabled':''}>${playing?L('Đang phát…','Playing…'):'▶ '+L('Nghe','Play')}</button><button class="ghost" data-action="stop" ${playing?'':'disabled'}> ${L('Dừng','Stop')}</button></div>${failed&&!playing&&!limit&&rec&&window.BLOOM_TTS?`<div class="yl-note" role="status">${L('MP3 chưa tải được. Bấm Nghe để thử lại, hoặc dùng giọng đọc dự phòng nếu mạng yếu.','The MP3 could not load. Press Play to retry, or use the backup device voice if the connection is weak.')} <button class="soft" data-action="audio-fallback">🔊 ${L('Nghe bằng giọng thiết bị','Play backup device voice')}</button></div>`:''}${audioSettings(!!rec)}`;
 }
 function runPage(){
  if(run.done)return resultPage();
@@ -379,17 +392,17 @@ function put(k,val,rerender=true){
  else{const c=root.querySelector('[data-answercount]');if(c)c.textContent=answered()+'/'+expected();const bar=root.querySelector('.yl-progress i');if(bar)bar.style.width=Math.round(answered()/expected()*100)+'%';const wc=[...root.querySelectorAll('[data-wordcount]')].find(el=>el.dataset.wordcount===k);if(wc)wc.textContent=String(val||'').trim().split(/\s+/).filter(Boolean).length+' words · 20+'}
 }
 function setColour(k,field,v,rerender=true){if(!run||run.done)return;const a=run.answers[k]||{};put(k,{...a,[field]:v},rerender)}
-async function playAudio(){
+async function playAudio(fallback=false){
  if(!run||run.done||run.paper!=='listen'||playing)return;
  const rr=run,i=run.part,count=run.plays[i]||0;
  if(run.mode==='mock'&&count>=2)return;
- const rec=availableRecording();
- if(!rec&&!window.BLOOM_TTS){B.toast(L('Thiết bị chưa hỗ trợ phát giọng đọc.','Audio is not available on this device.'));return}
- playing=true;run.plays[i]=count+1;const t=++token;render();let res;
- try{res=rec?await playRecorded(rec,run.mode!=='mock'&&store.audio.speed==='slow'?.85:1):await window.BLOOM_TTS.play(current().audio.map((x,j)=>({...x,pause:x.pause??(j%2?1850:350)})),audioOpts(run.mode==='mock'))}catch(e){res='fail'}
+ const rec=availableRecording(),chosen=fallback?'':rec;
+ if(!chosen&&!window.BLOOM_TTS){B.toast(L('Thiết bị chưa hỗ trợ phát giọng đọc.','Audio is not available on this device.'));return}
+ usingDevice=!!fallback;recordedFailure='';playing=true;run.plays[i]=count+1;const t=++token;render();let res;
+ try{res=chosen?await playRecorded(chosen,run.mode!=='mock'&&store.audio.speed==='slow'?.85:1):await window.BLOOM_TTS.play(current().audio.map((x,j)=>({...x,pause:x.pause??(j%2?1850:350)})),audioOpts(run.mode==='mock'))}catch(e){res='fail'}
  if(t!==token||run!==rr||run.done)return;
- playing=false;if(res==='fail')run.plays[i]=count;
- if(res==='fail')B.toast(rec?L('Không tải được MP3. Kiểm tra kết nối rồi thử lại.','Could not load MP3. Check the connection and try again.'):L('Không phát được bài nghe. Thử lại hoặc kiểm tra giọng tiếng Anh của thiết bị.','Could not play the audio. Try again or check the device voice.'));
+ playing=false;usingDevice=false;if(res==='fail'){run.plays[i]=count;if(rec)recordedFailure=recordingKey(level,setNo,i)}
+ if(res==='fail')B.toast(chosen?L('Không tải được MP3. Kiểm tra kết nối rồi thử lại.','Could not load MP3. Check the connection and try again.'):L('Không phát được bài nghe. Thử lại hoặc kiểm tra giọng tiếng Anh của thiết bị.','Could not play the audio. Try again or check the device voice.'));
  render()
 }
 async function say(t){stop();const tok=token;const file=examinerIndex[t];if(file){const r=await playRecorded(file,store.audio.speed==='slow'?.85:1);if(r==='end'||r==='stopped'||tok!==token)return}if(window.BLOOM_TTS)window.BLOOM_TTS.play([{t,who:0}],audioOpts())}
@@ -429,6 +442,7 @@ root.addEventListener('click',e=>{
  if(action==='finish'){finish();return}
  if(action==='part'){if(index!=='')navigate(+index);return}
  if(action==='audio'){playAudio();return}
+ if(action==='audio-fallback'){playAudio(true);return}
  if(action==='stop'){stop();render();return}
  if(action==='selectq'){run.chosen=+index;render();return}
  if(action==='pick'){const j=+k.split('-').pop();run.chosen=j;put(k,value);return}
