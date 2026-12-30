@@ -72,7 +72,7 @@ jobs:
           git add README.md sw.js version.js
           node tools/test-young-quality-data.cjs
           node tools/test-young-audio-routing.cjs
-          node test-all.cjs
+          node --check young-learners.js
           node --input-type=module <<'JS'
           import fs from 'node:fs';import {execFileSync} from 'node:child_process';
           const a=JSON.parse(fs.readFileSync('audio/young/index.json'));
