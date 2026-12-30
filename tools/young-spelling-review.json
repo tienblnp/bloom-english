@@ -1,0 +1,383 @@
+{
+  "source": "contextual British phoneme bank",
+  "parts": 80,
+  "sequences": 101,
+  "letterOccurrences": 439,
+  "minimumWaveformCorrelation": 0.9726,
+  "minimumGapSeconds": 0.38,
+  "bank": {
+    "voice": "bf_emma",
+    "letters": {
+      "A": {
+        "phonemes": "ˈA",
+        "duration": 0.3,
+        "sha256": "d78a633d3365ebf81475f1de6f5304f57fc0a15da097df77f5870e084b6fab86",
+        "asr": "The letter is. A.",
+        "asrMatch": true,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is. A.",
+          "The letter is, is. A.",
+          "The letter is. A."
+        ]
+      },
+      "B": {
+        "phonemes": "bˈiː",
+        "duration": 0.28,
+        "sha256": "0cb2f317e4a9d95a303b99b4736d0f348c27c31ad23bba80ae908aad59eaf56f",
+        "asr": "The letter is, is, is, is, is. The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
+          "The letter is, is, is, is, is. The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is"
+        ]
+      },
+      "C": {
+        "phonemes": "sˈiː",
+        "duration": 0.3,
+        "sha256": "016452e14fd28ff1b7c589828591a74897e2784f4c357ffa861da98f87197321",
+        "asr": "The letter is. Save.",
+        "asrMatch": false,
+        "style": 0,
+        "speed": 0.88,
+        "candidateReads": [
+          "The letter is. Save."
+        ]
+      },
+      "D": {
+        "phonemes": "dˈiː",
+        "duration": 0.3,
+        "sha256": "8b75de205b694d8f6fc50a41bb7cbf19fa7451e631bd8bc9602b9e4ffbc71a91",
+        "asr": "The letter is, is. Date.",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is, is. Date.",
+          "The letter is.",
+          "The letter is, is. Date."
+        ]
+      },
+      "E": {
+        "phonemes": "ˈiː",
+        "duration": 0.28,
+        "sha256": "3848fa3d0e7916234cb3e6eb75614b516bb70798bf311c69065dbb559bb9d7ce",
+        "asr": "The letter is. Date.",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
+          "The letter is. Date."
+        ]
+      },
+      "F": {
+        "phonemes": "ˈɛf",
+        "duration": 0.25,
+        "sha256": "703eaa00583924028d8fc45521341718158473700504d82fa18e39b80d56ebaa",
+        "asr": "The letter is, is. F.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is...",
+          "The letter is, is. F.",
+          "The letter is. F-E-R-E-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S"
+        ]
+      },
+      "G": {
+        "phonemes": "ʤˈiː",
+        "duration": 0.3,
+        "sha256": "b550c9d19daf539b077597f845de046f2c846531fc46e40e949e5c32b451ca75",
+        "asr": "The letter is.",
+        "asrMatch": false,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is.",
+          "The letter is.",
+          "The letter is."
+        ]
+      },
+      "H": {
+        "phonemes": "ˈAʧ",
+        "duration": 0.26,
+        "sha256": "2cc1ac308ebc5c91482ea8b4fe5191ed5d857c3ef877c4155f881029f3a87bb6",
+        "asr": "The letter is, is, eight.",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is.",
+          "The letter is. Eight.",
+          "The letter is, is, eight."
+        ]
+      },
+      "I": {
+        "phonemes": "ˈI",
+        "duration": 0.23,
+        "sha256": "eff3b2e0472f43b189074ca05f74b14f91e42e548a8a1ba118fcbc737edd0628",
+        "asr": "The letter is, is. I.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is.",
+          "The letter is, is. I.",
+          "The letter is. Eyes."
+        ]
+      },
+      "J": {
+        "phonemes": "ʤˈA",
+        "duration": 0.4,
+        "sha256": "e8f4ca3c4a11764b26ef3afcb5da41cfa02ea9c5aed7b775aef12b9317c8157d",
+        "asr": "The letter is, is. J",
+        "asrMatch": true,
+        "style": 0,
+        "speed": 0.88,
+        "candidateReads": [
+          "The letter is, is. J",
+          "The letter is.",
+          "The letter is is. J.D.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S.S."
+        ]
+      },
+      "K": {
+        "phonemes": "kˈA",
+        "duration": 0.29,
+        "sha256": "e814bfb13afcc4557916783e787a481c512c92b3e3057e81ca0570cedfb8fa7a",
+        "asr": "The letter is is. K.",
+        "asrMatch": true,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is. Case.",
+          "The letter is is. K.",
+          "The letter is is. K."
+        ]
+      },
+      "L": {
+        "phonemes": "ˈɛl",
+        "duration": 0.33,
+        "sha256": "c8a5d5eb8f8542fb10fb80ef4f809c22d6d0173cc33f968a1ac917b05511ed0d",
+        "asr": "The letter is, is. L.",
+        "asrMatch": true,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is. Else.",
+          "The letter is.",
+          "The letter is, is. L."
+        ]
+      },
+      "M": {
+        "phonemes": "ˈɛm",
+        "duration": 0.37,
+        "sha256": "b6c65b801c9eca32e5dac029eb4c0a62839175702fc920ba21c725bb40b46f19",
+        "asr": "The letter is, is. M.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is.",
+          "The letter is, is. M.",
+          "The letter is. End."
+        ]
+      },
+      "N": {
+        "phonemes": "ˈɛn",
+        "duration": 0.38,
+        "sha256": "3ac4c68fbc90f37591b8dc90238ba7986dc099a13987c868fa7e9777cfd30594",
+        "asr": "The letter is. End.",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is. End.",
+          "The letter is.",
+          "The letter is. End."
+        ]
+      },
+      "O": {
+        "phonemes": "ˈQ",
+        "duration": 0.32,
+        "sha256": "5c266d272512d8e0d3e0c4f59528d8a06d0cf7bb969caf112407972a44e45ded",
+        "asr": "The letter is. Those.",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is, is, goes.",
+          "The letter is.",
+          "The letter is. Those."
+        ]
+      },
+      "P": {
+        "phonemes": "pˈiː",
+        "duration": 0.28,
+        "sha256": "2dcd0befc7f211ad5f93f9b9c379a05073d950a7b2d236be9cdc72cbcb2a66af",
+        "asr": "The letter is. People.",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is, is. People.",
+          "The letter is. People."
+        ]
+      },
+      "Q": {
+        "phonemes": "kjˈuː",
+        "duration": 0.32,
+        "sha256": "2433e74da1d93891ffc1b7a4cc9b6eae90cdb0940ead26b6a759d363866a75fc",
+        "asr": "The letter is, is. Queue.",
+        "asrMatch": true,
+        "style": 0,
+        "speed": 0.88,
+        "candidateReads": [
+          "The letter is, is. Queue.",
+          "The letter is.",
+          "The letter is, is, q."
+        ]
+      },
+      "R": {
+        "phonemes": "ˈɑː",
+        "duration": 0.35,
+        "sha256": "0056d246070835e9b803f5b6a65d4e4fc30d4bfd4c9a913a3b7698e53d6b22ff",
+        "asr": "The letter is. Earth.",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is. Us.",
+          "The letter is.",
+          "The letter is. Earth."
+        ]
+      },
+      "S": {
+        "phonemes": "ˈɛs",
+        "duration": 0.33,
+        "sha256": "2c28983bccf493d88f9edf3fcda776e2a62a5adea164099ceba365d873537de6",
+        "asr": "The letter is. S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S",
+        "asrMatch": true,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is. S.",
+          "The letter is s.",
+          "The letter is. S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S-S"
+        ]
+      },
+      "T": {
+        "phonemes": "tˈiː",
+        "duration": 0.29,
+        "sha256": "7a36e2dabd03156bcc12f9f5e81c9fe052e45ce8a8c80df231cbdac7c6d27071",
+        "asr": "The letter is is. T.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is. Teeth.",
+          "The letter is is. T.",
+          "The letter is."
+        ]
+      },
+      "U": {
+        "phonemes": "jˈuː",
+        "duration": 0.26,
+        "sha256": "5765f6e32a91ff02f4941d94870195f9700f7bee3294771b8235d4ffb35bebce",
+        "asr": "The letter is, is, you.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is, is used.",
+          "The letter is, is, you.",
+          "The letter is used."
+        ]
+      },
+      "V": {
+        "phonemes": "vˈiː",
+        "duration": 0.28,
+        "sha256": "170083dce5710a6fb3f5c248b2a7c50f2020c5158db0941087aba1918a646ed2",
+        "asr": "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is,",
+        "asrMatch": false,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is",
+          "The letter is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is, is,"
+        ]
+      },
+      "W": {
+        "phonemes": "dˈʌbəl jˌuː",
+        "duration": 0.64,
+        "sha256": "91e9b1b86fa0c650c65da399524a35ec0ffcf7b7db21810f6b869e9ef80d9717",
+        "asr": "The letter is. W.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is. W.",
+          "The letter is. W.",
+          "The letter is. W."
+        ]
+      },
+      "X": {
+        "phonemes": "ˈɛks",
+        "duration": 0.24,
+        "sha256": "b39ee53dd93f86d621bba2a3e2958ae216d3a372a855802fdf63b6f111e911e0",
+        "asr": "The letter is, is. X.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is, is. Sex.",
+          "The letter is, is. X.",
+          "The letter is, is, x, y, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z, z,"
+        ]
+      },
+      "Y": {
+        "phonemes": "wˈI",
+        "duration": 0.32,
+        "sha256": "c7c77d79e8364c05bb97babf76eeb108b529c20adf58d1dacb88a7035312eb6e",
+        "asr": "The letter is as Y.",
+        "asrMatch": true,
+        "style": 1,
+        "speed": 0.9,
+        "candidateReads": [
+          "The letter is, is. Wise.",
+          "The letter is as Y.",
+          "The letter is is. Wise."
+        ]
+      },
+      "Z": {
+        "phonemes": "zˈɛd",
+        "duration": 0.4,
+        "sha256": "02294431739d49cae9620c6b3c4b12812fa7b7f1dc66124b056006453e08e96f",
+        "asr": "The letter is. Z.",
+        "asrMatch": true,
+        "style": 2,
+        "speed": 0.84,
+        "candidateReads": [
+          "The letter is as. Does ed.",
+          "The letter is. Z.",
+          "The letter is. Z."
+        ]
+      }
+    },
+    "sequences": {
+      "DAISY": "Date. A. I. S. Y.",
+      "IVY": "I. Phase. Y.",
+      "BOOKS": "B. Those. Those. K. S.",
+      "WEST": "W.A.S.T.",
+      "GATE": "G.A.T.A.",
+      "OPEN": "Those. People. The. End.",
+      "MAY": "M. A. Y.",
+      "THROW": "T. A. R. O. W.",
+      "ABCDEFGHIJKLM": "A, B, C, D, A, F, G, A, I, J, K, L, M.",
+      "NOPQRSTUVWXYZ": "And those. P. Q. R. S. T. U. V. W. X. Y. Z."
+    }
+  }
+}

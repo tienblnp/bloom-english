@@ -13,13 +13,91 @@
     },
     "flyers-01-2": {
       "file": "/audio/young/flyers-01-2.mp3",
-      "duration": 117.462,
+      "duration": 113.325,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.875,
       "qualityRevision": 3,
-      "scriptSha256": "8c131f396b40dad3510925b6b23c5eb51eed4681d4de408a5863cb87d850a0e3"
+      "scriptSha256": "8c131f396b40dad3510925b6b23c5eb51eed4681d4de408a5863cb87d850a0e3",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "MILLER",
+          "timings": [
+            {
+              "letter": "M",
+              "start": 36.395,
+              "end": 36.765
+            },
+            {
+              "letter": "I",
+              "start": 37.145,
+              "end": 37.375
+            },
+            {
+              "letter": "L",
+              "start": 37.755,
+              "end": 38.085
+            },
+            {
+              "letter": "L",
+              "start": 38.465,
+              "end": 38.795
+            },
+            {
+              "letter": "E",
+              "start": 39.175,
+              "end": 39.455
+            },
+            {
+              "letter": "R",
+              "start": 39.835,
+              "end": 40.185
+            }
+          ]
+        },
+        {
+          "letters": "HILLTOP",
+          "timings": [
+            {
+              "letter": "H",
+              "start": 68.28,
+              "end": 68.54
+            },
+            {
+              "letter": "I",
+              "start": 68.92,
+              "end": 69.15
+            },
+            {
+              "letter": "L",
+              "start": 69.53,
+              "end": 69.86
+            },
+            {
+              "letter": "L",
+              "start": 70.24,
+              "end": 70.57
+            },
+            {
+              "letter": "T",
+              "start": 70.95,
+              "end": 71.24
+            },
+            {
+              "letter": "O",
+              "start": 71.62,
+              "end": 71.94
+            },
+            {
+              "letter": "P",
+              "start": 72.32,
+              "end": 72.6
+            }
+          ]
+        }
+      ]
     },
     "flyers-01-3": {
       "file": "/audio/young/flyers-01-3.mp3",
@@ -43,13 +121,71 @@
     },
     "flyers-01-5": {
       "file": "/audio/young/flyers-01-5.mp3",
-      "duration": 119.355,
+      "duration": 116.315,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.725,
       "qualityRevision": 3,
-      "scriptSha256": "a067aa47a1b4f39ec6ef883019de2aba53259ff25f08d69e946d98a0093ca67c"
+      "scriptSha256": "a067aa47a1b4f39ec6ef883019de2aba53259ff25f08d69e946d98a0093ca67c",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BOOKS",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 83.75,
+              "end": 84.03
+            },
+            {
+              "letter": "O",
+              "start": 84.41,
+              "end": 84.73
+            },
+            {
+              "letter": "O",
+              "start": 85.11,
+              "end": 85.43
+            },
+            {
+              "letter": "K",
+              "start": 85.81,
+              "end": 86.1
+            },
+            {
+              "letter": "S",
+              "start": 86.48,
+              "end": 86.81
+            }
+          ]
+        },
+        {
+          "letters": "WEST",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 100.81,
+              "end": 101.45
+            },
+            {
+              "letter": "E",
+              "start": 101.83,
+              "end": 102.11
+            },
+            {
+              "letter": "S",
+              "start": 102.49,
+              "end": 102.82
+            },
+            {
+              "letter": "T",
+              "start": 103.2,
+              "end": 103.49
+            }
+          ]
+        }
+      ]
     },
     "flyers-02-1": {
       "file": "/audio/young/flyers-02-1.mp3",
@@ -63,13 +199,51 @@
     },
     "flyers-02-2": {
       "file": "/audio/young/flyers-02-2.mp3",
-      "duration": 107.887,
+      "duration": 106.125,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "4eda10c0a0210038cf1892fc10aef4815a310608737c93f958f0004e3505b064"
+      "scriptSha256": "4eda10c0a0210038cf1892fc10aef4815a310608737c93f958f0004e3505b064",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "WILSON",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 35.82,
+              "end": 36.46
+            },
+            {
+              "letter": "I",
+              "start": 36.84,
+              "end": 37.07
+            },
+            {
+              "letter": "L",
+              "start": 37.45,
+              "end": 37.78
+            },
+            {
+              "letter": "S",
+              "start": 38.16,
+              "end": 38.49
+            },
+            {
+              "letter": "O",
+              "start": 38.87,
+              "end": 39.19
+            },
+            {
+              "letter": "N",
+              "start": 39.57,
+              "end": 39.95
+            }
+          ]
+        }
+      ]
     },
     "flyers-02-3": {
       "file": "/audio/young/flyers-02-3.mp3",
@@ -93,13 +267,66 @@
     },
     "flyers-02-5": {
       "file": "/audio/young/flyers-02-5.mp3",
-      "duration": 117.416,
+      "duration": 114.925,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "2762b4e2dc06326990896bba34fb506b02d74ab497135b645b17323f64ab9621"
+      "scriptSha256": "2762b4e2dc06326990896bba34fb506b02d74ab497135b645b17323f64ab9621",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PLAY",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 82.975,
+              "end": 83.255
+            },
+            {
+              "letter": "L",
+              "start": 83.635,
+              "end": 83.965
+            },
+            {
+              "letter": "A",
+              "start": 84.345,
+              "end": 84.645
+            },
+            {
+              "letter": "Y",
+              "start": 85.025,
+              "end": 85.345
+            }
+          ]
+        },
+        {
+          "letters": "SHOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 99.82,
+              "end": 100.15
+            },
+            {
+              "letter": "H",
+              "start": 100.53,
+              "end": 100.79
+            },
+            {
+              "letter": "O",
+              "start": 101.17,
+              "end": 101.49
+            },
+            {
+              "letter": "P",
+              "start": 101.87,
+              "end": 102.15
+            }
+          ]
+        }
+      ]
     },
     "flyers-03-1": {
       "file": "/audio/young/flyers-03-1.mp3",
@@ -113,13 +340,51 @@
     },
     "flyers-03-2": {
       "file": "/audio/young/flyers-03-2.mp3",
-      "duration": 107.296,
+      "duration": 105.605,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "4c3ceee3bfe29efa7ae89f2915dfb55906bcb9a707d0c67f93f76481b3a31369"
+      "scriptSha256": "4c3ceee3bfe29efa7ae89f2915dfb55906bcb9a707d0c67f93f76481b3a31369",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "TAYLOR",
+          "timings": [
+            {
+              "letter": "T",
+              "start": 35.595,
+              "end": 35.885
+            },
+            {
+              "letter": "A",
+              "start": 36.265,
+              "end": 36.565
+            },
+            {
+              "letter": "Y",
+              "start": 36.945,
+              "end": 37.265
+            },
+            {
+              "letter": "L",
+              "start": 37.645,
+              "end": 37.975
+            },
+            {
+              "letter": "O",
+              "start": 38.355,
+              "end": 38.675
+            },
+            {
+              "letter": "R",
+              "start": 39.055,
+              "end": 39.405
+            }
+          ]
+        }
+      ]
     },
     "flyers-03-3": {
       "file": "/audio/young/flyers-03-3.mp3",
@@ -143,13 +408,66 @@
     },
     "flyers-03-5": {
       "file": "/audio/young/flyers-03-5.mp3",
-      "duration": 118.028,
+      "duration": 115.13,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "cbb5003c8e43de0ab3cbaaf38d177461dfbcfecb89eca76366dea434ddf4d42b"
+      "scriptSha256": "cbb5003c8e43de0ab3cbaaf38d177461dfbcfecb89eca76366dea434ddf4d42b",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "OPEN",
+          "timings": [
+            {
+              "letter": "O",
+              "start": 82.65,
+              "end": 82.97
+            },
+            {
+              "letter": "P",
+              "start": 83.35,
+              "end": 83.63
+            },
+            {
+              "letter": "E",
+              "start": 84.01,
+              "end": 84.29
+            },
+            {
+              "letter": "N",
+              "start": 84.67,
+              "end": 85.05
+            }
+          ]
+        },
+        {
+          "letters": "WEST",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 99.675,
+              "end": 100.315
+            },
+            {
+              "letter": "E",
+              "start": 100.695,
+              "end": 100.975
+            },
+            {
+              "letter": "S",
+              "start": 101.355,
+              "end": 101.685
+            },
+            {
+              "letter": "T",
+              "start": 102.065,
+              "end": 102.355
+            }
+          ]
+        }
+      ]
     },
     "flyers-04-1": {
       "file": "/audio/young/flyers-04-1.mp3",
@@ -163,13 +481,46 @@
     },
     "flyers-04-2": {
       "file": "/audio/young/flyers-04-2.mp3",
-      "duration": 106.826,
+      "duration": 105.385,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "a905ee4b45de91bf52dcf15d7a059f26544f56936c1df4478ee6aeac2c258e69"
+      "scriptSha256": "a905ee4b45de91bf52dcf15d7a059f26544f56936c1df4478ee6aeac2c258e69",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BROWN",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 35.57,
+              "end": 35.85
+            },
+            {
+              "letter": "R",
+              "start": 36.23,
+              "end": 36.58
+            },
+            {
+              "letter": "O",
+              "start": 36.96,
+              "end": 37.28
+            },
+            {
+              "letter": "W",
+              "start": 37.66,
+              "end": 38.3
+            },
+            {
+              "letter": "N",
+              "start": 38.68,
+              "end": 39.06
+            }
+          ]
+        }
+      ]
     },
     "flyers-04-3": {
       "file": "/audio/young/flyers-04-3.mp3",
@@ -193,13 +544,66 @@
     },
     "flyers-04-5": {
       "file": "/audio/young/flyers-04-5.mp3",
-      "duration": 117.462,
+      "duration": 115.185,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "4919731f2ac59c39876ffaf21b54f62a000c1726443f7a27663f85be318a9f3b"
+      "scriptSha256": "4919731f2ac59c39876ffaf21b54f62a000c1726443f7a27663f85be318a9f3b",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PARK",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 83.275,
+              "end": 83.555
+            },
+            {
+              "letter": "A",
+              "start": 83.935,
+              "end": 84.235
+            },
+            {
+              "letter": "R",
+              "start": 84.615,
+              "end": 84.965
+            },
+            {
+              "letter": "K",
+              "start": 85.345,
+              "end": 85.635
+            }
+          ]
+        },
+        {
+          "letters": "BOOK",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 100.06,
+              "end": 100.34
+            },
+            {
+              "letter": "O",
+              "start": 100.72,
+              "end": 101.04
+            },
+            {
+              "letter": "O",
+              "start": 101.42,
+              "end": 101.74
+            },
+            {
+              "letter": "K",
+              "start": 102.12,
+              "end": 102.41
+            }
+          ]
+        }
+      ]
     },
     "flyers-05-1": {
       "file": "/audio/young/flyers-05-1.mp3",
@@ -213,13 +617,46 @@
     },
     "flyers-05-2": {
       "file": "/audio/young/flyers-05-2.mp3",
-      "duration": 106.561,
+      "duration": 104.855,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "3a180471d30e06c469a73187ca5f74675a83a97de012e85ef2a18bd12ad56479"
+      "scriptSha256": "3a180471d30e06c469a73187ca5f74675a83a97de012e85ef2a18bd12ad56479",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "GREEN",
+          "timings": [
+            {
+              "letter": "G",
+              "start": 35.695,
+              "end": 35.995
+            },
+            {
+              "letter": "R",
+              "start": 36.375,
+              "end": 36.725
+            },
+            {
+              "letter": "E",
+              "start": 37.105,
+              "end": 37.385
+            },
+            {
+              "letter": "E",
+              "start": 37.765,
+              "end": 38.045
+            },
+            {
+              "letter": "N",
+              "start": 38.425,
+              "end": 38.805
+            }
+          ]
+        }
+      ]
     },
     "flyers-05-3": {
       "file": "/audio/young/flyers-05-3.mp3",
@@ -243,13 +680,66 @@
     },
     "flyers-05-5": {
       "file": "/audio/young/flyers-05-5.mp3",
-      "duration": 117.343,
+      "duration": 114.745,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "ba98ecc34015c4d6e63df133c12b75b09eb981a75fd4242a526face1a1139273"
+      "scriptSha256": "ba98ecc34015c4d6e63df133c12b75b09eb981a75fd4242a526face1a1139273",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "SHOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 83.025,
+              "end": 83.355
+            },
+            {
+              "letter": "H",
+              "start": 83.735,
+              "end": 83.995
+            },
+            {
+              "letter": "O",
+              "start": 84.375,
+              "end": 84.695
+            },
+            {
+              "letter": "P",
+              "start": 85.075,
+              "end": 85.355
+            }
+          ]
+        },
+        {
+          "letters": "BLUE",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 99.68,
+              "end": 99.96
+            },
+            {
+              "letter": "L",
+              "start": 100.34,
+              "end": 100.67
+            },
+            {
+              "letter": "U",
+              "start": 101.05,
+              "end": 101.31
+            },
+            {
+              "letter": "E",
+              "start": 101.69,
+              "end": 101.97
+            }
+          ]
+        }
+      ]
     },
     "flyers-06-1": {
       "file": "/audio/young/flyers-06-1.mp3",
@@ -263,13 +753,41 @@
     },
     "flyers-06-2": {
       "file": "/audio/young/flyers-06-2.mp3",
-      "duration": 105.559,
+      "duration": 104.285,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "84cef0d7f46d63a7cb7010a27f6e7a277596b1ff38516d59224f0bbbbcf3d7cb"
+      "scriptSha256": "84cef0d7f46d63a7cb7010a27f6e7a277596b1ff38516d59224f0bbbbcf3d7cb",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "HILL",
+          "timings": [
+            {
+              "letter": "H",
+              "start": 35.37,
+              "end": 35.63
+            },
+            {
+              "letter": "I",
+              "start": 36.01,
+              "end": 36.24
+            },
+            {
+              "letter": "L",
+              "start": 36.62,
+              "end": 36.95
+            },
+            {
+              "letter": "L",
+              "start": 37.33,
+              "end": 37.66
+            }
+          ]
+        }
+      ]
     },
     "flyers-06-3": {
       "file": "/audio/young/flyers-06-3.mp3",
@@ -293,13 +811,66 @@
     },
     "flyers-06-5": {
       "file": "/audio/young/flyers-06-5.mp3",
-      "duration": 118.441,
+      "duration": 115.565,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "c32fde7ec98fb774beac41aa00d487d172b264846e630a731ab1b6d125083dae"
+      "scriptSha256": "c32fde7ec98fb774beac41aa00d487d172b264846e630a731ab1b6d125083dae",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "WEST",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 83.15,
+              "end": 83.79
+            },
+            {
+              "letter": "E",
+              "start": 84.17,
+              "end": 84.45
+            },
+            {
+              "letter": "S",
+              "start": 84.83,
+              "end": 85.16
+            },
+            {
+              "letter": "T",
+              "start": 85.54,
+              "end": 85.83
+            }
+          ]
+        },
+        {
+          "letters": "STAR",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 100.38,
+              "end": 100.71
+            },
+            {
+              "letter": "T",
+              "start": 101.09,
+              "end": 101.38
+            },
+            {
+              "letter": "A",
+              "start": 101.76,
+              "end": 102.06
+            },
+            {
+              "letter": "R",
+              "start": 102.44,
+              "end": 102.79
+            }
+          ]
+        }
+      ]
     },
     "flyers-07-1": {
       "file": "/audio/young/flyers-07-1.mp3",
@@ -313,13 +884,46 @@
     },
     "flyers-07-2": {
       "file": "/audio/young/flyers-07-2.mp3",
-      "duration": 106.506,
+      "duration": 105.01,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "67865b58b3f0678001bc23b35e13e5cef63f7a96b39fe9fd2467be20885f242f"
+      "scriptSha256": "67865b58b3f0678001bc23b35e13e5cef63f7a96b39fe9fd2467be20885f242f",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "CLARK",
+          "timings": [
+            {
+              "letter": "C",
+              "start": 35.495,
+              "end": 35.795
+            },
+            {
+              "letter": "L",
+              "start": 36.175,
+              "end": 36.505
+            },
+            {
+              "letter": "A",
+              "start": 36.885,
+              "end": 37.185
+            },
+            {
+              "letter": "R",
+              "start": 37.565,
+              "end": 37.915
+            },
+            {
+              "letter": "K",
+              "start": 38.295,
+              "end": 38.585
+            }
+          ]
+        }
+      ]
     },
     "flyers-07-3": {
       "file": "/audio/young/flyers-07-3.mp3",
@@ -343,13 +947,66 @@
     },
     "flyers-07-5": {
       "file": "/audio/young/flyers-07-5.mp3",
-      "duration": 117.458,
+      "duration": 114.91,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "8a74d1a480a0e4e97c1205d82f76550bc4230aa69ee23de8a3b9ed2c21fa5009"
+      "scriptSha256": "8a74d1a480a0e4e97c1205d82f76550bc4230aa69ee23de8a3b9ed2c21fa5009",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BOOK",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 83.0,
+              "end": 83.28
+            },
+            {
+              "letter": "O",
+              "start": 83.66,
+              "end": 83.98
+            },
+            {
+              "letter": "O",
+              "start": 84.36,
+              "end": 84.68
+            },
+            {
+              "letter": "K",
+              "start": 85.06,
+              "end": 85.35
+            }
+          ]
+        },
+        {
+          "letters": "GATE",
+          "timings": [
+            {
+              "letter": "G",
+              "start": 99.825,
+              "end": 100.125
+            },
+            {
+              "letter": "A",
+              "start": 100.505,
+              "end": 100.805
+            },
+            {
+              "letter": "T",
+              "start": 101.185,
+              "end": 101.475
+            },
+            {
+              "letter": "E",
+              "start": 101.855,
+              "end": 102.135
+            }
+          ]
+        }
+      ]
     },
     "flyers-08-1": {
       "file": "/audio/young/flyers-08-1.mp3",
@@ -363,13 +1020,51 @@
     },
     "flyers-08-2": {
       "file": "/audio/young/flyers-08-2.mp3",
-      "duration": 106.808,
+      "duration": 104.885,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "613cffa2ac21d395ce7796cb0936fc8267f4df0361bfd4e99cf86aa35bde1614"
+      "scriptSha256": "613cffa2ac21d395ce7796cb0936fc8267f4df0361bfd4e99cf86aa35bde1614",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "MILLER",
+          "timings": [
+            {
+              "letter": "M",
+              "start": 35.495,
+              "end": 35.865
+            },
+            {
+              "letter": "I",
+              "start": 36.245,
+              "end": 36.475
+            },
+            {
+              "letter": "L",
+              "start": 36.855,
+              "end": 37.185
+            },
+            {
+              "letter": "L",
+              "start": 37.565,
+              "end": 37.895
+            },
+            {
+              "letter": "E",
+              "start": 38.275,
+              "end": 38.555
+            },
+            {
+              "letter": "R",
+              "start": 38.935,
+              "end": 39.285
+            }
+          ]
+        }
+      ]
     },
     "flyers-08-3": {
       "file": "/audio/young/flyers-08-3.mp3",
@@ -393,13 +1088,66 @@
     },
     "flyers-08-5": {
       "file": "/audio/young/flyers-08-5.mp3",
-      "duration": 117.56,
+      "duration": 114.75,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "58d5f68ea6fcc28fed2848068f58bc3dc58d419a0cd02632118a3a8c8c7e36ff"
+      "scriptSha256": "58d5f68ea6fcc28fed2848068f58bc3dc58d419a0cd02632118a3a8c8c7e36ff",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BLUE",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 82.675,
+              "end": 82.955
+            },
+            {
+              "letter": "L",
+              "start": 83.335,
+              "end": 83.665
+            },
+            {
+              "letter": "U",
+              "start": 84.045,
+              "end": 84.305
+            },
+            {
+              "letter": "E",
+              "start": 84.685,
+              "end": 84.965
+            }
+          ]
+        },
+        {
+          "letters": "STOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 99.615,
+              "end": 99.945
+            },
+            {
+              "letter": "T",
+              "start": 100.325,
+              "end": 100.615
+            },
+            {
+              "letter": "O",
+              "start": 100.995,
+              "end": 101.315
+            },
+            {
+              "letter": "P",
+              "start": 101.695,
+              "end": 101.975
+            }
+          ]
+        }
+      ]
     },
     "flyers-09-1": {
       "file": "/audio/young/flyers-09-1.mp3",
@@ -413,13 +1161,46 @@
     },
     "flyers-09-2": {
       "file": "/audio/young/flyers-09-2.mp3",
-      "duration": 107.329,
+      "duration": 105.65,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "1391ea38ac01209fe808a87edc9afa66110c46ba291f4e47f3e97e70cbb7fc2b"
+      "scriptSha256": "1391ea38ac01209fe808a87edc9afa66110c46ba291f4e47f3e97e70cbb7fc2b",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "LEWIS",
+          "timings": [
+            {
+              "letter": "L",
+              "start": 35.745,
+              "end": 36.075
+            },
+            {
+              "letter": "E",
+              "start": 36.455,
+              "end": 36.735
+            },
+            {
+              "letter": "W",
+              "start": 37.115,
+              "end": 37.755
+            },
+            {
+              "letter": "I",
+              "start": 38.135,
+              "end": 38.365
+            },
+            {
+              "letter": "S",
+              "start": 38.745,
+              "end": 39.075
+            }
+          ]
+        }
+      ]
     },
     "flyers-09-3": {
       "file": "/audio/young/flyers-09-3.mp3",
@@ -443,13 +1224,66 @@
     },
     "flyers-09-5": {
       "file": "/audio/young/flyers-09-5.mp3",
-      "duration": 117.794,
+      "duration": 115.255,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "087c86a8af3f509256fe24edb941130a0c043ebaf4ee41c0cd2490373efb01b9"
+      "scriptSha256": "087c86a8af3f509256fe24edb941130a0c043ebaf4ee41c0cd2490373efb01b9",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "STAR",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 83.1,
+              "end": 83.43
+            },
+            {
+              "letter": "T",
+              "start": 83.81,
+              "end": 84.1
+            },
+            {
+              "letter": "A",
+              "start": 84.48,
+              "end": 84.78
+            },
+            {
+              "letter": "R",
+              "start": 85.16,
+              "end": 85.51
+            }
+          ]
+        },
+        {
+          "letters": "PLAY",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 100.11,
+              "end": 100.39
+            },
+            {
+              "letter": "L",
+              "start": 100.77,
+              "end": 101.1
+            },
+            {
+              "letter": "A",
+              "start": 101.48,
+              "end": 101.78
+            },
+            {
+              "letter": "Y",
+              "start": 102.16,
+              "end": 102.48
+            }
+          ]
+        }
+      ]
     },
     "flyers-10-1": {
       "file": "/audio/young/flyers-10-1.mp3",
@@ -463,13 +1297,46 @@
     },
     "flyers-10-2": {
       "file": "/audio/young/flyers-10-2.mp3",
-      "duration": 105.738,
+      "duration": 104.24,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "039e0ed1d501ae44de0835957e3cbecf73448ddd951a93656e887e4708e2d46f"
+      "scriptSha256": "039e0ed1d501ae44de0835957e3cbecf73448ddd951a93656e887e4708e2d46f",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BAKER",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 35.52,
+              "end": 35.8
+            },
+            {
+              "letter": "A",
+              "start": 36.18,
+              "end": 36.48
+            },
+            {
+              "letter": "K",
+              "start": 36.86,
+              "end": 37.15
+            },
+            {
+              "letter": "E",
+              "start": 37.53,
+              "end": 37.81
+            },
+            {
+              "letter": "R",
+              "start": 38.19,
+              "end": 38.54
+            }
+          ]
+        }
+      ]
     },
     "flyers-10-3": {
       "file": "/audio/young/flyers-10-3.mp3",
@@ -493,13 +1360,66 @@
     },
     "flyers-10-5": {
       "file": "/audio/young/flyers-10-5.mp3",
-      "duration": 117.973,
+      "duration": 115.235,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "2bfa0d086caad0e7eb707e4d903b7d948b6494bc4fb045acce80dc09e3ff9965"
+      "scriptSha256": "2bfa0d086caad0e7eb707e4d903b7d948b6494bc4fb045acce80dc09e3ff9965",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "GATE",
+          "timings": [
+            {
+              "letter": "G",
+              "start": 83.0,
+              "end": 83.3
+            },
+            {
+              "letter": "A",
+              "start": 83.68,
+              "end": 83.98
+            },
+            {
+              "letter": "T",
+              "start": 84.36,
+              "end": 84.65
+            },
+            {
+              "letter": "E",
+              "start": 85.03,
+              "end": 85.31
+            }
+          ]
+        },
+        {
+          "letters": "OPEN",
+          "timings": [
+            {
+              "letter": "O",
+              "start": 100.06,
+              "end": 100.38
+            },
+            {
+              "letter": "P",
+              "start": 100.76,
+              "end": 101.04
+            },
+            {
+              "letter": "E",
+              "start": 101.42,
+              "end": 101.7
+            },
+            {
+              "letter": "N",
+              "start": 102.08,
+              "end": 102.46
+            }
+          ]
+        }
+      ]
     },
     "flyers-11-1": {
       "file": "/audio/young/flyers-11-1.mp3",
@@ -513,13 +1433,46 @@
     },
     "flyers-11-2": {
       "file": "/audio/young/flyers-11-2.mp3",
-      "duration": 106.721,
+      "duration": 104.845,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "6bf719641f56f5c3ceb7f56462c7681936a4435b61fc5a6941b73426326e120b"
+      "scriptSha256": "6bf719641f56f5c3ceb7f56462c7681936a4435b61fc5a6941b73426326e120b",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "SCOTT",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 35.345,
+              "end": 35.675
+            },
+            {
+              "letter": "C",
+              "start": 36.055,
+              "end": 36.355
+            },
+            {
+              "letter": "O",
+              "start": 36.735,
+              "end": 37.055
+            },
+            {
+              "letter": "T",
+              "start": 37.435,
+              "end": 37.725
+            },
+            {
+              "letter": "T",
+              "start": 38.105,
+              "end": 38.395
+            }
+          ]
+        }
+      ]
     },
     "flyers-11-3": {
       "file": "/audio/young/flyers-11-3.mp3",
@@ -543,13 +1496,66 @@
     },
     "flyers-11-5": {
       "file": "/audio/young/flyers-11-5.mp3",
-      "duration": 117.441,
+      "duration": 114.82,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "127ab021e7fae1ef92a7b1aaea386779175c07c59a208a39485f55b7f0210327"
+      "scriptSha256": "127ab021e7fae1ef92a7b1aaea386779175c07c59a208a39485f55b7f0210327",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "STOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 82.925,
+              "end": 83.255
+            },
+            {
+              "letter": "T",
+              "start": 83.635,
+              "end": 83.925
+            },
+            {
+              "letter": "O",
+              "start": 84.305,
+              "end": 84.625
+            },
+            {
+              "letter": "P",
+              "start": 85.005,
+              "end": 85.285
+            }
+          ]
+        },
+        {
+          "letters": "PARK",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 99.685,
+              "end": 99.965
+            },
+            {
+              "letter": "A",
+              "start": 100.345,
+              "end": 100.645
+            },
+            {
+              "letter": "R",
+              "start": 101.025,
+              "end": 101.375
+            },
+            {
+              "letter": "K",
+              "start": 101.755,
+              "end": 102.045
+            }
+          ]
+        }
+      ]
     },
     "flyers-12-1": {
       "file": "/audio/young/flyers-12-1.mp3",
@@ -563,13 +1569,51 @@
     },
     "flyers-12-2": {
       "file": "/audio/young/flyers-12-2.mp3",
-      "duration": 107.91,
+      "duration": 106.15,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "e9d45331dc8f8e7025afe0cb3f47caaf237ee52054be000c52e202959eb54ea9"
+      "scriptSha256": "e9d45331dc8f8e7025afe0cb3f47caaf237ee52054be000c52e202959eb54ea9",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "WILSON",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 35.82,
+              "end": 36.46
+            },
+            {
+              "letter": "I",
+              "start": 36.84,
+              "end": 37.07
+            },
+            {
+              "letter": "L",
+              "start": 37.45,
+              "end": 37.78
+            },
+            {
+              "letter": "S",
+              "start": 38.16,
+              "end": 38.49
+            },
+            {
+              "letter": "O",
+              "start": 38.87,
+              "end": 39.19
+            },
+            {
+              "letter": "N",
+              "start": 39.57,
+              "end": 39.95
+            }
+          ]
+        }
+      ]
     },
     "flyers-12-3": {
       "file": "/audio/young/flyers-12-3.mp3",
@@ -593,13 +1637,66 @@
     },
     "flyers-12-5": {
       "file": "/audio/young/flyers-12-5.mp3",
-      "duration": 118.149,
+      "duration": 115.65,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "c691f89eaa28fe468fbff89ffe16b12abe56578164033ee290a7600d6db71777"
+      "scriptSha256": "c691f89eaa28fe468fbff89ffe16b12abe56578164033ee290a7600d6db71777",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PLAY",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 83.725,
+              "end": 84.005
+            },
+            {
+              "letter": "L",
+              "start": 84.385,
+              "end": 84.715
+            },
+            {
+              "letter": "A",
+              "start": 85.095,
+              "end": 85.395
+            },
+            {
+              "letter": "Y",
+              "start": 85.775,
+              "end": 86.095
+            }
+          ]
+        },
+        {
+          "letters": "SHOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 100.545,
+              "end": 100.875
+            },
+            {
+              "letter": "H",
+              "start": 101.255,
+              "end": 101.515
+            },
+            {
+              "letter": "O",
+              "start": 101.895,
+              "end": 102.215
+            },
+            {
+              "letter": "P",
+              "start": 102.595,
+              "end": 102.875
+            }
+          ]
+        }
+      ]
     },
     "flyers-13-1": {
       "file": "/audio/young/flyers-13-1.mp3",
@@ -613,13 +1710,51 @@
     },
     "flyers-13-2": {
       "file": "/audio/young/flyers-13-2.mp3",
-      "duration": 107.617,
+      "duration": 105.93,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "dca03a3ef1764739d95eb72d4db7c9d64328942b9a00a4962ab3ddb38502e424"
+      "scriptSha256": "dca03a3ef1764739d95eb72d4db7c9d64328942b9a00a4962ab3ddb38502e424",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "TAYLOR",
+          "timings": [
+            {
+              "letter": "T",
+              "start": 35.595,
+              "end": 35.885
+            },
+            {
+              "letter": "A",
+              "start": 36.265,
+              "end": 36.565
+            },
+            {
+              "letter": "Y",
+              "start": 36.945,
+              "end": 37.265
+            },
+            {
+              "letter": "L",
+              "start": 37.645,
+              "end": 37.975
+            },
+            {
+              "letter": "O",
+              "start": 38.355,
+              "end": 38.675
+            },
+            {
+              "letter": "R",
+              "start": 39.055,
+              "end": 39.405
+            }
+          ]
+        }
+      ]
     },
     "flyers-13-3": {
       "file": "/audio/young/flyers-13-3.mp3",
@@ -643,13 +1778,66 @@
     },
     "flyers-13-5": {
       "file": "/audio/young/flyers-13-5.mp3",
-      "duration": 119.453,
+      "duration": 116.555,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "de5767d3c3e9494c1cba0b3752bedf5b6c15183f188ef27996011ec5e8d3b63f"
+      "scriptSha256": "de5767d3c3e9494c1cba0b3752bedf5b6c15183f188ef27996011ec5e8d3b63f",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "OPEN",
+          "timings": [
+            {
+              "letter": "O",
+              "start": 84.0,
+              "end": 84.32
+            },
+            {
+              "letter": "P",
+              "start": 84.7,
+              "end": 84.98
+            },
+            {
+              "letter": "E",
+              "start": 85.36,
+              "end": 85.64
+            },
+            {
+              "letter": "N",
+              "start": 86.02,
+              "end": 86.4
+            }
+          ]
+        },
+        {
+          "letters": "WEST",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 101.1,
+              "end": 101.74
+            },
+            {
+              "letter": "E",
+              "start": 102.12,
+              "end": 102.4
+            },
+            {
+              "letter": "S",
+              "start": 102.78,
+              "end": 103.11
+            },
+            {
+              "letter": "T",
+              "start": 103.49,
+              "end": 103.78
+            }
+          ]
+        }
+      ]
     },
     "flyers-14-1": {
       "file": "/audio/young/flyers-14-1.mp3",
@@ -663,13 +1851,46 @@
     },
     "flyers-14-2": {
       "file": "/audio/young/flyers-14-2.mp3",
-      "duration": 106.62,
+      "duration": 105.185,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "f221d6b00e1d4ab4dcb807d7a8ffc11d1eac7f327381eeb3001244afa93e866d"
+      "scriptSha256": "f221d6b00e1d4ab4dcb807d7a8ffc11d1eac7f327381eeb3001244afa93e866d",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BROWN",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 35.57,
+              "end": 35.85
+            },
+            {
+              "letter": "R",
+              "start": 36.23,
+              "end": 36.58
+            },
+            {
+              "letter": "O",
+              "start": 36.96,
+              "end": 37.28
+            },
+            {
+              "letter": "W",
+              "start": 37.66,
+              "end": 38.3
+            },
+            {
+              "letter": "N",
+              "start": 38.68,
+              "end": 39.06
+            }
+          ]
+        }
+      ]
     },
     "flyers-14-3": {
       "file": "/audio/young/flyers-14-3.mp3",
@@ -693,13 +1914,66 @@
     },
     "flyers-14-5": {
       "file": "/audio/young/flyers-14-5.mp3",
-      "duration": 117.286,
+      "duration": 115.01,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "f5d1480c96e2d919929d8a59bb99e6a3cc1c9a0e92b276adb6cd380143788198"
+      "scriptSha256": "f5d1480c96e2d919929d8a59bb99e6a3cc1c9a0e92b276adb6cd380143788198",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PARK",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 83.075,
+              "end": 83.355
+            },
+            {
+              "letter": "A",
+              "start": 83.735,
+              "end": 84.035
+            },
+            {
+              "letter": "R",
+              "start": 84.415,
+              "end": 84.765
+            },
+            {
+              "letter": "K",
+              "start": 85.145,
+              "end": 85.435
+            }
+          ]
+        },
+        {
+          "letters": "BOOK",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 99.885,
+              "end": 100.165
+            },
+            {
+              "letter": "O",
+              "start": 100.545,
+              "end": 100.865
+            },
+            {
+              "letter": "O",
+              "start": 101.245,
+              "end": 101.565
+            },
+            {
+              "letter": "K",
+              "start": 101.945,
+              "end": 102.235
+            }
+          ]
+        }
+      ]
     },
     "flyers-15-1": {
       "file": "/audio/young/flyers-15-1.mp3",
@@ -713,13 +1987,46 @@
     },
     "flyers-15-2": {
       "file": "/audio/young/flyers-15-2.mp3",
-      "duration": 107.486,
+      "duration": 105.78,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "c16abf643a133465213c785514102a7286d251a569b6a8603fd6e85acd1b4d58"
+      "scriptSha256": "c16abf643a133465213c785514102a7286d251a569b6a8603fd6e85acd1b4d58",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "GREEN",
+          "timings": [
+            {
+              "letter": "G",
+              "start": 35.695,
+              "end": 35.995
+            },
+            {
+              "letter": "R",
+              "start": 36.375,
+              "end": 36.725
+            },
+            {
+              "letter": "E",
+              "start": 37.105,
+              "end": 37.385
+            },
+            {
+              "letter": "E",
+              "start": 37.765,
+              "end": 38.045
+            },
+            {
+              "letter": "N",
+              "start": 38.425,
+              "end": 38.805
+            }
+          ]
+        }
+      ]
     },
     "flyers-15-3": {
       "file": "/audio/young/flyers-15-3.mp3",
@@ -743,13 +2050,66 @@
     },
     "flyers-15-5": {
       "file": "/audio/young/flyers-15-5.mp3",
-      "duration": 117.994,
+      "duration": 115.395,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "87626ca948c2d109edc6278d2e176c58a124a18146eacaec2885f258a6e3851c"
+      "scriptSha256": "87626ca948c2d109edc6278d2e176c58a124a18146eacaec2885f258a6e3851c",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "SHOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 83.525,
+              "end": 83.855
+            },
+            {
+              "letter": "H",
+              "start": 84.235,
+              "end": 84.495
+            },
+            {
+              "letter": "O",
+              "start": 84.875,
+              "end": 85.195
+            },
+            {
+              "letter": "P",
+              "start": 85.575,
+              "end": 85.855
+            }
+          ]
+        },
+        {
+          "letters": "BLUE",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 100.33,
+              "end": 100.61
+            },
+            {
+              "letter": "L",
+              "start": 100.99,
+              "end": 101.32
+            },
+            {
+              "letter": "U",
+              "start": 101.7,
+              "end": 101.96
+            },
+            {
+              "letter": "E",
+              "start": 102.34,
+              "end": 102.62
+            }
+          ]
+        }
+      ]
     },
     "flyers-16-1": {
       "file": "/audio/young/flyers-16-1.mp3",
@@ -763,13 +2123,41 @@
     },
     "flyers-16-2": {
       "file": "/audio/young/flyers-16-2.mp3",
-      "duration": 104.716,
+      "duration": 103.435,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "1a2fbb0515748d8db1843efac2a4f7e30d10f11b01161bf726927839142d9ce5"
+      "scriptSha256": "1a2fbb0515748d8db1843efac2a4f7e30d10f11b01161bf726927839142d9ce5",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "HILL",
+          "timings": [
+            {
+              "letter": "H",
+              "start": 35.37,
+              "end": 35.63
+            },
+            {
+              "letter": "I",
+              "start": 36.01,
+              "end": 36.24
+            },
+            {
+              "letter": "L",
+              "start": 36.62,
+              "end": 36.95
+            },
+            {
+              "letter": "L",
+              "start": 37.33,
+              "end": 37.66
+            }
+          ]
+        }
+      ]
     },
     "flyers-16-3": {
       "file": "/audio/young/flyers-16-3.mp3",
@@ -793,13 +2181,66 @@
     },
     "flyers-16-5": {
       "file": "/audio/young/flyers-16-5.mp3",
-      "duration": 117.865,
+      "duration": 114.99,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "1c4f882e19f9ef60fd01b15d71805ce4860197d8d63f565da1e7e14d6e0d0902"
+      "scriptSha256": "1c4f882e19f9ef60fd01b15d71805ce4860197d8d63f565da1e7e14d6e0d0902",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "WEST",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 82.8,
+              "end": 83.44
+            },
+            {
+              "letter": "E",
+              "start": 83.82,
+              "end": 84.1
+            },
+            {
+              "letter": "S",
+              "start": 84.48,
+              "end": 84.81
+            },
+            {
+              "letter": "T",
+              "start": 85.19,
+              "end": 85.48
+            }
+          ]
+        },
+        {
+          "letters": "STAR",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 99.805,
+              "end": 100.135
+            },
+            {
+              "letter": "T",
+              "start": 100.515,
+              "end": 100.805
+            },
+            {
+              "letter": "A",
+              "start": 101.185,
+              "end": 101.485
+            },
+            {
+              "letter": "R",
+              "start": 101.865,
+              "end": 102.215
+            }
+          ]
+        }
+      ]
     },
     "flyers-17-1": {
       "file": "/audio/young/flyers-17-1.mp3",
@@ -813,13 +2254,46 @@
     },
     "flyers-17-2": {
       "file": "/audio/young/flyers-17-2.mp3",
-      "duration": 106.253,
+      "duration": 104.76,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "5469e5b748c2d1066f4108ea74c99c5934c1e4215ff310f27c9fa0586bb42703"
+      "scriptSha256": "5469e5b748c2d1066f4108ea74c99c5934c1e4215ff310f27c9fa0586bb42703",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "CLARK",
+          "timings": [
+            {
+              "letter": "C",
+              "start": 35.495,
+              "end": 35.795
+            },
+            {
+              "letter": "L",
+              "start": 36.175,
+              "end": 36.505
+            },
+            {
+              "letter": "A",
+              "start": 36.885,
+              "end": 37.185
+            },
+            {
+              "letter": "R",
+              "start": 37.565,
+              "end": 37.915
+            },
+            {
+              "letter": "K",
+              "start": 38.295,
+              "end": 38.585
+            }
+          ]
+        }
+      ]
     },
     "flyers-17-3": {
       "file": "/audio/young/flyers-17-3.mp3",
@@ -843,13 +2317,66 @@
     },
     "flyers-17-5": {
       "file": "/audio/young/flyers-17-5.mp3",
-      "duration": 118.009,
+      "duration": 115.46,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "8ced9955fa92bf44de729e49782504e8e8b6f1495234269f7538c256aef786cc"
+      "scriptSha256": "8ced9955fa92bf44de729e49782504e8e8b6f1495234269f7538c256aef786cc",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BOOK",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 83.65,
+              "end": 83.93
+            },
+            {
+              "letter": "O",
+              "start": 84.31,
+              "end": 84.63
+            },
+            {
+              "letter": "O",
+              "start": 85.01,
+              "end": 85.33
+            },
+            {
+              "letter": "K",
+              "start": 85.71,
+              "end": 86.0
+            }
+          ]
+        },
+        {
+          "letters": "GATE",
+          "timings": [
+            {
+              "letter": "G",
+              "start": 100.375,
+              "end": 100.675
+            },
+            {
+              "letter": "A",
+              "start": 101.055,
+              "end": 101.355
+            },
+            {
+              "letter": "T",
+              "start": 101.735,
+              "end": 102.025
+            },
+            {
+              "letter": "E",
+              "start": 102.405,
+              "end": 102.685
+            }
+          ]
+        }
+      ]
     },
     "flyers-18-1": {
       "file": "/audio/young/flyers-18-1.mp3",
@@ -863,13 +2390,51 @@
     },
     "flyers-18-2": {
       "file": "/audio/young/flyers-18-2.mp3",
-      "duration": 107.731,
+      "duration": 106.01,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "378942155d59fd2d0992d920ff3c76043e9e5977980f33fa703044ac38e6d0c1"
+      "scriptSha256": "378942155d59fd2d0992d920ff3c76043e9e5977980f33fa703044ac38e6d0c1",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "MILLER",
+          "timings": [
+            {
+              "letter": "M",
+              "start": 35.495,
+              "end": 35.865
+            },
+            {
+              "letter": "I",
+              "start": 36.245,
+              "end": 36.475
+            },
+            {
+              "letter": "L",
+              "start": 36.855,
+              "end": 37.185
+            },
+            {
+              "letter": "L",
+              "start": 37.565,
+              "end": 37.895
+            },
+            {
+              "letter": "E",
+              "start": 38.275,
+              "end": 38.555
+            },
+            {
+              "letter": "R",
+              "start": 38.935,
+              "end": 39.285
+            }
+          ]
+        }
+      ]
     },
     "flyers-18-3": {
       "file": "/audio/young/flyers-18-3.mp3",
@@ -893,13 +2458,66 @@
     },
     "flyers-18-5": {
       "file": "/audio/young/flyers-18-5.mp3",
-      "duration": 117.685,
+      "duration": 114.875,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "dc0725499d12f1962e941773ea29548a95ef42f3e850dabd275bf8d82cf93c7c"
+      "scriptSha256": "dc0725499d12f1962e941773ea29548a95ef42f3e850dabd275bf8d82cf93c7c",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BLUE",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 83.0,
+              "end": 83.28
+            },
+            {
+              "letter": "L",
+              "start": 83.66,
+              "end": 83.99
+            },
+            {
+              "letter": "U",
+              "start": 84.37,
+              "end": 84.63
+            },
+            {
+              "letter": "E",
+              "start": 85.01,
+              "end": 85.29
+            }
+          ]
+        },
+        {
+          "letters": "STOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 99.74,
+              "end": 100.07
+            },
+            {
+              "letter": "T",
+              "start": 100.45,
+              "end": 100.74
+            },
+            {
+              "letter": "O",
+              "start": 101.12,
+              "end": 101.44
+            },
+            {
+              "letter": "P",
+              "start": 101.82,
+              "end": 102.1
+            }
+          ]
+        }
+      ]
     },
     "flyers-19-1": {
       "file": "/audio/young/flyers-19-1.mp3",
@@ -913,13 +2531,46 @@
     },
     "flyers-19-2": {
       "file": "/audio/young/flyers-19-2.mp3",
-      "duration": 106.954,
+      "duration": 105.275,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "95aba44177ab744764ae146d5a56efca46be8a4d8f5b00fbfe137f3bc61f47d7"
+      "scriptSha256": "95aba44177ab744764ae146d5a56efca46be8a4d8f5b00fbfe137f3bc61f47d7",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "LEWIS",
+          "timings": [
+            {
+              "letter": "L",
+              "start": 35.745,
+              "end": 36.075
+            },
+            {
+              "letter": "E",
+              "start": 36.455,
+              "end": 36.735
+            },
+            {
+              "letter": "W",
+              "start": 37.115,
+              "end": 37.755
+            },
+            {
+              "letter": "I",
+              "start": 38.135,
+              "end": 38.365
+            },
+            {
+              "letter": "S",
+              "start": 38.745,
+              "end": 39.075
+            }
+          ]
+        }
+      ]
     },
     "flyers-19-3": {
       "file": "/audio/young/flyers-19-3.mp3",
@@ -943,13 +2594,66 @@
     },
     "flyers-19-5": {
       "file": "/audio/young/flyers-19-5.mp3",
-      "duration": 118.021,
+      "duration": 115.48,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "1257b6a8d98cf84de0bb75a49b0610a27e41a737fde885f21aa2ecdcc5fc2f5b"
+      "scriptSha256": "1257b6a8d98cf84de0bb75a49b0610a27e41a737fde885f21aa2ecdcc5fc2f5b",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "STAR",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 83.625,
+              "end": 83.955
+            },
+            {
+              "letter": "T",
+              "start": 84.335,
+              "end": 84.625
+            },
+            {
+              "letter": "A",
+              "start": 85.005,
+              "end": 85.305
+            },
+            {
+              "letter": "R",
+              "start": 85.685,
+              "end": 86.035
+            }
+          ]
+        },
+        {
+          "letters": "PLAY",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 100.335,
+              "end": 100.615
+            },
+            {
+              "letter": "L",
+              "start": 100.995,
+              "end": 101.325
+            },
+            {
+              "letter": "A",
+              "start": 101.705,
+              "end": 102.005
+            },
+            {
+              "letter": "Y",
+              "start": 102.385,
+              "end": 102.705
+            }
+          ]
+        }
+      ]
     },
     "flyers-20-1": {
       "file": "/audio/young/flyers-20-1.mp3",
@@ -963,13 +2667,46 @@
     },
     "flyers-20-2": {
       "file": "/audio/young/flyers-20-2.mp3",
-      "duration": 106.188,
+      "duration": 104.69,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 25.975,
       "qualityRevision": 3,
-      "scriptSha256": "ef6c9de04d59975b08c2cfe39ac3ed7e7a707d76c5223cd1da455b190fd60e35"
+      "scriptSha256": "ef6c9de04d59975b08c2cfe39ac3ed7e7a707d76c5223cd1da455b190fd60e35",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BAKER",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 35.52,
+              "end": 35.8
+            },
+            {
+              "letter": "A",
+              "start": 36.18,
+              "end": 36.48
+            },
+            {
+              "letter": "K",
+              "start": 36.86,
+              "end": 37.15
+            },
+            {
+              "letter": "E",
+              "start": 37.53,
+              "end": 37.81
+            },
+            {
+              "letter": "R",
+              "start": 38.19,
+              "end": 38.54
+            }
+          ]
+        }
+      ]
     },
     "flyers-20-3": {
       "file": "/audio/young/flyers-20-3.mp3",
@@ -993,13 +2730,66 @@
     },
     "flyers-20-5": {
       "file": "/audio/young/flyers-20-5.mp3",
-      "duration": 117.875,
+      "duration": 115.135,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 27.825,
       "qualityRevision": 3,
-      "scriptSha256": "dd7e0284b2306064b4cd2d664573aed223dc5d1bdc399abd1d8fe3d9f09e4b9d"
+      "scriptSha256": "dd7e0284b2306064b4cd2d664573aed223dc5d1bdc399abd1d8fe3d9f09e4b9d",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "GATE",
+          "timings": [
+            {
+              "letter": "G",
+              "start": 83.05,
+              "end": 83.35
+            },
+            {
+              "letter": "A",
+              "start": 83.73,
+              "end": 84.03
+            },
+            {
+              "letter": "T",
+              "start": 84.41,
+              "end": 84.7
+            },
+            {
+              "letter": "E",
+              "start": 85.08,
+              "end": 85.36
+            }
+          ]
+        },
+        {
+          "letters": "OPEN",
+          "timings": [
+            {
+              "letter": "O",
+              "start": 99.96,
+              "end": 100.28
+            },
+            {
+              "letter": "P",
+              "start": 100.66,
+              "end": 100.94
+            },
+            {
+              "letter": "E",
+              "start": 101.32,
+              "end": 101.6
+            },
+            {
+              "letter": "N",
+              "start": 101.98,
+              "end": 102.36
+            }
+          ]
+        }
+      ]
     },
     "movers-01-1": {
       "file": "/audio/young/movers-01-1.mp3",
@@ -1013,13 +2803,46 @@
     },
     "movers-01-2": {
       "file": "/audio/young/movers-01-2.mp3",
-      "duration": 110.367,
+      "duration": 108.945,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.175,
       "qualityRevision": 3,
-      "scriptSha256": "5b6392352f2c2110e6a7c12cc8aeacc0300a8193274eb622f6e5dc313a69b1f3"
+      "scriptSha256": "5b6392352f2c2110e6a7c12cc8aeacc0300a8193274eb622f6e5dc313a69b1f3",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "DAISY",
+          "timings": [
+            {
+              "letter": "D",
+              "start": 37.895,
+              "end": 38.195
+            },
+            {
+              "letter": "A",
+              "start": 38.625,
+              "end": 38.925
+            },
+            {
+              "letter": "I",
+              "start": 39.355,
+              "end": 39.585
+            },
+            {
+              "letter": "S",
+              "start": 40.015,
+              "end": 40.345
+            },
+            {
+              "letter": "Y",
+              "start": 40.775,
+              "end": 41.095
+            }
+          ]
+        }
+      ]
     },
     "movers-01-3": {
       "file": "/audio/young/movers-01-3.mp3",
@@ -1043,13 +2866,41 @@
     },
     "movers-01-5": {
       "file": "/audio/young/movers-01-5.mp3",
-      "duration": 118.558,
+      "duration": 117.41,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.25,
       "qualityRevision": 3,
-      "scriptSha256": "052cfeb2ec28c224eb4e36ae1d2337f1839902daceda9b6c5e9fe5735d077a10"
+      "scriptSha256": "052cfeb2ec28c224eb4e36ae1d2337f1839902daceda9b6c5e9fe5735d077a10",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PARK",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 102.1,
+              "end": 102.38
+            },
+            {
+              "letter": "A",
+              "start": 102.81,
+              "end": 103.11
+            },
+            {
+              "letter": "R",
+              "start": 103.54,
+              "end": 103.89
+            },
+            {
+              "letter": "K",
+              "start": 104.32,
+              "end": 104.61
+            }
+          ]
+        }
+      ]
     },
     "movers-02-1": {
       "file": "/audio/young/movers-02-1.mp3",
@@ -1063,13 +2914,36 @@
     },
     "movers-02-2": {
       "file": "/audio/young/movers-02-2.mp3",
-      "duration": 106.967,
+      "duration": 106.21,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "91416fd8d9ca4951ed30ee6387aa0605231c592bb9667d85790d823b5261e9e3"
+      "scriptSha256": "91416fd8d9ca4951ed30ee6387aa0605231c592bb9667d85790d823b5261e9e3",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "AVA",
+          "timings": [
+            {
+              "letter": "A",
+              "start": 35.92,
+              "end": 36.22
+            },
+            {
+              "letter": "V",
+              "start": 36.65,
+              "end": 36.93
+            },
+            {
+              "letter": "A",
+              "start": 37.36,
+              "end": 37.66
+            }
+          ]
+        }
+      ]
     },
     "movers-02-3": {
       "file": "/audio/young/movers-02-3.mp3",
@@ -1093,13 +2967,41 @@
     },
     "movers-02-5": {
       "file": "/audio/young/movers-02-5.mp3",
-      "duration": 118.298,
+      "duration": 116.885,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "9fb66a0f605dda6555a881987d86fc8ee3520caef8daf429f983035add0f8623"
+      "scriptSha256": "9fb66a0f605dda6555a881987d86fc8ee3520caef8daf429f983035add0f8623",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "STOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 101.375,
+              "end": 101.705
+            },
+            {
+              "letter": "T",
+              "start": 102.135,
+              "end": 102.425
+            },
+            {
+              "letter": "O",
+              "start": 102.855,
+              "end": 103.175
+            },
+            {
+              "letter": "P",
+              "start": 103.605,
+              "end": 103.885
+            }
+          ]
+        }
+      ]
     },
     "movers-03-1": {
       "file": "/audio/young/movers-03-1.mp3",
@@ -1113,13 +3015,41 @@
     },
     "movers-03-2": {
       "file": "/audio/young/movers-03-2.mp3",
-      "duration": 107.956,
+      "duration": 107.015,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "ed7bc029f6c2fa980fc7039f43c3f499bd0bb6e78e1af6ba4a5a37abf073e40b"
+      "scriptSha256": "ed7bc029f6c2fa980fc7039f43c3f499bd0bb6e78e1af6ba4a5a37abf073e40b",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "LIAM",
+          "timings": [
+            {
+              "letter": "L",
+              "start": 36.27,
+              "end": 36.6
+            },
+            {
+              "letter": "I",
+              "start": 37.03,
+              "end": 37.26
+            },
+            {
+              "letter": "A",
+              "start": 37.69,
+              "end": 37.99
+            },
+            {
+              "letter": "M",
+              "start": 38.42,
+              "end": 38.79
+            }
+          ]
+        }
+      ]
     },
     "movers-03-3": {
       "file": "/audio/young/movers-03-3.mp3",
@@ -1143,13 +3073,41 @@
     },
     "movers-03-5": {
       "file": "/audio/young/movers-03-5.mp3",
-      "duration": 118.281,
+      "duration": 117.045,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "dd72be52ea9961ec299a3a9272c821561dd7aa6bf196812f0857677241c2291f"
+      "scriptSha256": "dd72be52ea9961ec299a3a9272c821561dd7aa6bf196812f0857677241c2291f",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PLAY",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 101.525,
+              "end": 101.805
+            },
+            {
+              "letter": "L",
+              "start": 102.235,
+              "end": 102.565
+            },
+            {
+              "letter": "A",
+              "start": 102.995,
+              "end": 103.295
+            },
+            {
+              "letter": "Y",
+              "start": 103.725,
+              "end": 104.045
+            }
+          ]
+        }
+      ]
     },
     "movers-04-1": {
       "file": "/audio/young/movers-04-1.mp3",
@@ -1163,13 +3121,41 @@
     },
     "movers-04-2": {
       "file": "/audio/young/movers-04-2.mp3",
-      "duration": 107.559,
+      "duration": 106.55,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "cdc3d9b47539898e3a07e1a3195ce9798d2925835ab62c37fddc123123643e78"
+      "scriptSha256": "cdc3d9b47539898e3a07e1a3195ce9798d2925835ab62c37fddc123123643e78",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "MAYA",
+          "timings": [
+            {
+              "letter": "M",
+              "start": 35.995,
+              "end": 36.365
+            },
+            {
+              "letter": "A",
+              "start": 36.795,
+              "end": 37.095
+            },
+            {
+              "letter": "Y",
+              "start": 37.525,
+              "end": 37.845
+            },
+            {
+              "letter": "A",
+              "start": 38.275,
+              "end": 38.575
+            }
+          ]
+        }
+      ]
     },
     "movers-04-3": {
       "file": "/audio/young/movers-04-3.mp3",
@@ -1193,13 +3179,41 @@
     },
     "movers-04-5": {
       "file": "/audio/young/movers-04-5.mp3",
-      "duration": 117.684,
+      "duration": 116.425,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "ae64bd36e7512bb834e3f65f59e012d07ae07366bff91d3037d1b896a732e532"
+      "scriptSha256": "ae64bd36e7512bb834e3f65f59e012d07ae07366bff91d3037d1b896a732e532",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "OPEN",
+          "timings": [
+            {
+              "letter": "O",
+              "start": 100.875,
+              "end": 101.195
+            },
+            {
+              "letter": "P",
+              "start": 101.625,
+              "end": 101.905
+            },
+            {
+              "letter": "E",
+              "start": 102.335,
+              "end": 102.615
+            },
+            {
+              "letter": "N",
+              "start": 103.045,
+              "end": 103.425
+            }
+          ]
+        }
+      ]
     },
     "movers-05-1": {
       "file": "/audio/young/movers-05-1.mp3",
@@ -1213,13 +3227,46 @@
     },
     "movers-05-2": {
       "file": "/audio/young/movers-05-2.mp3",
-      "duration": 109.12,
+      "duration": 107.55,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "cc134a4ea8aa9adc86151fb32100476b50d2a0ed1b0fcdf5ff00f471026409fd"
+      "scriptSha256": "cc134a4ea8aa9adc86151fb32100476b50d2a0ed1b0fcdf5ff00f471026409fd",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "ETHAN",
+          "timings": [
+            {
+              "letter": "E",
+              "start": 36.17,
+              "end": 36.45
+            },
+            {
+              "letter": "T",
+              "start": 36.88,
+              "end": 37.17
+            },
+            {
+              "letter": "H",
+              "start": 37.6,
+              "end": 37.86
+            },
+            {
+              "letter": "A",
+              "start": 38.29,
+              "end": 38.59
+            },
+            {
+              "letter": "N",
+              "start": 39.02,
+              "end": 39.4
+            }
+          ]
+        }
+      ]
     },
     "movers-05-3": {
       "file": "/audio/young/movers-05-3.mp3",
@@ -1243,13 +3290,41 @@
     },
     "movers-05-5": {
       "file": "/audio/young/movers-05-5.mp3",
-      "duration": 117.683,
+      "duration": 116.535,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "699d6624839b62e09b51fece64a30e15676a250fbb718b4ee1b1ab410df379bb"
+      "scriptSha256": "699d6624839b62e09b51fece64a30e15676a250fbb718b4ee1b1ab410df379bb",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PARK",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 101.025,
+              "end": 101.305
+            },
+            {
+              "letter": "A",
+              "start": 101.735,
+              "end": 102.035
+            },
+            {
+              "letter": "R",
+              "start": 102.465,
+              "end": 102.815
+            },
+            {
+              "letter": "K",
+              "start": 103.245,
+              "end": 103.535
+            }
+          ]
+        }
+      ]
     },
     "movers-06-1": {
       "file": "/audio/young/movers-06-1.mp3",
@@ -1263,13 +3338,36 @@
     },
     "movers-06-2": {
       "file": "/audio/young/movers-06-2.mp3",
-      "duration": 107.047,
+      "duration": 106.06,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "7703f90de187b9d7af72d0a0d40704c493d38086a529644197c539ebc3f8f9f3"
+      "scriptSha256": "7703f90de187b9d7af72d0a0d40704c493d38086a529644197c539ebc3f8f9f3",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "IVY",
+          "timings": [
+            {
+              "letter": "I",
+              "start": 36.02,
+              "end": 36.25
+            },
+            {
+              "letter": "V",
+              "start": 36.68,
+              "end": 36.96
+            },
+            {
+              "letter": "Y",
+              "start": 37.39,
+              "end": 37.71
+            }
+          ]
+        }
+      ]
     },
     "movers-06-3": {
       "file": "/audio/young/movers-06-3.mp3",
@@ -1293,13 +3391,41 @@
     },
     "movers-06-5": {
       "file": "/audio/young/movers-06-5.mp3",
-      "duration": 117.452,
+      "duration": 116.255,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "d6c2757d5b75a0ae2e6f40c6d826fdd7e66fee32b61d52a256520bafd78dbf19"
+      "scriptSha256": "d6c2757d5b75a0ae2e6f40c6d826fdd7e66fee32b61d52a256520bafd78dbf19",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "SHOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 100.775,
+              "end": 101.105
+            },
+            {
+              "letter": "H",
+              "start": 101.535,
+              "end": 101.795
+            },
+            {
+              "letter": "O",
+              "start": 102.225,
+              "end": 102.545
+            },
+            {
+              "letter": "P",
+              "start": 102.975,
+              "end": 103.255
+            }
+          ]
+        }
+      ]
     },
     "movers-07-1": {
       "file": "/audio/young/movers-07-1.mp3",
@@ -1313,13 +3439,41 @@
     },
     "movers-07-2": {
       "file": "/audio/young/movers-07-2.mp3",
-      "duration": 107.808,
+      "duration": 106.51,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "27f71fbd6a31212c762a5cdfebad6fcc472dc16e6d1a8688139cb389ac057b7f"
+      "scriptSha256": "27f71fbd6a31212c762a5cdfebad6fcc472dc16e6d1a8688139cb389ac057b7f",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "THEO",
+          "timings": [
+            {
+              "letter": "T",
+              "start": 36.095,
+              "end": 36.385
+            },
+            {
+              "letter": "H",
+              "start": 36.815,
+              "end": 37.075
+            },
+            {
+              "letter": "E",
+              "start": 37.505,
+              "end": 37.785
+            },
+            {
+              "letter": "O",
+              "start": 38.215,
+              "end": 38.535
+            }
+          ]
+        }
+      ]
     },
     "movers-07-3": {
       "file": "/audio/young/movers-07-3.mp3",
@@ -1343,13 +3497,41 @@
     },
     "movers-07-5": {
       "file": "/audio/young/movers-07-5.mp3",
-      "duration": 118.227,
+      "duration": 116.655,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "55d7bd11638a2146bf39550a397c406b7c71aab37b6c970cb4687d3b6103a4b2"
+      "scriptSha256": "55d7bd11638a2146bf39550a397c406b7c71aab37b6c970cb4687d3b6103a4b2",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "WEST",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 100.825,
+              "end": 101.465
+            },
+            {
+              "letter": "E",
+              "start": 101.895,
+              "end": 102.175
+            },
+            {
+              "letter": "S",
+              "start": 102.605,
+              "end": 102.935
+            },
+            {
+              "letter": "T",
+              "start": 103.365,
+              "end": 103.655
+            }
+          ]
+        }
+      ]
     },
     "movers-08-1": {
       "file": "/audio/young/movers-08-1.mp3",
@@ -1363,13 +3545,41 @@
     },
     "movers-08-2": {
       "file": "/audio/young/movers-08-2.mp3",
-      "duration": 107.522,
+      "duration": 106.4,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "104b173a0df1ea24562f87d7448f3ed557b44663402ba08d2de135971dbdc21e"
+      "scriptSha256": "104b173a0df1ea24562f87d7448f3ed557b44663402ba08d2de135971dbdc21e",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "ISLA",
+          "timings": [
+            {
+              "letter": "I",
+              "start": 36.07,
+              "end": 36.3
+            },
+            {
+              "letter": "S",
+              "start": 36.73,
+              "end": 37.06
+            },
+            {
+              "letter": "L",
+              "start": 37.49,
+              "end": 37.82
+            },
+            {
+              "letter": "A",
+              "start": 38.25,
+              "end": 38.55
+            }
+          ]
+        }
+      ]
     },
     "movers-08-3": {
       "file": "/audio/young/movers-08-3.mp3",
@@ -1393,13 +3603,41 @@
     },
     "movers-08-5": {
       "file": "/audio/young/movers-08-5.mp3",
-      "duration": 117.615,
+      "duration": 116.55,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "47f1d3657caccf6e2cf3d77518ea83e251ad6612ad3dc0a7dc56b30cb864e3c6"
+      "scriptSha256": "47f1d3657caccf6e2cf3d77518ea83e251ad6612ad3dc0a7dc56b30cb864e3c6",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BOOK",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 101.05,
+              "end": 101.33
+            },
+            {
+              "letter": "O",
+              "start": 101.76,
+              "end": 102.08
+            },
+            {
+              "letter": "O",
+              "start": 102.51,
+              "end": 102.83
+            },
+            {
+              "letter": "K",
+              "start": 103.26,
+              "end": 103.55
+            }
+          ]
+        }
+      ]
     },
     "movers-09-1": {
       "file": "/audio/young/movers-09-1.mp3",
@@ -1413,13 +3651,46 @@
     },
     "movers-09-2": {
       "file": "/audio/young/movers-09-2.mp3",
-      "duration": 109.977,
+      "duration": 108.535,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "efc10635f86577dbfdad74553063c99c720c538ce3467bbba6238e63f701bec4"
+      "scriptSha256": "efc10635f86577dbfdad74553063c99c720c538ce3467bbba6238e63f701bec4",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "LUCAS",
+          "timings": [
+            {
+              "letter": "L",
+              "start": 36.445,
+              "end": 36.775
+            },
+            {
+              "letter": "U",
+              "start": 37.205,
+              "end": 37.465
+            },
+            {
+              "letter": "C",
+              "start": 37.895,
+              "end": 38.195
+            },
+            {
+              "letter": "A",
+              "start": 38.625,
+              "end": 38.925
+            },
+            {
+              "letter": "S",
+              "start": 39.355,
+              "end": 39.685
+            }
+          ]
+        }
+      ]
     },
     "movers-09-3": {
       "file": "/audio/young/movers-09-3.mp3",
@@ -1443,13 +3714,41 @@
     },
     "movers-09-5": {
       "file": "/audio/young/movers-09-5.mp3",
-      "duration": 118.179,
+      "duration": 116.84,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "20f3c86844c61532071578bf86ddf703144520049c44bb3c60e8f7a645697d0a"
+      "scriptSha256": "20f3c86844c61532071578bf86ddf703144520049c44bb3c60e8f7a645697d0a",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BLUE",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 101.4,
+              "end": 101.68
+            },
+            {
+              "letter": "L",
+              "start": 102.11,
+              "end": 102.44
+            },
+            {
+              "letter": "U",
+              "start": 102.87,
+              "end": 103.13
+            },
+            {
+              "letter": "E",
+              "start": 103.56,
+              "end": 103.84
+            }
+          ]
+        }
+      ]
     },
     "movers-10-1": {
       "file": "/audio/young/movers-10-1.mp3",
@@ -1463,13 +3762,46 @@
     },
     "movers-10-2": {
       "file": "/audio/young/movers-10-2.mp3",
-      "duration": 109.343,
+      "duration": 107.83,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "f150928840123badb0f66b55e98814ea77db2999b2139dcffa56809819d0d82e"
+      "scriptSha256": "f150928840123badb0f66b55e98814ea77db2999b2139dcffa56809819d0d82e",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "CHLOE",
+          "timings": [
+            {
+              "letter": "C",
+              "start": 36.145,
+              "end": 36.445
+            },
+            {
+              "letter": "H",
+              "start": 36.875,
+              "end": 37.135
+            },
+            {
+              "letter": "L",
+              "start": 37.565,
+              "end": 37.895
+            },
+            {
+              "letter": "O",
+              "start": 38.325,
+              "end": 38.645
+            },
+            {
+              "letter": "E",
+              "start": 39.075,
+              "end": 39.355
+            }
+          ]
+        }
+      ]
     },
     "movers-10-3": {
       "file": "/audio/young/movers-10-3.mp3",
@@ -1493,13 +3825,41 @@
     },
     "movers-10-5": {
       "file": "/audio/young/movers-10-5.mp3",
-      "duration": 117.829,
+      "duration": 116.585,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "c3936817e6300df073b1788ca0743454fd06f18eef5bf6910b66fd2f9b957046"
+      "scriptSha256": "c3936817e6300df073b1788ca0743454fd06f18eef5bf6910b66fd2f9b957046",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "STAR",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 101.025,
+              "end": 101.355
+            },
+            {
+              "letter": "T",
+              "start": 101.785,
+              "end": 102.075
+            },
+            {
+              "letter": "A",
+              "start": 102.505,
+              "end": 102.805
+            },
+            {
+              "letter": "R",
+              "start": 103.235,
+              "end": 103.585
+            }
+          ]
+        }
+      ]
     },
     "movers-11-1": {
       "file": "/audio/young/movers-11-1.mp3",
@@ -1513,13 +3873,41 @@
     },
     "movers-11-2": {
       "file": "/audio/young/movers-11-2.mp3",
-      "duration": 107.7,
+      "duration": 106.425,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "c47ef0dd6d7e7d5779972cb06976ae44080f791e32ba04e204b8b65e204c9671"
+      "scriptSha256": "c47ef0dd6d7e7d5779972cb06976ae44080f791e32ba04e204b8b65e204c9671",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "FINN",
+          "timings": [
+            {
+              "letter": "F",
+              "start": 35.87,
+              "end": 36.12
+            },
+            {
+              "letter": "I",
+              "start": 36.55,
+              "end": 36.78
+            },
+            {
+              "letter": "N",
+              "start": 37.21,
+              "end": 37.59
+            },
+            {
+              "letter": "N",
+              "start": 38.02,
+              "end": 38.4
+            }
+          ]
+        }
+      ]
     },
     "movers-11-3": {
       "file": "/audio/young/movers-11-3.mp3",
@@ -1543,13 +3931,41 @@
     },
     "movers-11-5": {
       "file": "/audio/young/movers-11-5.mp3",
-      "duration": 117.38,
+      "duration": 115.96,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "e0f83d9088072cf45c4de05cbecb29f423e68c109fefaaf594b8ffb973d1b987"
+      "scriptSha256": "e0f83d9088072cf45c4de05cbecb29f423e68c109fefaaf594b8ffb973d1b987",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "GATE",
+          "timings": [
+            {
+              "letter": "G",
+              "start": 100.5,
+              "end": 100.8
+            },
+            {
+              "letter": "A",
+              "start": 101.23,
+              "end": 101.53
+            },
+            {
+              "letter": "T",
+              "start": 101.96,
+              "end": 102.25
+            },
+            {
+              "letter": "E",
+              "start": 102.68,
+              "end": 102.96
+            }
+          ]
+        }
+      ]
     },
     "movers-12-1": {
       "file": "/audio/young/movers-12-1.mp3",
@@ -1563,13 +3979,46 @@
     },
     "movers-12-2": {
       "file": "/audio/young/movers-12-2.mp3",
-      "duration": 108.991,
+      "duration": 107.53,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "7b7f35f3ecbfb6871d26ca86a9badf8c7118a3e28a994f6dae23cc6cfc7c3ce2"
+      "scriptSha256": "7b7f35f3ecbfb6871d26ca86a9badf8c7118a3e28a994f6dae23cc6cfc7c3ce2",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "ALICE",
+          "timings": [
+            {
+              "letter": "A",
+              "start": 36.12,
+              "end": 36.42
+            },
+            {
+              "letter": "L",
+              "start": 36.85,
+              "end": 37.18
+            },
+            {
+              "letter": "I",
+              "start": 37.61,
+              "end": 37.84
+            },
+            {
+              "letter": "C",
+              "start": 38.27,
+              "end": 38.57
+            },
+            {
+              "letter": "E",
+              "start": 39.0,
+              "end": 39.28
+            }
+          ]
+        }
+      ]
     },
     "movers-12-3": {
       "file": "/audio/young/movers-12-3.mp3",
@@ -1593,13 +4042,41 @@
     },
     "movers-12-5": {
       "file": "/audio/young/movers-12-5.mp3",
-      "duration": 118.098,
+      "duration": 116.685,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "6d6d326d24cfe317f8de1387bfd2cb698ce40845d52805eb3eb6542bb0d0ee3a"
+      "scriptSha256": "6d6d326d24cfe317f8de1387bfd2cb698ce40845d52805eb3eb6542bb0d0ee3a",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "STOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 101.175,
+              "end": 101.505
+            },
+            {
+              "letter": "T",
+              "start": 101.935,
+              "end": 102.225
+            },
+            {
+              "letter": "O",
+              "start": 102.655,
+              "end": 102.975
+            },
+            {
+              "letter": "P",
+              "start": 103.405,
+              "end": 103.685
+            }
+          ]
+        }
+      ]
     },
     "movers-13-1": {
       "file": "/audio/young/movers-13-1.mp3",
@@ -1613,13 +4090,41 @@
     },
     "movers-13-2": {
       "file": "/audio/young/movers-13-2.mp3",
-      "duration": 107.431,
+      "duration": 106.375,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "e6561b7f516e38fe47ea2688980a616e1e7bf1057aad6a98a2813d41d023dbdf"
+      "scriptSha256": "e6561b7f516e38fe47ea2688980a616e1e7bf1057aad6a98a2813d41d023dbdf",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "HUGO",
+          "timings": [
+            {
+              "letter": "H",
+              "start": 36.095,
+              "end": 36.355
+            },
+            {
+              "letter": "U",
+              "start": 36.785,
+              "end": 37.045
+            },
+            {
+              "letter": "G",
+              "start": 37.475,
+              "end": 37.775
+            },
+            {
+              "letter": "O",
+              "start": 38.205,
+              "end": 38.525
+            }
+          ]
+        }
+      ]
     },
     "movers-13-3": {
       "file": "/audio/young/movers-13-3.mp3",
@@ -1643,13 +4148,41 @@
     },
     "movers-13-5": {
       "file": "/audio/young/movers-13-5.mp3",
-      "duration": 118.107,
+      "duration": 116.87,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "9aec4676f234e8cda7d9e73803599ba28622d220b2e82c9fc91ecd5b4fe15327"
+      "scriptSha256": "9aec4676f234e8cda7d9e73803599ba28622d220b2e82c9fc91ecd5b4fe15327",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PLAY",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 101.35,
+              "end": 101.63
+            },
+            {
+              "letter": "L",
+              "start": 102.06,
+              "end": 102.39
+            },
+            {
+              "letter": "A",
+              "start": 102.82,
+              "end": 103.12
+            },
+            {
+              "letter": "Y",
+              "start": 103.55,
+              "end": 103.87
+            }
+          ]
+        }
+      ]
     },
     "movers-14-1": {
       "file": "/audio/young/movers-14-1.mp3",
@@ -1663,13 +4196,41 @@
     },
     "movers-14-2": {
       "file": "/audio/young/movers-14-2.mp3",
-      "duration": 107.934,
+      "duration": 106.9,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "d03b1ccb7807e1c065d2ddfd7fa7f5c8eb561b0859fd78ed068792290b55afe7"
+      "scriptSha256": "d03b1ccb7807e1c065d2ddfd7fa7f5c8eb561b0859fd78ed068792290b55afe7",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "NINA",
+          "timings": [
+            {
+              "letter": "N",
+              "start": 36.195,
+              "end": 36.575
+            },
+            {
+              "letter": "I",
+              "start": 37.005,
+              "end": 37.235
+            },
+            {
+              "letter": "N",
+              "start": 37.665,
+              "end": 38.045
+            },
+            {
+              "letter": "A",
+              "start": 38.475,
+              "end": 38.775
+            }
+          ]
+        }
+      ]
     },
     "movers-14-3": {
       "file": "/audio/young/movers-14-3.mp3",
@@ -1693,13 +4254,41 @@
     },
     "movers-14-5": {
       "file": "/audio/young/movers-14-5.mp3",
-      "duration": 118.284,
+      "duration": 117.025,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "a7a82b0c96e80cade5d0b9dcf14c192d0acf519c3246be4ba3e0cc56dd723a8c"
+      "scriptSha256": "a7a82b0c96e80cade5d0b9dcf14c192d0acf519c3246be4ba3e0cc56dd723a8c",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "OPEN",
+          "timings": [
+            {
+              "letter": "O",
+              "start": 101.475,
+              "end": 101.795
+            },
+            {
+              "letter": "P",
+              "start": 102.225,
+              "end": 102.505
+            },
+            {
+              "letter": "E",
+              "start": 102.935,
+              "end": 103.215
+            },
+            {
+              "letter": "N",
+              "start": 103.645,
+              "end": 104.025
+            }
+          ]
+        }
+      ]
     },
     "movers-15-1": {
       "file": "/audio/young/movers-15-1.mp3",
@@ -1713,13 +4302,36 @@
     },
     "movers-15-2": {
       "file": "/audio/young/movers-15-2.mp3",
-      "duration": 107.009,
+      "duration": 106.14,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "a57c5f7587c39e02cccf132dff4ca583badd8e467b579b29f14a0af40064d7c9"
+      "scriptSha256": "a57c5f7587c39e02cccf132dff4ca583badd8e467b579b29f14a0af40064d7c9",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "MAX",
+          "timings": [
+            {
+              "letter": "M",
+              "start": 36.145,
+              "end": 36.515
+            },
+            {
+              "letter": "A",
+              "start": 36.945,
+              "end": 37.245
+            },
+            {
+              "letter": "X",
+              "start": 37.675,
+              "end": 37.915
+            }
+          ]
+        }
+      ]
     },
     "movers-15-3": {
       "file": "/audio/young/movers-15-3.mp3",
@@ -1743,13 +4355,41 @@
     },
     "movers-15-5": {
       "file": "/audio/young/movers-15-5.mp3",
-      "duration": 117.657,
+      "duration": 116.51,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "95f01bc96eebde89b37316f3441e070aff4e413bdcaac47e3a90ba483fe008de"
+      "scriptSha256": "95f01bc96eebde89b37316f3441e070aff4e413bdcaac47e3a90ba483fe008de",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "PARK",
+          "timings": [
+            {
+              "letter": "P",
+              "start": 101.0,
+              "end": 101.28
+            },
+            {
+              "letter": "A",
+              "start": 101.71,
+              "end": 102.01
+            },
+            {
+              "letter": "R",
+              "start": 102.44,
+              "end": 102.79
+            },
+            {
+              "letter": "K",
+              "start": 103.22,
+              "end": 103.51
+            }
+          ]
+        }
+      ]
     },
     "movers-16-1": {
       "file": "/audio/young/movers-16-1.mp3",
@@ -1763,13 +4403,41 @@
     },
     "movers-16-2": {
       "file": "/audio/young/movers-16-2.mp3",
-      "duration": 108.606,
+      "duration": 107.23,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "b3de4412b6d6c2e174094b8490b54180d55879c1cc574527a92b89429d3b108a"
+      "scriptSha256": "b3de4412b6d6c2e174094b8490b54180d55879c1cc574527a92b89429d3b108a",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "EVIE",
+          "timings": [
+            {
+              "letter": "E",
+              "start": 35.82,
+              "end": 36.1
+            },
+            {
+              "letter": "V",
+              "start": 36.53,
+              "end": 36.81
+            },
+            {
+              "letter": "I",
+              "start": 37.24,
+              "end": 37.47
+            },
+            {
+              "letter": "E",
+              "start": 37.9,
+              "end": 38.18
+            }
+          ]
+        }
+      ]
     },
     "movers-16-3": {
       "file": "/audio/young/movers-16-3.mp3",
@@ -1793,13 +4461,41 @@
     },
     "movers-16-5": {
       "file": "/audio/young/movers-16-5.mp3",
-      "duration": 117.502,
+      "duration": 116.305,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "6fcb3d5aa842768390e338f143b8336ff09dbdfb9dbfd2db14916d916afeec1e"
+      "scriptSha256": "6fcb3d5aa842768390e338f143b8336ff09dbdfb9dbfd2db14916d916afeec1e",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "SHOP",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 100.825,
+              "end": 101.155
+            },
+            {
+              "letter": "H",
+              "start": 101.585,
+              "end": 101.845
+            },
+            {
+              "letter": "O",
+              "start": 102.275,
+              "end": 102.595
+            },
+            {
+              "letter": "P",
+              "start": 103.025,
+              "end": 103.305
+            }
+          ]
+        }
+      ]
     },
     "movers-17-1": {
       "file": "/audio/young/movers-17-1.mp3",
@@ -1813,13 +4509,41 @@
     },
     "movers-17-2": {
       "file": "/audio/young/movers-17-2.mp3",
-      "duration": 107.755,
+      "duration": 106.655,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "fdea7213d1323357bba8616a7ea58d38797b21b19cf0532a8625b168694cdeeb"
+      "scriptSha256": "fdea7213d1323357bba8616a7ea58d38797b21b19cf0532a8625b168694cdeeb",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "ADAM",
+          "timings": [
+            {
+              "letter": "A",
+              "start": 36.12,
+              "end": 36.42
+            },
+            {
+              "letter": "D",
+              "start": 36.85,
+              "end": 37.15
+            },
+            {
+              "letter": "A",
+              "start": 37.58,
+              "end": 37.88
+            },
+            {
+              "letter": "M",
+              "start": 38.31,
+              "end": 38.68
+            }
+          ]
+        }
+      ]
     },
     "movers-17-3": {
       "file": "/audio/young/movers-17-3.mp3",
@@ -1843,13 +4567,41 @@
     },
     "movers-17-5": {
       "file": "/audio/young/movers-17-5.mp3",
-      "duration": 118.102,
+      "duration": 116.53,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "40998e42b0a625916195caf05f79b49f90d7fdd54cff1cff4530976e88c3f413"
+      "scriptSha256": "40998e42b0a625916195caf05f79b49f90d7fdd54cff1cff4530976e88c3f413",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "WEST",
+          "timings": [
+            {
+              "letter": "W",
+              "start": 100.7,
+              "end": 101.34
+            },
+            {
+              "letter": "E",
+              "start": 101.77,
+              "end": 102.05
+            },
+            {
+              "letter": "S",
+              "start": 102.48,
+              "end": 102.81
+            },
+            {
+              "letter": "T",
+              "start": 103.24,
+              "end": 103.53
+            }
+          ]
+        }
+      ]
     },
     "movers-18-1": {
       "file": "/audio/young/movers-18-1.mp3",
@@ -1863,13 +4615,46 @@
     },
     "movers-18-2": {
       "file": "/audio/young/movers-18-2.mp3",
-      "duration": 109.145,
+      "duration": 107.715,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "801f093045fd5d5c930472a1d0522c437f5bcaff5a7bd395f89485fa369ba95f"
+      "scriptSha256": "801f093045fd5d5c930472a1d0522c437f5bcaff5a7bd395f89485fa369ba95f",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "FREYA",
+          "timings": [
+            {
+              "letter": "F",
+              "start": 35.945,
+              "end": 36.195
+            },
+            {
+              "letter": "R",
+              "start": 36.625,
+              "end": 36.975
+            },
+            {
+              "letter": "E",
+              "start": 37.405,
+              "end": 37.685
+            },
+            {
+              "letter": "Y",
+              "start": 38.115,
+              "end": 38.435
+            },
+            {
+              "letter": "A",
+              "start": 38.865,
+              "end": 39.165
+            }
+          ]
+        }
+      ]
     },
     "movers-18-3": {
       "file": "/audio/young/movers-18-3.mp3",
@@ -1893,13 +4678,41 @@
     },
     "movers-18-5": {
       "file": "/audio/young/movers-18-5.mp3",
-      "duration": 117.543,
+      "duration": 116.475,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "b3c9e1543f31d46562cc3193ff31074d8012aefd68a8ef35e6e788021d7e9326"
+      "scriptSha256": "b3c9e1543f31d46562cc3193ff31074d8012aefd68a8ef35e6e788021d7e9326",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BOOK",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 100.975,
+              "end": 101.255
+            },
+            {
+              "letter": "O",
+              "start": 101.685,
+              "end": 102.005
+            },
+            {
+              "letter": "O",
+              "start": 102.435,
+              "end": 102.755
+            },
+            {
+              "letter": "K",
+              "start": 103.185,
+              "end": 103.475
+            }
+          ]
+        }
+      ]
     },
     "movers-19-1": {
       "file": "/audio/young/movers-19-1.mp3",
@@ -1913,13 +4726,46 @@
     },
     "movers-19-2": {
       "file": "/audio/young/movers-19-2.mp3",
-      "duration": 108.391,
+      "duration": 107.14,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "a69282c32ebbbad1b5366c1c50959f353c2e3a24ae3ea4221c25215099b39a3e"
+      "scriptSha256": "a69282c32ebbbad1b5366c1c50959f353c2e3a24ae3ea4221c25215099b39a3e",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "OSCAR",
+          "timings": [
+            {
+              "letter": "O",
+              "start": 36.045,
+              "end": 36.365
+            },
+            {
+              "letter": "S",
+              "start": 36.795,
+              "end": 37.125
+            },
+            {
+              "letter": "C",
+              "start": 37.555,
+              "end": 37.855
+            },
+            {
+              "letter": "A",
+              "start": 38.285,
+              "end": 38.585
+            },
+            {
+              "letter": "R",
+              "start": 39.015,
+              "end": 39.365
+            }
+          ]
+        }
+      ]
     },
     "movers-19-3": {
       "file": "/audio/young/movers-19-3.mp3",
@@ -1943,13 +4789,41 @@
     },
     "movers-19-5": {
       "file": "/audio/young/movers-19-5.mp3",
-      "duration": 117.728,
+      "duration": 116.39,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "6cd5590c9c0dd57777f4a3866030fbe11df1bebaa49c9a1bab8790cfeb64990b"
+      "scriptSha256": "6cd5590c9c0dd57777f4a3866030fbe11df1bebaa49c9a1bab8790cfeb64990b",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "BLUE",
+          "timings": [
+            {
+              "letter": "B",
+              "start": 100.95,
+              "end": 101.23
+            },
+            {
+              "letter": "L",
+              "start": 101.66,
+              "end": 101.99
+            },
+            {
+              "letter": "U",
+              "start": 102.42,
+              "end": 102.68
+            },
+            {
+              "letter": "E",
+              "start": 103.11,
+              "end": 103.39
+            }
+          ]
+        }
+      ]
     },
     "movers-20-1": {
       "file": "/audio/young/movers-20-1.mp3",
@@ -1963,13 +4837,51 @@
     },
     "movers-20-2": {
       "file": "/audio/young/movers-20-2.mp3",
-      "duration": 110.36,
+      "duration": 108.98,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 26.55,
       "qualityRevision": 3,
-      "scriptSha256": "0e52defdb6c484be7db14774ac7a5535107581d5eacc881f9ccd6c0e2e97a5c8"
+      "scriptSha256": "0e52defdb6c484be7db14774ac7a5535107581d5eacc881f9ccd6c0e2e97a5c8",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "AMELIA",
+          "timings": [
+            {
+              "letter": "A",
+              "start": 36.395,
+              "end": 36.695
+            },
+            {
+              "letter": "M",
+              "start": 37.125,
+              "end": 37.495
+            },
+            {
+              "letter": "E",
+              "start": 37.925,
+              "end": 38.205
+            },
+            {
+              "letter": "L",
+              "start": 38.635,
+              "end": 38.965
+            },
+            {
+              "letter": "I",
+              "start": 39.395,
+              "end": 39.625
+            },
+            {
+              "letter": "A",
+              "start": 40.055,
+              "end": 40.355
+            }
+          ]
+        }
+      ]
     },
     "movers-20-3": {
       "file": "/audio/young/movers-20-3.mp3",
@@ -1993,13 +4905,42 @@
     },
     "movers-20-5": {
       "file": "/audio/young/movers-20-5.mp3",
-      "duration": 117.757,
+      "duration": 116.51,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
       "repeatFrom": 28.45,
       "qualityRevision": 3,
-      "scriptSha256": "7f207b93324efc4f03b071dbb7bc4c2754165706203c73b6e39427e445ab2c86"
+      "scriptSha256": "7f207b93324efc4f03b071dbb7bc4c2754165706203c73b6e39427e445ab2c86",
+      "spellingQualityRevision": 1,
+      "spellingSequences": [
+        {
+          "letters": "STAR",
+          "timings": [
+            {
+              "letter": "S",
+              "start": 100.95,
+              "end": 101.28
+            },
+            {
+              "letter": "T",
+              "start": 101.71,
+              "end": 102.0
+            },
+            {
+              "letter": "A",
+              "start": 102.43,
+              "end": 102.73
+            },
+            {
+              "letter": "R",
+              "start": 103.16,
+              "end": 103.51
+            }
+          ]
+        }
+      ]
     }
-  }
+  },
+  "spellingRevision": 1
 }
