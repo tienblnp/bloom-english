@@ -1,0 +1,33 @@
+name: Verify Young Learners practice lab on production
+on:
+  push:
+    branches: [main]
+    paths: ['young-learners.js','sw.js','version.js','audio/young/cues.json','audio/young/index.json','audio/young/letters/**','tools/verify-young-lab-live.mjs']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-young-lab-production
+  cancel-in-progress: true
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            audio/young/cues.json
+            audio/young/index.json
+            audio/young/letters
+            tools/verify-young-lab-live.mjs
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --no-save --no-package-lock playwright@1.57.0
+          npx playwright install --with-deps chromium
+          node tools/verify-young-lab-live.mjs

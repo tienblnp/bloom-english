@@ -33,9 +33,9 @@ jobs:
           sparse-checkout-cone-mode: false
       - uses: actions/download-artifact@v4
         with:
-          name: letter-bank
-          path: letter-bank
-          run-id: 52752946567
+          pattern: refined-bank-*
+          path: verified-bank
+          run-id: 52754661459
           github-token: ${{ github.token }}
       - uses: actions/setup-python@v5
         with:
@@ -52,6 +52,13 @@ jobs:
           node --check version.js
           node tools/test-young-audio-routing.cjs
           node tools/test-young-quality-data.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: young-lab-cues
+          path: |
+            audio/young/cues.json
+            audio/young/letters
+          retention-days: 5
       - run: |
           npm install --no-package-lock --no-save playwright@1.57.0
           npx playwright install --with-deps chromium

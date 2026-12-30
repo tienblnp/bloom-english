@@ -42,7 +42,9 @@ assert len(out)==200 and sum(len(v["questions"]) for v in out.values())==1000
 report=json.loads((root/"tools/young-spelling-review.json").read_text())["bank"]["letters"]
 for l in string.ascii_uppercase:
     if l not in clips:
-        with wave.open(str(root/"letter-bank"/(l+".wav")),"rb") as f:
+        candidates=list((root/"verified-bank").glob("*/"+l+".wav"))
+        assert len(candidates)==1,(l,candidates)
+        with wave.open(str(candidates[0]),"rb") as f:
             rate=f.getframerate(); pcm=f.readframes(f.getnframes())
             assert f.getnchannels()==1 and f.getsampwidth()==2 and hashlib.sha256(pcm).hexdigest()==report[l]["sha256"] and report[l]["sequenceMatch"],l
         x=np.frombuffer(pcm,dtype="<i2").astype(np.float32)/32768
