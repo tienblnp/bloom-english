@@ -1,0 +1,59 @@
+{
+  "version": 1,
+  "files": {
+    "l1": {
+      "file": "/audio/applied/l1.mp3",
+      "language": "en-GB",
+      "duration": 21.275,
+      "status": "ai"
+    },
+    "l2": {
+      "file": "/audio/applied/l2.mp3",
+      "language": "en-GB",
+      "duration": 18.2,
+      "status": "ai"
+    },
+    "l3": {
+      "file": "/audio/applied/l3.mp3",
+      "language": "en-US",
+      "duration": 19.325,
+      "status": "ai"
+    },
+    "l4": {
+      "file": "/audio/applied/l4.mp3",
+      "language": "en-GB",
+      "duration": 13.025,
+      "status": "ai"
+    },
+    "l6": {
+      "file": "/audio/applied/l6.mp3",
+      "language": "en-GB",
+      "duration": 25.7,
+      "status": "ai"
+    },
+    "l7": {
+      "file": "/audio/applied/l7.mp3",
+      "language": "en-US",
+      "duration": 16.2,
+      "status": "ai"
+    },
+    "l9": {
+      "file": "/audio/applied/l9.mp3",
+      "language": "en-GB",
+      "duration": 18.975,
+      "status": "ai"
+    },
+    "l10": {
+      "file": "/audio/applied/l10.mp3",
+      "language": "en-GB",
+      "duration": 17.275,
+      "status": "ai"
+    },
+    "l11": {
+      "file": "/audio/applied/l11.mp3",
+      "language": "en-US",
+      "duration": 17.3,
+      "status": "ai"
+    }
+  }
+}
