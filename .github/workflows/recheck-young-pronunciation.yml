@@ -1,0 +1,49 @@
+name: Recheck selected Young Learners pronunciation
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-young-pronunciation]
+    paths: ['tools/recheck-young-pronunciation.py', '.github/workflows/recheck-young-pronunciation.yml', 'tools/young-pronunciation-recheck.json']
+permissions:
+  contents: read
+concurrency:
+  group: yle-pronunciation-targeted
+  cancel-in-progress: true
+jobs:
+  recheck:
+    name: Recheck pronunciation by exchange (${{ matrix.group }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        group: [listening, examiner]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            enhance-data.js
+            tools/young-audio-export.mjs
+            tools/extra-audio-export.mjs
+            tools/recheck-young-pronunciation.py
+            tools/young-pronunciation-recheck.json
+            audio/young
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install independent speech recognizer
+        timeout-minutes: 7
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install --retries 2 --timeout 45 faster-whisper==1.1.1 requests==2.32.5 huggingface-hub==0.30.2 tokenizers==0.21.4 ctranslate2==4.6.0
+      - name: Recheck every selected prompt in isolation
+        env:
+          OMP_NUM_THREADS: '4'
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+        run: |
+          IDS=$(node -p "require('./tools/young-pronunciation-recheck.json')['${{ matrix.group }}'].join(' ')")
+          python tools/recheck-young-pronunciation.py --group ${{ matrix.group }} --ids $IDS
