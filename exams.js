@@ -1,10 +1,13 @@
-/* Bloom English: tab Luyện thi (IELTS, VSTEP, Cambridge C1 Advanced). Dùng window.BLOOM và window.EXAM_DATA. */
+/* Bloom English: tab Luyện thi (IELTS, VSTEP, Cambridge C1 Advanced, C2 Proficiency). Dùng window.BLOOM và window.EXAM_DATA. */
 (function(){
 const B=window.BLOOM,D=window.EXAM_DATA||{},PL=window.EXAM_PLACE||[];
 const root=document.getElementById('exRoot');
 if(!B||!root)return;
 const {L,esc,tr,celebrate,shake,toast,speak}=B;
-const EXS=['ielts','vstep','cae'].filter(k=>D[k]);
+const EXS=['ielts','vstep','cae','cpe'].filter(k=>D[k]);
+const CAM=k=>k==='cae'||k==='cpe';
+/* word range shown for a writing task: "240–280" when the task has a max, else the C1 range or "+" */
+const wRng=w=>w&&w.max?'–'+w.max:CAM(P.ex)?'–260':'+';
 const KEY='bloom-exam';
 let P={ex:'ielts',tab:'ov',best:{},place:null,t:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)P=Object.assign(P,s)}catch(e){}
@@ -36,11 +39,14 @@ function ieltsBand(p){const raw=p*40;const T=[[39,9],[37,8.5],[35,8],[33,7.5],[3
 function vstepScore(p){return Math.round(p*20)/2}
 function vstepLevel(s){return s>=8.5?L('Bậc 5 (C1)','Level 5 (C1)'):s>=6?L('Bậc 4 (B2)','Level 4 (B2)'):s>=4?L('Bậc 3 (B1)','Level 3 (B1)'):L('Chưa đạt bậc 3','Below Level 3')}
 function caeScale(p){const x=p*100;return Math.round(x<=60?Math.max(140,160+(x-40)):Math.min(210,180+(x-60)*0.75))}
+function cpeScale(p){const x=p*100;return Math.round(x<=45?Math.max(160,180+(x-45)):x<=60?180+(x-45)*20/15:Math.min(230,200+(x-60)))}
+function cpeGrade(s){return s>=220?'Grade A (C2)':s>=213?'Grade B (C2)':s>=200?'Grade C (C2)':s>=180?L('Chứng chỉ C1','C1 certificate'):L('Dưới C1','Below C1')}
+const camScale=p=>P.ex==='cpe'?cpeScale(p):caeScale(p),camGrade=s=>P.ex==='cpe'?cpeGrade(s):caeGrade(s);
 function caeGrade(s){return s>=200?'Grade A (C2)':s>=193?'Grade B (C1)':s>=180?'Grade C (C1)':s>=160?L('Chứng chỉ B2','B2 certificate'):L('Dưới B2','Below B2')}
 function estimate(p){
   if(P.ex==='ielts'){const b=ieltsBand(p);return `IELTS ≈ ${b.toFixed(1)} · ${b>=7?'C1':b>=5.5?'B2':'B1'}`}
   if(P.ex==='vstep'){const s=vstepScore(p);return `VSTEP ≈ ${s.toFixed(1)}/10 · ${vstepLevel(s)}`}
-  const c=caeScale(p);return `Cambridge Scale ≈ ${c} · ${caeGrade(c)}`;
+  const c=camScale(p);return `Cambridge Scale ≈ ${c} · ${camGrade(c)}`;
 }
 const estNote=()=>L('Ước lượng theo tỉ lệ câu đúng, chỉ để tham khảo; đề thật có độ dài và thang quy đổi riêng.','Estimated from your percentage only; real tests have their own length and conversion.');
 
@@ -88,7 +94,7 @@ function setHTML(kind,item,pre,mock){
     if(cbt){st.cbtOn=true;let n2=0,qs2='';item.groups.forEach((g,gi)=>{const o=groupHTML(g,gi,pre,graded,n2);qs2+=o.h;n2=o.n});st.cbtOn=false;
       return `${tog}${cbtNav(item,pre)}<div class="exCbt"><div class="exCbtL" data-hlpre="${pre}"><h3 class="exT">${esc(item.t)}</h3>${st.hl[pre]||passageHTML(item)}</div><div class="exCbtR">${qs2}${btns}</div></div>`}
     left=`${tog}<h3 class="exT">${esc(item.t)}</h3>${passageHTML(item)}`}
-  else{const plays=st.plays[pre]||0,lim=P.ex==='cae'?2:1,real=mock||st.real,blocked=real&&plays>=lim&&!graded;
+  else{const plays=st.plays[pre]||0,lim=CAM(P.ex)?2:1,real=mock||st.real,blocked=real&&plays>=lim&&!graded;
     left=`<h3 class="exT">${esc(item.t)}</h3><p class="muted">${esc(L(item.part[0],item.part[1]))}</p>
     <div class="row"><button data-act="play" data-pre="${pre}" ${blocked?'disabled':''}>▶ ${L('Nghe','Play')}${real&&!graded?` (${plays}/${lim})`:''}</button><button class="ghost" data-act="stop">■ ${L('Dừng','Stop')}</button><label class="exRate">${L('Tốc độ','Speed')} <select data-act="rate">${[0.85,1,1.25].map(r=>`<option value="${r}" ${st.rate===r?'selected':''}>${r}×</option>`).join('')}</select></label>${mock?'':`<label class="exChk"><input type="checkbox" data-act="real" ${st.real?'checked':''}> ${L('Mô phỏng thi thật (giới hạn lượt nghe, ẩn lời thoại)','Real-test mode (limited plays, hidden script)')}</label>`}</div>
     ${graded||(!real)?`<details class="exScript" ${graded?'open':''}><summary>${L('Lời thoại (transcript)','Transcript')}</summary>${item.lines.map(l=>`<p><b>${esc(l.s)}:</b> ${esc(l.t)}</p>`).join('')}</details>`:`<p class="muted">${L('Lời thoại sẽ hiện sau khi nộp bài.','The transcript appears after you submit.')}</p>`}
@@ -130,7 +136,7 @@ function rubricHTML(r){return `<details class="exRub"><summary>${esc(L(r.name[0]
 function writeHTML(w,k){const txt=st.text[k]||'',n=wc(txt),ai=B.getAi&&B.getAi();
   return `<div class="grid2 exSet"><div class="card"><h3 class="exT">${esc(L(w.t[0],w.t[1]))}</h3>${para(w.task)}${tr(esc(w.task_vi))}${w.chart?chartAny(w.chart):''}${rubricHTML(ex().rubric)}</div>
   <div class="card">${tmBar(w.mins)}<textarea class="exTa" data-t="${k}" rows="14" placeholder="${L('Viết bài của bạn ở đây…','Write your answer here…')}">${esc(txt)}</textarea>
-  <p class="exWc ${n>=w.words?'ok':''}" id="exWc">${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${w.words}${P.ex==='cae'?'–260':'+'}</p>
+  <p class="exWc ${n>=w.words?'ok':''}" id="exWc">${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${w.words}${wRng(w)}</p>
   <div class="row">${ai?`<button data-act="ai" data-kind="write" data-k="${k}">${L('Chấm bằng AI theo tiêu chí ','AI marking: ')}${esc(ex().short)}</button>`:''}<button class="ghost" data-act="wdone" data-k="${k}">${L('Nộp bài (+20 XP)','Submit (+20 XP)')}</button></div>
   <div class="row exExport"><button class="ghost exAdd" data-act="wsave" data-k="${k}">⬇ ${L('Tải bài viết & nhận xét','Download essay & feedback')}</button><button class="ghost exAdd" data-act="wprint" data-k="${k}">🖨 ${L('In / lưu PDF','Print / save PDF')}</button></div>
   <div class="exFb" id="fb-${k}" ${st.fb[k]?'':'hidden'}>${BLOOM_CARD.html(st.fb[k]||'')}</div>
@@ -169,7 +175,7 @@ function placeHTML(){
    Papers in the real order with the official time for each; a paper is submitted when its time runs out
    (unless switched off), and there is no going back to a submitted paper. Answers and the clock are saved,
    so a reload or a locked phone does not lose the attempt. Results: score per part, per paper and overall. */
-const PAPERS={ielts:[['listen',30],['read',60],['write',60]],vstep:[['listen',40],['read',60],['write',60]],cae:[['ru',90],['write',90],['listen',40]]};
+const PAPERS={ielts:[['listen',30],['read',60],['write',60]],vstep:[['listen',40],['read',60],['write',60]],cae:[['ru',90],['write',90],['listen',40]]};PAPERS.cpe=PAPERS.cae;
 const PNAME={listen:['Nghe','Listening'],read:['Đọc','Reading'],ru:['Đọc & Use of English','Reading & Use of English'],write:['Viết','Writing']};
 const pName=k=>L(...PNAME[k]);
 const pMins=k=>(PAPERS[P.ex].find(p=>p[0]===k)||[0,0])[1];
@@ -178,7 +184,7 @@ function pSteps(pk){const e=ex(),s=[];
   if(pk==='ru'){(e.uoe||[]).forEach((u,i)=>{if(!u.extra)s.push({kind:'uoe',i})});e.reading.forEach((r,i)=>s.push({kind:'read',i}))}
   else if(pk==='read')e.reading.forEach((r,i)=>s.push({kind:'read',i}));
   else if(pk==='listen')e.listening.forEach((r,i)=>s.push({kind:'listen',i}));
-  else if(pk==='write'){s.push({kind:'write',i:0});if(P.ex==='cae'){if(wOpts().length)s.push({kind:'write',i:-1})}else{const t2=e.writing.findIndex((w,i)=>i>0&&/^Task 2/i.test(w.t[1]));if(t2>0)s.push({kind:'write',i:t2})}}
+  else if(pk==='write'){s.push({kind:'write',i:0});if(CAM(P.ex)){if(wOpts().length)s.push({kind:'write',i:-1})}else{const t2=e.writing.findIndex((w,i)=>i>0&&/^Task 2/i.test(w.t[1]));if(t2>0)s.push({kind:'write',i:t2})}}
   return s}
 const mpre=(pk,j)=>'mock:'+PX()+':'+pk+':'+j;
 function wOpts(){return ex().writing.map((w,i)=>i).filter(i=>i>0&&/^Part 2/i.test(ex().writing[i].t[1]))}
@@ -202,14 +208,14 @@ function mkStart(){if(!mkI)mkI=setInterval(mkTick,500);mkTick()}
 function mStartPaper(){const m=st.mock,k=m.papers[m.pi];m.step=0;m.over=false;m.paused=null;m.end=Date.now()+pMins(k)*60000;saveM()}
 function mSubmitPaper(auto){const m=st.mock;B.stopSpeak&&B.stopSpeak();const k=m.papers[m.pi];m.used=m.used||{};m.used[k]=Math.round(pMins(k)*60-mLeft());
   m.pi++;if(m.pi>=m.papers.length){mFinish();return}mStartPaper();if(P.tab==='mock'&&!mInRender){render();window.scrollTo({top:root.offsetTop-80,behavior:'smooth'})}}
-function paperScore(k,res){/* numeric score on the exam's own scale */const p=res.t?res.r/res.t:0;return P.ex==='ielts'?ieltsBand(p):P.ex==='vstep'?vstepScore(p):caeScale(p)}
+function paperScore(k,res){/* numeric score on the exam's own scale */const p=res.t?res.r/res.t:0;return P.ex==='ielts'?ieltsBand(p):P.ex==='vstep'?vstepScore(p):camScale(p)}
 function wScoreOpts(){return P.ex==='ielts'?[4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9]:P.ex==='vstep'?[3,3.5,4,4.5,5,5.5,6,6.5,7,7.5,8,8.5,9,9.5,10]:[6,8,10,12,14,15,16,17,18,19,20]}
 function writeScore(m,steps){/* paper score from the marks given per task */const sc=steps.map((s,j)=>(m.wsc||{})[j]);if(sc.some(x=>x==null))return null;
-  if(P.ex==='cae')return caeScale((sc[0]+(sc[1]||sc[0]))/40);return sc.length>1?(sc[0]+2*sc[1])/3:sc[0]}
-const fmtSc=v=>P.ex==='cae'?String(Math.round(v)):(Math.round(v*2)/2).toFixed(1);
+  if(CAM(P.ex))return camScale((sc[0]+(sc[1]||sc[0]))/40);return sc.length>1?(sc[0]+2*sc[1])/3:sc[0]}
+const fmtSc=v=>CAM(P.ex)?String(Math.round(v)):(Math.round(v*2)/2).toFixed(1);
 const scLabel=v=>P.ex==='ielts'?'IELTS '+fmtSc(v):P.ex==='vstep'?'VSTEP '+fmtSc(v)+'/10':'Cambridge Scale '+fmtSc(v);
 function overall(list){if(!list.length)return null;const a=list.reduce((x,y)=>x+y,0)/list.length;if(P.ex==='ielts'){const f=a-Math.floor(a);return Math.floor(a)+(f>=.75?1:f>=.25?.5:0)}return P.ex==='vstep'?Math.round(a*2)/2:Math.round(a)}
-function overallLabel(v){return P.ex==='ielts'?`IELTS ${fmtSc(v)} · ${v>=7?'C1':v>=5.5?'B2':'B1'}`:P.ex==='vstep'?`VSTEP ${fmtSc(v)}/10 · ${vstepLevel(v)}`:`Cambridge Scale ${fmtSc(v)} · ${caeGrade(v)}`}
+function overallLabel(v){return P.ex==='ielts'?`IELTS ${fmtSc(v)} · ${v>=7?'C1':v>=5.5?'B2':'B1'}`:P.ex==='vstep'?`VSTEP ${fmtSc(v)}/10 · ${vstepLevel(v)}`:`Cambridge Scale ${fmtSc(v)} · ${camGrade(v)}`}
 function mResults(){const m=st.mock,e=ex(),out=[];
   m.papers.forEach(k=>{const steps=pSteps(k);
     if(k==='write'){out.push({k,write:true,rows:steps.map((s,j)=>{const w=e.writing[wIdx(s)];return {t:stepTitle(s),words:wc(st.text[mpre(k,j)]||''),need:w.words,key:mpre(k,j),wi:wIdx(s),j}}),score:writeScore(m,steps),used:(m.used||{})[k]});return}
@@ -228,7 +234,7 @@ function mRecord(){/* keep a short summary of every finished mock for the progre
 function mockHTML(){loadM();const e=ex(),m=st.mock,papers=PAPERS[P.ex];
   if(!m){const sel=st.mockSel||(st.mockSel=papers.map(p=>p[0]));
     return `<div class="card"><h3>${L('Thi thử như thi thật','Full mock exam')} · ${esc(e.short)} · ${L('Đề','Test')} ${TI()+1}</h3>
-    <p>${L('Làm lần lượt từng phần thi theo đúng thứ tự và thời gian của kỳ thi thật. Mỗi phần có đồng hồ riêng; hết giờ là bài tự nộp và chuyển sang phần sau, không quay lại được. Phần Nghe chỉ được nghe','Each paper in the real order and time, with its own clock. When time runs out the paper is submitted and you move on; there is no going back. Listening plays')} ${P.ex==='cae'?L('2 lần','twice'):L('1 lần','once')}${L(', lời thoại ẩn đến cuối.',', with the transcript hidden until the end.')}</p>
+    <p>${L('Làm lần lượt từng phần thi theo đúng thứ tự và thời gian của kỳ thi thật. Mỗi phần có đồng hồ riêng; hết giờ là bài tự nộp và chuyển sang phần sau, không quay lại được. Phần Nghe chỉ được nghe','Each paper in the real order and time, with its own clock. When time runs out the paper is submitted and you move on; there is no going back. Listening plays')} ${CAM(P.ex)?L('2 lần','twice'):L('1 lần','once')}${L(', lời thoại ẩn đến cuối.',', with the transcript hidden until the end.')}</p>
     <div class="mkPapers">${papers.map(([k,mins])=>`<label class="exChk"><input type="checkbox" data-act="mkSel" value="${k}" ${sel.includes(k)?'checked':''}> <b>${pName(k)}</b> · ${mins} ${L('phút','min')} · ${pSteps(k).length} ${L('phần','parts')}</label>`).join('')}</div>
     <label class="exChk"><input type="checkbox" data-act="mkAuto" ${st.mockAuto===false?'':'checked'}> ${L('Hết giờ thì tự nộp bài (như thi thật)','Submit automatically when time runs out (like the real exam)')}</label>
     <p><span class="badge">≈ ${mockMins(sel)} ${L('phút','min')}</span> <span class="muted">${L('Bài làm và đồng hồ được lưu lại, nên bạn có thể khóa máy hoặc tải lại trang. Đồng hồ vẫn chạy khi bạn rời đi, trừ khi bấm Tạm dừng.','Your answers and clock are saved, so you can lock the phone or reload. The clock keeps running while you are away unless you press Pause.')}</span></p>
@@ -241,7 +247,7 @@ function mockHTML(){loadM();const e=ex(),m=st.mock,papers=PAPERS[P.ex];
   if(s.kind==='write'){const w=e.writing[wIdx(s)],txt=st.text[pre]||'',n=wc(txt);
     const pick=s.i<0?`<div class="tabs exPick">${wOpts().map(ii=>`<button data-act="mkWsel" data-i="${ii}" aria-pressed="${wIdx(s)===ii}">${esc(L(e.writing[ii].t[0],e.writing[ii].t[1]))}</button>`).join('')}</div><p class="muted">${L('Chọn một đề trong phần này.','Choose one task in this part.')}</p>`:'';
     body=`<div class="grid2 exSet"><div class="card">${pick}<h3 class="exT">${esc(L(w.t[0],w.t[1]))}</h3>${para(w.task)}${tr(esc(w.task_vi))}${w.chart?chartAny(w.chart):''}</div>
-    <div class="card"><textarea class="exTa" data-t="${pre}" data-wc="${pre}" data-need="${w.words}" rows="16" placeholder="${L('Viết bài của bạn ở đây…','Write your answer here…')}">${esc(txt)}</textarea><p class="exWc ${n>=w.words?'ok':''}" id="wc-${pre}">${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${w.words}${P.ex==='cae'?'–260':'+'}</p></div></div>`}
+    <div class="card"><textarea class="exTa" data-t="${pre}" data-wc="${pre}" data-need="${w.words}" data-max="${w.max||''}" rows="16" placeholder="${L('Viết bài của bạn ở đây…','Write your answer here…')}">${esc(txt)}</textarea><p class="exWc ${n>=w.words?'ok':''}" id="wc-${pre}">${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${w.words}${wRng(w)}</p></div></div>`}
   else body=stepHTML(s,pre);
   const tabs=steps.map((x,i)=>`<button data-act="mkGo" data-i="${i}" aria-pressed="${i===j}">${i+1}</button>`).join('');
   return `<div class="card exMockBar"><div class="row" style="justify-content:space-between;gap:8px;flex-wrap:wrap"><span><span class="badge">${pName(k)} · ${m.pi+1}/${m.papers.length}</span> <span class="muted">${L('phần','part')} ${j+1}/${steps.length}</span></span><span class="exClock" id="mkClock">${tmFmt(Math.abs(mLeft()))}</span><span><button class="soft" data-act="mkPause">${m.paused!=null?L('Làm tiếp','Resume'):L('Tạm dừng','Pause')}</button> <button class="ghost" data-act="mockQuit">${L('Bỏ bài thi','Abandon')}</button></span></div>
@@ -261,7 +267,7 @@ function mockResultHTML(){const m=st.mock,e=ex(),res=mResults(),ai=B.getAi&&B.ge
     if(!p.write){h+=`<div class="exTableW"><table class="exTable"><tr><th>${L('Phần','Part')}</th><th>${L('Đúng','Correct')}</th><th>%</th></tr>${p.rows.map(r=>`<tr><td>${esc(r.t)}</td><td>${r.r}/${r.n}</td><td><div class="meter mkMeter"><i style="width:${pct(r.r,r.n)}%"></i></div>${pct(r.r,r.n)}%</td></tr>`).join('')}</table></div>`}
     else{const opts=wScoreOpts();h+=p.rows.map(r=>{const w=e.writing[r.wi],v=(m.wsc||{})[r.j];return `<div class="mkW"><h4>${esc(r.t)} · ${r.words} ${L('từ','words')}${r.words<r.need?` <span class="bad">(${L('thiếu so với yêu cầu','under the word count')} ${r.need})</span>`:''}</h4>
       <div class="mkWtxt">${para(st.text[r.key]||L('(Bỏ trống)','(Blank)'))}</div>
-      <div class="row" style="gap:8px;margin-top:8px"><label>${L('Điểm cho bài này','Mark for this task')} <select data-act="mkWsc" data-j="${r.j}"><option value="">—</option>${opts.map(o=>`<option value="${o}" ${v===o?'selected':''}>${P.ex==='cae'?o+'/20':o}</option>`).join('')}</select></label>${ai?`<button class="soft" data-act="ai" data-kind="write" data-k="${r.key}" data-wi="${r.wi}">${L('Chấm bằng AI','AI marking')}</button>`:''}</div>
+      <div class="row" style="gap:8px;margin-top:8px"><label>${L('Điểm cho bài này','Mark for this task')} <select data-act="mkWsc" data-j="${r.j}"><option value="">—</option>${opts.map(o=>`<option value="${o}" ${v===o?'selected':''}>${CAM(P.ex)?o+'/20':o}</option>`).join('')}</select></label>${ai?`<button class="soft" data-act="ai" data-kind="write" data-k="${r.key}" data-wi="${r.wi}">${L('Chấm bằng AI','AI marking')}</button>`:''}</div>
       <p class="muted" style="font-size:14px;margin:4px 0 0">${ai?L('Bấm Chấm bằng AI rồi chọn điểm AI đưa ra.','Press AI marking, then pick the score it gives.'):L('Chưa bật AI chấm bài. Hãy so với bài mẫu và tiêu chí để tự cho điểm.','AI marking is not switched on. Compare with the model answer and criteria to give yourself a mark.')}</p>
       <div class="exFb" id="fb-${r.key}" ${st.fb[r.key]?'':'hidden'}>${BLOOM_CARD.html(st.fb[r.key]||'')}</div>
       ${w.model?`<details class="exModel"><summary>${L('Xem bài mẫu','See the model answer')}</summary>${para(w.model)}</details>`:''}${rubricHTML(e.rubric)}</div>`}).join('')}
@@ -334,7 +340,7 @@ function logAttempt(kind,groupsOrU,pre,isU,noHist,title){const P2=P;if(title)cur
   if(!noHist)P2.hist.push({d:Date.now(),ex:P.ex,t:TI(),k:kind,r,n:t});if(P2.hist.length>400)P2.hist=P2.hist.slice(-400);saveP();return {r,t}}
 
 /* ---------- study plan ---------- */
-const TGT={ielts:[['6.5','IELTS 6.5'],['7.0','IELTS 7.0 (C1)'],['7.5','IELTS 7.5'],['8.0','IELTS 8.0+']],vstep:[['B2','Bậc 4 (B2)'],['C1','Bậc 5 (C1)']],cae:[['180','180+ (Grade C, C1)'],['193','193+ (Grade B)'],['200','200+ (Grade A, C2)']]};
+const TGT={ielts:[['6.5','IELTS 6.5'],['7.0','IELTS 7.0 (C1)'],['7.5','IELTS 7.5'],['8.0','IELTS 8.0+']],vstep:[['B2','Bậc 4 (B2)'],['C1','Bậc 5 (C1)']],cae:[['180','180+ (Grade C, C1)'],['193','193+ (Grade B)'],['200','200+ (Grade A, C2)']],cpe:[['200','200+ (Grade C, C2)'],['213','213+ (Grade B)'],['220','220+ (Grade A)']]};
 function planHTML(){const pl=(P.plan||{})[P.ex]||{},today=new Date();today.setHours(0,0,0,0);
   const tg=TGT[P.ex],lv=P.place?P.place.lv:null;
   let h=`<div class="card"><h3>${L('Lộ trình ôn thi cá nhân','Personal study plan')} · ${esc(D[P.ex].short)}</h3>
@@ -347,17 +353,17 @@ function planHTML(){const pl=(P.plan||{})[P.ex]||{},today=new Date();today.setHo
   if(isNaN(days))return h+'</div>';
   if(days<0)return h+`<p>${L('Ngày thi đã qua. Hãy chọn ngày thi mới.','That date has passed. Choose a new exam date.')}</p></div>`;
   const weeks=Math.max(1,Math.ceil(days/7)),start=new Date(pl.made||Date.now());start.setHours(0,0,0,0);const curW=Math.min(weeks,Math.max(1,Math.floor((today-start)/864e5/7)+1));
-  const sess=Math.max(2,Math.round(pl.hrs/1.5)),n=CNT(P.ex),weak=Object.entries(P.qt||{}).filter(([k,v])=>v.t>=4&&(!['clozeMC','clozeOpen','wf','kwt'].includes(k)||P.ex==='cae')).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t)[0];
+  const sess=Math.max(2,Math.round(pl.hrs/1.5)),n=CNT(P.ex),weak=Object.entries(P.qt||{}).filter(([k,v])=>v.t>=4&&(!['clozeMC','clozeOpen','wf','kwt'].includes(k)||CAM(P.ex))).sort((a,b)=>a[1].r/a[1].t-b[1].r/b[1].t)[0];
   const fEnd=weeks>=6?Math.max(1,Math.round(weeks*.25)):0,mStart=weeks-Math.max(1,Math.round(weeks*.2))+1;
   const wl=P.ex==='ielts'?['Task 1','Task 2']:P.ex==='vstep'?[L('Bài 1 (thư)','Task 1 (letter)'),L('Bài 2 (luận)','Task 2 (essay)')]:['Part 1 essay','Part 2'];
   const weeksH=[];for(let w=1;w<=weeks;w++){const t=AV(P.ex)[(w-1)%n],ph=w<=fEnd?0:w>=mStart?2:1,items=[];
     if(ph===0)items.push(L('10 từ mới mỗi ngày (tab Từ vựng) và 15 từ ở mục Từ vựng thi','10 new words a day plus 15 exam words'),L('1–2 chủ điểm ngữ pháp C1 (đảo ngữ, câu chẻ, mệnh đề rút gọn)','1–2 C1 grammar points'),L('3 bài trong thư viện Đọc và 2 bài Nghe có chép chính tả','3 library texts and 2 dictations'),w===1&&!lv?L('Làm bài kiểm tra đầu vào','Take the placement test'):L(`Làm thử phần Đọc của Đề ${t} để chẩn đoán`,`Try Test ${t} Reading as a diagnostic`));
     else if(ph===1){items.push(L(`Đề ${t}: phần Đọc có bấm giờ`,`Test ${t}: timed Reading`),L(`Đề ${t}: phần Nghe ở chế độ thi thật`,`Test ${t}: Listening in real-test mode`),L(`Đề ${t}: Viết ${wl[w%2]} rồi nhờ AI chấm`,`Test ${t}: Writing ${wl[w%2]} with AI marking`),L(`Đề ${t}: luyện Nói đủ các phần, ghi âm và so với bài mẫu`,`Test ${t}: all Speaking parts, compare with models`));
-      if(P.ex==='cae')items.push(L(`Đề ${t}: Use of English (8 phút mỗi phần)`,`Test ${t}: Use of English`));
+      if(CAM(P.ex))items.push(L(`Đề ${t}: Use of English (8 phút mỗi phần)`,`Test ${t}: Use of English`));
       if(weak)items.push(L(`Ôn dạng hay sai nhất: ${QT[weak[0]][0]}`,`Fix your weakest type: ${QT[weak[0]][1]}`));}
     else items.push(L(`Thi thử trọn Đề ${t} có bấm giờ`,`Full timed mock: Test ${t}`),L('Xem lại mọi câu sai và ghi lý do vào sổ lỗi','Review every mistake and log why'),L(`Viết 1 bài ${wl[1]} trong đúng thời gian thi`,`Write one ${wl[1]} under exam timing`),L('Nói mô phỏng đủ các phần với bạn học hoặc tự ghi âm','Simulate the Speaking test'));
     weeksH.push(`<details class="exWeek ${w===curW?'cur':''}" ${w===curW?'open':''}><summary><b>${L('Tuần','Week')} ${w}</b> · ${[L('Nền tảng','Foundation'),L('Luyện kỹ năng theo đề','Skills by test'),L('Thi thử & sửa lỗi','Mocks & review')][ph]}${w===curW?` <span class="badge sm">${L('tuần này','this week')}</span>`:''}</summary><ul>${items.slice(0,Math.min(items.length,sess+1)).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></details>`)}
-  const gap=lv&&((P.ex==='ielts'&&+pl.tgt>=7&&!/C1/.test(lv))||(P.ex==='vstep'&&pl.tgt==='C1'&&!/C1/.test(lv))||(P.ex==='cae'&&!/C1/.test(lv)));
+  const gap=lv&&((P.ex==='ielts'&&+pl.tgt>=7&&!/C1/.test(lv))||(P.ex==='vstep'&&pl.tgt==='C1'&&!/C1/.test(lv))||(P.ex==='cae'&&!/C1/.test(lv))||(P.ex==='cpe'&&!/C2/.test(lv)));
   h+=`<div class="exCount"><b>${days}</b> ${L('ngày đến kỳ thi','days to go')} · ${weeks} ${L('tuần','weeks')} · ${pl.hrs} ${L('giờ/tuần','h/week')}${lv?` · ${L('trình độ hiện tại','current level')}: <b>${esc(lv)}</b>`:''}</div>`;
   if(gap)h+=`<p class="exWarn">${L('Khoảng cách giữa trình độ hiện tại và mục tiêu khá lớn. Nếu được, hãy tăng số giờ học hoặc lùi ngày thi.','The gap between your level and target is large; consider more hours or a later date.')}</p>`;
   if(n<weeks)h+=`<p class="muted">${L(`Hiện có ${n} đề; các tuần sau sẽ lặp lại đề cũ cho đến khi có đề mới.`,`${n} tests are available now; later weeks repeat them until new ones arrive.`)}</p>`;
@@ -390,10 +396,10 @@ function evStart(){const g=EV[evG],n=g.items.length,idx=[...Array(n).keys()].sor
   evQ={g:evG,i:0,ok:0,sel:null,items:idx.map(k=>{const o=new Set([k]);while(o.size<Math.min(4,n))o.add(Math.floor(Math.random()*n));return {k,o:[...o].sort(()=>Math.random()-.5)}})}}
 
 /* ---------- main render ---------- */
-const TABS=()=>[['ov',L('Tổng quan & mẹo','Overview & tips')],['read',L('Đọc','Reading')],['listen',L('Nghe','Listening')],['write',L('Viết','Writing')],['speak',L('Nói','Speaking')]].concat(ex().uoe?[['uoe','Use of English']]:[]).concat([['drill',L('Luyện viết nhanh','Writing drills')],['mock',L('Thi thử','Mock test')],['mist',L('Sổ lỗi sai','Mistakes')+(mDueN()?' ('+mDueN()+')':'')],['vocab',L('Từ vựng thi','Exam vocabulary')],['prog',L('Tiến độ & lộ trình','Progress & plan')]]);
+const TABS=()=>[['ov',L('Tổng quan & mẹo','Overview & tips')],['read',L('Đọc','Reading')],['listen',L('Nghe','Listening')],['write',L('Viết','Writing')],['speak',L('Nói','Speaking')]].concat(ex().uoe||CAM(P.ex)?[['uoe','Use of English']]:[]).concat([['drill',L('Luyện viết nhanh','Writing drills')],['mock',L('Thi thử','Mock test')],['mist',L('Sổ lỗi sai','Mistakes')+(mDueN()?' ('+mDueN()+')':'')],['vocab',L('Từ vựng thi','Exam vocabulary')],['prog',L('Tiến độ & lộ trình','Progress & plan')]]);
 function pickerHTML(list,kind){return `<div class="tabs exPick">${list.map((x,i)=>{const b=P.best[PX()+':'+kind+':'+i];return `<button data-act="pick" data-kind="${kind}" data-i="${i}" aria-pressed="${st.idx[kind]===i}">${esc(x)}${b!==undefined?` · ${b}%`:''}</button>`}).join('')}</div>`}
 function testsHTML(){const n=CNT(P.ex),ti=TI();let b='';for(const num of AV(P.ex)){const i=num-1;const done=Object.keys(P.best).some(k=>k.startsWith(P.ex+':'+i+':'));b+=`<button data-act="test" data-i="${i}" aria-pressed="${i===ti}" class="${done?'done':''}">${i+1}${done?' ✓':''}</button>`}
-  return `<div class="card exTests"><div class="row" style="justify-content:space-between"><b>${L('Chọn đề','Choose a test')} · ${esc(D[P.ex].short)}</b><span class="badge">${n}/${TARGET} ${L('đề đầy đủ','full tests')}</span></div><div class="exTestBtns">${b}</div><p class="muted" style="margin:6px 0 0;font-size:15px">${L('Mỗi đề có đủ các phần như đề thật. Đề mới được bổ sung dần theo từng đợt.','Each test has every part of the real exam. New tests are added in batches.')}</p></div>`}
+  return `<div class="card exTests"><div class="row" style="justify-content:space-between"><b>${L('Chọn đề','Choose a test')} · ${esc(D[P.ex].short)}</b><span class="badge">${P.ex==='cpe'?n:n+'/'+TARGET} ${L('đề đầy đủ','full tests')}</span></div><div class="exTestBtns">${b}</div><p class="muted" style="margin:6px 0 0;font-size:15px">${L('Mỗi đề có đủ các phần như đề thật. Đề mới được bổ sung dần theo từng đợt.','Each test has every part of the real exam. New tests are added in batches.')}</p></div>`}
 function render(){
   const e=ex();if(!e)return;const tabs=TABS();if(!tabs.some(t=>t[0]===P.tab))P.tab='ov';
   const ready=P.tab==='ov'||P.tab==='vocab'||P.tab==='prog'||P.tab==='mist'||P.tab==='drill'||ensure();
@@ -419,7 +425,7 @@ function render(){
 window.EXAM_RENDER=render;
 
 function resetItem(mins){B.stopSpeak&&B.stopSpeak();tmSet(mins||0)}
-function curMins(){const e=ex();if(P.tab==='read')return e.reading[st.idx.read].mins;if(P.tab==='write')return e.writing[st.idx.write].mins;return 0}
+function curMins(){const e=ex();if(!cur())return 0;/* test still loading */if(P.tab==='read')return e.reading[st.idx.read].mins;if(P.tab==='write')return e.writing[st.idx.write].mins;return 0}
 
 /* ---------- dates ---------- */
 const ymdL=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
@@ -665,8 +671,8 @@ root.addEventListener('mouseup',()=>{const box=root.querySelector('.exCbtL');if(
   try{const m=document.createElement('mark');m.className='exHl';r.surroundContents(m)}catch(er){try{const m=document.createElement('mark');m.className='exHl';m.appendChild(r.extractContents());r.insertNode(m)}catch(e2){return}}sel.removeAllRanges();const t=box.querySelector('.exT');st.hl[box.dataset.hlpre]=box.innerHTML.replace(t?t.outerHTML:'','')});
 root.addEventListener('input',ev=>{const t=ev.target;
   if(t.matches('input.ginp[data-k]')){st.ans[t.dataset.k]=t.value;if(st.mock&&t.dataset.k.startsWith('mock:'))mSaveSoon();return}
-  if(t.matches('textarea[data-wc]')){st.text[t.dataset.t]=t.value;const n=wc(t.value),need=+t.dataset.need,w=document.getElementById('wc-'+t.dataset.wc);if(w){w.textContent=`${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${need}${P.ex==='cae'?'–260':'+'}`;w.classList.toggle('ok',n>=need)}mSaveSoon();return}
-  if(t.matches('textarea[data-t]')){st.text[t.dataset.t]=t.value;const w=document.getElementById('exWc');if(w&&P.tab==='write'){const it=ex().writing[st.idx.write],n=wc(t.value);w.textContent=`${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${it.words}${P.ex==='cae'?'–260':'+'}`;w.classList.toggle('ok',n>=it.words)}}});
+  if(t.matches('textarea[data-wc]')){st.text[t.dataset.t]=t.value;const n=wc(t.value),need=+t.dataset.need,w=document.getElementById('wc-'+t.dataset.wc);if(w){w.textContent=`${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${need}${wRng({max:+t.dataset.max})}`;w.classList.toggle('ok',n>=need)}mSaveSoon();return}
+  if(t.matches('textarea[data-t]')){st.text[t.dataset.t]=t.value;const w=document.getElementById('exWc');if(w&&P.tab==='write'){const it=ex().writing[st.idx.write],n=wc(t.value);w.textContent=`${n} ${L('từ','words')} · ${L('yêu cầu','target')} ${it.words}${wRng(it)}`;w.classList.toggle('ok',n>=it.words)}}});
 
 let exDictK=null,exBase='';
 window.EXAM_DICT=(text,final)=>{if(!exDictK)return;const v=(exBase?exBase+' ':'')+text;if(final)exBase=v;st.text[exDictK]=v;const ta=root.querySelector(`textarea[data-t="${exDictK}"]`);if(ta)ta.value=v;if(final){const f=document.getElementById('flu-'+exDictK);if(f){const live=micT0?(micSecs[exDictK]||0)+(Date.now()-micT0)/1000:0;const keep=micSecs[exDictK];if(live)micSecs[exDictK]=live;f.innerHTML=fluencyHTML(exDictK);micSecs[exDictK]=keep}}};
@@ -675,9 +681,9 @@ async function aiFeedback(kind,k,btn){
   const ai=B.getAi&&B.getAi(),text=st.text[k]||'';if(!ai)return;if(wc(text)<20)return toast(L('Hãy viết hoặc nói ít nhất 20 từ trước','Write or say at least 20 words first'));
   const e=ex(),vi=B.lang()==='vi';const item=kind==='write'?e.writing[st.idx.write]:e.speaking[st.idx.speak];
   const task=kind==='write'?item.task:item.qs.join(' / ');const rub=(kind==='write'?e.rubric:e.srubric).items.map(x=>x[0]).join(', ');
-  const prompt=`You are an experienced ${e.short} examiner helping a ${vi?'Vietnamese ':''}learner reach C1. Assess this ${kind==='write'?'written answer':'spoken answer (transcribed)'} strictly but kindly, using the official criteria: ${rub}.
+  const prompt=`You are an experienced ${e.short} examiner helping a ${vi?'Vietnamese ':''}learner reach ${P.ex==='cpe'?'C2':'C1'}. Assess this ${kind==='write'?'written answer':'spoken answer (transcribed)'} strictly but kindly, using the official criteria: ${rub}.
 Task: ${task}
-${kind==='write'?`Required length: ${item.words}${P.ex==='cae'?'–260':'+'} words. Learner wrote ${wc(text)} words.`:''}
+${kind==='write'?`Required length: ${item.words}${wRng(item)} words. Learner wrote ${wc(text)} words.`:''}
 Learner's answer:
 """${text.slice(0,5000)}"""
 ${BLOOM_CARD.format({vi,speak:kind==='speak',crit:(kind==='write'?e.rubric:e.srubric).items.map(x=>x[0]),label:P.ex==='ielts'?'Band <overall 0-9, half bands>':P.ex==='vstep'?'<overall>/10, Bậc <3, 4 or 5>':'<sum of the marks>/'+(kind==='write'?e.rubric:e.srubric).items.length*5,score:P.ex==='ielts'?'<band 0-9>':P.ex==='vstep'?'<score>/10':'<marks>/5'})}`;

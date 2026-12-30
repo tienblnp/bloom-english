@@ -17,6 +17,8 @@ function index(){if(IDX)return IDX;IDX=new Map();const put=(w,vi,en,src)=>{const
   (B.VOC||[]).forEach((v,i)=>put(v.w,v.vi,v.en,'voc:'+i));
   Object.values(window.EXAM_VOCAB||{}).forEach(g=>(g.items||[]).forEach(x=>put(x[0],x[2],x[3]&&!/[.!?]$/.test(x[3])?x[3]:'','ev')));
   (window.C1_LESSONS||[]).forEach(l=>(l.v||[]).forEach(v=>{const w=String(v[0]).replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+sth\b|\s+sb\b|\s+something\b|\s+someone\b/g,'').trim();put(w,v[1],v[2],'c1');if(/^\S+$/.test(w)===false){const head=w.split(/\s+/)[0];if(head.length>3)put(head,v[1],v[2],'c1')}}));
+  (window.C2_VOCAB||[]).forEach(v=>put(v.w,v.vi,v.en,'c2'));
+  (window.C2_LESSONS||[]).forEach(l=>(l.v||[]).forEach(v=>{const w=String(v[0]).replace(/\s*\(.*?\)\s*/g,' ').replace(/\s+sth\b|\s+sb\b|\s+something\b|\s+someone\b/g,'').trim();put(w,v[1],v[2],'c2');if(/^\S+$/.test(w)===false){const head=w.split(/\s+/)[0];if(head.length>3)put(head,v[1],v[2],'c2')}}));
   const RD=window.READ_DICT||{};Object.keys(RD).forEach(k=>put(k,RD[k],'','rd'));
   const D2=window.BLOOM_DICT2||{};Object.keys(D2).forEach(k=>put(k,D2[k],'','d2'));
   return IDX}

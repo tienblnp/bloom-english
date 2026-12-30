@@ -63,9 +63,9 @@ function wordsHTML(){mark();const S=B.getS(),p=S.prog||{},ks=Object.keys(p).sort
 function mocksHTML(){let P={};try{P=JSON.parse(localStorage.getItem('bloom-exam')||'{}')||{}}catch(e){}const ms=(P.mocks||[]).concat(window.TOEIC_MOCKS?TOEIC_MOCKS():[]).sort((a,b)=>a.d-b.d);
   let h=`<div class="card pgCard"><h3>${L('Thi thử','Mock exams')}</h3>`;
   if(!ms.length)return h+`<p class="muted">${L('Chưa có bài thi thử nào. Làm một bài ở Luyện thi, mục Thi thử, để có điểm đầu tiên.','No mock exams yet. Take one in Luyện thi, Mock test, to get your first point.')}</p><a href="#exam"><button class="soft" data-pgmock="1">${L('Mở Luyện thi','Open exam practice')}</button></a></div>`;
-  const NAME={ielts:['IELTS',9],vstep:['VSTEP',10],cae:['Cambridge C1',210],toeic:['TOEIC',990]};
+  const NAME={ielts:['IELTS',9],vstep:['VSTEP',10],cae:['Cambridge C1',210],toeic:['TOEIC',990],cpe:['Cambridge C2',230]};
   Object.keys(NAME).forEach(ex=>{const l=ms.filter(x=>x.ex===ex&&x.o!=null);if(!l.length)return;const [nm,max]=NAME[ex];
-    h+=`<h4>${nm}</h4>`+line(l.map(x=>{const d=new Date(x.d);return dayLbl(ymd(d))}),[{name:nm,c:'var(--rose)',v:l.map(x=>x.o)}],{max,min:ex==='cae'?140:0,label:nm})+`<p class="muted pgNote">${L('Lần gần nhất','Latest')}: <b>${l[l.length-1].o}</b>${l[l.length-1].c?'':' '+L('(chưa tính phần Viết)','(Writing not marked)')} · ${l.length} ${L('lần thi','attempts')}</p>`});
+    h+=`<h4>${nm}</h4>`+line(l.map(x=>{const d=new Date(x.d);return dayLbl(ymd(d))}),[{name:nm,c:'var(--rose)',v:l.map(x=>x.o)}],{max,min:ex==='cae'?140:ex==='cpe'?160:0,label:nm})+`<p class="muted pgNote">${L('Lần gần nhất','Latest')}: <b>${l[l.length-1].o}</b>${l[l.length-1].c?'':' '+L('(chưa tính phần Viết)','(Writing not marked)')} · ${l.length} ${L('lần thi','attempts')}</p>`});
   return h+'</div>'}
 function daysHTML(){const S=B.getS(),days=S.days||{},now=new Date(),cats=[],vals=[];
   for(let w=11;w>=0;w--){let n=0;const start=new Date(now);start.setDate(now.getDate()-now.getDay()-7*w+1);if(now.getDay()===0)start.setDate(start.getDate()-7);
