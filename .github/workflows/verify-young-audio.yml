@@ -2,7 +2,7 @@ name: Verify all Young Learners audio on production
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["British English listening audio"]
+    workflows: ["British English listening audio", "Recover final Young Learners audio shard"]
     types: [completed]
 permissions:
   contents: read

@@ -1,0 +1,107 @@
+name: Recover final Young Learners audio shard
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/recover-young-audio.yml']
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: recover-final-young-audio-shard
+  cancel-in-progress: true
+jobs:
+  render:
+    name: Recover missing recordings (sub-batch ${{ matrix.shard }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [7, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            tools/young-audio-export.mjs
+            tools/young-audio-render.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install British AI synthesis dependencies
+        timeout-minutes: 8
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --retries 2 --timeout 45 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --retries 2 --timeout 45 'kokoro==0.9.4' 'misaki[en]' 'numpy<3'
+      - name: Finish only the 25 missing parts
+        run: python tools/young-audio-render.py --shard ${{ matrix.shard }} --shards 16 --out recovered-yle
+      - uses: actions/upload-artifact@v4
+        with:
+          name: replacement-${{ matrix.shard }}
+          path: recovered-yle/
+          if-no-files-found: error
+          retention-days: 3
+  publish:
+    name: Recover validated 200-file library
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            tools/young-audio-export.mjs
+            tools/young-audio-publish.mjs
+            audio/young
+            sw.js
+            version.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          run-id: 52656135969
+          github-token: ${{ github.token }}
+          pattern: yle-[0-6]
+          path: rendered-yle
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: replacement-*
+          path: rendered-yle
+      - name: Validate and publish only if needed
+        run: |
+          command -v ffprobe || sudo apt-get install -y ffmpeg
+          # Do not replace a complete library already published by the initial workflow.
+          complete() {
+            node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import {execFileSync} from 'node:child_process';
+          try {
+            const expected=JSON.parse(execFileSync('node',['tools/young-audio-export.mjs'],{encoding:'utf8'}));
+            const files=JSON.parse(fs.readFileSync('audio/young/index.json','utf8')).files;
+            if(Object.keys(files).length!==200||!expected.every(p=>{const f=files[p.id];return f?.status==='ai'&&f.scriptSha256===p.hash&&fs.statSync('.'+f.file).size>15000}))process.exit(1);
+          } catch {process.exit(1)}
+          JS
+          }
+          if complete; then echo "The initial workflow already published all 200 matching recordings."; exit 0; fi
+          node tools/young-audio-publish.mjs
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/young version.js sw.js
+          git diff --cached --quiet || git commit -m "Complete all 200 validated Young Learners Listening MP3s"
+          if ! git push origin HEAD:main; then
+            git fetch origin main
+            git reset --hard origin/main
+            complete || exit 1
+            echo "A concurrent publish already completed the same 200-part library."
+          fi

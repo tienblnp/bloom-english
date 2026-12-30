@@ -2,7 +2,7 @@ name: Examiner and advanced listening audio
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["British English listening audio"]
+    workflows: ["British English listening audio", "Recover final Young Learners audio shard"]
     types: [completed]
 permissions:
   contents: read
