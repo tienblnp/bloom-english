@@ -6,7 +6,6 @@ import numpy as np
 import torch
 from kokoro import KPipeline
 from faster_whisper import WhisperModel
-from scipy.signal import correlate
 spec=importlib.util.spec_from_file_location("bank",pathlib.Path(__file__).with_name("young-letter-bank.py"))
 bank=importlib.util.module_from_spec(spec);spec.loader.exec_module(bank)
 RATE=24000
@@ -59,7 +58,8 @@ def anchors(x,seq,ref):
  lo=max(0,estimate-2400);hi=min(len(x),estimate+len(ref)+2400)
  window=x[lo:hi]
  if len(window)<len(ref):return None
- corr=correlate(window,ref,mode="valid",method="fft")
+ size=1<<(len(window)+len(ref)-2).bit_length()
+ corr=np.fft.irfft(np.fft.rfft(window,size)*np.fft.rfft(ref[::-1],size),size)[len(ref)-1:len(window)]
  sums=np.r_[0.,np.cumsum(window.astype(np.float64)**2)]
  norm=np.sqrt((sums[len(ref):]-sums[:-len(ref)])*float(np.dot(ref,ref))+1e-12)
  corr=corr/norm;i=int(np.argmax(corr));v=float(corr[i])
