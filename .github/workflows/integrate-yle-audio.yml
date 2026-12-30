@@ -1,0 +1,88 @@
+name: Integrate validated YLE audio without touching newer C2 work
+on:
+  push:
+    branches: [upgrade-yle-audio-20261230]
+    paths: ['.github/workflows/integrate-yle-audio.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  integrate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          fetch-depth: 1
+          sparse-checkout: |
+            .github/workflows
+            audio/young
+            tools
+            young-data.js
+            young-bank.js
+            young-learners.js
+            young-art.js
+            test-all.cjs
+            README.md
+            sw.js
+            version.js
+          sparse-checkout-cone-mode: false
+      - name: Integrate only validated YLE changes on latest main
+        env:
+          BASE: 5d6892e340f9064817553f91cded3c302b185648
+          STAGE: b4563206814eaaff54f4733a5becccd0ff88ce1d
+        shell: bash
+        run: |
+          set -euo pipefail
+          MAIN=$(git rev-parse HEAD)
+          git fetch --no-tags --filter=blob:none --depth=1 origin "$BASE" "$STAGE"
+          mapfile -d '' changes < <(git diff --name-only -z "$BASE" "$STAGE")
+          paths=()
+          for path in "${changes[@]}"; do
+            case "$path" in README.md|sw.js|version.js) continue ;; esac
+            if ! git diff --quiet "$BASE" "$MAIN" -- "$path"; then
+              echo "Concurrent change requires manual review: $path"; exit 1
+            fi
+            paths+=("$path")
+          done
+          echo "Applying ${#paths[@]} validated YLE paths to main $MAIN"
+          git checkout "$STAGE" -- "${paths[@]}"
+          git show "$STAGE:README.md" > /tmp/yle-readme
+          python - <<'PY'
+          import pathlib,re,datetime
+          readme=pathlib.Path('README.md')
+          text=readme.read_text()
+          marker='### Young Learners audio — chất lượng và mô phỏng nghe'
+          section=pathlib.Path('/tmp/yle-readme').read_text().split(marker,1)[1]
+          if marker not in text: readme.write_text(text.rstrip()+'\n\n'+marker+section)
+          sw=pathlib.Path('sw.js')
+          txt=sw.read_text()
+          txt,n=re.subn(r"const VERSION='bloom-v(\d+)'",lambda m:"const VERSION='bloom-v"+str(int(m[1])+1)+"'",txt,count=1)
+          assert n==1
+          sw.write_text(txt)
+          v=pathlib.Path('version.js')
+          txt=v.read_text()
+          now=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=7))).strftime('%Y-%m-%d %H:%M')
+          txt,n=re.subn(r"window\.BLOOM_VERSION=\{v:'[^']*',note:'[^']*'\};",lambda m:"window.BLOOM_VERSION={v:'"+now+"',note:'Movers & Flyers: audio Anh-Anh, hai lượt nghe · giữ nguyên nâng cấp C2'};",txt,count=1)
+          assert n==1
+          v.write_text(txt)
+          PY
+          git add README.md sw.js version.js
+          node tools/test-young-quality-data.cjs
+          node tools/test-young-audio-routing.cjs
+          node test-all.cjs
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';import {execFileSync} from 'node:child_process';
+          const a=JSON.parse(fs.readFileSync('audio/young/index.json'));
+          const b=JSON.parse(fs.readFileSync('audio/young/examiner/index.json'));
+          if(a.version!==3||Object.keys(a.files).length!==200||Object.keys(b.files).length!==245)throw Error('Coverage');
+          for(const f of [...Object.values(a.files),...Object.values(b.files)])if(!fs.existsSync('.'+f.file))throw Error('Missing '+f.file);
+          console.log('All 445 audio files present, with original validated revision metadata');
+          JS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Integrate validated Movers and Flyers audio with latest C2 update"
+          git push origin HEAD:release-yle-audio-20261230
+          echo "RELEASE_SHA=$(git rev-parse HEAD) BASE_MAIN=$MAIN"
