@@ -1,0 +1,41 @@
+name: Verify Young Learners examiner audio on production
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'tools/verify-young-examiner.mjs'
+      - '.github/workflows/verify-examiner-audio.yml'
+  workflow_run:
+    workflows: ["Examiner and advanced listening audio"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: verify-young-examiner-production
+  cancel-in-progress: true
+jobs:
+  verify:
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            enhance-data.js
+            tools/extra-audio-export.mjs
+            tools/verify-young-examiner.mjs
+            audio/young/examiner
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify every public examiner MP3 and full decoding
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          node tools/verify-young-examiner.mjs
