@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "files": {
     "Tell me four differences between the pictures.": {
       "file": "/audio/young/examiner/f1ab1159b5822835bf11.mp3",
@@ -34,8 +34,9 @@
     "Group 1": {
       "file": "/audio/young/examiner/bf37557cc9016d1c7c33.mp3",
       "language": "en-GB",
-      "duration": 1.55,
-      "status": "ai"
+      "duration": 2.18,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Group 2": {
       "file": "/audio/young/examiner/5b87e8ee3a4d1e588517.mp3",
@@ -52,8 +53,9 @@
     "Group 4": {
       "file": "/audio/young/examiner/000df283fc6bd721bdaa.mp3",
       "language": "en-GB",
-      "duration": 1.45,
-      "status": "ai"
+      "duration": 2.23,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "What do you like doing after school?": {
       "file": "/audio/young/examiner/e9a9f5d9c309893ef282.mp3",
@@ -145,11 +147,12 @@
       "duration": 5.425,
       "status": "ai"
     },
-    "Do you enjoy visiting a animal centre? Why?": {
-      "file": "/audio/young/examiner/6699f9314746d65bc62c.mp3",
+    "Do you enjoy visiting an animal centre? Why?": {
+      "file": "/audio/young/examiner/e7571526d11db09c0838.mp3",
       "language": "en-GB",
-      "duration": 4.15,
-      "status": "ai"
+      "duration": 4.555,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "What do you usually do on Sunday?": {
       "file": "/audio/young/examiner/d3358104fe9ec7dfe7b5.mp3",
@@ -196,8 +199,9 @@
     "Theo and George are at the cookery club. They are looking forward to their day.": {
       "file": "/audio/young/examiner/773fef6fec1abd3a9b07.mp3",
       "language": "en-GB",
-      "duration": 5.2,
-      "status": "ai"
+      "duration": 5.705,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Do you enjoy visiting a cookery club? Why?": {
       "file": "/audio/young/examiner/051fabbad68e5058ff98.mp3",
@@ -244,8 +248,9 @@
     "Chloe and Mia are at the farm. They are looking forward to their day.": {
       "file": "/audio/young/examiner/ffd586a9ce73f047dbd1.mp3",
       "language": "en-GB",
-      "duration": 4.65,
-      "status": "ai"
+      "duration": 5.18,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Do you enjoy visiting a farm? Why?": {
       "file": "/audio/young/examiner/b2caf2631e6fd8bdb281.mp3",
@@ -343,11 +348,12 @@
       "duration": 5.125,
       "status": "ai"
     },
-    "Do you enjoy visiting a art studio? Why?": {
-      "file": "/audio/young/examiner/b6412289430797fbad13.mp3",
+    "Do you enjoy visiting an art studio? Why?": {
+      "file": "/audio/young/examiner/319d0bafc777aa44517f.mp3",
       "language": "en-GB",
-      "duration": 3.925,
-      "status": "ai"
+      "duration": 4.43,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Oscar and Alex are at the concert hall. They are looking forward to their day.": {
       "file": "/audio/young/examiner/b4f6bac02a3e93a4e8ef.mp3",
@@ -382,8 +388,9 @@
     "When are they going?": {
       "file": "/audio/young/examiner/71f2c57601e7c37e7056.mp3",
       "language": "en-GB",
-      "duration": 2.325,
-      "status": "ai"
+      "duration": 2.605,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "How will they travel?": {
       "file": "/audio/young/examiner/d458bd3b1c5b157036a7.mp3",
@@ -454,14 +461,16 @@
     "Where is Lucas going?": {
       "file": "/audio/young/examiner/1eee38e3a9e4c6502eaa.mp3",
       "language": "en-GB",
-      "duration": 2.625,
-      "status": "ai"
+      "duration": 2.955,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "When is Lucas going?": {
       "file": "/audio/young/examiner/93bb03380d4b8d3ef4c1.mp3",
       "language": "en-GB",
-      "duration": 2.65,
-      "status": "ai"
+      "duration": 2.955,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "How will Lucas travel?": {
       "file": "/audio/young/examiner/d2b7e39d059c2350fc04.mp3",
@@ -478,8 +487,9 @@
     "To the beach.": {
       "file": "/audio/young/examiner/dd08a77f20928ae75a2e.mp3",
       "language": "en-GB",
-      "duration": 1.925,
-      "status": "ai"
+      "duration": 2.23,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask when Sam is going.": {
       "file": "/audio/young/examiner/58fbc148a4b11669840c.mp3",
@@ -496,14 +506,16 @@
     "Ask how Sam will travel.": {
       "file": "/audio/young/examiner/08bf2f22c67231a17e92.mp3",
       "language": "en-GB",
-      "duration": 2.775,
-      "status": "ai"
+      "duration": 3.205,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "By coach.": {
       "file": "/audio/young/examiner/f0d6dbeb9610bb4d4ef2.mp3",
       "language": "en-GB",
-      "duration": 1.7,
-      "status": "ai"
+      "duration": 2.155,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Lucas and Sam are at the market square. They are looking forward to their day.": {
       "file": "/audio/young/examiner/f10f0fb0b5cb21e55424.mp3",
@@ -610,20 +622,23 @@
     "Ask where Leo is going.": {
       "file": "/audio/young/examiner/9fc672030dab663e6f99.mp3",
       "language": "en-GB",
-      "duration": 2.775,
-      "status": "ai"
+      "duration": 3.155,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "To the farm.": {
       "file": "/audio/young/examiner/4e3585a91cc0ea63d207.mp3",
       "language": "en-GB",
-      "duration": 2.05,
-      "status": "ai"
+      "duration": 2.355,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask when Leo is going.": {
       "file": "/audio/young/examiner/bf44976f2351f5e4a2ed.mp3",
       "language": "en-GB",
-      "duration": 2.775,
-      "status": "ai"
+      "duration": 3.13,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "On Saturday.": {
       "file": "/audio/young/examiner/81800d7012aea5297577.mp3",
@@ -634,8 +649,9 @@
     "Ask how Leo will travel.": {
       "file": "/audio/young/examiner/2e28529377d611c0de35.mp3",
       "language": "en-GB",
-      "duration": 2.85,
-      "status": "ai"
+      "duration": 3.255,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Finn and Leo are at the animal centre. They are looking forward to their day.": {
       "file": "/audio/young/examiner/40d768bfe161670348ae.mp3",
@@ -760,8 +776,9 @@
     "How will Nina travel?": {
       "file": "/audio/young/examiner/6a9e284b8b402adc5739.mp3",
       "language": "en-GB",
-      "duration": 2.575,
-      "status": "ai"
+      "duration": 3.005,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask where Lily is going.": {
       "file": "/audio/young/examiner/349be67a7ace6fa83231.mp3",
@@ -850,8 +867,9 @@
     "By bus.": {
       "file": "/audio/young/examiner/b71c2c3c4dd149b11fbc.mp3",
       "language": "en-GB",
-      "duration": 1.7,
-      "status": "ai"
+      "duration": 2.18,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Max and Harry are at the beach. They are looking forward to their day.": {
       "file": "/audio/young/examiner/66d3334e68e7a475c875.mp3",
@@ -910,14 +928,16 @@
     "Ask how May will travel.": {
       "file": "/audio/young/examiner/b694517f99b8d6010c0f.mp3",
       "language": "en-GB",
-      "duration": 2.725,
-      "status": "ai"
+      "duration": 3.08,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "By underground.": {
       "file": "/audio/young/examiner/84ecd6a3127a4c3c2397.mp3",
       "language": "en-GB",
-      "duration": 2.2,
-      "status": "ai"
+      "duration": 2.505,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Evie and May are at the museum. They are looking forward to their day.": {
       "file": "/audio/young/examiner/b1c0df3ee58221acbc2a.mp3",
@@ -946,8 +966,9 @@
     "How will Adam travel?": {
       "file": "/audio/young/examiner/cb25733a64dc1df7d88c.mp3",
       "language": "en-GB",
-      "duration": 2.575,
-      "status": "ai"
+      "duration": 2.955,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask where Ben is going.": {
       "file": "/audio/young/examiner/0b9f255aecbf23b88d4f.mp3",
@@ -958,8 +979,9 @@
     "To the zoo.": {
       "file": "/audio/young/examiner/3e1d6cc617bdb49d639f.mp3",
       "language": "en-GB",
-      "duration": 1.975,
-      "status": "ai"
+      "duration": 2.305,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask when Ben is going.": {
       "file": "/audio/young/examiner/b6c1de65f19c536f8442.mp3",
@@ -1180,20 +1202,23 @@
     "Where is Sofia going?": {
       "file": "/audio/young/examiner/50642d3beb54fc77f5c4.mp3",
       "language": "en-GB",
-      "duration": 2.675,
-      "status": "ai"
+      "duration": 2.98,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "When is Sofia going?": {
       "file": "/audio/young/examiner/d2fe38fb30ec2ff763b7.mp3",
       "language": "en-GB",
-      "duration": 2.675,
-      "status": "ai"
+      "duration": 2.98,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "How will Sofia travel?": {
       "file": "/audio/young/examiner/40ff6d0db280a5c12ded.mp3",
       "language": "en-GB",
-      "duration": 2.75,
-      "status": "ai"
+      "duration": 3.08,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask where Daisy is going.": {
       "file": "/audio/young/examiner/0d02602a22cde96a9d3f.mp3",
@@ -1294,8 +1319,9 @@
     "How will Lola travel?": {
       "file": "/audio/young/examiner/2463581dc4307f229729.mp3",
       "language": "en-GB",
-      "duration": 2.625,
-      "status": "ai"
+      "duration": 3.03,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask where Zoe is going.": {
       "file": "/audio/young/examiner/8884b23ad754ceaa3d78.mp3",
@@ -1354,8 +1380,9 @@
     "To the sports field.": {
       "file": "/audio/young/examiner/b4095cde312a4344eb80.mp3",
       "language": "en-GB",
-      "duration": 2.475,
-      "status": "ai"
+      "duration": 2.78,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask when Paul is going.": {
       "file": "/audio/young/examiner/5ced49dc9cf62b166d99.mp3",
@@ -1450,8 +1477,9 @@
     "To the cookery club.": {
       "file": "/audio/young/examiner/5152af816d89da57da4e.mp3",
       "language": "en-GB",
-      "duration": 2.45,
-      "status": "ai"
+      "duration": 2.68,
+      "status": "ai",
+      "qualityRevision": 3
     },
     "Ask when Tom is going.": {
       "file": "/audio/young/examiner/5fc520be502e03f071d1.mp3",

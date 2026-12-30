@@ -1,1605 +1,2005 @@
 {
-  "version": 2,
+  "version": 3,
   "files": {
     "flyers-01-1": {
       "file": "/audio/young/flyers-01-1.mp3",
-      "duration": 65.33,
+      "duration": 106.35,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3b3fe478496792788daac59b1e7658d3be5546728fd05fd42df220656cb73e73"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.775,
+      "qualityRevision": 3,
+      "scriptSha256": "79e0d1ff39de03e4ca91dae9d6178e5cf511cedf04ff40ba128bec2ee8b62946"
     },
     "flyers-01-2": {
       "file": "/audio/young/flyers-01-2.mp3",
-      "duration": 65.805,
+      "duration": 117.462,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b7ea3fa45527c19c650d6c4a11a99388c690a68fca77ae8c2a1a7ea5fa4c5dbe"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.875,
+      "qualityRevision": 3,
+      "scriptSha256": "8c131f396b40dad3510925b6b23c5eb51eed4681d4de408a5863cb87d850a0e3"
     },
     "flyers-01-3": {
       "file": "/audio/young/flyers-01-3.mp3",
-      "duration": 44.975,
+      "duration": 103.975,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e27438285f6135c87590cb94997b6cccef7f61b3ba1aaaa0371d37a6c726f2ea"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.4,
+      "qualityRevision": 3,
+      "scriptSha256": "99a44e3c53428b4bf4de5a385f4c70d818504b43b2a9f9803612c5901ed6b8cd"
     },
     "flyers-01-4": {
       "file": "/audio/young/flyers-01-4.mp3",
-      "duration": 82.275,
+      "duration": 126.875,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "f931077e5836c60301f84dc7c21fa64027bc0b1d359755838aefbc3b02ff589b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "8a64bd4bd3226a3d44c6ef4e3674d7f613cb450a8c2cb739f32b89854833bec1"
     },
     "flyers-01-5": {
       "file": "/audio/young/flyers-01-5.mp3",
-      "duration": 69.83,
+      "duration": 119.355,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e9aa4c1f68b6173ccd514e33b5ad2e3356d048af95411ca2ddf2198f968ca63e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.725,
+      "qualityRevision": 3,
+      "scriptSha256": "a067aa47a1b4f39ec6ef883019de2aba53259ff25f08d69e946d98a0093ca67c"
     },
     "flyers-02-1": {
       "file": "/audio/young/flyers-02-1.mp3",
-      "duration": 71.555,
+      "duration": 108.825,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5b807b65a276daf98a5fa8fddd5a73e8e93848c15c9ca5e0c3c3c3e8ffaf8a2a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.375,
+      "qualityRevision": 3,
+      "scriptSha256": "c3bf47be6872384c8989410fb1f23ce87d3ad6387a3bb20a0f2bb36a83791752"
     },
     "flyers-02-2": {
       "file": "/audio/young/flyers-02-2.mp3",
-      "duration": 62.18,
+      "duration": 107.887,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "9b28e330403a8aa412f56ccff3a60336e2216ca81ce5081198576e05668ec996"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "4eda10c0a0210038cf1892fc10aef4815a310608737c93f958f0004e3505b064"
     },
     "flyers-02-3": {
       "file": "/audio/young/flyers-02-3.mp3",
-      "duration": 60.58,
+      "duration": 98.35,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b4290339c11b43d8c3327f16773ef985d96e69c4aaa1569b8553f104825a411e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.575,
+      "qualityRevision": 3,
+      "scriptSha256": "d268ba04dd66a7fc0594d09dbde1dbf6c43a44531b01b615244a6e6a0b4afcc6"
     },
     "flyers-02-4": {
       "file": "/audio/young/flyers-02-4.mp3",
-      "duration": 79.75,
+      "duration": 119.875,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "25678a0f45baff9917ddd2fb406e086bfed340c55e9ccccda177910d064e85b7"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "ef7ce0d99f08d592bc40daca9904683c81dfa83c741150e719f6affeedf257bb"
     },
     "flyers-02-5": {
       "file": "/audio/young/flyers-02-5.mp3",
-      "duration": 72.905,
+      "duration": 117.416,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d8f7535aabc3d3bf86075f3c82b98d7cb48227465405932bf11dfac0e79fb81e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "2762b4e2dc06326990896bba34fb506b02d74ab497135b645b17323f64ab9621"
     },
     "flyers-03-1": {
       "file": "/audio/young/flyers-03-1.mp3",
-      "duration": 71.855,
+      "duration": 109.4,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5cf1214976009939c87d9fd4048858836f90ed75f07c0358ba41dfc9564dfeea"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.375,
+      "qualityRevision": 3,
+      "scriptSha256": "1f47b24502630ffd564b7fbb06eddb210b6e0e39b23312fe2d2e07bb9682cbdd"
     },
     "flyers-03-2": {
       "file": "/audio/young/flyers-03-2.mp3",
-      "duration": 62.055,
+      "duration": 107.296,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "39b41951e356a625595bba381ba1ab1269d4461be829d203eb9dba205965ba82"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "4c3ceee3bfe29efa7ae89f2915dfb55906bcb9a707d0c67f93f76481b3a31369"
     },
     "flyers-03-3": {
       "file": "/audio/young/flyers-03-3.mp3",
-      "duration": 61.98,
+      "duration": 99.65,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "cf7b82e98f7996bd1c0373e1112a772435c180110df3ff54b617f1228e98782c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.75,
+      "qualityRevision": 3,
+      "scriptSha256": "2bb0bf7ba1fdcd3a6447278a175aa203a3b2fd73beb0e41b149b47e15eb405df"
     },
     "flyers-03-4": {
       "file": "/audio/young/flyers-03-4.mp3",
-      "duration": 79.725,
+      "duration": 120.175,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "8700bfbdbedd9a6e03e9f2e2cd9a4db2899ac2f36684add88b9c6ed6c5a2d21a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "fb0665f8bc09cfe5f0a8dd033e95281e05e2ae95c867f922d74e6cbadee1d461"
     },
     "flyers-03-5": {
       "file": "/audio/young/flyers-03-5.mp3",
-      "duration": 72.53,
+      "duration": 118.028,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e6c0862d80022c36b6d30878eb415fbc5d13cea0a054159d76ebd88a6e9a4444"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "cbb5003c8e43de0ab3cbaaf38d177461dfbcfecb89eca76366dea434ddf4d42b"
     },
     "flyers-04-1": {
       "file": "/audio/young/flyers-04-1.mp3",
-      "duration": 71.48,
+      "duration": 108.7,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "dc5ca83feff7c33948e6dba4be39f2df0563dc24f02c944164d4389412dcc6b3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.5,
+      "qualityRevision": 3,
+      "scriptSha256": "cf2d70340600ee4925649632398dc34e000c5973296f9a2da02ec53b37a878b8"
     },
     "flyers-04-2": {
       "file": "/audio/young/flyers-04-2.mp3",
-      "duration": 62.33,
+      "duration": 106.826,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0c4c442baba93f17b41bb864acf81704181f64741559dd5e4835f8d6cbe35432"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "a905ee4b45de91bf52dcf15d7a059f26544f56936c1df4478ee6aeac2c258e69"
     },
     "flyers-04-3": {
       "file": "/audio/young/flyers-04-3.mp3",
-      "duration": 61.48,
+      "duration": 99.825,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "f89c9f4e5eba08c624de14fcc560a7a7ae7655b1ea9a20a13fe514edf72808e1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.8,
+      "qualityRevision": 3,
+      "scriptSha256": "d27bc4c6630efbacbd5b03a54a0c874152c40d668bddafa5a8e511528c2d6410"
     },
     "flyers-04-4": {
       "file": "/audio/young/flyers-04-4.mp3",
-      "duration": 80.525,
+      "duration": 120.625,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "4021bf629855202c3bdd60924cea1c31dcc87d89d6da5625544f8553ff6034af"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "2eefd45c7b3847052fe18924ea4e2de00d8b574cd221d7811aff2607fb1fdd3a"
     },
     "flyers-04-5": {
       "file": "/audio/young/flyers-04-5.mp3",
-      "duration": 73.205,
+      "duration": 117.462,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "30e3b57d94c8c99d14d6b8eaea812809b787134af73ea2546ac1833e7d3d7db4"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "4919731f2ac59c39876ffaf21b54f62a000c1726443f7a27663f85be318a9f3b"
     },
     "flyers-05-1": {
       "file": "/audio/young/flyers-05-1.mp3",
-      "duration": 71.98,
+      "duration": 109.25,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "984fb53463592e073fa603186bce8d1ec320a5f91edae4ba0b938b5f93d6fcf9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.5,
+      "qualityRevision": 3,
+      "scriptSha256": "37ea6841449f644ae4ed604b1f1b12407062baba81bde7f0be079d1aee88761b"
     },
     "flyers-05-2": {
       "file": "/audio/young/flyers-05-2.mp3",
-      "duration": 61.33,
+      "duration": 106.561,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "43f7717579fe61fea59c17b167c5dd7667e63ae36038f75ce9c3a31e19dc1a5e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "3a180471d30e06c469a73187ca5f74675a83a97de012e85ef2a18bd12ad56479"
     },
     "flyers-05-3": {
       "file": "/audio/young/flyers-05-3.mp3",
-      "duration": 61.33,
+      "duration": 99.1,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "7f6867578985e9856dd499a92ad9efc06c0a8b72f0096ef769cebc63b3ab65ed"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.975,
+      "qualityRevision": 3,
+      "scriptSha256": "22216f6746ef5615b1a0ed6f9b060395aca17b8a2926667fd1abc985721e7f04"
     },
     "flyers-05-4": {
       "file": "/audio/young/flyers-05-4.mp3",
-      "duration": 79.75,
+      "duration": 120.15,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ab807eee8461f5985fc6dae177a8d0cc5e218e8b3cdf11f7f7e48a224089be76"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "4a2786369677da3e03bb0e433fe3e51e28b04d723c13032a5e2ad1f3ecc2a7e9"
     },
     "flyers-05-5": {
       "file": "/audio/young/flyers-05-5.mp3",
-      "duration": 72.78,
+      "duration": 117.343,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5132057b53d02b292ca48fd3ca1797a6663392095a0004ae2bbd54487bb12183"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "ba98ecc34015c4d6e63df133c12b75b09eb981a75fd4242a526face1a1139273"
     },
     "flyers-06-1": {
       "file": "/audio/young/flyers-06-1.mp3",
-      "duration": 70.93,
+      "duration": 108.025,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "c8006f7941a07a7cd898ebf9b032f5516769cf06e56ffae164fce7e58078a17a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.225,
+      "qualityRevision": 3,
+      "scriptSha256": "ddce4379d3a2721c786e9c426fe384f0f3d409c8be56c90de4306ab25240c548"
     },
     "flyers-06-2": {
       "file": "/audio/young/flyers-06-2.mp3",
-      "duration": 61.105,
+      "duration": 105.559,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "1ebc54715c74bad1b98dd02d230bac6cc22e723a2388da302f279c57574dcec2"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "84cef0d7f46d63a7cb7010a27f6e7a277596b1ff38516d59224f0bbbbcf3d7cb"
     },
     "flyers-06-3": {
       "file": "/audio/young/flyers-06-3.mp3",
-      "duration": 61.605,
+      "duration": 99.425,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "c8591143ea2cc7a3be905b4889221a3a5648442429ec4c39cb192b58b384129b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.55,
+      "qualityRevision": 3,
+      "scriptSha256": "57b7882022acc0fba7bcdf7fda10bfb30f3699a2b20d997c9c834c64f87812c0"
     },
     "flyers-06-4": {
       "file": "/audio/young/flyers-06-4.mp3",
-      "duration": 79.55,
+      "duration": 120.275,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "32f3add464e0e5cc973a98c218133a7bf46fdf220f23d13a4aaa64b50d91a110"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "372b88f7538eb6ba906368c4428e81f9029c6be74e2e371c8cd15d6cc85a93b7"
     },
     "flyers-06-5": {
       "file": "/audio/young/flyers-06-5.mp3",
-      "duration": 73.48,
+      "duration": 118.441,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "a927bccbc3196d2ceec5145527aa0ff9cdfacc3f8e04bdb6842dfdbaaa3a3cd4"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "c32fde7ec98fb774beac41aa00d487d172b264846e630a731ab1b6d125083dae"
     },
     "flyers-07-1": {
       "file": "/audio/young/flyers-07-1.mp3",
-      "duration": 72.18,
+      "duration": 109.375,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "f9f5fa2d0d6400db53402e68678c6504dab18c6b1efba271b735b37eb4a75bdf"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.925,
+      "qualityRevision": 3,
+      "scriptSha256": "7022982a0ab6fdcaab6d9223e65b659e439c7d2241d13dfe6e9fde60676de739"
     },
     "flyers-07-2": {
       "file": "/audio/young/flyers-07-2.mp3",
-      "duration": 61.78,
+      "duration": 106.506,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "31a1a6efb6750b98dbb2638a5638df37173695dd3aa5166d2ac8b52b49e80cfc"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "67865b58b3f0678001bc23b35e13e5cef63f7a96b39fe9fd2467be20885f242f"
     },
     "flyers-07-3": {
       "file": "/audio/young/flyers-07-3.mp3",
-      "duration": 61.23,
+      "duration": 99.55,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e526e3878c306da0cee299b623a3645c7dfaa419c18ad9fc5866f849fc3c23cb"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.85,
+      "qualityRevision": 3,
+      "scriptSha256": "f98e79943249a85637ce7f0bdf7480ce1b542120bbc218ea16c906fbb45dfa9a"
     },
     "flyers-07-4": {
       "file": "/audio/young/flyers-07-4.mp3",
-      "duration": 79.125,
+      "duration": 119.625,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "1b26d0e9c16f83ca822affc0575ffcf972a292811233b26b162d51c123898ea1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "dfadbb4b5f33c05aa98f1943879871db9dda329ab196145bae566f19c6f62840"
     },
     "flyers-07-5": {
       "file": "/audio/young/flyers-07-5.mp3",
-      "duration": 73.005,
+      "duration": 117.458,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "aa5f9fe3d4743e0199511cd5b1468b40a5c8d0b18b6bcd0a3535d38d15096c7a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "8a74d1a480a0e4e97c1205d82f76550bc4230aa69ee23de8a3b9ed2c21fa5009"
     },
     "flyers-08-1": {
       "file": "/audio/young/flyers-08-1.mp3",
-      "duration": 69.955,
+      "duration": 107,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "1c994aab0c89be0d3753f92fd35f01be5d7c98cfda098dc5516c03f2915ff9d2"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.025,
+      "qualityRevision": 3,
+      "scriptSha256": "6fc3b3a12837fb96480349727c5cab70c60d0b5c6e164c880d32c56faaa123bf"
     },
     "flyers-08-2": {
       "file": "/audio/young/flyers-08-2.mp3",
-      "duration": 61.58,
+      "duration": 106.808,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "bd8f0272eac9925d9ca30b0e6aaf136012982bca43d08fb8ea812eda5b4867a9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "613cffa2ac21d395ce7796cb0936fc8267f4df0361bfd4e99cf86aa35bde1614"
     },
     "flyers-08-3": {
       "file": "/audio/young/flyers-08-3.mp3",
-      "duration": 60.555,
+      "duration": 98.275,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "f3d1dad0cc9000006292904bc166b690aaa8cf27d4bdc89df0db5859a4a17e6e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.15,
+      "qualityRevision": 3,
+      "scriptSha256": "3ffe62123a45b9860c5acb7500d37a946defdffe4d57f9a7461f825dafda7078"
     },
     "flyers-08-4": {
       "file": "/audio/young/flyers-08-4.mp3",
-      "duration": 79.775,
+      "duration": 119.925,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "74ae57142cdc232a41812a25747143899bef02c585ac1d3d9dcbfff673cd48d7"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "abdc5fb1d123247e7170ee9afb3a24464d0615916e306f8aca13e306f6fba659"
     },
     "flyers-08-5": {
       "file": "/audio/young/flyers-08-5.mp3",
-      "duration": 72.93,
+      "duration": 117.56,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "1c079592cbab4dc0e7b569432b3c050f738b171ce8100b63c9bbb109ed29c4ce"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "58d5f68ea6fcc28fed2848068f58bc3dc58d419a0cd02632118a3a8c8c7e36ff"
     },
     "flyers-09-1": {
       "file": "/audio/young/flyers-09-1.mp3",
-      "duration": 71.83,
+      "duration": 109.625,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e7a555e621d523234ea81f38115a072071bc766966240dfa76db31009f39a450"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.275,
+      "qualityRevision": 3,
+      "scriptSha256": "d477c8e1c53a71a57ac2ed86f365f9e255e92ff68f0608bd2ac76c96b791207e"
     },
     "flyers-09-2": {
       "file": "/audio/young/flyers-09-2.mp3",
-      "duration": 62.305,
+      "duration": 107.329,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e4349025874a9183bcad06acb936e5a17dc57c84567039820827eec50b99c036"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "1391ea38ac01209fe808a87edc9afa66110c46ba291f4e47f3e97e70cbb7fc2b"
     },
     "flyers-09-3": {
       "file": "/audio/young/flyers-09-3.mp3",
-      "duration": 61.08,
+      "duration": 99.125,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "a4fd60d333c1878f57aa6cbbdf93ae469942c5059ff8ab291fb4be15f7ebe492"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.625,
+      "qualityRevision": 3,
+      "scriptSha256": "ec7344082eec0a1d5c4c356a2557c85a6553e96db4efe2f559c3ff1f9f97c6b0"
     },
     "flyers-09-4": {
       "file": "/audio/young/flyers-09-4.mp3",
-      "duration": 79.5,
+      "duration": 119.9,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "295e21500b484535563fdab1fa3da6d5f366a77a89164ed002efae61f71c623a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "9167c0f8485e876116050f9a35984df8b26c17567389c9156eb57758e1d755ee"
     },
     "flyers-09-5": {
       "file": "/audio/young/flyers-09-5.mp3",
-      "duration": 73.155,
+      "duration": 117.794,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "4719673d6e64766c701fbf3ac4a385623df91094b877369335e497d477a4bf80"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "087c86a8af3f509256fe24edb941130a0c043ebaf4ee41c0cd2490373efb01b9"
     },
     "flyers-10-1": {
       "file": "/audio/young/flyers-10-1.mp3",
-      "duration": 70.705,
+      "duration": 108.25,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "2a16d0abb4781178c3c6513882252bc792f1be9dede8ac6507254e2224bc2ec3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.075,
+      "qualityRevision": 3,
+      "scriptSha256": "9b1fe9132a2a3b4c128b7b0554ce4b0e5d2d3f79cfb2c872ddc69d957899f365"
     },
     "flyers-10-2": {
       "file": "/audio/young/flyers-10-2.mp3",
-      "duration": 61.38,
+      "duration": 105.738,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0f467703305a844387c24c308610d03afb0cd83a7acdd6328fa934acd6a4d5f1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "039e0ed1d501ae44de0835957e3cbecf73448ddd951a93656e887e4708e2d46f"
     },
     "flyers-10-3": {
       "file": "/audio/young/flyers-10-3.mp3",
-      "duration": 61.005,
+      "duration": 99.025,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d19a1e5e5bdde7eff12d6b41fb37f16b85c88b27abbf6342eb55b30e76137530"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.3,
+      "qualityRevision": 3,
+      "scriptSha256": "87546faf4cda09761471d72ac57503d30aee759ee56e60b1a09b83fcfcbbd760"
     },
     "flyers-10-4": {
       "file": "/audio/young/flyers-10-4.mp3",
-      "duration": 80.175,
+      "duration": 120.55,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "057dfa47f5b9e9f2a62fb3f9fa5de98d5afe26b8d887013f4f5c71290cc62538"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "d2d4a8a25d5694077618062026bbc59726f9fe39bdc92a4c86b2663da4a13e91"
     },
     "flyers-10-5": {
       "file": "/audio/young/flyers-10-5.mp3",
-      "duration": 72.98,
+      "duration": 117.973,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "472b55593d2ffe36e9817b1ef311681cf0bebc19d9fdb6c4ab267b3263dde896"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "2bfa0d086caad0e7eb707e4d903b7d948b6494bc4fb045acce80dc09e3ff9965"
     },
     "flyers-11-1": {
       "file": "/audio/young/flyers-11-1.mp3",
-      "duration": 71.38,
+      "duration": 109,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5bd7eb9746fa6aa567080707301c0506c956de6da96e1b899feaef36b09ee3b6"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.7,
+      "qualityRevision": 3,
+      "scriptSha256": "16c69b099b8e665a98dd8a305570046f23c559d21ad964b4f9f1d7da3f0f47cb"
     },
     "flyers-11-2": {
       "file": "/audio/young/flyers-11-2.mp3",
-      "duration": 61.855,
+      "duration": 106.721,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "568131571761476673200b7bfdf1b49e0449c3d6d8a7f4ce76e20a28835f8e61"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "6bf719641f56f5c3ceb7f56462c7681936a4435b61fc5a6941b73426326e120b"
     },
     "flyers-11-3": {
       "file": "/audio/young/flyers-11-3.mp3",
-      "duration": 61.855,
+      "duration": 99.7,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "4841d963f50bb5e0e9a417ca019670b4ab3f7c5fab7e13635c8bcaf40d4a2cbb"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.1,
+      "qualityRevision": 3,
+      "scriptSha256": "725bf71e548c61533e1040cef03238a33718d7d2d6a559eff4b4ef157c46897f"
     },
     "flyers-11-4": {
       "file": "/audio/young/flyers-11-4.mp3",
-      "duration": 79.65,
+      "duration": 119.975,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "6141e915244b8bef278199b7598e7c30d65029464317c4531d1821dff4e569b0"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "e7ca63c9f908ec7d361974595a48c527fcd6af9b5ef9b7bec9099d915a69b17a"
     },
     "flyers-11-5": {
       "file": "/audio/young/flyers-11-5.mp3",
-      "duration": 73.055,
+      "duration": 117.441,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "99ae7712c0cec57d9871c6aaa81b6a282b0cae2f47f108016557748a72a962f3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "127ab021e7fae1ef92a7b1aaea386779175c07c59a208a39485f55b7f0210327"
     },
     "flyers-12-1": {
       "file": "/audio/young/flyers-12-1.mp3",
-      "duration": 70.605,
+      "duration": 107.675,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "99139281e6c3bad06d821c17eee225d92d53970bed1ecc7e457a0e00b6df98c4"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.95,
+      "qualityRevision": 3,
+      "scriptSha256": "076f1215a5fe6a050a9f5b22c99199ceb2704618dd675a336e361347ddac900e"
     },
     "flyers-12-2": {
       "file": "/audio/young/flyers-12-2.mp3",
-      "duration": 62.58,
+      "duration": 107.91,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "eda22c2a84c0f06784ca0df9b4e9ecf99839c51e757a43dfcfee9091450f21f8"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "e9d45331dc8f8e7025afe0cb3f47caaf237ee52054be000c52e202959eb54ea9"
     },
     "flyers-12-3": {
       "file": "/audio/young/flyers-12-3.mp3",
-      "duration": 60.955,
+      "duration": 98.725,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "f1c28bf385992d3c9987bb949f70f437c3053ee474f730e42a2b7b9cc698bc63"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.425,
+      "qualityRevision": 3,
+      "scriptSha256": "b3ed531205466be3ddf8d09bdc1eec05f2177e54dcb0ed4a4e70f184d2543d28"
     },
     "flyers-12-4": {
       "file": "/audio/young/flyers-12-4.mp3",
-      "duration": 80.15,
+      "duration": 120.375,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "1092f7983a3f3ec90a60fe562275658a2e97d9c1c659e5b1601d18b57d63b7da"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "125f8c6a11f4f7de2606f8bbdeb8b62a6837e3a9097f8fcd81495a17157c8c0a"
     },
     "flyers-12-5": {
       "file": "/audio/young/flyers-12-5.mp3",
-      "duration": 73.655,
+      "duration": 118.149,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0547ab09886435113c58c7a1e52be64329447bb8cbbb149e57b8d227e3a61509"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "c691f89eaa28fe468fbff89ffe16b12abe56578164033ee290a7600d6db71777"
     },
     "flyers-13-1": {
       "file": "/audio/young/flyers-13-1.mp3",
-      "duration": 72.13,
+      "duration": 110.15,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "217547d76f0f8e9fbaffba7048ad8e3cfe8f086d536453cfa77ecd585b98850c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.65,
+      "qualityRevision": 3,
+      "scriptSha256": "6ccc6fc3f422d3fffdafc943f85a787b5a6f4bf9ee5a9f577234653e8264270d"
     },
     "flyers-13-2": {
       "file": "/audio/young/flyers-13-2.mp3",
-      "duration": 62.155,
+      "duration": 107.617,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "cc805831819e412d17dc56c7c2cb16f120b074ab95f618f4b920f0155900979a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "dca03a3ef1764739d95eb72d4db7c9d64328942b9a00a4962ab3ddb38502e424"
     },
     "flyers-13-3": {
       "file": "/audio/young/flyers-13-3.mp3",
-      "duration": 61.605,
+      "duration": 99.65,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "adfe600d79b18133e329c95362401b8fe14ab40fa7049ee61e74391a8c7151d1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28,
+      "qualityRevision": 3,
+      "scriptSha256": "6f901b03f87019f8a8df18137805236fda7343edf38d9e660b3d8094c81bea49"
     },
     "flyers-13-4": {
       "file": "/audio/young/flyers-13-4.mp3",
-      "duration": 79.225,
+      "duration": 119.75,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "6abec7a83b4a08e413bdd9a7e28218c72fdfb54273c49f9a54cd2d86a9f70a98"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "ad1ded808fb09326dcf2389110396b90b69baca0b78642672a3ebbcbdd5472b0"
     },
     "flyers-13-5": {
       "file": "/audio/young/flyers-13-5.mp3",
-      "duration": 74.155,
+      "duration": 119.453,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "9ca6da7a1e32e8d463824f46337ba37060cbaeb4205e6a9d2ad20b79dfae0a12"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "de5767d3c3e9494c1cba0b3752bedf5b6c15183f188ef27996011ec5e8d3b63f"
     },
     "flyers-14-1": {
       "file": "/audio/young/flyers-14-1.mp3",
-      "duration": 72.13,
+      "duration": 109.5,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5dcd5ce0223944f2872dd72912e8087a71fdb70feac8b0f9a2073f709fc6a70c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30,
+      "qualityRevision": 3,
+      "scriptSha256": "5ad615b5a0a43eaac6165713febda523c3bea0126b5255e672825682bdaf9639"
     },
     "flyers-14-2": {
       "file": "/audio/young/flyers-14-2.mp3",
-      "duration": 62.23,
+      "duration": 106.62,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "054429b80f5009735dd76c71cc60f0c32a6b381f15c802c47ee191c866f271ff"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "f221d6b00e1d4ab4dcb807d7a8ffc11d1eac7f327381eeb3001244afa93e866d"
     },
     "flyers-14-3": {
       "file": "/audio/young/flyers-14-3.mp3",
-      "duration": 62.455,
+      "duration": 100.525,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "2c21f75177055169684ffbfa460a72c22da31695b4e3a525c918355372376f8d"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.4,
+      "qualityRevision": 3,
+      "scriptSha256": "2fb52dac37a4bcbbb5ec11100237e4404e18c32427771dcfb70aab29b641beb5"
     },
     "flyers-14-4": {
       "file": "/audio/young/flyers-14-4.mp3",
-      "duration": 80.275,
+      "duration": 120.75,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "650b1f62f583d8a35407b3ed3e05866e718295a9b353b16ab398cf0faadced08"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "fbce2a601f42a7848763d18d8749c8d81a4e7cf1bee91f3a0bf707f68622ddeb"
     },
     "flyers-14-5": {
       "file": "/audio/young/flyers-14-5.mp3",
-      "duration": 73.055,
+      "duration": 117.286,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "db982e0894ff14b7dbe1a2572d3413cbb65e5c115ca3a754b681ef1fffa4b17d"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "f5d1480c96e2d919929d8a59bb99e6a3cc1c9a0e92b276adb6cd380143788198"
     },
     "flyers-15-1": {
       "file": "/audio/young/flyers-15-1.mp3",
-      "duration": 71.955,
+      "duration": 109.125,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "6f6e93af50f491bf1b8ce0c303857b10e5c470a9cdf1e9a376f51f40dde84040"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.575,
+      "qualityRevision": 3,
+      "scriptSha256": "9100569c1e1c6c4bcd7e830b5a9f0ee5732c03b741f693e517dc2f978eb263d3"
     },
     "flyers-15-2": {
       "file": "/audio/young/flyers-15-2.mp3",
-      "duration": 62.28,
+      "duration": 107.486,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "6ef15fe793832afa397fa8103d19b4f225cbf4eef10732a324a4b8607161c5a3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "c16abf643a133465213c785514102a7286d251a569b6a8603fd6e85acd1b4d58"
     },
     "flyers-15-3": {
       "file": "/audio/young/flyers-15-3.mp3",
-      "duration": 61.93,
+      "duration": 99.85,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "555cafc4336c9b6cf99471da33637b4bc12bc326d36fc3a1939b100b85048248"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.925,
+      "qualityRevision": 3,
+      "scriptSha256": "4de084350e06d74baf59468a7e39c86fa0f5da05ddc1ef46e8d439dfc04f36cf"
     },
     "flyers-15-4": {
       "file": "/audio/young/flyers-15-4.mp3",
-      "duration": 79.825,
+      "duration": 120.1,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0aa57a949820156d0c38352dc59d84d74065341f0b8f07619782098fd76830c7"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "941043c5fd46801c82dd5e7fd269123a718f11aff4d2e134332a6b28b9726470"
     },
     "flyers-15-5": {
       "file": "/audio/young/flyers-15-5.mp3",
-      "duration": 73.505,
+      "duration": 117.994,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "bb7481f7403d0f848d900a633f49a5574301eacaa0f7668bb516a58706a11a26"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "87626ca948c2d109edc6278d2e176c58a124a18146eacaec2885f258a6e3851c"
     },
     "flyers-16-1": {
       "file": "/audio/young/flyers-16-1.mp3",
-      "duration": 70.605,
+      "duration": 107.95,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "603bbc3fe6c382f6e8347514cd4c72081c7590d508dcbd30d2cb000e18f92f2e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.125,
+      "qualityRevision": 3,
+      "scriptSha256": "db6197b240a80f188273ad116eca7d979b51bf1be872eb9bb50c463dc97d2347"
     },
     "flyers-16-2": {
       "file": "/audio/young/flyers-16-2.mp3",
-      "duration": 60.73,
+      "duration": 104.716,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3f18d1a68f8b6aed56852d2f41bd49a06e3636d985329ef24ca0ba35d76a2d7a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "1a2fbb0515748d8db1843efac2a4f7e30d10f11b01161bf726927839142d9ce5"
     },
     "flyers-16-3": {
       "file": "/audio/young/flyers-16-3.mp3",
-      "duration": 61.055,
+      "duration": 98.875,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "7e00965bba166d62c9a941906dd5f0a22a8711bfb248476cf075f4e9134bb3e1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.2,
+      "qualityRevision": 3,
+      "scriptSha256": "df2e231de5d69e2ed8898130115e7c299fae66a6193a923d393263e1d8fb65d1"
     },
     "flyers-16-4": {
       "file": "/audio/young/flyers-16-4.mp3",
-      "duration": 79.275,
+      "duration": 119.575,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d78bf0b8ee8e5effa58088081470e8ecce831f048fc8a1398635a081f2c2206b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "a9fc30550522a616177d44bb990b3ea002f55595ac756fb8942d1240b3261297"
     },
     "flyers-16-5": {
       "file": "/audio/young/flyers-16-5.mp3",
-      "duration": 73.055,
+      "duration": 117.865,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "acdfdec78405b28d89a1c4eca144b302865a047b51809a1cef694973c52bc6ba"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "1c4f882e19f9ef60fd01b15d71805ce4860197d8d63f565da1e7e14d6e0d0902"
     },
     "flyers-17-1": {
       "file": "/audio/young/flyers-17-1.mp3",
-      "duration": 70.755,
+      "duration": 108,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e40b0beccb76a4806a80ab8c69b23aecf25e6dc06ba392bbde72d3cd04f4c175"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.275,
+      "qualityRevision": 3,
+      "scriptSha256": "a16d25db3252a814f75422aed15a08ebfc3b798d12250b355e17042b54e5e643"
     },
     "flyers-17-2": {
       "file": "/audio/young/flyers-17-2.mp3",
-      "duration": 61.43,
+      "duration": 106.253,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e767e0f42b2babbc6f014edc3398da1489a70056030f719eb51a938d90ee36b4"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "5469e5b748c2d1066f4108ea74c99c5934c1e4215ff310f27c9fa0586bb42703"
     },
     "flyers-17-3": {
       "file": "/audio/young/flyers-17-3.mp3",
-      "duration": 61.53,
+      "duration": 99.55,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0bbab53f6e6747572f46690453315c6889d7751a7e4c1313e358f39b70b19bc0"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.475,
+      "qualityRevision": 3,
+      "scriptSha256": "0926396943c635d6e10a72cd92555d71b8f91c15d4db86af9f0d7c16a0fe3f1b"
     },
     "flyers-17-4": {
       "file": "/audio/young/flyers-17-4.mp3",
-      "duration": 78.9,
+      "duration": 119.225,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3ba62467e10384b12f6e3643a034384c9978d420123f6596879cf1b06df1f6e2"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "4e24a823943ce5520fa17aff644da930a126d2592359bed3024b28a8500115b0"
     },
     "flyers-17-5": {
       "file": "/audio/young/flyers-17-5.mp3",
-      "duration": 73.43,
+      "duration": 118.009,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "7a87c3b0b9b4592ba7eff4f824abbec5164c76f1e98e648d48eeeac3c636a56c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "8ced9955fa92bf44de729e49782504e8e8b6f1495234269f7538c256aef786cc"
     },
     "flyers-18-1": {
       "file": "/audio/young/flyers-18-1.mp3",
-      "duration": 71.955,
+      "duration": 109.475,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b1d8d4b586795f075a80438fd8b5aa063cd0e0695293152ff50a7e27f3fae13c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.575,
+      "qualityRevision": 3,
+      "scriptSha256": "2c72a8e418e4d6d9cba01b4c760d35d84274edbf72b25b65a67770fc61ba86b7"
     },
     "flyers-18-2": {
       "file": "/audio/young/flyers-18-2.mp3",
-      "duration": 62.555,
+      "duration": 107.731,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ece2782c5efca80861e6d51cd4ff774069c694ffffda54aabc08e51054ac0b0d"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "378942155d59fd2d0992d920ff3c76043e9e5977980f33fa703044ac38e6d0c1"
     },
     "flyers-18-3": {
       "file": "/audio/young/flyers-18-3.mp3",
-      "duration": 61.48,
+      "duration": 99.2,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "c725ebd6fc40523a68e8e38118f9d88843e2cba38b7b5fc14d119b5ae56d162c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.8,
+      "qualityRevision": 3,
+      "scriptSha256": "f39b3d29fa6d20fafbec857870ae8a9e3b067b4579f8dc641138aedbe2044c11"
     },
     "flyers-18-4": {
       "file": "/audio/young/flyers-18-4.mp3",
-      "duration": 79.275,
+      "duration": 119.575,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ba6060d7e909fab369183773ce33945ebed99a6e8ba6e5f40a8051f0ce5a2ff3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "088ea31b059eca762a2d41fa9eed8a5acc2b121d471f681c5d1ed63b9f29f767"
     },
     "flyers-18-5": {
       "file": "/audio/young/flyers-18-5.mp3",
-      "duration": 73.03,
+      "duration": 117.685,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d524f438eb9c2aeadab5d09a021d1fceec4f4eb8d709aba47c0b8136d7f31ee4"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "dc0725499d12f1962e941773ea29548a95ef42f3e850dabd275bf8d82cf93c7c"
     },
     "flyers-19-1": {
       "file": "/audio/young/flyers-19-1.mp3",
-      "duration": 70.93,
+      "duration": 108.425,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "4b3a721ba57b5e36a529b322ad657e653c702c583a5e3cfd854b974aca3b2ae3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.425,
+      "qualityRevision": 3,
+      "scriptSha256": "101c602960dd884a65c33e47a8f63f8190ea182c7336769c5ba47f0dbe13a873"
     },
     "flyers-19-2": {
       "file": "/audio/young/flyers-19-2.mp3",
-      "duration": 61.955,
+      "duration": 106.954,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "4b1b2567f9aecafbf73ee1cdeb47e3fba84cdf32c6bbff7361b7afcc00311d8c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "95aba44177ab744764ae146d5a56efca46be8a4d8f5b00fbfe137f3bc61f47d7"
     },
     "flyers-19-3": {
       "file": "/audio/young/flyers-19-3.mp3",
-      "duration": 62.58,
+      "duration": 99.725,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0f13c209eabd99f6fbb8339617b2eba765eba28b5d9546f2afcf8b5489976239"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "5d16d4dd50e0906ec2e0f738686a7296934b66978a7966dca3ff0e0dfb6abc0c"
     },
     "flyers-19-4": {
       "file": "/audio/young/flyers-19-4.mp3",
-      "duration": 80.05,
+      "duration": 120.4,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3bc6e5344d9764c0c3e23fd7c6a219b2a12fa7dd572ec3ac6799a8918822c59f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "b1718b41ec09391413a12e0529630be968d9ee549c5be98c9a69b2cb27a02986"
     },
     "flyers-19-5": {
       "file": "/audio/young/flyers-19-5.mp3",
-      "duration": 73.905,
+      "duration": 118.021,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "7341a38a8f9923b3d28f1518795eeb6e124012e0b4177a6af4651b62ee664780"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "1257b6a8d98cf84de0bb75a49b0610a27e41a737fde885f21aa2ecdcc5fc2f5b"
     },
     "flyers-20-1": {
       "file": "/audio/young/flyers-20-1.mp3",
-      "duration": 71.655,
+      "duration": 108.975,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "1ec7bb1f39ed7a7a1ef4bd0d66a1c07e81a315afa0e87ef2d3369878ff5c451c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.325,
+      "qualityRevision": 3,
+      "scriptSha256": "28f29265af1e63338e550288598975815c12a57ee56f47b9c97160a31e3b2987"
     },
     "flyers-20-2": {
       "file": "/audio/young/flyers-20-2.mp3",
-      "duration": 61.505,
+      "duration": 106.188,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5c60771c6d660af65f3e73bcf30d12c4b417b1960f8da83711a930a80d842bb9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 25.975,
+      "qualityRevision": 3,
+      "scriptSha256": "ef6c9de04d59975b08c2cfe39ac3ed7e7a707d76c5223cd1da455b190fd60e35"
     },
     "flyers-20-3": {
       "file": "/audio/young/flyers-20-3.mp3",
-      "duration": 61.505,
+      "duration": 99.425,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "84b12925336f64e58b7dd05acf76b6283ad6c7803f04ff7629385cb0bd4b0180"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.725,
+      "qualityRevision": 3,
+      "scriptSha256": "9637746359d1479121b7ad9487818422b9746c8c0ae1e0e2d27ec2fc63eae42d"
     },
     "flyers-20-4": {
       "file": "/audio/young/flyers-20-4.mp3",
-      "duration": 80.375,
+      "duration": 120.525,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "a94fc7e558ac6b210d7b310796c4ff9f3ccc8be062afe139c91dacbc6d0ad768"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 32.975,
+      "qualityRevision": 3,
+      "scriptSha256": "f0cd4426cd7ce1cd8a07b181ce60ff29cefc86a29e77313f0b77685c3f74088a"
     },
     "flyers-20-5": {
       "file": "/audio/young/flyers-20-5.mp3",
-      "duration": 72.88,
+      "duration": 117.875,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d060989d912a7c1190707da11860774a2a9333e6b4d68853877f79b75c8b8968"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.825,
+      "qualityRevision": 3,
+      "scriptSha256": "dd7e0284b2306064b4cd2d664573aed223dc5d1bdc399abd1d8fe3d9f09e4b9d"
     },
     "movers-01-1": {
       "file": "/audio/young/movers-01-1.mp3",
-      "duration": 65.355,
+      "duration": 105.7,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b1b7e8d1b09ec341a5ff464daf3a82872b762ca4725f745af2382d9ad04c2c2a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.35,
+      "qualityRevision": 3,
+      "scriptSha256": "df0d5d44c633cb2b31866ba739ad08fa1f894597e4d0f0b6df80de6b626a6cf2"
     },
     "movers-01-2": {
       "file": "/audio/young/movers-01-2.mp3",
-      "duration": 64.43,
+      "duration": 110.367,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "4182fc6488b71822162997da78e5e6aded56ace8ecb025dfc085ec3bae093c3f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.175,
+      "qualityRevision": 3,
+      "scriptSha256": "5b6392352f2c2110e6a7c12cc8aeacc0300a8193274eb622f6e5dc313a69b1f3"
     },
     "movers-01-3": {
       "file": "/audio/young/movers-01-3.mp3",
-      "duration": 47.85,
+      "duration": 100.325,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3cbe02c7fa90f951b30f245131a01667b85f0273f60afb024a3b7e6ce2e516aa"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.5,
+      "qualityRevision": 3,
+      "scriptSha256": "b06c8cea166710c52ba8d96e7f9f96aac9cb402fb5146abfceb71c5d357f2693"
     },
     "movers-01-4": {
       "file": "/audio/young/movers-01-4.mp3",
-      "duration": 68.075,
+      "duration": 116.5,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d61328441e06c34c12462a124a33f9308657a794c5d6800e248532bfc6c9ee7f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "8b60c9e5355d1e114ccb01aa512204aa7ffec5db24bcb3dc4f695ce6fc7030f1"
     },
     "movers-01-5": {
       "file": "/audio/young/movers-01-5.mp3",
-      "duration": 70.555,
+      "duration": 118.558,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "a30dc560b77e1477752f496859bc98132bb37e4750b7e689ec4bc04a9f809fc1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.25,
+      "qualityRevision": 3,
+      "scriptSha256": "052cfeb2ec28c224eb4e36ae1d2337f1839902daceda9b6c5e9fe5735d077a10"
     },
     "movers-02-1": {
       "file": "/audio/young/movers-02-1.mp3",
-      "duration": 66.255,
+      "duration": 105.175,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "bad4c461f5b5c1151da353860a7f368353c28801f8d9f7ce39cae6a61da7d33e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.175,
+      "qualityRevision": 3,
+      "scriptSha256": "8a9496afff4b9b16a5294a506c5bf2ec7e47044dab023469a4b678936ebf8453"
     },
     "movers-02-2": {
       "file": "/audio/young/movers-02-2.mp3",
-      "duration": 62.88,
+      "duration": 106.967,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d225349d3b83b0773d359112a6b113f728cf7a0e1daad7ce0073b08f71a8ff3b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "91416fd8d9ca4951ed30ee6387aa0605231c592bb9667d85790d823b5261e9e3"
     },
     "movers-02-3": {
       "file": "/audio/young/movers-02-3.mp3",
-      "duration": 58.48,
+      "duration": 98.05,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "50a6d9940cb3f87edc3c194c3c3349a6f18aacd174862c5a126e0859daffc90e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.15,
+      "qualityRevision": 3,
+      "scriptSha256": "4f56b733502fde70561611484bff4d65e9d0af4d9644e119cea81e49ff1fce5d"
     },
     "movers-02-4": {
       "file": "/audio/young/movers-02-4.mp3",
-      "duration": 76.9,
+      "duration": 118.6,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "71a1fef9da1993c52fec7d98d7401c081cc8bf02fbdb008e4bb80e4c9e871c8d"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "2339ab630289f546b7f937193031bec6f58989a52d64cafd3d38a60f9103324c"
     },
     "movers-02-5": {
       "file": "/audio/young/movers-02-5.mp3",
-      "duration": 74.73,
+      "duration": 118.298,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b707b9ecf1b8553ca6cc40272731891a120aca4aa089777a81bd7ad97a86ab79"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "9fb66a0f605dda6555a881987d86fc8ee3520caef8daf429f983035add0f8623"
     },
     "movers-03-1": {
       "file": "/audio/young/movers-03-1.mp3",
-      "duration": 66.505,
+      "duration": 105.3,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "636e55e24d3dea6ce3efdf3b087a45e65fcd32ef62da1953728590d7e08b8b5e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.925,
+      "qualityRevision": 3,
+      "scriptSha256": "f8ae5cd89476ff33076de20fcecd0fbd901ced1ab9d3e0f7c2c0d501d9b7ccf2"
     },
     "movers-03-2": {
       "file": "/audio/young/movers-03-2.mp3",
-      "duration": 63.305,
+      "duration": 107.956,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "2fc1d4d98430d19f433959c93404c00fae5185f861f3bd0dd2244e8206cce2a5"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "ed7bc029f6c2fa980fc7039f43c3f499bd0bb6e78e1af6ba4a5a37abf073e40b"
     },
     "movers-03-3": {
       "file": "/audio/young/movers-03-3.mp3",
-      "duration": 57.68,
+      "duration": 97.725,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "87d855df9bc705bd1e0a606f67b66956800d4cc1250f2323e82b1f61657c5ad1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28,
+      "qualityRevision": 3,
+      "scriptSha256": "5d27f7acbcc824f912ad766d7cf5604499b51a1c62c944cc6873a6d339d2283f"
     },
     "movers-03-4": {
       "file": "/audio/young/movers-03-4.mp3",
-      "duration": 77.425,
+      "duration": 119.15,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "abeb6f2f8f90e9174a83ca72d5c8950ddac677377718930f158c16d72ad9edbf"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "df4413964afe91c569ec63295537c758afb2248da2c79920330320ed9f6cecdf"
     },
     "movers-03-5": {
       "file": "/audio/young/movers-03-5.mp3",
-      "duration": 75.13,
+      "duration": 118.281,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ce8a698e3480125893a5de5e1b8a1a2b975e71aee43c7eb2208b75650586d4ff"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "dd72be52ea9961ec299a3a9272c821561dd7aa6bf196812f0857677241c2291f"
     },
     "movers-04-1": {
       "file": "/audio/young/movers-04-1.mp3",
-      "duration": 65.98,
+      "duration": 104.725,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "050a0bd439caeb1ba475edab1e1da6f6062bb3996c5e079cf0a72c5cc1487627"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.35,
+      "qualityRevision": 3,
+      "scriptSha256": "c4fb118523e620627f330c387a17290c219dc975af2d4fda557057e12ded9161"
     },
     "movers-04-2": {
       "file": "/audio/young/movers-04-2.mp3",
-      "duration": 62.78,
+      "duration": 107.559,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ad72bdb4fbc60083ca7370e5bcb3f6e890ab5d8fc8c07e96ee08e57b279ff2d1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "cdc3d9b47539898e3a07e1a3195ce9798d2925835ab62c37fddc123123643e78"
     },
     "movers-04-3": {
       "file": "/audio/young/movers-04-3.mp3",
-      "duration": 58.68,
+      "duration": 98.625,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "bfc173e40fe1ced9020e4fdeb80cc2dd7bb3dfc70c2c11d008047b8788463779"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.35,
+      "qualityRevision": 3,
+      "scriptSha256": "d2abd029a883a51bcc3e2b5c95741c6f9fb750d2fc00c73dcd8dc6990326c419"
     },
     "movers-04-4": {
       "file": "/audio/young/movers-04-4.mp3",
-      "duration": 76.8,
+      "duration": 118.45,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "aa4cbb2e0047667e2cee0ee39da4e0c4718a40fd7cbbfaee1ece2d8ec28f8222"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "f5fd611617a02703531a7ec59a4ae697f400c4e54396b04520e883c54b10ffe8"
     },
     "movers-04-5": {
       "file": "/audio/young/movers-04-5.mp3",
-      "duration": 74.455,
+      "duration": 117.684,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b24f1059c7b16a22ad7ac53819166a574761af9a61c47827acacc4f364997a0f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "ae64bd36e7512bb834e3f65f59e012d07ae07366bff91d3037d1b896a732e532"
     },
     "movers-05-1": {
       "file": "/audio/young/movers-05-1.mp3",
-      "duration": 65.73,
+      "duration": 104.525,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "2052b87200412f35e70ca19fe2040aef97db3b58cfb1f2c5498c18ba1824cc22"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.2,
+      "qualityRevision": 3,
+      "scriptSha256": "85d6eef1d60b727295580d062be502735de7c3a8df055bcf088efe0f5a9cdc0a"
     },
     "movers-05-2": {
       "file": "/audio/young/movers-05-2.mp3",
-      "duration": 63.355,
+      "duration": 109.12,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "91bf9e9f90557bb9b3868241c6068eec0dadc4e4c531043e4f6b00543f460af4"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "cc134a4ea8aa9adc86151fb32100476b50d2a0ed1b0fcdf5ff00f471026409fd"
     },
     "movers-05-3": {
       "file": "/audio/young/movers-05-3.mp3",
-      "duration": 59.13,
+      "duration": 98.775,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "376be8dca776f7a1734e404468fdf0b64c89280c1b077b3601fd3d8633c8dfad"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.175,
+      "qualityRevision": 3,
+      "scriptSha256": "af7cce4f8c64db92070797c46b0f865daa54b30f80e4a0af39b4b4ea1c2d771f"
     },
     "movers-05-4": {
       "file": "/audio/young/movers-05-4.mp3",
-      "duration": 76.725,
+      "duration": 118.075,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e1395e2e7767fb6b8520edc2019f61827886e0f73066c66264e2c2925f6f2b32"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "417c9cfdc975a46ccefd296b2842445fbe81c1b451dff6f704d61a5c7909d990"
     },
     "movers-05-5": {
       "file": "/audio/young/movers-05-5.mp3",
-      "duration": 74.955,
+      "duration": 117.683,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "1d08588016975fc0491b7a49cbf049d0de16f15203e9b5ab9671550253405aef"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "699d6624839b62e09b51fece64a30e15676a250fbb718b4ee1b1ab410df379bb"
     },
     "movers-06-1": {
       "file": "/audio/young/movers-06-1.mp3",
-      "duration": 65.755,
+      "duration": 104.625,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "748c264d443ff4218108b8e1bb3974a082cc9337b10e16f13ef5a2869c551a5a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30,
+      "qualityRevision": 3,
+      "scriptSha256": "3909d74c0e6a984367397b67cacbac0728545b73dea8dae97adf8bbd29755e7b"
     },
     "movers-06-2": {
       "file": "/audio/young/movers-06-2.mp3",
-      "duration": 62.93,
+      "duration": 107.047,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "55592ef7d875634d9b65dc529ed18ab99e392d78f575f40db95f711dfae1e48b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "7703f90de187b9d7af72d0a0d40704c493d38086a529644197c539ebc3f8f9f3"
     },
     "movers-06-3": {
       "file": "/audio/young/movers-06-3.mp3",
-      "duration": 59.38,
+      "duration": 98.825,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "13237dda54bf98961edaaa0a52042e57be74e37de9f2fccff5807d947481eea1"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.25,
+      "qualityRevision": 3,
+      "scriptSha256": "beaa6f0950c0abeb587b51e629c93fdd07a61cdfd8e9570e7fe94c92d88aa0ca"
     },
     "movers-06-4": {
       "file": "/audio/young/movers-06-4.mp3",
-      "duration": 76.725,
+      "duration": 118.1,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "9a3b6852a4bbb0ede6d3f5d3e7a9aad745e43c5ef0369dd6e1e225c979a2a48e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "b891c8fe1986c8c231cc588938465eb41b8232a0f31237a9c8021c045ac10e56"
     },
     "movers-06-5": {
       "file": "/audio/young/movers-06-5.mp3",
-      "duration": 74.58,
+      "duration": 117.452,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ce87f2defc427c723fcff0f2021e6a32618b46de115751f8628279aa614928c9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "d6c2757d5b75a0ae2e6f40c6d826fdd7e66fee32b61d52a256520bafd78dbf19"
     },
     "movers-07-1": {
       "file": "/audio/young/movers-07-1.mp3",
-      "duration": 65.555,
+      "duration": 104.475,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "7579f4611de7da2c6058d8c3ea450fef5c787f43993cda150b5b6ccd9951ff09"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.05,
+      "qualityRevision": 3,
+      "scriptSha256": "3f0320102b8456ab79e3ea1ce99dc390e3c2881237d671b8f41ac51bd625d42f"
     },
     "movers-07-2": {
       "file": "/audio/young/movers-07-2.mp3",
-      "duration": 62.78,
+      "duration": 107.808,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "15dd8a854431094dd7f0422cb5f0ebebea68121e271989d565d5d309c1aa6ac5"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "27f71fbd6a31212c762a5cdfebad6fcc472dc16e6d1a8688139cb389ac057b7f"
     },
     "movers-07-3": {
       "file": "/audio/young/movers-07-3.mp3",
-      "duration": 57.905,
+      "duration": 97.85,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "676690cb6799d9d22c5c7505cce4a3718190ebc1890c15fb6545fc6e6ef70dc7"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.175,
+      "qualityRevision": 3,
+      "scriptSha256": "e2e533c1191cb62095d98be39e26368cfd69f0c77d395c410962f9b28f1136e9"
     },
     "movers-07-4": {
       "file": "/audio/young/movers-07-4.mp3",
-      "duration": 77.425,
+      "duration": 119.175,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "97083ee9c9e5b14466b34a91bfd391fa6605cc011a865538a12174d85888dabe"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "1537f1c02c72165fb40dee1a91e3d61058af00f5197bb73d7c827b8a0615b04d"
     },
     "movers-07-5": {
       "file": "/audio/young/movers-07-5.mp3",
-      "duration": 74.98,
+      "duration": 118.227,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d79593c0a228e6c45c5929127d1a9a26c0a00c70f8b16c890122b7f564ef07da"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "55d7bd11638a2146bf39550a397c406b7c71aab37b6c970cb4687d3b6103a4b2"
     },
     "movers-08-1": {
       "file": "/audio/young/movers-08-1.mp3",
-      "duration": 65.305,
+      "duration": 104.325,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "57f5a00824b5758b98dc08efb88f5f898910663309442553415619f1075ba76b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.55,
+      "qualityRevision": 3,
+      "scriptSha256": "6e39e53ec4a2ca1dc54ea94ddac13c629f44039855e95ddb938d2d6a88369a1a"
     },
     "movers-08-2": {
       "file": "/audio/young/movers-08-2.mp3",
-      "duration": 62.655,
+      "duration": 107.522,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "eeb465850ae5590aa28d1363fa5a6df12504c164ba642f6e2f3c6bfb489b3709"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "104b173a0df1ea24562f87d7448f3ed557b44663402ba08d2de135971dbdc21e"
     },
     "movers-08-3": {
       "file": "/audio/young/movers-08-3.mp3",
-      "duration": 57.98,
+      "duration": 97.875,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b9ba72ec7ddf0761bdbed674a1b2d119acb8e042b7838eb51f98f29857bc9c6e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.6,
+      "qualityRevision": 3,
+      "scriptSha256": "a988835b2aff14866bb6ea64523964941edd878fa752f87af34e164132488221"
     },
     "movers-08-4": {
       "file": "/audio/young/movers-08-4.mp3",
-      "duration": 76.875,
+      "duration": 118.125,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "50bb976005276937da96a09b35d769c24b2d963512c92cbf17485b9deeadd4b9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "3192edda3133433e5b05f1f52d170832fd6fe73a8b71cbf597324dbe05cee2c3"
     },
     "movers-08-5": {
       "file": "/audio/young/movers-08-5.mp3",
-      "duration": 74.955,
+      "duration": 117.615,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "bab4b6d131ef9267e73f98adfa0d27ae9676460b4763708781b905881dc9dfd8"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "47f1d3657caccf6e2cf3d77518ea83e251ad6612ad3dc0a7dc56b30cb864e3c6"
     },
     "movers-09-1": {
       "file": "/audio/young/movers-09-1.mp3",
-      "duration": 66.18,
+      "duration": 105.575,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "a6eab2a47d5ad3554337a7795d046109238514821672021d1d9a39c54fa2dba9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.9,
+      "qualityRevision": 3,
+      "scriptSha256": "160e791ecdea25ecf4bc97435dd9de9231a0d0a2d99f245471ab441586b2fe57"
     },
     "movers-09-2": {
       "file": "/audio/young/movers-09-2.mp3",
-      "duration": 63.505,
+      "duration": 109.977,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "b140c65f562b897264a52dfd7a954784b3f638da3f2e14534498e3cebeb3097b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "efc10635f86577dbfdad74553063c99c720c538ce3467bbba6238e63f701bec4"
     },
     "movers-09-3": {
       "file": "/audio/young/movers-09-3.mp3",
-      "duration": 58.155,
+      "duration": 97.925,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "e5103aaf53c212789ac4c035da876322eb7c902b48a17345f27ee3f8b6da648d"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.15,
+      "qualityRevision": 3,
+      "scriptSha256": "1b6e6ba6128d09d46a48ae4003f80a2c3a6f5ea668709c250a631d3f821e8cdb"
     },
     "movers-09-4": {
       "file": "/audio/young/movers-09-4.mp3",
-      "duration": 76.65,
+      "duration": 118.1,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "8d0abff5bb564e84711e47a18da92f96718dd4884d1cfd95912eed8134bdd52f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "05657cf4f7a7bd76488e08468bb7d153b14d7292e1f5e80df9673fa42b7dc7d8"
     },
     "movers-09-5": {
       "file": "/audio/young/movers-09-5.mp3",
-      "duration": 74.905,
+      "duration": 118.179,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "03cad3a128ddface28acab089902b72c615ffb97251504cda1a975f47ab29479"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "20f3c86844c61532071578bf86ddf703144520049c44bb3c60e8f7a645697d0a"
     },
     "movers-10-1": {
       "file": "/audio/young/movers-10-1.mp3",
-      "duration": 65.73,
+      "duration": 104.85,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0940f5193b23f2f619c26cf3bff13f1b29027ce248a380e673025eb2173f8853"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.55,
+      "qualityRevision": 3,
+      "scriptSha256": "a73f1a85a73a66936058ae8683c4cff861af45c7e204089188adef78e10e0a29"
     },
     "movers-10-2": {
       "file": "/audio/young/movers-10-2.mp3",
-      "duration": 63.28,
+      "duration": 109.343,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "6fcb6bdc3ea3a17291a05c6cd8b79927e2f0dcc8b1171c1b57c793b07da17e8b"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "f150928840123badb0f66b55e98814ea77db2999b2139dcffa56809819d0d82e"
     },
     "movers-10-3": {
       "file": "/audio/young/movers-10-3.mp3",
-      "duration": 58.38,
+      "duration": 97.925,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "36a2ff0da4543b1691e9904a94b04c1b66dcc9f7d66c2a3236142253cd04ebf6"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.775,
+      "qualityRevision": 3,
+      "scriptSha256": "1d894c9da65bff63f3d92af2062cb89e3e6b21c61fc386bfbb0601149c841fbb"
     },
     "movers-10-4": {
       "file": "/audio/young/movers-10-4.mp3",
-      "duration": 75.6,
+      "duration": 117.3,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "208011a6c63c515221cc3aeeb8b501b19756cdd103b5858e9b5acdc64b6f8240"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "09e344ee986ff7568a14c2958128eae1403fff5dc3738720993cc335a2e3c441"
     },
     "movers-10-5": {
       "file": "/audio/young/movers-10-5.mp3",
-      "duration": 74.93,
+      "duration": 117.829,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "6f4670bba75d2fa85b47beb4c09fbc1ca41772b33f59017e267f302a296a8edf"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "c3936817e6300df073b1788ca0743454fd06f18eef5bf6910b66fd2f9b957046"
     },
     "movers-11-1": {
       "file": "/audio/young/movers-11-1.mp3",
-      "duration": 67.08,
+      "duration": 105.55,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "c00d9de84a3d4375879aaaf01a01e6101cb3dd62dae056f2dc4809f017b0ff63"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.525,
+      "qualityRevision": 3,
+      "scriptSha256": "4fdb19995917e2179a1b2d759357b64154788118b86c5afb81706d8c381f5106"
     },
     "movers-11-2": {
       "file": "/audio/young/movers-11-2.mp3",
-      "duration": 62.98,
+      "duration": 107.7,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "6b1e0d8197206d48470d615df9872bb0b28c693255c780ed280a7abe1f215c0a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "c47ef0dd6d7e7d5779972cb06976ae44080f791e32ba04e204b8b65e204c9671"
     },
     "movers-11-3": {
       "file": "/audio/young/movers-11-3.mp3",
-      "duration": 58.18,
+      "duration": 98.1,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "918fdf51e14eb7afdcb937e0d3a8ac933c48556f185e7ef775bdefd9723403c0"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "39c551fc93a3a819c7a37d4a7f33ca99157ad1d35cc59df87d8a9fea040540e7"
     },
     "movers-11-4": {
       "file": "/audio/young/movers-11-4.mp3",
-      "duration": 76.25,
+      "duration": 117.5,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5eaeeefd606c8ce3e179797c0c11aa837d215809f0dd91443b640973c27706e3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "7a9c54d9e782fb5ff1075742e7fe37c23db9cb1c0af87030b7bfab14ed25e87f"
     },
     "movers-11-5": {
       "file": "/audio/young/movers-11-5.mp3",
-      "duration": 74.205,
+      "duration": 117.38,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ddd897911d700c0fc49b4190cded735c74643b6b71eea7459e432a9b114658a8"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "e0f83d9088072cf45c4de05cbecb29f423e68c109fefaaf594b8ffb973d1b987"
     },
     "movers-12-1": {
       "file": "/audio/young/movers-12-1.mp3",
-      "duration": 65.955,
+      "duration": 105.125,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "eec52af22f9cbe257c85c05d4f849603866d27dfce53a6d40ebe94320fb8bdd5"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.1,
+      "qualityRevision": 3,
+      "scriptSha256": "0c84ea7131444c7657a04c2897e989bf7615387d06cea23118b0cad4a0244ac1"
     },
     "movers-12-2": {
       "file": "/audio/young/movers-12-2.mp3",
-      "duration": 62.855,
+      "duration": 108.991,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3b5e9f3c2756f5535e4e20ac02559737450aa1d73371a4c68c9177c5e8e9c71f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "7b7f35f3ecbfb6871d26ca86a9badf8c7118a3e28a994f6dae23cc6cfc7c3ce2"
     },
     "movers-12-3": {
       "file": "/audio/young/movers-12-3.mp3",
-      "duration": 59.005,
+      "duration": 98.425,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "8c561e2a98fd09e261d3008b10cde7f781e66ef6439df388c80292923eb443ba"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.05,
+      "qualityRevision": 3,
+      "scriptSha256": "ddec7f0eeb293fdaa0fd3b249b2869e2bc838f0c31b4dd4661782b25d1212a78"
     },
     "movers-12-4": {
       "file": "/audio/young/movers-12-4.mp3",
-      "duration": 77.4,
+      "duration": 118.975,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "371f30a15bee7a22636a2d1f7ee2c5cf783c16bc11213dd40aa8710202c1de86"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "5da390eda0e15b1accb79aca1659ef753885f78a1f6c1a985efcb0f50b32fa03"
     },
     "movers-12-5": {
       "file": "/audio/young/movers-12-5.mp3",
-      "duration": 74.955,
+      "duration": 118.098,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "342366e0fec1b4c6517f948b986f2a59071e9b6268426cf84e09c40cdd47c8d6"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "6d6d326d24cfe317f8de1387bfd2cb698ce40845d52805eb3eb6542bb0d0ee3a"
     },
     "movers-13-1": {
       "file": "/audio/young/movers-13-1.mp3",
-      "duration": 66.83,
+      "duration": 105.85,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "c98852825d874146fffd50b05f026a3eb0168c2c8572bb4388a63c62551a1a17"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.325,
+      "qualityRevision": 3,
+      "scriptSha256": "3c552b05e3c83a7e0c00116bb0e692c106c510eaf6750dfe007a6664a6f8b1f1"
     },
     "movers-13-2": {
       "file": "/audio/young/movers-13-2.mp3",
-      "duration": 62.58,
+      "duration": 107.431,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "074f699fed0bab592ad964940d366453e9b40a849bbebf14d18d12840d0010eb"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "e6561b7f516e38fe47ea2688980a616e1e7bf1057aad6a98a2813d41d023dbdf"
     },
     "movers-13-3": {
       "file": "/audio/young/movers-13-3.mp3",
-      "duration": 58.98,
+      "duration": 98.85,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d29e65fbff778315c12bd7d02511c7c9836b93fc192cbbf477e0cc81df24dfbe"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.675,
+      "qualityRevision": 3,
+      "scriptSha256": "420ec18983aa9cade6e4e0770df0d749254df8969ad1bc7f6cc47d6f20dbf2e4"
     },
     "movers-13-4": {
       "file": "/audio/young/movers-13-4.mp3",
-      "duration": 77.325,
+      "duration": 118.5,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3d03d2acac7d99734228e5bd4e2516b8095f8089304ab86b4791cfa9374875cc"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "33df352ac47175ff7988f6d225db27899fe9c0245b8742b72a2aab5fa9d62793"
     },
     "movers-13-5": {
       "file": "/audio/young/movers-13-5.mp3",
-      "duration": 75.48,
+      "duration": 118.107,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "93000e0e57278b2e3dac2e9afc4b43405657c646a22427341746db2be554c95c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "9aec4676f234e8cda7d9e73803599ba28622d220b2e82c9fc91ecd5b4fe15327"
     },
     "movers-14-1": {
       "file": "/audio/young/movers-14-1.mp3",
-      "duration": 66.655,
+      "duration": 106.125,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "dcb7dc633784dafd8af0d6fd49adf7755774cbaa4404e43531617d34ea1d4738"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.575,
+      "qualityRevision": 3,
+      "scriptSha256": "a7828a846c0122453fe65683d32bc993b8d6f7ba1df66178ba5c9f7911841034"
     },
     "movers-14-2": {
       "file": "/audio/young/movers-14-2.mp3",
-      "duration": 63.055,
+      "duration": 107.934,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "699e52df81a799bbc2c52a7c8a05abdd6af5f80914125ef15c5de2abf42765ee"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "d03b1ccb7807e1c065d2ddfd7fa7f5c8eb561b0859fd78ed068792290b55afe7"
     },
     "movers-14-3": {
       "file": "/audio/young/movers-14-3.mp3",
-      "duration": 59.755,
+      "duration": 99.625,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d7530b436f80a6d3b145cce9b9ac680cc73521b009292fde1935a0166f58fd0a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.85,
+      "qualityRevision": 3,
+      "scriptSha256": "6b20839adafc67b3f533b299df84ac4892dd4e7161d44cfc481f69d70f967c65"
     },
     "movers-14-4": {
       "file": "/audio/young/movers-14-4.mp3",
-      "duration": 77.025,
+      "duration": 118.7,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "a9a2ed9b3ca56c83ec389b5bcd0332be927ed4d5f7f909221ab9468b34569f61"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "1bf738f8232e74cd05f6708dc07810e984cf5a291989d8e5017631c57ccc3168"
     },
     "movers-14-5": {
       "file": "/audio/young/movers-14-5.mp3",
-      "duration": 75.055,
+      "duration": 118.284,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "74ce6e44575220746b1e28fc9a306c01f0ae52e2de6d98df949f51e99662103c"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "a7a82b0c96e80cade5d0b9dcf14c192d0acf519c3246be4ba3e0cc56dd723a8c"
     },
     "movers-15-1": {
       "file": "/audio/young/movers-15-1.mp3",
-      "duration": 66.355,
+      "duration": 105.025,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "d49eac7f7f9ef7b64db1084b729c4018db7b20b60ac0ec0543842e3782fcd131"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.3,
+      "qualityRevision": 3,
+      "scriptSha256": "cb19c2772cee56d17d80bcde8d4fa47aea72b1b3e063fbb4b7ad4c3ff34957b9"
     },
     "movers-15-2": {
       "file": "/audio/young/movers-15-2.mp3",
-      "duration": 63.18,
+      "duration": 107.009,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0da0fb0675766d0b5abd24f8d748ddfb0631bef3fe23e3073dfda545bc72a351"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "a57c5f7587c39e02cccf132dff4ca583badd8e467b579b29f14a0af40064d7c9"
     },
     "movers-15-3": {
       "file": "/audio/young/movers-15-3.mp3",
-      "duration": 57.155,
+      "duration": 97.675,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "124876f6f432105cb9eb31c4ab645b5b6d0276af49a530caf39b30360053ef03"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.225,
+      "qualityRevision": 3,
+      "scriptSha256": "d5583ec87107c0f962892096ddc66f44eb4d57dd83ef88b4c412d46f358527e6"
     },
     "movers-15-4": {
       "file": "/audio/young/movers-15-4.mp3",
-      "duration": 76.35,
+      "duration": 118,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0feb56081ebcfaf7944ea06f866a2bad0c2c3f4f7339d855981ad89f681ce706"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "f752947efd6603a3df8591c2c99df2521f639bea40ca942c4870e2015b6ea1d7"
     },
     "movers-15-5": {
       "file": "/audio/young/movers-15-5.mp3",
-      "duration": 74.655,
+      "duration": 117.657,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "65ba777841718ff8b8c1fa4272e02f45f4c6a9eafb11ab0ac16a52f6914991a6"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "95f01bc96eebde89b37316f3441e070aff4e413bdcaac47e3a90ba483fe008de"
     },
     "movers-16-1": {
       "file": "/audio/young/movers-16-1.mp3",
-      "duration": 66.28,
+      "duration": 104.475,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "df8b60b1fa79cb8fbff0931246e57d81b266bfdd3ace457e3461a313718ca1a6"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.575,
+      "qualityRevision": 3,
+      "scriptSha256": "ce800100ede9086d7466e9900a0c28e09c83b9d4d5405ef822b8fa1b64190115"
     },
     "movers-16-2": {
       "file": "/audio/young/movers-16-2.mp3",
-      "duration": 63.205,
+      "duration": 108.606,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3cc53299c2463617d6df206ed1346ea870dd30e307e307cccb127c581e611914"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "b3de4412b6d6c2e174094b8490b54180d55879c1cc574527a92b89429d3b108a"
     },
     "movers-16-3": {
       "file": "/audio/young/movers-16-3.mp3",
-      "duration": 58.005,
+      "duration": 97.675,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "96c66a667a4ef08a1c99c130332788b4951b96bd36fa9570548d92fbc62df868"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 27.525,
+      "qualityRevision": 3,
+      "scriptSha256": "59671d6e48edfaac7c4ce348c88b59468b8c55110f4e4bca7daa86ccc036cbd2"
     },
     "movers-16-4": {
       "file": "/audio/young/movers-16-4.mp3",
-      "duration": 75.975,
+      "duration": 117.625,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "29632c2101647b022ad25bdf1de0bfbea2b62ba36cb15997891083e1b778c67f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "2f7f21a49abcef1e79c105bea7cfd837ca18761844a56c92738f3939f01ff893"
     },
     "movers-16-5": {
       "file": "/audio/young/movers-16-5.mp3",
-      "duration": 74.155,
+      "duration": 117.502,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "84c3eac12712616a07858fdc95a4cbf73ae4d6a40898c2e4f60ac69a9dc2b7ec"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "6fcb3d5aa842768390e338f143b8336ff09dbdfb9dbfd2db14916d916afeec1e"
     },
     "movers-17-1": {
       "file": "/audio/young/movers-17-1.mp3",
-      "duration": 66.555,
+      "duration": 105.525,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "2a6de25e093e056678fbb3b20b987b9daaa8d51ea6839d5881fafd12b29fb735"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 29.95,
+      "qualityRevision": 3,
+      "scriptSha256": "727136d580860780427f10e0b361ebc0840c5c9f9cfe90cff99069c7bbae55a3"
     },
     "movers-17-2": {
       "file": "/audio/young/movers-17-2.mp3",
-      "duration": 63.03,
+      "duration": 107.755,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "35cbd4bfc22e8eb8983b529403be6c90ccbbec80e038e9309701e6e3ab628932"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "fdea7213d1323357bba8616a7ea58d38797b21b19cf0532a8625b168694cdeeb"
     },
     "movers-17-3": {
       "file": "/audio/young/movers-17-3.mp3",
-      "duration": 58.53,
+      "duration": 98.5,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5eecea2e2d8c52f397f9c1bc059481ae68d0cf06f5047bae7bf2fd72f6b998a6"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.075,
+      "qualityRevision": 3,
+      "scriptSha256": "4524520c3b7f4f3e9cce1b34ed4fcfe98b202fc37a4900cec307e946f832d6c3"
     },
     "movers-17-4": {
       "file": "/audio/young/movers-17-4.mp3",
-      "duration": 77.15,
+      "duration": 118.9,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "30996472a442d4349bb05501c6ce31b81863c223cde378b5c37cd6afbd65cabd"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "03b3c005ff2c3d92d6df2c53e6734c0a69ded1466ca4e21ec1d23134c6ee91ad"
     },
     "movers-17-5": {
       "file": "/audio/young/movers-17-5.mp3",
-      "duration": 74.205,
+      "duration": 118.102,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "9d5d0b9015c4e7a47fa4061518dc8fa12fe85a0458a686cef265d36cc7a85e89"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "40998e42b0a625916195caf05f79b49f90d7fdd54cff1cff4530976e88c3f413"
     },
     "movers-18-1": {
       "file": "/audio/young/movers-18-1.mp3",
-      "duration": 65.73,
+      "duration": 104.425,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "25a70ea8f21f36c84ddf06bd458c338a04d1e7fd5c53e7088b75599ac423fea3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.1,
+      "qualityRevision": 3,
+      "scriptSha256": "8935d9fdb291c206fe37376317abdbafda886cef0370f86b3bd88bad931854a2"
     },
     "movers-18-2": {
       "file": "/audio/young/movers-18-2.mp3",
-      "duration": 63.28,
+      "duration": 109.145,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "7013e9a390a2609a3546d6d672e328d64c67dab55f37ba21017159efae5dfdb9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "801f093045fd5d5c930472a1d0522c437f5bcaff5a7bd395f89485fa369ba95f"
     },
     "movers-18-3": {
       "file": "/audio/young/movers-18-3.mp3",
-      "duration": 59.23,
+      "duration": 98.35,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "65d43e45ea0854f0f9cf150b9a46994703d2d5ac77912aaffb691b956b8af557"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.375,
+      "qualityRevision": 3,
+      "scriptSha256": "2ac9ded45a81617f1e1f84333371ce5955bfd3e910f1a217d5e2ddff4938dff1"
     },
     "movers-18-4": {
       "file": "/audio/young/movers-18-4.mp3",
-      "duration": 76.475,
+      "duration": 117.85,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "245caba5c864ebacef23e364c4440f3424df6a31ff3a55b57e208614bb8e1364"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "9d94069a632e78a9d1d435978af2b56eacc8c1f1f0d6c665fe094eef8fa2a20a"
     },
     "movers-18-5": {
       "file": "/audio/young/movers-18-5.mp3",
-      "duration": 74.905,
+      "duration": 117.543,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "476e8448887ead3d40023af041974a9caead849cba27696b45e5faadb3e1b8f3"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "b3c9e1543f31d46562cc3193ff31074d8012aefd68a8ef35e6e788021d7e9326"
     },
     "movers-19-1": {
       "file": "/audio/young/movers-19-1.mp3",
-      "duration": 66.755,
+      "duration": 105.85,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "3404cabaa1effbac22c5d2587c671d0ea284f54c81947daf01a342f6dbdadc1a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.4,
+      "qualityRevision": 3,
+      "scriptSha256": "0208a316f31086824bb18cb37ff15f1dc3f744a2b5f58f301d9dc6b1a9057647"
     },
     "movers-19-2": {
       "file": "/audio/young/movers-19-2.mp3",
-      "duration": 62.905,
+      "duration": 108.391,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "533494b3577a30f6c7435e5c937f9ab733d343982af2c249e98e909688f9a6ee"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "a69282c32ebbbad1b5366c1c50959f353c2e3a24ae3ea4221c25215099b39a3e"
     },
     "movers-19-3": {
       "file": "/audio/young/movers-19-3.mp3",
-      "duration": 58.505,
+      "duration": 98.325,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "99885d43c58e5d0c3d3f89b042c63e377c6c72e52bc6ee1162eb2af05952a1b9"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.3,
+      "qualityRevision": 3,
+      "scriptSha256": "f6181a06cb5c15d3f7f711a310df77d1f0cd35a55cd724790798c30c8dfd512f"
     },
     "movers-19-4": {
       "file": "/audio/young/movers-19-4.mp3",
-      "duration": 76.75,
+      "duration": 118.5,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "ebdff2c365bb084b87b007971f64ea60f3aa6c195c7479995ed121a7574b252d"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "c17e4b88f6c536d093356be780cc4f282e61b9d2b5bca130ea04438fc82bded8"
     },
     "movers-19-5": {
       "file": "/audio/young/movers-19-5.mp3",
-      "duration": 74.955,
+      "duration": 117.728,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "77821d3884263f5e81ca1860fe7ec66b7002d656989b2ecf76085ac1b04f350f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "6cd5590c9c0dd57777f4a3866030fbe11df1bebaa49c9a1bab8790cfeb64990b"
     },
     "movers-20-1": {
       "file": "/audio/young/movers-20-1.mp3",
-      "duration": 66.105,
+      "duration": 105.2,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "04f568d4520bc2c090e7878e36c90a3c7e5f53bb70fc0300257a3577e338ef8e"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 30.15,
+      "qualityRevision": 3,
+      "scriptSha256": "66cbe45180e77e13bf7b963bb9dcf2bd5fbfe0b81b07add641c0b188fcbe5526"
     },
     "movers-20-2": {
       "file": "/audio/young/movers-20-2.mp3",
-      "duration": 63.755,
+      "duration": 110.36,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "dc9d220bd3f710fbc1ddb3ed41a32f1e84e712b357d5b1d0f358209b424bc70f"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 26.55,
+      "qualityRevision": 3,
+      "scriptSha256": "0e52defdb6c484be7db14774ac7a5535107581d5eacc881f9ccd6c0e2e97a5c8"
     },
     "movers-20-3": {
       "file": "/audio/young/movers-20-3.mp3",
-      "duration": 57.88,
+      "duration": 97.95,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "90ba37efb15766f243daee318efc36eb556e567fbf7fd7b6d39a4dd9b1d7ccdf"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.35,
+      "qualityRevision": 3,
+      "scriptSha256": "dba84a9db547bf5a7810d48651d685df787b255cf20ec1509c20048bd8a19239"
     },
     "movers-20-4": {
       "file": "/audio/young/movers-20-4.mp3",
-      "duration": 76.75,
+      "duration": 118.425,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "5a120e23869ea846c2adb480c976d989f42a0ad18857cbd5b9e20aa3c7b1001a"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 33.825,
+      "qualityRevision": 3,
+      "scriptSha256": "1747fd97c01c01ec113aaf03260fda0a8c898a1f22569d3b997064ab83ad9498"
     },
     "movers-20-5": {
       "file": "/audio/young/movers-20-5.mp3",
-      "duration": 75.03,
+      "duration": 117.757,
       "status": "ai",
       "language": "en-GB",
-      "voices": "Kokoro-82M · Emma and George",
-      "scriptSha256": "0a3a4e367c73cb8958963942099c321e0ee7e7f33e04ea319c84f46f982385ed"
+      "voices": "Kokoro-82M · George, Emma and Isabella",
+      "repeatFrom": 28.45,
+      "qualityRevision": 3,
+      "scriptSha256": "7f207b93324efc4f03b071dbb7bc4c2754165706203c73b6e39427e445ab2c86"
     }
   }
 }

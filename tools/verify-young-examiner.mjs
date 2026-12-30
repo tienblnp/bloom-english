@@ -20,7 +20,7 @@ for(let i=0;i<60;i++){
     const r=await fetch(base+'/audio/young/examiner/index.json?t='+Date.now(),{cache:'no-store',signal:AbortSignal.timeout(15000)});
     if(r.ok){
       const f=(await r.json()).files;
-      if(Object.keys(f||{}).length===expected.length&&expected.every(p=>f[p.text]?.file===local[p.text].file&&f[p.text]?.language==='en-GB'&&f[p.text]?.status==='ai')){online=f;break}
+      if(Object.keys(f||{}).length===expected.length&&expected.every(p=>f[p.text]?.file===local[p.text].file&&f[p.text]?.language==='en-GB'&&f[p.text]?.status==='ai'&&Math.abs(f[p.text].duration-local[p.text].duration)<.01&&f[p.text].qualityRevision===local[p.text].qualityRevision)){online=f;break}
     }
   }catch(e){console.log('Waiting: '+e.message)}
   await delay(15000);
