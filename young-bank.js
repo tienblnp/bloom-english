@@ -330,12 +330,17 @@ function ennarrate(p,index,setId){
   // The first original set embeds its worked example in the first exchange.
   const first=source[0].t, split=first.indexOf('. ')+1;
   if(split<1)throw Error('Missing example sentence');
-  dialogue([{t:first.slice(0,split)},{t:'I see the example.'}],5000);
+  dialogue([{t:first.slice(0,split)},{t:source.length===9?'Yes, I can see the flowers.':'Right, I can see the books.'}],5000);
   const amended=source.length===9?[...source.slice(0,6),{t:'What did you see at the café?'},source[6],...source.slice(7)]:source;
   groups=Array.from({length:5},(_,i)=>amended.slice(i*2,i*2+2).map((r,j)=>i===0&&j===0?{...r,t:first.slice(split+1)}:r));
  }else{
   dialogue(source.slice(0,2),5000);
   groups=Array.from({length:5},(_,i)=>source.slice(2+i*2,4+i*2));
+ }
+ if(index===0&&setId===1&&source[5]?.t.includes('playing the guitar'))groups[1].push({t:"That's right."});
+ if(index===3&&setId===1&&groups[2]?.[0].t.includes('Peter')){
+  groups[2][1]={t:'Is this handbag yours, Peter?'};
+  groups[2][2]={t:'No. My bag is the school backpack.'};
  }
  if(groups.length!==5||groups.some(g=>g.length<2))throw Error('Five complete listening exchanges required: '+setId+' Part '+(index+1)+' '+groups.map(g=>g.length).join(','));
  narrator('Now the questions.',1000,{repeatStart:true});
