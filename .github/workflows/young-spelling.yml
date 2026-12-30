@@ -1,0 +1,126 @@
+name: Refine British letter spelling
+on:
+  workflow_dispatch:
+  push:
+    branches: [upgrade-yle-spelling-20261230]
+    paths:
+      - 'tools/young-letter-bank.py'
+      - 'tools/young-audio-render.py'
+      - 'tools/young-spelling-publish.py'
+      - '.github/workflows/young-spelling.yml'
+permissions:
+  contents: read
+concurrency:
+  group: young-spelling-${{ github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  bank:
+    name: Synthesize contextual British letter names and independently decode
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: tools/young-letter-bank.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --retries 3 --timeout 60 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --retries 3 --timeout 60 'kokoro==0.9.4' 'misaki[en]' 'numpy<3' faster-whisper==1.1.1 requests==2.32.5 huggingface-hub==0.30.2 tokenizers==0.21.4 ctranslate2==4.6.0
+      - run: python tools/young-letter-bank.py
+        env:
+          OMP_NUM_THREADS: '4'
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: letter-bank
+          path: letter-bank/
+          retention-days: 5
+          if-no-files-found: error
+  render:
+    name: Render spelling parts (batch ${{ matrix.shard }})
+    needs: bank
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            tools/young-audio-export.mjs
+            tools/young-audio-render.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: letter-bank
+          path: letter-bank
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --retries 3 --timeout 60 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --retries 3 --timeout 60 'kokoro==0.9.4' 'misaki[en]' 'numpy<3'
+      - run: python tools/young-audio-render.py --spelling-only --letter-bank letter-bank --shard ${{ matrix.shard }} --shards 10 --out rendered-spelling
+      - uses: actions/upload-artifact@v4
+        with:
+          name: spelling-${{ matrix.shard }}
+          path: rendered-spelling/
+          retention-days: 5
+          if-no-files-found: error
+  publish:
+    name: Validate every encoded letter and stage only affected parts
+    needs: [bank,render]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            tools/young-audio-export.mjs
+            tools/young-spelling-publish.py
+            audio/young/index.json
+            version.js
+            sw.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          name: letter-bank
+          path: letter-bank
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: spelling-*
+          path: rendered-spelling
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install 'numpy<3'
+          python tools/young-spelling-publish.py
+      - name: Stage validated spelling-only changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Sparse checkout includes only the manifest; explicitly include new copies.
+          git add --sparse audio/young/*.mp3 audio/young/index.json tools/young-spelling-review.json version.js sw.js
+          git diff --cached --stat
+          git diff --cached --quiet || git commit -m "Publish 80 spelling parts with contextual British letter names"
+          git push origin HEAD:${{ github.ref_name }}
