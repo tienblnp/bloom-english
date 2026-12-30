@@ -471,12 +471,14 @@
       "before": "Number one. What is your name? Lively. I. V. Y.",
       "nameMatchedBefore": false,
       "spellingMatchedBefore": true,
-      "changed": true,
+      "changed": false,
       "after": "Number one. What is your name? Ivy. I-V-Y.",
       "nameMatchedAfter": true,
       "spellingMatchedAfter": true,
       "candidate": "context-0.85-gaps-0.32-0.12",
-      "letterCorrelation": 0.99828
+      "letterCorrelation": 0.99828,
+      "revertedAfterFullContext": true,
+      "revertReason": "In the longer production test, the recognizer grouped I-V-Y as 'ivy y'; retained previous exact letter sequence and waveform."
     },
     {
       "id": "movers-19-2",
@@ -533,5 +535,16 @@
       "spellingMatchedBefore": false,
       "changed": false
     }
+  ],
+  "finalImprovedParts": 16,
+  "finalNameMatched": 39,
+  "finalNameUncertain": [
+    "Ivy",
+    "Evie"
+  ],
+  "fullContextRemainingUncertainty": [
+    "Evie",
+    "Lucas",
+    "Oscar"
   ]
 }

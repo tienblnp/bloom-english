@@ -964,7 +964,7 @@
           "timings": [
             {
               "letter": "B",
-              "start": 83.0,
+              "start": 83,
               "end": 83.8508
             },
             {
@@ -1378,7 +1378,7 @@
           "timings": [
             {
               "letter": "G",
-              "start": 83.0,
+              "start": 83,
               "end": 83.3
             },
             {
@@ -1798,7 +1798,7 @@
           "timings": [
             {
               "letter": "O",
-              "start": 84.0,
+              "start": 84,
               "end": 84.7075
             },
             {
@@ -2481,7 +2481,7 @@
           "timings": [
             {
               "letter": "B",
-              "start": 83.0,
+              "start": 83,
               "end": 83.8508
             },
             {
@@ -3350,7 +3350,7 @@
     },
     "movers-06-2": {
       "file": "/audio/young/movers-06-2.mp3",
-      "duration": 106.722,
+      "duration": 106.642,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3364,23 +3364,22 @@
           "timings": [
             {
               "letter": "I",
-              "start": 35.8593,
-              "end": 36.0893
+              "start": 36.02,
+              "end": 36.25
             },
             {
               "letter": "V",
-              "start": 36.6393,
-              "end": 37.5017
+              "start": 36.68,
+              "end": 37.5424
             },
             {
               "letter": "Y",
-              "start": 38.0517,
-              "end": 38.3717
+              "start": 37.9724,
+              "end": 38.2924
             }
           ]
         }
-      ],
-      "namePronunciationRevision": 2
+      ]
     },
     "movers-06-3": {
       "file": "/audio/young/movers-06-3.mp3",
@@ -4384,7 +4383,7 @@
           "timings": [
             {
               "letter": "P",
-              "start": 101.0,
+              "start": 101,
               "end": 101.28
             },
             {
@@ -4942,7 +4941,7 @@
             {
               "letter": "T",
               "start": 101.71,
-              "end": 102.0
+              "end": 102
             },
             {
               "letter": "A",
