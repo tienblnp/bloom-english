@@ -1,0 +1,107 @@
+name: Refine uncertain British letter candidates
+on:
+  workflow_dispatch:
+  push:
+    branches: [upgrade-yle-spelling-20261230]
+    paths:
+      - 'tools/refine-letter-bank.py'
+      - 'tools/patch-spelling-bank.py'
+      - '.github/workflows/refine-spelling-bank.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  candidates:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    strategy:
+      fail-fast: false
+      matrix:
+        batch: [0,1,2,3,4,5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            tools/refine-letter-bank.py
+            tools/young-letter-bank.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: letter-bank
+          path: letter-bank
+          run-id: 52752946567
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --retries 3 --timeout 60 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --retries 3 --timeout 60 'kokoro==0.9.4' 'misaki[en]' 'numpy<3' faster-whisper==1.1.1 requests==2.32.5 huggingface-hub==0.30.2 tokenizers==0.21.4 ctranslate2==4.6.0
+          python -m pip install --retries 2 piper-tts==1.3.0 || true
+      - run: python tools/refine-letter-bank.py --shard ${{ matrix.batch }} --shards 6
+        env:
+          OMP_NUM_THREADS: '4'
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: refined-bank-${{ matrix.batch }}
+          path: improved-bank/
+          retention-days: 5
+          if-no-files-found: error
+  patch:
+    needs: candidates
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout: |
+            audio/young
+            young-data.js
+            young-bank.js
+            tools/young-audio-export.mjs
+            tools/young-spelling-publish.py
+            tools/patch-spelling-bank.py
+            sw.js
+            version.js
+          sparse-checkout-cone-mode: false
+      - name: Wait for previously rendered base parts
+        run: |
+          for i in $(seq 1 45); do
+            git pull --ff-only origin ${{ github.ref_name }}
+            if python -c 'import json; assert json.load(open("audio/young/index.json")).get("spellingRevision")==1'; then exit 0; fi
+            sleep 10
+          done
+          exit 1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: refined-bank-*
+          path: improved-bank
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install 'numpy<3'
+          python tools/patch-spelling-bank.py
+          python tools/young-spelling-publish.py
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path("audio/young/index.json");d=json.loads(p.read_text());d["spellingRevision"]=2
+          p.write_text(json.dumps(d,ensure_ascii=False,indent=2)+"\n")
+          PY
+      - name: Stage quality-rechecked candidate bank
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse audio/young/*.mp3 audio/young/index.json tools/young-spelling-review.json version.js sw.js
+          git commit -m "Refine spelling candidates and verify all 439 letter clips"
+          git push origin HEAD:${{ github.ref_name }}
