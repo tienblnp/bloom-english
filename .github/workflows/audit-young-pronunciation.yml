@@ -1,0 +1,60 @@
+name: Audit original British English Young Learners speech
+on:
+  workflow_dispatch:
+  push:
+    branches: [qa-young-pronunciation]
+    paths: ['.github/workflows/audit-young-pronunciation.yml', 'tools/audit-young-pronunciation.py']
+permissions:
+  contents: read
+concurrency:
+  group: yle-pronunciation-audit
+  cancel-in-progress: true
+jobs:
+  audit:
+    name: Audit ${{ matrix.group }} ${{ matrix.shard }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {group: listening, shard: 0, shards: 6}
+          - {group: listening, shard: 1, shards: 6}
+          - {group: listening, shard: 2, shards: 6}
+          - {group: listening, shard: 3, shards: 6}
+          - {group: listening, shard: 4, shards: 6}
+          - {group: listening, shard: 5, shards: 6}
+          - {group: examiner, shard: 0, shards: 2}
+          - {group: examiner, shard: 1, shards: 2}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            enhance-data.js
+            tools/young-audio-export.mjs
+            tools/extra-audio-export.mjs
+            tools/audit-young-pronunciation.py
+            audio/young
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install independent recognition and acoustic analysis
+        timeout-minutes: 7
+        run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install --retries 2 --timeout 45 faster-whisper==1.1.1 praat-parselmouth==0.4.5 num2words==0.5.14
+      - name: Analyze existing published audio files
+        env:
+          OMP_NUM_THREADS: '4'
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+        run: python tools/audit-young-pronunciation.py --group ${{ matrix.group }} --shard ${{ matrix.shard }} --shards ${{ matrix.shards }}
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: pronunciation-${{ matrix.group }}-${{ matrix.shard }}
+          path: audit-results/
+          retention-days: 7
