@@ -1,0 +1,79 @@
+name: Audit name pronunciations before spelling
+on:
+  push:
+    branches: [upgrade-yle-names-20261230]
+    paths: ['tools/audit-young-names.py','tools/publish-young-name-audit.py','.github/workflows/young-name-audit.yml']
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0,1,2,3,4,5,6,7]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools/audit-young-names.py
+            tools/young-letter-bank.py
+            tools/young-audio-export.mjs
+            young-data.js
+            young-bank.js
+            audio/young/index.json
+            audio/young/*-2.mp3
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --retries 3 --timeout 60 --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install --retries 3 --timeout 60 'kokoro==0.9.4' 'misaki[en]' 'numpy<3' faster-whisper==1.1.1 requests==2.32.5 huggingface-hub==0.30.2 tokenizers==0.21.4 ctranslate2==4.6.0
+      - run: python tools/audit-young-names.py --shard ${{ matrix.shard }} --shards 8
+        env:
+          HF_HUB_DISABLE_PROGRESS_BARS: '1'
+          OMP_NUM_THREADS: '4'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: names-${{ matrix.shard }}
+          path: names/
+          if-no-files-found: error
+          retention-days: 5
+  stage:
+    needs: audit
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          sparse-checkout: |
+            audio/young/index.json
+            audio/young/*-2.mp3
+            tools/young-audio-export.mjs
+            tools/publish-young-name-audit.py
+            young-data.js
+            young-bank.js
+            sw.js
+            version.js
+          sparse-checkout-cone-mode: false
+          filter: blob:none
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: names-*
+          path: name-audit
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python tools/publish-young-name-audit.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse audio/young/*-2.mp3 audio/young/index.json tools/young-name-review.json version.js sw.js
+          git diff --cached --stat
+          git commit -m "Audit 41 names and stage only objectively improved pronunciations"
+          git push origin HEAD:${{ github.ref_name }}
