@@ -679,5 +679,36 @@
       }
     },
     "sequences": {}
+  },
+  "letterVFullExchange": {
+    "source": "bf_emma-carrier",
+    "baseline": {
+      "movers-02-2": {
+        "asr": "Number one. What is your name? Nava. A. We. A.",
+        "exact": false
+      },
+      "movers-06-2": {
+        "asr": "Number one What is your name? Alivi I We Why?",
+        "exact": false
+      },
+      "movers-16-2": {
+        "asr": "Number one. What is your name? Levy. Eeg. We. I. Eve.",
+        "exact": false
+      }
+    },
+    "selected": {
+      "movers-02-2": {
+        "asr": "Number one. What is your name? Nava. A. V. A.",
+        "exact": true
+      },
+      "movers-06-2": {
+        "asr": "Number one. What is your name? Alivi. I. V. Y.",
+        "exact": true
+      },
+      "movers-16-2": {
+        "asr": "Number one What is your name? Levee E-V-I-E",
+        "exact": true
+      }
+    }
   }
 }

@@ -2914,7 +2914,7 @@
     },
     "movers-02-2": {
       "file": "/audio/young/movers-02-2.mp3",
-      "duration": 106.406,
+      "duration": 106.792,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2934,12 +2934,12 @@
             {
               "letter": "V",
               "start": 36.65,
-              "end": 37.1257
+              "end": 37.5124
             },
             {
               "letter": "A",
-              "start": 37.5557,
-              "end": 37.8557
+              "start": 37.9424,
+              "end": 38.2424
             }
           ]
         }
@@ -3338,7 +3338,7 @@
     },
     "movers-06-2": {
       "file": "/audio/young/movers-06-2.mp3",
-      "duration": 106.256,
+      "duration": 106.642,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3358,12 +3358,12 @@
             {
               "letter": "V",
               "start": 36.68,
-              "end": 37.1557
+              "end": 37.5424
             },
             {
               "letter": "Y",
-              "start": 37.5857,
-              "end": 37.9057
+              "start": 37.9724,
+              "end": 38.2924
             }
           ]
         }
@@ -4403,7 +4403,7 @@
     },
     "movers-16-2": {
       "file": "/audio/young/movers-16-2.mp3",
-      "duration": 108.329,
+      "duration": 108.716,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -4423,17 +4423,17 @@
             {
               "letter": "V",
               "start": 36.9817,
-              "end": 37.4574
+              "end": 37.8441
             },
             {
               "letter": "I",
-              "start": 37.8874,
-              "end": 38.1174
+              "start": 38.2741,
+              "end": 38.5041
             },
             {
               "letter": "E",
-              "start": 38.5474,
-              "end": 39.2792
+              "start": 38.9341,
+              "end": 39.6659
             }
           ]
         }
@@ -4942,5 +4942,5 @@
       ]
     }
   },
-  "spellingRevision": 2
+  "spellingRevision": 3
 }
