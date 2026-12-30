@@ -462,5 +462,76 @@
       "candidate": "context-0.85",
       "durationChange": -0.757
     }
+  ],
+  "targetedContextRecheck": [
+    {
+      "id": "movers-06-2",
+      "name": "Ivy",
+      "letters": "IVY",
+      "before": "Number one. What is your name? Lively. I. V. Y.",
+      "nameMatchedBefore": false,
+      "spellingMatchedBefore": true,
+      "changed": true,
+      "after": "Number one. What is your name? Ivy. I-V-Y.",
+      "nameMatchedAfter": true,
+      "spellingMatchedAfter": true,
+      "candidate": "context-0.85-gaps-0.32-0.12",
+      "letterCorrelation": 0.99828
+    },
+    {
+      "id": "movers-19-2",
+      "name": "Oscar",
+      "letters": "OSCAR",
+      "before": "Number one. What is your name? Oscar. O-S-S-E-A-R. Number two how old are you I am 10 years old",
+      "nameMatchedBefore": true,
+      "spellingMatchedBefore": false,
+      "changed": false
+    },
+    {
+      "id": "movers-04-2",
+      "name": "Maya",
+      "letters": "MAYA",
+      "before": "Number one What is your name? Mya M-A-Y-A",
+      "nameMatchedBefore": false,
+      "spellingMatchedBefore": true,
+      "changed": true,
+      "after": "Number one What is your name? Maya M-A-Y-A",
+      "nameMatchedAfter": true,
+      "spellingMatchedAfter": true,
+      "candidate": "gaps-0.2-0",
+      "letterCorrelation": 0.99776
+    },
+    {
+      "id": "movers-16-2",
+      "name": "Evie",
+      "letters": "EVIE",
+      "before": "Number one. What is your name? Levy. Eeg. Vee. I. Eeg. Number two how old are you I am 10 years old",
+      "nameMatchedBefore": false,
+      "spellingMatchedBefore": false,
+      "changed": false
+    },
+    {
+      "id": "movers-02-2",
+      "name": "Ava",
+      "letters": "AVA",
+      "before": "Number one. What is your name? Nava. A. V. A. Number two. How old are you? I am eight years old.",
+      "nameMatchedBefore": false,
+      "spellingMatchedBefore": true,
+      "changed": true,
+      "after": "Number one What is your name? Ava A V A Number two How old are you? Guys, I'm eight years old.",
+      "nameMatchedAfter": true,
+      "spellingMatchedAfter": true,
+      "candidate": "context-0.85-gaps-0.32-0.12",
+      "letterCorrelation": 0.99896
+    },
+    {
+      "id": "movers-09-2",
+      "name": "Lucas",
+      "letters": "LUCAS",
+      "before": "Number 1. What is your name? Lucas. L-U-S-E-A-S. Number two. How old are you? I am nine years old.",
+      "nameMatchedBefore": true,
+      "spellingMatchedBefore": false,
+      "changed": false
+    }
   ]
 }

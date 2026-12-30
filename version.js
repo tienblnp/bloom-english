@@ -2,7 +2,7 @@
    and offers a reload when the site has a newer one. A page left open (an installed app, a tab kept for hours)
    also updates itself: when it is opened again, or has been idle for a minute, it reloads into the new version,
    unless a mock exam is running or something has been typed that a reload would lose. */
-window.BLOOM_VERSION={v:'2026-12-30 20:31',note:'Movers & Flyers · phát âm tên và đánh vần'};
+window.BLOOM_VERSION={v:'2026-12-30 20:37',note:'Movers & Flyers · phát âm tên và đánh vần'};
 (function(){
   let newer='',last=Date.now();
   function draw(){const el=document.getElementById('appVer');if(!el)return;const V=window.BLOOM_VERSION;
@@ -15,7 +15,7 @@ window.BLOOM_VERSION={v:'2026-12-30 20:31',note:'Movers & Flyers · phát âm t�
       if(reg){const got=new Promise(r=>navigator.serviceWorker.addEventListener('controllerchange',()=>r(1),{once:true}));
         await reg.update().catch(()=>{});
         if(reg.installing||reg.waiting)await Promise.race([got,new Promise(r=>setTimeout(r,45000))]);
-        else if(window.caches){const l=await caches.match('/version.js'),t=l?await l.text():'';if(!t.includes("v:'2026-12-30 20:31'"))for(const k of await caches.keys())if(/^bloom-v/.test(k))await caches.delete(k)}}}
+        else if(window.caches){const l=await caches.match('/version.js'),t=l?await l.text():'';if(!t.includes("v:'2026-12-30 20:37'"))for(const k of await caches.keys())if(/^bloom-v/.test(k))await caches.delete(k)}}}
     catch(e){}
     /* give the learner a calm moment: wait up to 20 seconds for a pause before reloading */
     for(let i=0;ok&&!ok()&&i<20;i++)await new Promise(r=>setTimeout(r,1000));
@@ -25,7 +25,7 @@ window.BLOOM_VERSION={v:'2026-12-30 20:31',note:'Movers & Flyers · phát âm t�
     for(const f of document.querySelectorAll('textarea,input[type=text],input:not([type])'))if(f.value&&f.value.trim().length>2&&f.offsetParent)return false;return true}
   function safe(){try{if(sessionStorage.getItem('bloom-autoup')===newer)return false}catch(e){}return free()}
   function auto(){if(!newer||!safe())return;try{sessionStorage.setItem('bloom-autoup',newer)}catch(e){}update(()=>free()&&Date.now()-last>2500)}
-  function check(then){fetch('/version.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/v:'2026-12-30 20:31']+)'/.exec(t||'');newer=m&&m[1]!==window.BLOOM_VERSION.v?m[1]:'';draw();if(then)then()}).catch(()=>draw())}
+  function check(then){fetch('/version.js?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const m=/v:'2026-12-30 20:37']+)'/.exec(t||'');newer=m&&m[1]!==window.BLOOM_VERSION.v?m[1]:'';draw();if(then)then()}).catch(()=>draw())}
   document.addEventListener('click',e=>{if(e.target.id!=='appVerUp')return;e.preventDefault();update()});
   ['pointerdown','keydown','scroll'].forEach(t=>addEventListener(t,()=>{last=Date.now()},{passive:true,capture:true}));
   addEventListener('load',()=>{draw();check(auto)});

@@ -2924,7 +2924,7 @@
     },
     "movers-02-2": {
       "file": "/audio/young/movers-02-2.mp3",
-      "duration": 106.792,
+      "duration": 106.96,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -2938,22 +2938,23 @@
           "timings": [
             {
               "letter": "A",
-              "start": 35.92,
-              "end": 36.22
+              "start": 35.8477,
+              "end": 36.1477
             },
             {
               "letter": "V",
-              "start": 36.65,
-              "end": 37.5124
+              "start": 36.6977,
+              "end": 37.5601
             },
             {
               "letter": "A",
-              "start": 37.9424,
-              "end": 38.2424
+              "start": 38.1101,
+              "end": 38.4101
             }
           ]
         }
-      ]
+      ],
+      "namePronunciationRevision": 2
     },
     "movers-02-3": {
       "file": "/audio/young/movers-02-3.mp3",
@@ -3131,7 +3132,7 @@
     },
     "movers-04-2": {
       "file": "/audio/young/movers-04-2.mp3",
-      "duration": 106.55,
+      "duration": 106.75,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3145,27 +3146,28 @@
           "timings": [
             {
               "letter": "M",
-              "start": 35.995,
-              "end": 36.365
+              "start": 36.195,
+              "end": 36.565
             },
             {
               "letter": "A",
-              "start": 36.795,
-              "end": 37.095
+              "start": 36.995,
+              "end": 37.295
             },
             {
               "letter": "Y",
-              "start": 37.525,
-              "end": 37.845
+              "start": 37.725,
+              "end": 38.045
             },
             {
               "letter": "A",
-              "start": 38.275,
-              "end": 38.575
+              "start": 38.475,
+              "end": 38.775
             }
           ]
         }
-      ]
+      ],
+      "namePronunciationRevision": 2
     },
     "movers-04-3": {
       "file": "/audio/young/movers-04-3.mp3",
@@ -3348,7 +3350,7 @@
     },
     "movers-06-2": {
       "file": "/audio/young/movers-06-2.mp3",
-      "duration": 106.642,
+      "duration": 106.722,
       "status": "ai",
       "language": "en-GB",
       "voices": "Kokoro-82M · George, Emma and Isabella",
@@ -3362,22 +3364,23 @@
           "timings": [
             {
               "letter": "I",
-              "start": 36.02,
-              "end": 36.25
+              "start": 35.8593,
+              "end": 36.0893
             },
             {
               "letter": "V",
-              "start": 36.68,
-              "end": 37.5424
+              "start": 36.6393,
+              "end": 37.5017
             },
             {
               "letter": "Y",
-              "start": 37.9724,
-              "end": 38.2924
+              "start": 38.0517,
+              "end": 38.3717
             }
           ]
         }
-      ]
+      ],
+      "namePronunciationRevision": 2
     },
     "movers-06-3": {
       "file": "/audio/young/movers-06-3.mp3",
@@ -4957,5 +4960,5 @@
     }
   },
   "spellingRevision": 3,
-  "namePronunciationRevision": 1
+  "namePronunciationRevision": 2
 }
