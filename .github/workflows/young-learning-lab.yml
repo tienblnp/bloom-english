@@ -1,0 +1,65 @@
+name: Build and test Young Learners practice lab
+on:
+  push:
+    branches: [upgrade-yle-learning-lab-20261230]
+    paths: ['young-learners.js','sw.js','version.js','tools/build-young-cues.py','tools/test-young-lab.mjs','.github/workflows/young-learning-lab.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+jobs:
+  stage:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            young-art.js
+            young-learners.js
+            sw.js
+            version.js
+            tools/build-young-cues.py
+            tools/test-young-lab.mjs
+            tools/young-spelling-review.json
+            tools/young-audio-export.mjs
+            tools/test-young-audio-routing.cjs
+            tools/test-young-quality-data.cjs
+            audio/young
+          sparse-checkout-cone-mode: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: letter-bank
+          path: letter-bank
+          run-id: 52752946567
+          github-token: ${{ github.token }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          command -v ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y ffmpeg)
+          python -m pip install 'numpy<3'
+          python tools/build-young-cues.py
+          node --check young-learners.js
+          node --check sw.js
+          node --check version.js
+          node tools/test-young-audio-routing.cjs
+          node tools/test-young-quality-data.cjs
+      - run: |
+          npm install --no-package-lock --no-save playwright@1.57.0
+          npx playwright install --with-deps chromium
+          node tools/test-young-lab.mjs
+      - name: Stage verified cues and standalone letters
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse audio/young/cues.json audio/young/letters/
+          git diff --cached --quiet || git commit -m "Add 1000 verified question cues and 26 UK letter clips"
+          git push origin HEAD:${{ github.ref_name }}
