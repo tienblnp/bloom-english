@@ -38,7 +38,10 @@ def synth(text,speed):
 # recognizer's prompt identifies the *style* only, not the target letter.
 silence=np.zeros(round(.35*RATE),np.float32)
 first=load("M");last=load("X")
-carrier=normalize(synth("Please write down the letter",.88))
+carrier=synth("Write the letter",.91)
+active=np.flatnonzero(np.abs(carrier)>.004)
+carrier=carrier[max(0,active[0]-1200):min(len(carrier),active[-1]+1201)]
+assert carrier.ndim==1 and len(carrier)>RATE*.3
 def decode(a,mode):
     if mode=="letters":x=np.concatenate([first,silence,a,silence,last,silence])
     else:x=np.concatenate([carrier,np.zeros(round(.12*RATE),np.float32),a,silence])
