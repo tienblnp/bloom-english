@@ -1,0 +1,60 @@
+name: Examiner and advanced listening audio
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["British English listening audio"]
+    types: [completed]
+permissions:
+  contents: read
+concurrency:
+  group: extra-learning-audio
+  cancel-in-progress: true
+jobs:
+  render:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    timeout-minutes: 80
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          filter: blob:none
+          sparse-checkout: |
+            young-data.js
+            young-bank.js
+            enhance-data.js
+            tools/extra-audio-export.mjs
+            tools/extra-audio-render.py
+            sw.js
+            version.js
+            audio/young/examiner
+            audio/applied
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y espeak-ng ffmpeg
+          python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.6.0
+          python -m pip install 'kokoro==0.9.4' 'misaki[en]' 'numpy<3'
+      - name: Render examiner and accent-specific lessons
+        run: python tools/extra-audio-render.py
+      - name: Publish complete audio
+        run: |
+          mkdir -p audio/young/examiner audio/applied
+          cp extra-audio/examiner/* audio/young/examiner/
+          cp extra-audio/applied/* audio/applied/
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          const time=new Date(Date.now()+7*3600000).toISOString().slice(0,16).replace('T',' ');
+          fs.writeFileSync('version.js',fs.readFileSync('version.js','utf8').replace(/v:'[^']+'/,"v:'"+time+"'").replace(/note:'[^']*'/,"note:'Audio AI · câu hỏi giám khảo và nghe nâng cao'"));
+          fs.writeFileSync('sw.js',fs.readFileSync('sw.js','utf8').replace(/const VERSION='bloom-v(\d+)'/,(_,v)=>"const VERSION='bloom-v"+(+v+1)+"'"));
+          JS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audio/young/examiner audio/applied sw.js version.js
+          git diff --cached --quiet || git commit -m "Publish British examiner prompts and UK/US advanced listening AI clips"
+          git push origin HEAD:main

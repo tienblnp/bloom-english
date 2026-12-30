@@ -64,7 +64,7 @@ function draw(){if(!root)return;const o=read(),d=today(),g=goalNow(o),m=minsOn(o
   <div class="gl-goals"><span class="muted">${L('Mỗi ngày','Per day')}:</span>${GOALS.map(v=>`<button class="${v===g?'':'ghost'}" data-glgoal="${v}">${v}′</button>`).join('')}</div>
   <div class="gl-week">${days.map(k=>{const mm=minsOn(o,k),ok=met(o,k);return `<div class="${k===d?'td':''}" title="${mm} ${L('phút','min')}"><span>${mm||''}</span><i class="${ok?'ok':''}" style="height:${Math.round(Math.max(4,mm/mx*56))}px"></i><span>${DOW()[new Date(k+'T12:00:00').getDay()]}</span></div>`}).join('')}</div>
   <p class="muted" style="margin:10px 0 0;font-size:14.5px">${L('Tính thời gian bạn đang học trên trang (có chạm, gõ, cuộn hoặc đang nghe trong 1 phút gần nhất). ','Counts time you are actively studying here (a tap, key, scroll or audio in the last minute). ')}<a href="#home" data-jump="remCard">⏰ ${L('Đặt giờ nhắc học trên điện thoại','Set a daily reminder on your phone')}</a></p></div>`}
-root&&root.addEventListener('click',e=>{const b=e.target.closest('[data-glgoal]');if(!b)return;const o=read(),v=+b.dataset.glgoal;o.g[Date.now()]=v;write(o);draw();try{B.renderHome()}catch(er){}toast(L('Mục tiêu mới: '+v+' phút mỗi ngày','New goal: '+v+' minutes a day'))});
+root&&root.addEventListener('click',e=>{const b=e.target.closest('[data-glgoal]');if(!b)return;const o=read(),v=+b.dataset.glgoal;o.g[Date.now()]=v;write(o);draw();try{B.renderHome();window.DAY_PLAN?.()}catch(er){}toast(L('Mục tiêu mới: '+v+' phút mỗi ngày','New goal: '+v+' minutes a day'))});
 window.GOAL_STREAK=()=>streak();
 window.GOAL_DRAW=draw;
 window.BLOOM_GOAL={read,streak,best:()=>best(read()),met:d=>reached(read(),d),minsOn:d=>minsOn(read(),d||today()),goal:()=>goalNow(read()),flush};

@@ -255,6 +255,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 .badge{display:inline-block;background:var(--rose2);border-radius:999px;padding:2px 12px;font-size:15px;font-weight:800}
 </style>
 <section class="view wrap" id="v-listen">
+<p class="card"><a href="#lab" data-jump="enhance:listen" data-en="Deep listening: inference, dictation and shadowing →">Nghe chuyên sâu: suy luận, chép lời và shadowing →</a></p>
 <h2 data-en="Listening · Podcast Café">Nghe · Podcast Café</h2>
 <p class="muted" data-en="Press play, answer the questions, and only then read the transcript. You can change the speed.">Bấm nghe, trả lời câu hỏi, rồi mới xem lời thoại. Có thể chỉnh tốc độ đọc.</p>
 <p><a href="#c1" data-jump="c1listen" data-en="New: 10 long C1 listenings (4–5 minutes) with gist, detail, inference and attitude questions →">Mới: 10 bài nghe C1 dài (4–5 phút) với câu hỏi ý chính, chi tiết, suy luận và thái độ →</a></p>
@@ -295,6 +296,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 @keyframes pulse{50%{box-shadow:0 0 0 8px color-mix(in srgb,var(--bad) 25%,transparent)}}
 </style>
 <section class="view wrap" id="v-speak">
+<p class="card"><a href="#lab" data-jump="enhance:debate" data-en="Critical thinking and debate →">Tư duy tiếng Anh và luyện tranh luận →</a></p>
 <h2 data-en="Speaking · Mirror Talk">Nói · Mirror Talk</h2>
 <p class="muted" data-en="Draw a prompt, prepare for 1 minute, speak for 2. If your browser allows it, press the mic to turn your speech into text and get feedback.">Rút một đề, chuẩn bị 1 phút, nói 2 phút. Nếu trình duyệt cho phép, bấm micro để chuyển lời nói thành chữ và nhận nhận xét.</p>
 <div id="pronRoot"></div>
@@ -397,6 +399,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 .stats b{display:block;font-size:26px;font-family:"Baloo 2",sans-serif;font-weight:700}
 </style>
 <section class="view wrap" id="v-write">
+<p class="card"><a href="#lab" data-jump="enhance:revision" data-en="Writing revision: original → revise → reassess →">Viết nâng cao: bản gốc → tự sửa → chấm lại →</a></p>
 <h2 data-en="Writing · Writing Journal">Viết · Writing Journal</h2>
 <p class="muted" data-en="Pick a task, write, and use the C1 linkers on the side. The counter checks length, linkers and repeated words as you go.">Chọn đề, viết bài, dùng các từ nối C1 bên cạnh. Bộ đếm tự kiểm tra độ dài, từ nối và từ lặp.</p>
 <div class="grid2">
@@ -630,9 +633,9 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <section class="view wrap" id="v-map"><div id="mapRoot"></div></section>
 <section class="view wrap" id="v-cam"><div id="camRoot"></div></section>
 <section class="view wrap" id="v-tools"><div id="toolsRoot"></div></section>
-<section class="view wrap" id="v-lab"><div id="labRoot"></div></section>
+<section class="view wrap" id="v-lab"><div id="labRoot"></div><div id="enhanceRoot"></div></section>
 <section class="view wrap" id="v-mock"><div id="mockRoot"></div></section>
-<section class="view wrap" id="v-work"><div id="workRoot"></div></section>
+<section class="view wrap" id="v-work"><p class="card"><a href="#lab" data-jump="enhance:teacher" data-en="Practise real classroom scenarios →">Luyện tình huống giáo viên thực tế →</a></p><div id="workRoot"></div></section>
 <section class="view wrap" id="v-mist">
 <h2 data-en="Mistake notebook">Sổ lỗi sai</h2>
 <p class="muted" data-en="Every question you answer wrong in lessons, the monthly test and practice tests is saved here. Get it right and it comes back after 1, 3, 7, 14 and 30 days; five in a row and it counts as mastered.">Mọi câu bạn làm sai trong bài học, bài kiểm tra tháng và đề luyện thi đều được lưu ở đây. Làm đúng thì câu sẽ quay lại sau 1, 3, 7, 14 rồi 30 ngày; đúng 5 lần liên tiếp là coi như đã nắm vững.</p>
@@ -642,7 +645,7 @@ body{padding-bottom:calc(62px + env(safe-area-inset-bottom))}#toast,.arcCombo{ma
 <h2 data-en="Progress charts">Biểu đồ tiến bộ</h2>
 <p class="muted" data-en="Your monthly test scores, words learned and mock exams over time.">Điểm kiểm tra tháng, số từ đã thuộc và điểm thi thử theo thời gian.</p>
 <div id="coachRoot"></div>
-<div id="progRoot"></div>
+<div id="progRoot"></div><div id="enhanceProgress"></div>
 <div id="badgeRoot"></div>
 </section>
 <section class="view wrap" id="v-exam">
@@ -1998,7 +2001,7 @@ if(window.claude&&claude.use){
    body.loading is on until the last file is in; then window.__ready is set and "bloom:ready" fires.
    New files go in this list and in CORE in sw.js. */
 (function(){
-const F='young-data.js young-bank.js young-art.js young-learners.js readings.js readings-c1-a.js readings-c1-b.js readings-c1-c.js grammar.js games2.js arcade3.js arcade2.js arcade.js exam-manifest.js exam-place.js exam-ielts.js exam-vstep.js exam-cae.js exam-vocab.js writing-drills.js mistakes.js ai-log.js ai-lab.js work-data.js teach-data.js work.js talk-data.js talk-media.js talk-adv.js talk-art.js talk.js talk-more.js pron-data.js pron.js models-write.js models-speak.js models.js goals.js exams.js c1-read.js c1-listen.js c1-read2.js c1-listen2.js c1-tasks.js level-test.js c1-ws.js c1-game.js c1-colloc.js c1-voices.js c1-path.js c1-plus.js daily-plan.js cloud.js dict-common.js wordtap.js progress.js review.js exam-index.js search.js mock-data.js voice.js coach.js mock.js lab-data.js lab.js real-data.js real.js map-data.js wordmap.js adapt.js readplus.js files.js cam.js tools.js daily.js audio/index.js audio/index-path.js audio/index-pron.js audio/index-talk.js audio/index-new.js'.split(' ');
+const F='young-data.js young-bank.js young-art.js young-learners.js readings.js readings-c1-a.js readings-c1-b.js readings-c1-c.js grammar.js games2.js arcade3.js arcade2.js arcade.js exam-manifest.js exam-place.js exam-ielts.js exam-vstep.js exam-cae.js exam-vocab.js writing-drills.js mistakes.js ai-log.js ai-lab.js work-data.js teach-data.js work.js talk-data.js talk-media.js talk-adv.js talk-art.js talk.js talk-more.js pron-data.js pron.js models-write.js models-speak.js models.js goals.js exams.js c1-read.js c1-listen.js c1-read2.js c1-listen2.js c1-tasks.js level-test.js c1-ws.js c1-game.js c1-colloc.js c1-voices.js c1-path.js c1-plus.js daily-plan.js cloud.js dict-common.js wordtap.js progress.js review.js exam-index.js search.js mock-data.js voice.js coach.js mock.js lab-data.js lab.js enhance-data.js enhance.js real-data.js real.js map-data.js wordmap.js adapt.js readplus.js files.js cam.js tools.js daily.js audio/index.js audio/index-path.js audio/index-pron.js audio/index-talk.js audio/index-new.js'.split(' ');
 let left=F.length,bad=0;
 const done=()=>{if(--left)return;window.__ready=Math.round(performance.now());document.body.classList.remove('loading');document.dispatchEvent(new Event('bloom:ready'));
   try{window.BLOOM&&BLOOM.renderHome()}catch(e){}

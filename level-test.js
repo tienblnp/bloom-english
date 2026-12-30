@@ -173,3 +173,199 @@ q:[{k:'gist',q:'What is the speaker\'s main point?',o:['Second-hand clothes shou
 write:{task:'Some people think that university education should be free for everyone. Write an essay (180–250 words) giving your opinion, with reasons and examples.'},
 speak:{task:'Talk for about two minutes: Describe a place in your town that has changed a lot. How has it changed, and do you think the changes are positive?'}}
 ];
+
+/* Three additional original monthly forms (D–F). Same item counts and section structure;
+   practice estimates, not equated or officially certified CEFR examinations. */
+(function(){
+const item=(q,right,d1,d2,d3,ex,i,k)=>{const o=[right,d1,d2,d3],n=i%4;return {q,o:o.slice(n).concat(o.slice(0,n)),a:(4-n)%4,ex,...(k?{k}:{})}};
+const bank=rows=>rows.map((x,i)=>item(...x,i));
+const comp=rows=>rows.map((x,i)=>{const [k,...r]=x;return item(...r,i,k)});
+const D={
+id:'D',
+vocab:bank([
+["The council hopes the measures will ___ the impact of flooding.","mitigate","magnify","misplace","multiply","mitigate an impact = giảm nhẹ tác động."],
+["The witness offered a ___ account that was consistent with the records.","credible","credulous","creditable","critical","credible = đáng tin cậy."],
+["The proposal is still ___; a final decision will be made next month.","tentative","inevitable","definitive","obsolete","tentative = chưa quyết định chính thức."],
+["We must ___ the needs of residents when redesigning the street.","take into account","take a toll on","take issue with","take pride in","take into account = cân nhắc."],
+["Her tone was deliberately ___ so as not to offend either group.","diplomatic","reckless","detached","rigid","diplomatic = khéo léo, có tính ngoại giao."],
+["Several factors ___ the team's disappointing results; no single cause explains them.","underlie","undergo","undertake","undermine","underlie = là nguyên nhân nền tảng."],
+["The company has yet to ___ its promise to improve accessibility.","fulfil","fill","fulfil with","fill in","fulfil a promise = thực hiện lời hứa."],
+["The book offers a ___ analysis rather than reducing the issue to two opposing camps.","nuanced","superficial","hasty","random","nuanced = có sắc thái, nhiều khía cạnh."],
+["There was a clear ___ between the two accounts of the incident.","discrepancy","discretion","disposal","distraction","discrepancy = sự khác biệt không nhất quán."],
+["Her argument was ___ enough to persuade several sceptics.","compelling","compulsive","compulsory","complacent","compelling = thuyết phục."],
+["The organisation must ___ limited resources to projects with the greatest impact.","allocate","accumulate","anticipate","accompany","allocate resources = phân bổ nguồn lực."],
+["Rather than argue indefinitely, both parties agreed to ___ a compromise.","reach","arrive","attain at","perform","reach a compromise = đạt thỏa hiệp."]
+]),
+grammar:bank([
+["Only after reading the full report ___ the scale of the problem.","did I realise","I realised","I did realise","had I realise","Only after đầu câu → đảo trợ động từ."],
+["Had the warning been clearer, they ___ the mistake.","might have avoided","might avoid","would avoid","had avoided","Đảo điều kiện quá khứ."],
+["It is vital that every applicant ___ the same information.","receive","receives","received","receiving","Subjunctive: it is vital that + base verb."],
+["The more carefully you plan, ___ likely you are to miss a step.","the less","less","the least","less than","The more ... the less."],
+["We objected to ___ the deadline without consultation.","being asked to change","be asked to change","having ask to change","to be asked to change","object to + V-ing."],
+["The report, ___ findings were disputed, was withdrawn.","whose","which","that","whom","whose + danh từ chỉ sở hữu."],
+["Not until the second meeting ___ an agreement.","did we reach","we reached","we did reach","we have reached","Not until đầu câu → đảo ngữ."],
+["She speaks as if she ___ the incident herself, although she was elsewhere.","had witnessed","has witnessed","would witness","will witness","as if trái thực tế quá khứ: had + P.P."],
+["I would rather you ___ the issue with me before telling the others.","discussed","discuss","will discuss","have discuss","would rather + subject + past simple."],
+["___ the heavy rain, the event went ahead.","Despite","Although","Even though","However","Despite + noun phrase."],
+["By the time the guests arrive, we ___ all the preparations.","will have completed","will complete yesterday","have completing","would have complete","future perfect."],
+["The documents are believed ___ in the archive last year.","to have been stored","to store","being stored","having stored","reporting passive + perfect infinitive."]
+]),
+reading:{t:'A second life for public buildings',p:`A town's former post office had stood empty for almost a decade when a group of residents proposed turning it into a shared workspace. The council had considered selling the property, arguing that maintaining an unused building was an expense it could no longer justify. The residents, however, saw an opportunity to create something that the local economy lacked: affordable space in which people could work, meet and learn.
+
+Converting an old public building is not simply a matter of repainting the walls. The post office's high ceilings made heating expensive, and the original layout offered little privacy. Rather than remove every historic feature, the group commissioned an architect to identify which changes were essential and which could wait. The result was a gradual conversion, with a warm, accessible room opening first while work continued elsewhere.
+
+The project also challenged expectations about who would use the building. Its first users were not predominantly entrepreneurs, as the council had assumed, but people working remotely for employers in other towns, retired residents teaching evening classes and parents who needed a quiet place to complete administrative tasks. The group's decision to rent desks by the hour, rather than require a monthly membership, was crucial in attracting this varied clientele.
+
+There is a danger of romanticising such initiatives. Volunteers can provide enthusiasm but cannot indefinitely replace professional maintenance, and a building that depends on a handful of committed individuals may become vulnerable when their circumstances change. A sustainable project needs realistic financial planning as well as public goodwill. Nevertheless, the post office shows that the value of a building need not be measured solely by the price it would fetch on the property market. Sometimes the most useful question is not what an asset is worth today, but what people could achieve with it tomorrow.`,q:comp([
+['gist','What is the text mainly about?','The opportunities and challenges of reusing an empty public building','The history of postal services','The advantages of working from home','The methods architects use to design offices','Toàn bài nói về tái sử dụng công trình công cộng.'],
+['detail','Why had the council considered selling the building?','Ongoing maintenance costs were difficult to justify.','The residents demanded that it be sold.','It was structurally unsafe.','There was no demand for office space.','Council considered maintenance an expense.'],
+['detail','How was the conversion carried out?','Essential areas opened before the full work was finished.','All historic features were removed first.','The building remained closed until every room was converted.','No professional advice was sought.','Gradual conversion; first room opened early.'],
+['inference','Why was hourly desk rental important?','It made the space accessible to people with different routines.','It prevented retired people from attending.','It made membership mandatory.','It eliminated the need for maintenance.','Không phải ai cũng cần thuê cả tháng.'],
+['vocab','In the final paragraph, “vulnerable” is closest in meaning to','at risk','well protected','profitable','deliberately deceptive','vulnerable = dễ gặp rủi ro.'],
+['tone','The writer is best described as','supportive but realistic about the difficulties','entirely opposed to community projects','angry with the council','uncritical of volunteering','Đánh giá tích cực nhưng nhận ra rủi ro.']
+])},
+listening:{t:'A talk about productive meetings',p:`Speaker: When our department first tried to reduce the number of meetings, we did something rather foolish. We imposed an arbitrary limit of thirty minutes on every meeting, whatever its purpose. The result was not greater efficiency. People simply finished their discussions by sending dozens of messages afterwards.
+
+Speaker: What made a difference was asking a different question. Instead of deciding how long a meeting should last, we asked what decision it needed to produce. If there was nothing to decide and the purpose was merely to share information, a short written update usually worked better. For genuinely complicated decisions, however, a longer conversation could save time in the end.
+
+Speaker: Another discovery surprised me. The quieter colleagues often had the most useful observations, but the format rewarded those who could think and speak quickly. We began sending a clear question before meetings so everyone could prepare. At the start we spent two minutes reading suggestions in silence. It felt awkward at first, but more people contributed and the discussion became noticeably more focused.
+
+Speaker: I do not claim this is a universal solution. Teams differ. What I would encourage you to do is measure the quality of the decisions rather than count the minutes spent in the room. A meeting that lasts an hour and prevents a month of confusion may represent an excellent use of time.`,q:comp([
+['gist','What is the main recommendation?','Evaluate meetings by the decisions they produce.','Limit every meeting to thirty minutes.','Require everyone to speak without preparation.','Replace all meetings with messages.','Đo chất lượng quyết định chứ không chỉ thời gian.'],
+['detail','What happened after the department introduced the time limit?','Discussion continued in messages afterwards.','No decisions were made at all.','The department cancelled written updates.','Quieter colleagues left the department.','People sent dozens of follow-up messages.'],
+['detail','What worked better for sharing information?','A short written update','An hour-long conversation','A silent vote','An individual interview','A short written update.'],
+['inference','Why did preparing questions in advance help quieter colleagues?','It gave them time to formulate their ideas.','It meant they no longer had to contribute.','It made every meeting shorter automatically.','It required them to lead every discussion.','Chuẩn bị giúp những người cần suy nghĩ trước.'],
+['vocab','What does “arbitrary” mean in this context?','Chosen without a clear justification','Especially demanding','Unusually expensive','Carefully calculated','arbitrary = tùy tiện, không căn cứ phù hợp.'],
+['tone','How does the speaker present the final advice?','As a useful principle rather than a rule for everyone','As the only acceptable way of managing staff','As an admission of complete failure','As a warning not to organise meetings','Không khẳng định giải pháp cho mọi nhóm.']
+])},
+write:{task:'Some employers are considering replacing most routine meetings with written communication. Write an essay (180–250 words) evaluating the benefits and limitations and giving your own recommendation.'},
+speak:{task:'Talk for about two minutes: Describe a time when a small change made a big difference to a group. Explain the original problem, the change and the result.'}
+};
+const E={
+id:'E',
+vocab:bank([
+["The workshop is designed to ___ collaboration between teachers from different schools.","facilitate","fabricate","frustrate","fracture","facilitate = tạo điều kiện."],
+["The evidence is insufficient to ___ a direct link between the two events.","establish","establishing","estimation","execute","establish a link = xác lập mối liên hệ."],
+["The changes are likely to have far-reaching ___ for future generations.","implications","invitations","inclinations","interruptions","implications = hệ quả."],
+["There is an ___ tension between speed and accuracy in this task.","inherent","inherited","incidental","indifferent","inherent = vốn có."],
+["The design was ___ on securing permission from the owner.","contingent","consistent","confident","conscious","contingent on = phụ thuộc vào."],
+["We cannot ___ the possibility that the results arose by chance.","rule out","rule over","run through","run into","rule out = loại trừ khả năng."],
+["Her explanation was highly ___: she admitted what she knew and what she did not.","transparent","transient","transitive","transformed","transparent = minh bạch."],
+["The figures should be interpreted with ___, as the sample was small.","caution","certainty","constraint","conviction","with caution = thận trọng."],
+["The extra savings will ___ the initial cost, compensating for it completely.","offset","overtake","outlive","oversee","offset a cost = bù chi phí."],
+["The author ___ the importance of context rather than individual choice alone.","emphasises","embarks","emerges","enlists","emphasise = nhấn mạnh."],
+["It is difficult to ___ their conflicting expectations.","reconcile","reassure","reproduce","recruit","reconcile = dung hòa."],
+["The event was cancelled at short ___ because the venue became unavailable.","notice","attention","warningly","termly","at short notice = báo trước rất gấp."]
+]),
+grammar:bank([
+["No sooner ___ the announcement been made than the phones began ringing.","had","has","was","did","No sooner had + S + P.P. + than."],
+["If it ___ for your advice, I would still be making the same mistake.","had not been","were not be","would not be","has not been","điều kiện hỗn hợp."],
+["Much as I ___ the idea, I doubt we can afford it.","like","would liked","liking","to like","Much as + clause = mặc dù."],
+["The policy applies to anyone ___ to the programme.","admitted","admitting to be","admit","having admit","Mệnh đề quan hệ rút gọn bị động."],
+["You need not ___ all the copies; we already had enough.","have printed","print yesterday","printing","be print","need not have + P.P. = lẽ ra không cần."],
+["Were the timetable ___, more people might attend.","altered","alter","altering","to altered","Were + subject + past participle."],
+["She is accustomed to ___ questions from a large audience.","answering","answer","to answer","answered","be accustomed to + V-ing."],
+["___ difficult the task may be, we must give it a fair attempt.","However","Although","Despite","Whereas","However + adjective + clause."],
+["The manager insisted on the issue ___ at the next meeting.","being discussed","to discuss","to be discuss","discuss","insist on + noun + V-ing passive."],
+["I wish I ___ more attention when she explained the process yesterday.","had paid","paid now","would pay yesterday","have paid","wish + past perfect: hối tiếc quá khứ."],
+["Not only ___ the room, but they also repaired the equipment.","did they clean","they cleaned","they had cleaned","were they clean","Not only đầu câu dùng đảo ngữ."],
+["The software enables users ___ data without specialist knowledge.","to analyse","analysing","analyse to","analysis","enable + object + to infinitive."]
+]),
+reading:{t:'Learning by explaining',p:`A student who can recognise the correct definition of a concept may nevertheless struggle when asked to explain it to another person. Recognition and explanation place different demands on memory. The former may require only identifying a familiar phrase; the latter requires selecting relevant ideas, organising them and anticipating what a listener might misunderstand.
+
+Some teachers ask pupils to prepare a short explanation for an imaginary novice. The exercise is not intended to turn every pupil into a polished lecturer. Its purpose is to expose gaps in understanding. During preparation, learners often discover that a statement they had memorised does not explain why something happens. They may then return to the source material with a more precise question in mind.
+
+There are limitations. Explaining an unfamiliar topic before learning enough about it can produce confident but inaccurate accounts, especially if no feedback follows. A useful explanation exercise therefore combines independent effort with access to reliable material and a chance to revise. The aim is not to reward fluency alone but to improve the quality of reasoning.
+
+One school experimented with having students explain mathematical procedures in pairs. Initially, some simply recited the instructions in their notebooks. The teachers changed the task: the listener had to ask what would happen if one of the conditions changed. This prompted the speaker to distinguish steps that were essential from those that applied only to the original example.
+
+The benefits are unlikely to come from speaking itself. A carefully written explanation can serve much the same purpose. What matters is the requirement to make knowledge coherent for another person. Done well, explanation is not an alternative to studying; it is a way of finding out what still needs to be studied.`,q:comp([
+['gist','What is the author’s main point?','Explaining ideas can reveal gaps and improve understanding.','Students should replace teachers during lessons.','Memory is unnecessary for learning.','All written examinations should be abolished.','Giải thích giúp phát hiện lỗ hổng hiểu biết.'],
+['detail','Why do teachers ask pupils to explain to an imaginary novice?','To reveal what they do not yet understand','To prepare them for professional lectures','To prevent them from using source material','To make their vocabulary more formal','Its purpose is to expose gaps.'],
+['inference','Why can explaining too early be problematic?','Learners may confidently repeat misconceptions.','Learners will always forget definitions.','It prevents feedback from being given.','It makes all pupils too quiet.','Confident but inaccurate accounts.'],
+['detail','What change did the maths teachers make?','Listeners asked how changes in conditions affected the solution.','Speakers had to memorise longer instructions.','Students worked entirely alone.','The original procedures were removed from notebooks.','Listener asked what would happen if conditions changed.'],
+['vocab','“Coherent” most nearly means','logically connected and clear','highly unusual','deliberately incomplete','memorised word for word','coherent = mạch lạc.'],
+['tone','What is the writer’s view of the method?','Useful when combined with preparation and feedback','Suitable only for pupils who enjoy public speaking','Obviously ineffective in every context','A substitute for all conventional learning','Cần độc lập, tài liệu và phản hồi.']
+])},
+listening:{t:'Why we repair things',p:`Speaker: A neighbour recently asked why I still keep a very old radio. It is certainly not valuable to a collector, and I could replace it for less than the cost of repairing it. But each time I had it repaired, I learned something about how it worked. Gradually, an object I had once taken for granted became something I understood.
+
+Speaker: That experience is one reason I joined a community repair group. People often think our aim is to fix everything brought through the door. In reality some repairs are impractical or unsafe, and we tell visitors honestly when a replacement is the sensible option. The real aim is to give people a chance to make an informed decision.
+
+Speaker: One interesting result is that visitors sometimes return to help even if their original item could not be repaired. They enjoyed having someone explain the problem rather than simply being told that a new product was needed. Knowledge can be shared even when an object cannot be saved.
+
+Speaker: I would not pretend a few volunteers can solve the global problem of waste. Better product design and access to spare parts are far more significant. Still, local repair groups can encourage a different expectation: that the things we buy should be understandable, maintainable and, when possible, worth keeping.`,q:comp([
+['gist','What is the speaker’s main purpose?','Explain how repair can build knowledge and informed choices','Persuade everyone never to buy new objects','Advertise expensive antique radios','Argue that volunteers can eliminate waste worldwide','Hiểu đồ vật và quyết định sáng suốt.'],
+['detail','Why does the speaker value the old radio?','Repairing it has helped the speaker understand it.','It is extremely valuable to collectors.','Repairs are always cheaper than replacement.','It is the only radio available.','Learned how it worked.'],
+['detail','What does the group do when repair is unsafe?','It honestly recommends replacement when appropriate.','It hides the problem from visitors.','It charges a higher fee.','It refuses to discuss the object.','Inform visitors honestly.'],
+['inference','Why do some visitors return despite unsuccessful repairs?','They valued the learning and explanation.','They were forced to volunteer.','They expected their original item back.','They wanted to buy new products.','Knowledge can be shared even when an object cannot be saved.'],
+['vocab','“Taken for granted” means','accepted without appreciating or questioning it','lent to a stranger','purchased using a grant','repaired immediately','take for granted = xem là hiển nhiên.'],
+['tone','How does the speaker regard the wider impact of repair groups?','Realistic about limits but positive about their local value','Certain they will solve all environmental problems','Dismissive of product design','Unwilling to acknowledge any benefits','Không phóng đại, đánh giá vai trò địa phương.']
+])},
+write:{task:'Some believe that schools should devote more time to practical skills, while others prioritise academic subjects. Write an essay (180–250 words) discussing both views and your position.'},
+speak:{task:'Talk for about two minutes: Describe something you learned by explaining it to another person. What did you discover about your own understanding?'}
+};
+const F={
+id:'F',
+vocab:bank([
+["The new evidence ___ the claim that the project had failed entirely.","contradicts","contributes","contracts","conducts","contradict a claim = mâu thuẫn với khẳng định."],
+["She was ___ to agree until the risks had been properly assessed.","reluctant","reliable","resilient","resourceful","reluctant = miễn cưỡng."],
+["A sudden change in demand caught the company ___ guard.","off","on","out of","away from","catch someone off guard = làm bất ngờ."],
+["We must draw a clear ___ between evidence and speculation.","distinction","destination","distraction","discipline","draw a distinction = phân biệt."],
+["His explanation was so ___ that several listeners interpreted it differently.","ambiguous","authentic","accurate","articulate","ambiguous = mơ hồ nhiều cách hiểu."],
+["The reforms were intended to ___ inequalities in access.","address","announce","assume","assign","address an issue = xử lý vấn đề."],
+["Before drawing conclusions, consider whether the sample is ___.","representative","repetitive","restrictive","responsive","representative = có tính đại diện."],
+["The group was highly ___, recovering quickly from several setbacks.","resilient","reluctant","redundant","remote","resilient = có khả năng phục hồi."],
+["A good teacher can ___ students’ curiosity without giving away the answer.","stimulate","simulate","stipulate","summarise","stimulate curiosity = kích thích tò mò."],
+["The agreement is ___ to revision if costs increase unexpectedly.","subject","suspect","subsequent","subtle","subject to = phụ thuộc, có thể bị thay đổi."],
+["The speaker made a ___ observation that challenged a common assumption.","perceptive","permissive","persistent","prescriptive","perceptive = sắc sảo, tinh ý."],
+["A single anecdote may be interesting but it is not ___ evidence of a general trend.","conclusive","convenient","concurrent","consequent","conclusive evidence = bằng chứng kết luận."]
+]),
+grammar:bank([
+["Little ___ how much the decision would affect her future.","did she know","she knew","she did know","was she know","Little đầu câu → đảo ngữ."],
+["Had it not been for the map, we ___ long ago.","would have got lost","would get yesterday","had got lost","will have got lost","Điều kiện loại 3 đảo ngữ."],
+["The director would sooner the team ___ the results privately.","discussed","discusses","will discuss","to discuss","would sooner + subject + past form."],
+["It's high time the committee ___ a decision.","made","makes","will make","has making","It is high time + past simple."],
+["He was accused of ___ the data without permission.","having copied","copy","to copy","had copied","accuse of + V-ing; perfect gerund."],
+["What surprised me most ___ how quickly everyone adapted.","was","were","are","have been","What-clause chủ ngữ số ít."],
+["We will proceed with the plan, ___ that all members approve it.","provided","despite","whereas","although of","provided that = với điều kiện."],
+["The exhibition is said ___ over a million visitors so far.","to have attracted","attracting","to attract yesterday","having attracted","reporting verb + perfect infinitive."],
+["Rarely ___ such a thoughtful response to a difficult question.","have I heard","I have heard","I heard","did I heard","Rarely đầu câu đảo ngữ."],
+["The report was criticised for ___ a crucial distinction.","failing to make","fail to make","failed making","to fail make","for + V-ing."],
+["___ I agree with the principle, I question the proposed method.","While","Despite","In spite","Nonetheless of","While + clause diễn đạt tương phản."],
+["She had her presentation ___ by a colleague before the conference.","reviewed","review","to review","reviewing","have something done."]
+]),
+reading:{t:'The usefulness of uncertainty',p:`In a culture that often rewards decisive answers, admitting uncertainty can feel like admitting weakness. Yet in fields where evidence is incomplete, uncertainty is an essential part of careful reasoning. The challenge is not to eliminate doubt altogether but to distinguish reasonable caution from an unwillingness to decide.
+
+Consider a business testing a new service. Early customers may react enthusiastically, but they are unlikely to represent everyone who might eventually use it. If managers treat that enthusiasm as conclusive evidence, they risk expanding too quickly. On the other hand, waiting for perfect information would make almost every new initiative impossible. A staged rollout, in which initial findings determine the next test, can reconcile these competing demands.
+
+The language used to describe evidence matters as well. Saying that a study “proves” something when it merely suggests a pattern can change how an audience understands the result. Careful qualifications need not make communication vague. A researcher can state that a relationship was observed in a particular group, then explain why it may or may not apply elsewhere. Such language is more precise than a confident universal claim.
+
+Uncertainty also has a social dimension. When people are punished for changing their minds, they become reluctant to acknowledge mistakes. Organisations can instead treat a revised judgement as valuable when it follows from new evidence. This does not mean every reversal is admirable; someone who repeatedly abandons commitments for convenience should still be challenged.
+
+The most useful attitude, then, is not endless hesitation but disciplined flexibility. Decisions should be made with the information available, the assumptions should be made explicit, and the point at which a decision will be reconsidered should be clear. Confidence is most valuable when it reflects the strength of the evidence rather than the volume of the person speaking.`,q:comp([
+['gist','What argument is developed throughout the text?','Uncertainty can support sound decisions if managed carefully.','Decisions should be postponed until all doubt disappears.','Confident speakers are always the most reliable.','Businesses should avoid experimenting with new services.','Bài nhấn mạnh sự thận trọng và hành động linh hoạt.'],
+['detail','What is a risk when a business tests a new service?','Early customers may not represent future users.','Early customers always dislike the service.','Managers cannot make further tests.','The entire market must participate immediately.','Early enthusiasm not representative.'],
+['inference','Why does the writer recommend staged rollout?','It enables action while creating opportunities to learn.','It guarantees that errors will never occur.','It makes the initial evidence irrelevant.','It avoids the need to decide at all.','Thử có kiểm soát rồi điều chỉnh.'],
+['detail','How should researchers describe limited findings?','Specify the group and qualify how far results apply.','Use the word “proves” for every pattern.','Avoid reporting relationships entirely.','Make an unqualified universal claim.','Nêu phạm vi và giới hạn.'],
+['vocab','“Disciplined flexibility” most nearly refers to','changing decisions in a reasoned, structured way','accepting every new opinion','following rules without exception','refusing to make commitments','Linh hoạt có nguyên tắc, dựa vào bằng chứng.'],
+['tone','What is the tone of the final paragraph?','Balanced and practical','Sarcastic and dismissive','Fearful and pessimistic','Triumphant and absolute','Kết luận cân bằng, thực tế.']
+])},
+listening:{t:'Designing a better noticeboard',p:`Speaker: When I was asked to redesign the noticeboard at our community centre, I assumed the task was mainly decorative. I collected examples of attractive posters, chose a new colour scheme and suggested replacing the old board. Then I watched people actually using it.
+
+Speaker: Most visitors wanted one of three things: the date of the next class, the location of an event or a telephone number. They rarely read an entire announcement. The biggest problem was not that the posters looked old; it was that the important information was often buried in a dense paragraph.
+
+Speaker: We introduced a common format: event name, date, location and contact details at the top, followed by a short explanation. Some organisers objected that this would make different activities look too similar. Our compromise was to standardise only the placement of essential information. Organisers could still choose their design and wording elsewhere.
+
+Speaker: We tested the new version by asking a few first-time visitors to find specific classes without help. They were much faster, although some struggled to read the smaller print. We increased its size rather than celebrate immediately. I learned that a design is not successful just because its creator likes it. It is successful when people can do what they came to do.`,q:comp([
+['gist','What lesson did the speaker learn?','Effective design should be evaluated by users’ needs.','All posters should use identical colours.','Visitors prefer long paragraphs.','Attractive decorations are always the main priority.','Thiết kế theo công việc người dùng cần làm.'],
+['detail','What information did visitors normally seek?','Dates, locations or phone numbers','The names of poster designers','The history of the centre','Detailed reviews of each event','Three kinds: date/location/contact.'],
+['detail','What was the compromise with organisers?','Standardise essential information placement but leave other choices open.','Replace every poster with the same complete design.','Remove contact details.','Let organisers place information anywhere.','Standardise only placement of essentials.'],
+['inference','Why did the speaker observe people before redesigning?','To discover needs that appearance alone would not reveal.','To identify the most popular colour scheme.','To count how many posters were stolen.','To prevent visitors from reading.','Quan sát để biết vấn đề thực của người dùng.'],
+['detail','What further change was made after testing?','The smaller text was enlarged.','All classes were cancelled.','The telephone numbers were deleted.','The old board was restored.','They increased print size.'],
+['tone','The speaker is primarily','reflective and focused on practical improvement','defensive about their first design','critical of visitors for not reading carefully','certain every decision was perfect','Nhìn lại kinh nghiệm và cải tiến.']
+])},
+write:{task:'Public institutions increasingly offer services online. Write an essay (180–250 words) considering how they can improve convenience without excluding people who have limited access to technology.'},
+speak:{task:'Talk for about two minutes: Describe a decision you made when you did not have all the information. Explain how you handled uncertainty and what happened.'}
+};
+window.LEVEL_TEST.push(D,E,F);
+})();

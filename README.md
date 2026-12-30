@@ -62,3 +62,12 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - `api/_llm.js` – kết nối cổng API / gateway client
 - `api/grade.js` – hàm Vercel chấm bài bằng AI / Vercel function for AI feedback
 - `sw.js`, `manifest.webmanifest`, `icons/` – app cài được và dùng offline / installable offline app
+
+### Bloom English nâng cấp · 2026-12-30
+
+- Lộ trình mỗi ngày khớp mục tiêu 10, 15, 20, 30, 45 hoặc 60 phút; giữ nguyên cơ chế ưu tiên từ đến hạn, lỗi sai, bài kiểm tra tháng và lộ trình 48 tuần.
+- Luyện AI có chế độ rảnh tay (tự gửi sau khoảng hai giây ngừng nói), chỉ bật khi người học chủ động chọn; nhận dạng và giọng phản hồi dùng khả năng có sẵn của thiết bị. AI chấm bản chữ, không phải âm vị.
+- Phòng luyện → Ứng dụng C1: 24 câu chọn từ và đặt câu, 12 bài nghe suy luận/chép lời/shadowing, viết theo bản gốc–bản sửa, 12 chủ đề phản biện và 12 tình huống giáo viên. Dữ liệu luyện mới đi vào tiến độ riêng và lịch sử AI/sổ lỗi hiện có. Đây là luyện tập, không phải chứng nhận trình độ chính thức.
+- Kiểm tra tháng có 6 bộ luân phiên (cùng cấu trúc, không phải các đề đã hiệu chuẩn psychometric).
+- Young Learners: quy trình GitHub Actions tạo MP3 cho đúng 200 Listening Part dùng Kokoro-82M, British English, giọng Emma/George. Kịch bản lấy trực tiếp từ bộ đề đã có, không tạo lại nội dung hoặc thay đổi đáp án. Chỉ publish manifest khi đủ file, kiểm tra hash lời thoại, codec và duration. Các Part chưa có file tiếp tục dùng giọng thiết bị. Khi workflow này hoàn tất, workflow bổ sung tạo MP3 giám khảo và các bài nghe UK/US mới; bài giọng Úc vẫn dùng thiết bị khi không có audio thu sẵn.
+- Test cục bộ: `node tools/test-applied.cjs` (lộ trình, các màn luyện, cấu trúc đề). Workflow âm thanh: `British English listening audio` và `Examiner and advanced listening audio` trong GitHub Actions. Cần kiểm tra tai người chất lượng phát âm để sử dụng như bài luyện Cambridge; tất cả nội dung tự soạn, không phải audio chính thức của Cambridge.

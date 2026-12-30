@@ -83,7 +83,7 @@ const SC3=[
  {id:'g-story',ic:'📖',t:['Viết tiếp câu chuyện','Story chain'],you:'a co-writer. You and the player tell a story in turns, two sentences each. '+PLAY+'Add one surprise every other turn, use what the player wrote, and after eight turns help bring the story to an end',me:'the other writer',aim:'continue the story with linking words and past tenses',tv:'Bạn hai câu, AI hai câu, cứ thế đến hết truyện.'},
  {id:'g-lie',ic:'🤥',t:['Hai thật, một dối','Two truths and a lie'],you:'the host of two truths and a lie. '+PLAY+'Give three short invented statements about yourself as a made-up character; the player asks up to five questions to find the lie, then guesses. Next, the player gives three statements and you ask questions to find theirs',me:'the player',aim:'ask sharp questions and explain your guess',tv:'Hỏi để tìm ra câu nói dối, rồi đến lượt bạn đánh lừa AI.'}];
 SC.push(...SC3);
-let chat=ss.get('chat',null),autoSay=true,fixNow=false;try{fixNow=localStorage.getItem('bl-fixnow')==='1'}catch(e){}
+let chat=ss.get('chat',null),autoSay=true,fixNow=false,voiceMode=false,voiceTimer=0,voiceEpoch=0,voiceAccent='en-GB';try{fixNow=localStorage.getItem('bl-fixnow')==='1'}catch(e){}
 /* Instant correction: a separate short request, so the partner stays in character. */
 async function fixTurn(c,m){const t=m.t;try{const r=await ask(`A Vietnamese learner of English said this in a conversation (speech recognition; ignore punctuation and capital letters): """${t.slice(0,700)}"""\nReply with one line only, fields separated by |:\nC|<ok, if it is correct and natural; otherwise fix>|<the corrected version with minimal changes>|<in ${lang()}: the most important point, at most 15 words>`,'make'),l=lines(r,'C')[0];if(!l||l.length<3)return;m.c=l;saveChat();if(chat===c)drawChat();
   if(!/^ok/i.test(l[0])&&window.BLOOM_MIST&&wc(t)<=14&&wc(l[1])<=14)BLOOM_MIST.add({cat:'ai',src:['Hội thoại AI','AI conversation'],t:'gap',ins:['Viết lại cho đúng','Write this correctly'],q:t,a:[l[1]],e:[l[2],l[2]],y:t})}catch(e){}}
@@ -93,11 +93,11 @@ function chatPrompt(extra){const s=scOf(chat);const h=chat.m.slice(-18).map(m=>(
   return `Role-play for a C1 learner of English.\nYou are ${s.you}.\nThe learner is ${s.me}. Their aim: ${s.aim}.\n${window.ADAPT_FOCUS&&!s.id.startsWith('g-')&&ADAPT_FOCUS().length?`The learner is practising: ${ADAPT_FOCUS().join('; ')}. When it fits, ask something that invites them to use it, without mentioning it.\n`:''}${h?'Conversation so far:\n'+h+'\n':''}${extra}`}
 async function aiTurn(){const i=chat.m.length;chat.m.push({r:'a',t:'…'});drawChat();
   try{const t=await ask(chatPrompt(i?'Write your next turn. React to what the learner just said, then move the conversation on.':'Open the conversation with your first turn.'),'chat',x=>{const el=$('#aiLast');if(el)el.textContent=x});
-    chat.m[i].t=t.replace(/^\s*(CHARACTER|You)\s*:\s*/i,'').trim();saveChat();if(autoSay&&on())B.speak([{t:chat.m[i].t,v:'airy'}])}
+    chat.m[i].t=t.replace(/^\s*(CHARACTER|You)\s*:\s*/i,'').trim();saveChat();if(on()&&voiceMode){const epoch=voiceEpoch;try{await window.BLOOM_TTS?.play([{t:chat.m[i].t,who:0}],{accent:voiceAccent,natural:true,preferDevice:true,rate:1})}catch(e){}if(epoch!==voiceEpoch)return}else if(autoSay&&on())B.speak([{t:chat.m[i].t,v:'airy'}])}
   catch(e){chat.m.pop();throw e}}
 function chatHTML(){
   if(!chat)return `<div class="card"><h3>${L('Nói chuyện với AI','Talk with the AI')}</h3><p class="muted">${L('Chọn một tình huống. AI đóng vai và hỏi tiếp theo câu trả lời của bạn; cuối buổi bạn nhận bảng điểm. Nói bằng micro hoặc gõ đều được.','Pick a situation. The AI plays a part and follows up on what you say; at the end you get a score card. Use the mic or type.')}</p>
-    <h4 style="margin:12px 0 8px">${L('Tình huống có diễn biến','Situations that develop')}</h4><div class="aiGrid" style="margin-bottom:16px">${SC2.map(s=>`<button class="aiSc" data-sc="${s.id}"><span aria-hidden="true">${s.ic}</span><b>${esc(L(...s.t))}</b><small>${esc(L(s.tv,'Aim: '+s.aim))}</small></button>`).join('')}</div><h4 style="margin:12px 0 8px">${L('Trò chơi với AI','Games with the AI')}</h4><div class="aiGrid" style="margin-bottom:16px">${SC3.map(s=>`<button class="aiSc" data-sc="${s.id}"><span aria-hidden="true">${s.ic}</span><b>${esc(L(...s.t))}</b><small>${esc(L(s.tv,'Aim: '+s.aim))}</small></button>`).join('')}</div><h4 style="margin:12px 0 8px">${L('Tình huống ngắn','Short situations')}</h4><div class="aiGrid">${SC.filter(s=>!SC2.includes(s)&&!SC3.includes(s)).map(s=>`<button class="aiSc" data-sc="${s.id}"><span aria-hidden="true">${s.ic}</span><b>${esc(L(...s.t))}</b><small>${esc(L(s.tv,'Aim: '+s.aim))}</small></button>`).join('')}</div>
+    <p class="muted">🎙️ ${L('Sau khi chọn tình huống, bật chế độ rảnh tay để tự gửi lời nói khi bạn dừng và nghe AI trả lời.','After choosing a scenario, turn on hands-free mode to send speech after a pause and hear the AI reply.')}</p><h4 style="margin:12px 0 8px">${L('Tình huống có diễn biến','Situations that develop')}</h4><div class="aiGrid" style="margin-bottom:16px">${SC2.map(s=>`<button class="aiSc" data-sc="${s.id}"><span aria-hidden="true">${s.ic}</span><b>${esc(L(...s.t))}</b><small>${esc(L(s.tv,'Aim: '+s.aim))}</small></button>`).join('')}</div><h4 style="margin:12px 0 8px">${L('Trò chơi với AI','Games with the AI')}</h4><div class="aiGrid" style="margin-bottom:16px">${SC3.map(s=>`<button class="aiSc" data-sc="${s.id}"><span aria-hidden="true">${s.ic}</span><b>${esc(L(...s.t))}</b><small>${esc(L(s.tv,'Aim: '+s.aim))}</small></button>`).join('')}</div><h4 style="margin:12px 0 8px">${L('Tình huống ngắn','Short situations')}</h4><div class="aiGrid">${SC.filter(s=>!SC2.includes(s)&&!SC3.includes(s)).map(s=>`<button class="aiSc" data-sc="${s.id}"><span aria-hidden="true">${s.ic}</span><b>${esc(L(...s.t))}</b><small>${esc(L(s.tv,'Aim: '+s.aim))}</small></button>`).join('')}</div>
     <h4 style="margin:18px 0 6px">${L('Hoặc tự đặt tình huống','Or describe your own')}</h4><div class="row" style="flex-wrap:nowrap"><input id="aiOwn" maxlength="200" placeholder="${L('Ví dụ: gọi điện đặt lịch khám răng ở Úc','For example: phoning a landlord about a flat')}"><button id="aiOwnGo">${L('Bắt đầu','Start')}</button></div></div>`;
   const s=scOf(chat),mine=chat.m.filter(m=>m.r==='u').length;
   return `<div class="card"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${s.ic} ${esc(L(...s.t))}</h3><button class="ghost" id="aiQuit">${L('Đổi tình huống','Change situation')}</button></div>
@@ -107,19 +107,20 @@ function chatHTML(){
     ${chat.tip?`<div class="ailNext" style="margin:10px 0"><b>${L('Gợi ý','Ideas')}</b><p style="white-space:pre-line">${esc(chat.tip)}</p></div>`:''}
     <textarea id="aiIn" rows="3" placeholder="${L('Bấm micro và nói, hoặc gõ câu trả lời…','Press the mic and speak, or type your answer…')}">${esc(chat.d||'')}</textarea>
     <div class="row" style="margin-top:8px">${B.hasDict()?`<button class="mic" id="aiMic">${L('Bật micro','Start mic')}</button>`:''}<button id="aiSend">${L('Gửi','Send')}</button><button class="soft" id="aiTip">${L('Gợi ý trả lời','Give me ideas')}</button><button class="ghost" id="aiEnd" ${mine<3?'disabled':''}>${L('Kết thúc và chấm','Finish and mark')}</button></div>
+    ${B.hasDict()?`<div class="row" style="margin:10px 0;gap:8px"><button id="aiHandsFree" class="${voiceMode?'':'soft'}">${voiceMode?L('■ Dừng rảnh tay','■ Stop hands-free'):L('🎙️ Bắt đầu rảnh tay','🎙️ Start hands-free')}</button><label>${L('Giọng AI ưu tiên','Preferred AI accent')} <select id="aiAccent"><option value="en-GB" ${voiceAccent==='en-GB'?'selected':''}>UK</option><option value="en-US" ${voiceAccent==='en-US'?'selected':''}>US</option><option value="en-AU" ${voiceAccent==='en-AU'?'selected':''}>AU</option></select></label></div><p class="muted" style="font-size:14px">${L('Tự gửi sau khoảng 2 giây ngừng nói, rồi mở micro lại sau khi AI trả lời. Giọng đọc và nhận dạng của thiết bị; AI chỉ chấm bản chữ, không chấm âm vị. Có thể dừng bất cứ lúc nào.','Auto-send after about 2 seconds of silence, then listen again after the AI speaks. Uses device voice and recognition; AI assesses the transcript, not phonemes. Stop anytime.')}</p>`:''}
     <label class="row muted" style="gap:8px;margin-top:8px"><input type="checkbox" id="aiAuto" style="width:auto" ${autoSay?'checked':''}> ${L('Tự đọc to câu của AI','Read the AI\'s turns aloud')}</label><label class="row muted" style="gap:8px;margin-top:4px"><input type="checkbox" id="aiFixNow" style="width:auto" ${fixNow?'checked':''}> ${L('Sửa lỗi ngay sau mỗi câu của tôi','Correct me after every turn')}</label>
     <p class="muted" style="margin:4px 0 0;font-size:14.5px">${mine<3?L('Nói ít nhất 3 lượt để được chấm.','Take at least 3 turns to be marked.'):L('Bạn đã nói ','You have taken ')+mine+L(' lượt.',' turns.')}</p>`}
     <p id="aiErr" class="muted" hidden></p></div>`}
-function drawChat(){if(U.tab!=='chat')return;const t=$('#aiIn');if(t&&chat)chat.d=t.value;$('#aiBody').innerHTML=chatHTML();const m=$('#aiMsgs');if(m)m.scrollTop=m.scrollHeight}
-async function startChat(id,own,btn){chat={id,own,m:[],d:''};saveChat();await run(btn,L('Đang mở…','Opening…'),aiTurn);if(!chat.m.length)chat=null;saveChat();drawChat()}
+function drawChat(){if(U.tab!=='chat')return;const t=$('#aiIn');if(t&&chat)chat.d=t.value;$('#aiBody').innerHTML=chatHTML();const m=$('#aiMsgs');if(m)m.scrollTop=m.scrollHeight;const b=$('#aiMic');if(b&&mOn){b.classList.add('on');b.textContent=L('Dừng','Stop')}}
+async function startChat(id,own,btn){stopHandsFree();chat={id,own,m:[],d:''};saveChat();await run(btn,L('Đang mở…','Opening…'),aiTurn);if(!chat.m.length)chat=null;saveChat();drawChat()}
 async function sendChat(btn){const t=($('#aiIn').value||'').trim();if(!t)return toast(L('Hãy nói hoặc gõ gì đó trước','Say or type something first'));if(U.busy)return;
-  stopMic();if(chat.m.filter(m=>m.r==='u').length>=20)return toast(L('Cuộc nói chuyện đã đủ dài, bấm Kết thúc và chấm nhé','That is long enough. Press Finish and mark.'));
+  stopMic();if(chat.m.filter(m=>m.r==='u').length>=20){stopHandsFree();return toast(L('Cuộc nói chuyện đã đủ dài, bấm Kết thúc và chấm nhé','That is long enough. Press Finish and mark.'));}
   $('#aiIn').value='';chat.m.push({r:'u',t:t.slice(0,1200)});chat.d='';chat.tip='';saveChat();if(fixNow)fixTurn(chat,chat.m[chat.m.length-1]);
   await run(btn,'…',aiTurn);
   /* If the AI did not answer, give the learner their words back. */
   if(chat.m.length&&chat.m[chat.m.length-1].r==='u'){chat.d=chat.m.pop().t;const i=$('#aiIn');if(i)i.value=chat.d}
-  saveChat();drawChat();const i=$('#aiIn');if(i&&!B.hasDict())i.focus()}
-async function endChat(btn){const s=scOf(chat),mine=chat.m.filter(m=>m.r==='u').map(m=>m.t);stopMic();
+  saveChat();drawChat();const i=$('#aiIn');if(i&&!B.hasDict())i.focus();if(voiceMode&&chat.m.at(-1)?.r==='a')resumeHandsFree();else if(voiceMode)stopHandsFree()}
+async function endChat(btn){const s=scOf(chat),mine=chat.m.filter(m=>m.r==='u').map(m=>m.t);stopHandsFree();stopMic();
   if(wc(mine.join(' '))<40)return toast(L('Nói thêm một chút, cần ít nhất 40 từ để chấm','Say a little more: at least 40 words are needed'));
   await run(btn,L('Đang chấm…','Marking…'),async()=>{const dlg=chat.m.map(m=>(m.r==='a'?'PARTNER: ':'LEARNER: ')+m.t).join('\n').slice(-6500);
     const fb=await ask(`You are an experienced CEFR speaking examiner. Assess only the LEARNER's turns in this role-play. The learner was ${s.me}; the aim was to ${s.aim}.\nConversation:\n"""${dlg}"""\n${C.format({vi:B.lang()==='vi',speak:true,crit:['Interaction','Fluency and development','Vocabulary','Grammar']})}`,'grade');
@@ -127,9 +128,14 @@ async function endChat(btn){const s=scOf(chat),mine=chat.m.filter(m=>m.r==='u').
     chat.fb=fb;A.add({k:'speak',key:'chat:'+chat.id,src:['Hội thoại · '+s.t[0],'Conversation · '+s.t[1]],task:s.aim,text:mine.join('\n'),fb});B.awardOnce('aichat'+chat.id,20,'speak')});
   saveChat();drawChat()}
 let mBase='',mOn=false;
+function stopHandsFree(){voiceMode=false;voiceEpoch++;clearTimeout(voiceTimer);voiceTimer=0;try{B.stopSpeak();stopMic()}catch(e){}}
+function resumeHandsFree(){if(!voiceMode||!on()||U.busy||!chat||chat.fb||chat.m.filter(m=>m.r==='u').length>=20){stopHandsFree();drawChat();return}const epoch=voiceEpoch;setTimeout(()=>{if(epoch!==voiceEpoch||!voiceMode||!on()||U.busy||mOn)return;const b=$('#aiMic');if(b&&B.hasDict())B.toggleDict('ai',b)},350)}
+function handsFree(){if(voiceMode){stopHandsFree();return drawChat()}if(U.busy||!chat||chat.fb||!B.hasDict())return;voiceMode=true;voiceEpoch++;B.stopSpeak();drawChat();if(!mOn)resumeHandsFree()}
+function armVoiceSend(){if(!voiceMode)return;clearTimeout(voiceTimer);const epoch=voiceEpoch;voiceTimer=setTimeout(async()=>{if(epoch!==voiceEpoch||!voiceMode||!on()||U.busy||!mOn)return;const b=$('#aiIn');if(!b||!b.value.trim())return;try{await B.toggleDict('ai',$('#aiMic'))}catch(e){}if(epoch===voiceEpoch&&voiceMode&&on()&&!U.busy&&$('#aiIn')?.value.trim())sendChat($('#aiSend'))},2000)}
+
 const stopMic=()=>{if(mOn)try{B.toggleDict('ai',$('#aiMic')||$('#aiMic2'))}catch(e){}};
 const box=()=>$('#aiIn')||$('#aiSum');
-window.AI_DICT=(t,fin)=>{const v=(mBase?mBase+' ':'')+t;if(fin)mBase=v;const b=box();if(b){b.value=v;keep()}};
+window.AI_DICT=(t,fin)=>{const v=(mBase?mBase+' ':'')+t;if(fin)mBase=v;const b=box();if(b){b.value=v;keep();if(U.tab==='chat'&&mOn)armVoiceSend()}};
 window.AI_DICTSTATE=(o,target)=>{mOn=o&&target==='ai';if(mOn){const b=box();mBase=b?b.value.trim():''}const b=$('#aiMic')||$('#aiMic2');if(b){b.textContent=mOn?L('Dừng','Stop'):L('Bật micro','Start mic');b.classList.toggle('on',mOn)}};
 function keep(){const a=$('#aiIn'),b=$('#aiSum');if(a&&chat){chat.d=a.value;saveChat()}if(b){sum.text=b.value;ss.set('sum',sum);const w=$('#aiSumW');if(w)w.textContent=wc(b.value)+' '+L('từ','words')}
   root.querySelectorAll('[data-ws]').forEach(t=>{if(word)word.s[+t.dataset.ws]=t.value});if(word)ss.set('word',word);
@@ -259,16 +265,17 @@ function redo(id){const e=A.list().find(x=>x.id===id);if(!e)return;const sp=e.ke
 const BODY={chat:chatHTML,fix:fixHTML,word:wordHTML,sum:sumHTML,test:testHTML,log:logHTML};
 function draw(){if(!BODY[U.tab])U.tab='chat';root.innerHTML=`<h2>${L('Luyện AI','AI practice')}</h2><p class="muted">${L('Nói chuyện, luyện đúng lỗi của bạn và xem mình tiến bộ ra sao.','Talk, practise your own mistakes and see how you are improving.')}</p>
   <div class="tabs" role="group" aria-label="${L('Phần','Section')}">${TABS.map(t=>`<button data-aitab="${t[0]}" aria-pressed="${U.tab===t[0]}">${L(t[1],t[2])}</button>`).join('')}</div><div id="aiBody">${BODY[U.tab]()}</div>`;const m=$('#aiMsgs');if(m)m.scrollTop=m.scrollHeight}
-function go(tab){stopMic();stopPlay();U.tab=tab;ss.set('tab',tab);draw()}
+function go(tab){stopHandsFree();stopMic();stopPlay();U.tab=tab;ss.set('tab',tab);draw()}
 root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
   if(d.aitab)return U.busy?toast(L('Đợi AI trả lời xong đã nhé','Wait for the AI to finish')):go(d.aitab);
   if(d.sc)return startChat(d.sc,'',b);
   if(b.id==='aiOwnGo'){const v=$('#aiOwn').value.trim().replace(/"/g,"'");if(wc(v)<3)return toast(L('Mô tả tình huống rõ hơn một chút nhé','Describe the situation a little more'));return startChat('own',v,b)}
-  if(b.id==='aiQuit'){if(U.busy)return;stopMic();B.stopSpeak();chat=null;saveChat();return draw()}
+  if(b.id==='aiQuit'){if(U.busy)return;stopHandsFree();stopMic();B.stopSpeak();chat=null;saveChat();return draw()}
   if(b.id==='aiAgain')return startChat(chat.id,chat.own,b);
   if(d.say!==undefined)return B.speak([{t:chat.m[+d.say].t,v:'airy'}]);
   if(d.sayw)return B.speak([{t:d.sayw,v:'airy'}]);
-  if(b.id==='aiMic'||b.id==='aiMic2'){B.stopSpeak();stopPlay();return B.toggleDict('ai',b)}
+  if(b.id==='aiHandsFree')return handsFree();
+  if(b.id==='aiMic'||b.id==='aiMic2'){if(voiceMode){stopHandsFree();drawChat();return}B.stopSpeak();stopPlay();return B.toggleDict('ai',b)}
   if(b.id==='aiSend')return sendChat(b);
   if(b.id==='aiEnd')return endChat(b);
   if(b.id==='aiTip')return run(b,'…',async()=>{keep();chat.tip=(await ask(chatPrompt('Step out of the role for this reply only. Give the learner two different ideas for their next turn, each as one line: the idea in '+lang()+' followed by a useful English phrase to start with. No full answer.'),'chat')).trim();saveChat()}).then(drawChat);
@@ -291,9 +298,9 @@ root.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)retur
     if(U.tab==='fix'){const ok=good(x,X.ans[i]);if(!ok)toMist(x,X.ans[i],['Luyện lỗi của tôi','My mistakes drill']);draw();const n=root.querySelector(`[data-q="${i}"][data-v="${d.v}"]`);ok?celebrate(n):shake(n);if(Object.keys(X.ans).length===X.items.length)B.awardOnce('aifix',15,'read')}
     else{const y=scrollY;draw();scrollTo(0,y)}}});
 root.addEventListener('input',e=>{if(e.target.matches('textarea,[data-gap]'))keep()});
-root.addEventListener('change',e=>{const t=e.target;if(t.id==='aiFixNow'){fixNow=t.checked;try{localStorage.setItem('bl-fixnow',fixNow?'1':'0')}catch(e){}}if(t.id==='aiAuto'){autoSay=t.checked;if(!autoSay)B.stopSpeak()}if(t.id==='aiTop')tp=+t.value;if(t.id==='aiSumSel'){stopPlay();stopMic();sum={id:t.value,text:'',fb:''};ss.set('sum',sum);draw()}});
+root.addEventListener('change',e=>{const t=e.target;if(t.id==='aiFixNow'){fixNow=t.checked;try{localStorage.setItem('bl-fixnow',fixNow?'1':'0')}catch(e){}}if(t.id==='aiAccent')voiceAccent=t.value;if(t.id==='aiAuto'){autoSay=t.checked;if(!autoSay)B.stopSpeak()}if(t.id==='aiTop')tp=+t.value;if(t.id==='aiSumSel'){stopPlay();stopMic();sum={id:t.value,text:'',fb:''};ss.set('sum',sum);draw()}});
 root.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='aiOwn'){e.preventDefault();$('#aiOwnGo').click()}if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&e.target.id==='aiIn'){e.preventDefault();$('#aiSend').click()}});
-addEventListener('hashchange',()=>{if(on()){if(!U.busy)draw()}else{stopMic();stopPlay()}});
+addEventListener('hashchange',()=>{if(on()){if(!U.busy)draw()}else{stopHandsFree();stopMic();stopPlay()}});
 document.querySelector('.lang')&&document.querySelector('.lang').addEventListener('click',()=>setTimeout(()=>{if(!U.busy)draw()},0));
 const css=document.createElement('style');
 css.textContent=`.aiGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}.aiSc{display:grid;gap:2px;align-content:start;text-align:left;background:var(--bg);color:var(--ink);border:2px solid var(--line);border-radius:18px;padding:14px 16px;height:auto}.aiSc:hover{border-color:var(--rose)}.aiSc span{font-size:26px}.aiSc small{color:var(--soft);font-weight:500;font-size:14.5px;line-height:1.4}
