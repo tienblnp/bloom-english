@@ -19,6 +19,7 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - Luyện nói theo bài nghe: trong mỗi bài nghe dài C1, sau khi trả lời hết câu hỏi, nghe từng câu rồi nói lại; micro chấm mức khớp từng từ.
 - Đồng bộ tiến độ (`cloud.js`, `api/sync.js`): tạo mã đồng bộ trên một máy, nhập mã đó trên máy khác. Cần một kho lưu: **Vercel Blob riêng tư** (Storage → Create Storage → Blob → Private, nối với dự án; không cần tài khoản khác) hoặc **Upstash for Redis**, rồi Redeploy. Biến `KV_REST_API_URL`, `KV_REST_API_TOKEN` được Vercel tự thêm.
 - Nhắc học mỗi ngày (`api/remind.js`, `sw.js`): thông báo trên điện thoại vào giờ đã chọn. Dùng kho **Blob riêng tư** ở trên và lịch chạy mỗi giờ trong `vercel.json`, thông báo đến trong giờ đã chọn. Muốn đúng phút thì dùng Redis và thêm **Upstash QStash** (`QSTASH_TOKEN`). Khóa VAPID tự tạo và lưu trong kho. Không cần máy chủ thì vẫn dùng được nút "Thêm vào lịch".
+- TOEIC Listening & Reading (`toeic.js`, `toeic-script.js`, `toeic-art.js`, `tests/toeic-NN.js`): nút TOEIC trong Luyện thi. 3 đề tự soạn 200 câu (Part 1–7), luyện từng Part, thi thử như thật (Nghe tự phát một lần, Đọc 75 phút tự nộp), điểm ước lượng theo thang 10–990. Tranh Part 1 vẽ bằng SVG. Lời nghe ghi sẵn bằng Kokoro (giọng Mỹ và Anh) qua `tools/toeic-audio.mjs` và `tools/toeic-audio.py`.
 
 ## English
 
@@ -42,6 +43,7 @@ A self-study website for English learners moving from B2 to C1: vocabulary, list
 - `adapt.js` (#adapt) adaptive questions, lessons from repeated mistakes, spreading overdue reviews after a break; `real.js` + `real-data.js` (#real) real-life listening, noise made with Web Audio; `wordmap.js` + `map-data.js` (#map); `readplus.js` reading tools in #read; `daily.js` home cards, streak shields, challenges, badges; `tools.js` (#tools) timer, notes, Excel/CSV/Anki lists.
 - `files.js` reads PDF, Word, PowerPoint and Excel files on the device (`lib/` holds pdf.js 6.5.438, Apache 2.0, loaded only when a PDF is opened). `cam.js` (#cam) sends one reduced photo to `api/grade.js` (`mode: "see"`); the gateway model must accept pictures, otherwise the page explains that it cannot.
 - `review.js` (#review) one review session for words, mistakes and saved sentences; `search.js` site search (`exam-index.js` is made by `tools/exam-index.mjs`); `coach.js` weekly AI report (#prog) and topic lessons (#week); `mock.js` + `mock-data.js` AI speaking test (#mock); `voice.js` (#voice) recordings kept only on the device.
+- TOEIC Listening & Reading (`toeic.js`, `toeic-script.js`, `toeic-art.js`, `tests/toeic-NN.js`): the TOEIC button in Exam prep. Three original 200-question tests (Parts 1–7), part practice, a real-style mock (Listening plays once by itself, Reading 75 minutes with auto-submit) and an estimated 10–990 score. Part 1 pictures are drawn in SVG. Audio is pre-recorded with Kokoro (US and UK voices) by `tools/toeic-audio.mjs` and `tools/toeic-audio.py`.
 
 ## Cấu trúc / Layout
 

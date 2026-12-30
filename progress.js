@@ -60,10 +60,10 @@ function wordsHTML(){mark();const S=B.getS(),p=S.prog||{},ks=Object.keys(p).sort
   if(ks.length)h+=line(show.map(dayLbl),[{name:L('Từ đang ôn','In review'),c:'var(--rose)',v:show.map(k=>p[k].w)},{name:L('Từ đã thuộc','Learned well'),c:'#2f9e8f',v:show.map(k=>p[k].m)}],{label:L('Số từ theo ngày','Words by day'),maxLabels:7})+legend([{name:L('Từ đang ôn','In review'),c:'var(--rose)'},{name:L('Từ đã thuộc','Learned well'),c:'#2f9e8f'}]);
   h+=`<p class="muted pgNote">${L(`"Đã thuộc" là từ mà lần ôn tiếp theo cách ${MATURE} ngày trở lên, tức là bạn đã nhớ đúng nhiều lần liên tiếp.`,`"Learned well" means the next review is ${MATURE}+ days away, after several correct reviews in a row.`)}</p>`;
   return h+'</div>'}
-function mocksHTML(){let P={};try{P=JSON.parse(localStorage.getItem('bloom-exam')||'{}')||{}}catch(e){}const ms=(P.mocks||[]).slice().sort((a,b)=>a.d-b.d);
+function mocksHTML(){let P={};try{P=JSON.parse(localStorage.getItem('bloom-exam')||'{}')||{}}catch(e){}const ms=(P.mocks||[]).concat(window.TOEIC_MOCKS?TOEIC_MOCKS():[]).sort((a,b)=>a.d-b.d);
   let h=`<div class="card pgCard"><h3>${L('Thi thử','Mock exams')}</h3>`;
   if(!ms.length)return h+`<p class="muted">${L('Chưa có bài thi thử nào. Làm một bài ở Luyện thi, mục Thi thử, để có điểm đầu tiên.','No mock exams yet. Take one in Luyện thi, Mock test, to get your first point.')}</p><a href="#exam"><button class="soft" data-pgmock="1">${L('Mở Luyện thi','Open exam practice')}</button></a></div>`;
-  const NAME={ielts:['IELTS',9],vstep:['VSTEP',10],cae:['Cambridge C1',210]};
+  const NAME={ielts:['IELTS',9],vstep:['VSTEP',10],cae:['Cambridge C1',210],toeic:['TOEIC',990]};
   Object.keys(NAME).forEach(ex=>{const l=ms.filter(x=>x.ex===ex&&x.o!=null);if(!l.length)return;const [nm,max]=NAME[ex];
     h+=`<h4>${nm}</h4>`+line(l.map(x=>{const d=new Date(x.d);return dayLbl(ymd(d))}),[{name:nm,c:'var(--rose)',v:l.map(x=>x.o)}],{max,min:ex==='cae'?140:0,label:nm})+`<p class="muted pgNote">${L('Lần gần nhất','Latest')}: <b>${l[l.length-1].o}</b>${l[l.length-1].c?'':' '+L('(chưa tính phần Viết)','(Writing not marked)')} · ${l.length} ${L('lần thi','attempts')}</p>`});
   return h+'</div>'}
