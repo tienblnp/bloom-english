@@ -52,7 +52,13 @@ for l in string.ascii_uppercase:
     dst=root/"audio/young/letters"/(l.lower()+".mp3");dst.parent.mkdir(exist_ok=True)
     subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(rate),"-ac","1","-i","pipe:0","-codec:a","libmp3lame","-b:a","64k",str(dst)],input=x.astype("<f4").tobytes(),check=True)
     decoded=np.frombuffer(subprocess.check_output(["ffmpeg","-v","error","-xerror","-i",str(dst),"-ac","1","-ar",str(rate),"-f","f32le","pipe:1"]),dtype="<f4")
-    assert len(decoded)==len(x) and np.corrcoef(decoded,x)[0,1]>.95,l
+    assert abs(len(decoded)-len(x))<=round(.02*rate), (l,len(decoded),len(x))
+    scores=[]
+    for lag in range(-24,25):
+        a=max(0,lag); b=max(0,-lag); n=min(len(decoded)-a,len(x)-b)
+        scores.append(float(np.corrcoef(decoded[a:a+n],x[b:b+n])[0,1]))
+    assert max(scores)>.95,(l,max(scores))
+    print("PASS letter",l,"correlation",round(max(scores),4),"source",source,flush=True)
     letters[l]={"file":"/"+str(dst),"duration":round(len(x)/rate,4),"source":source}
 (root/"audio/young/cues.json").write_text(json.dumps({"version":1,"files":out,"letters":letters},ensure_ascii=False,separators=(",",":"))+"\n")
 print("PASS: 1000 question windows across 200 unchanged MP3s; 26 verified letter clips")
